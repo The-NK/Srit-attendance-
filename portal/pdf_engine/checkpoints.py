@@ -52,7 +52,7 @@ def draft_folder(owner, draft):
 
 def remove_draft(owner, draft):
     folder = draft_folder(owner, draft)
-    for path in folder.glob("*.json"):
+    for path in [*folder.glob("*.json"), folder / "recovery.ledger"]:
         path.unlink(missing_ok=True)
 
 
