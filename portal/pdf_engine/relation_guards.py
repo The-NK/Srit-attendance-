@@ -1621,6 +1621,8 @@ _KEEPS = re.compile(r"\b(?:may|might|could|can|would|should|possibl\w*|perhaps|p
                     r"regard\w*|interpret\w*|attribut\w*|associat\w*|linked|link|relat\w*|correlat\w*|"
                     r"further|future|need\w*|requir\w*|warrant\w*|question\w*|debat\w*|controvers\w*|"
                     r"disput\w*|contest\w*|unknown|doubt\w*|capable|capab\w*|abilit\w*|able|"
+                    r"permit\w*|permission|entitled|authori[sz]ed|capacity to|stands? to|surmis\w*|"
+                    r"infer(?:s|red|ring)?|inference|tied to|chance|"
                     r"allow\w*|enabl\w*|help\w*|support\w*|contribut\w*|feasible|feasib\w*|viable|"
                     r"model\w*|simulat\w*|scenario\w*|recommend\w*|advis\w*|encourag\w*|call\w* for|"
                     r"urg\w*|to (?:determine|understand|identify|clarify|verify|confirm|validate)|"
