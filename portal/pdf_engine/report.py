@@ -252,6 +252,8 @@ class PageOverflow(ValueError):
 FRAME_BOTTOM = 778.0
 # Centre of the 88-95% body-page vertical fill band that the page audit measures.
 FILL_TARGET = 0.92
+# Lower edge of that band.
+FILL_FLOOR = 0.88
 # Top of a heading's glyphs above its baseline, as a fraction of the font size.
 ASCENT = 0.76
 
@@ -972,14 +974,17 @@ class Report:
         message = f"Content on page {self.p} is too long. Shorten it and regenerate."
         # A page with spare room can show a flow diagram from top to bottom,
         # giving each step a wider, more readable label.
+        top = getattr(self, "content_top", y0)
+        frame = FRAME_BOTTOM - frame_top(self.style)
+        target = min(754, top + FILL_TARGET * frame)
         for k, block in enumerate(blocks):
             if block[0] == "fig" and block[1] == "flow" and len(block) > 3:
                 payload = block[3]
                 if not isinstance(payload, (list, tuple)) or not 3 <= len(payload) <= 5:
                     continue
                 bottom, _ = layout(False, 20.0, 17, 12)
-                available = 754 - y0
-                if available <= 0 or (bottom - y0) / available >= 0.88:
+                # Judge spare room on the audited frame, so every style applies the same 88% rule.
+                if (bottom - top) / frame >= FILL_FLOOR:
                     continue
                 from .graphics import vertical_flow_height
 
@@ -1001,8 +1006,6 @@ class Report:
                     except ValueError:
                         continue
                     vertical_flows[k] = chosen
-        top = getattr(self, "content_top", y0)
-        target = min(754, top + FILL_TARGET * (FRAME_BOTTOM - frame_top(self.style)))
         try:
             y = _fit_prose(layout, options, 774, message, target)
         except PageOverflow:
