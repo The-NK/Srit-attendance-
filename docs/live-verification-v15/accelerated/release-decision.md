@@ -49,7 +49,7 @@ The original student draft was unavailable. The `PERFORMANCE_EVIDENCE_REQUIRED` 
 - Page fill across 498 pages: 43 below 85%, 39 at 85–88%, 225 at 88–95%, 14 above 95%, 177 non-body. This matches the kit baseline.
 - Sparse pages by fixture: mathematics 9, experiment 8, normalization 7, truss 7, detailed-notes 5, truss-detailed 5, motor 2. The lowest is 78.34% on page 16 of `truss-original` and `truss-detailed-original`, before the conclusion. All come from fixed fixture content in `scripts/assignment_fixtures.py`.
 
-## Live evidence (`70c2d85`, degraded free tier, one first submission each)
+## Live evidence (started at `70c2d85`, degraded free tier, one first submission each)
 
 | Size | Case | Result | Elapsed | Transport calls (ok) | Repair requests | In-job recoveries |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -59,6 +59,7 @@ The original student draft was unavailable. The `PERFORMANCE_EVIDENCE_REQUIRED` 
 
 - 9 pages: 33 HTTP 429 (30 grounded search, 3 daily free-tier quota), 6 HTTP 503, 1 HTTP 404, 1 timeout.
 - 17 pages: 40 HTTP 429 (10 daily free-tier quota), 16 timeouts, 11 HTTP 503, 2 HTTP 404. The first in-job recovery followed daily quota exhaustion. Coherence checks took 504 s of summed request time.
+- The 17-page run started at `70c2d85`, but `independent_review.py` was edited in the same checkout while it ran. That module is imported lazily, so the run may have used the `fa289ef` or `3ef692a` review code. Its log has no unknown-statement error. Run future checks from a pinned worktree.
 - 24 pages was skipped because quota was exhausted and the provider was degraded.
 - Historical comparison, not rerun: about 214 s for one 9-page smoke run and 328 s for one 17-page run partly on lightweight models. Neither is comparable to these conditions.
 
