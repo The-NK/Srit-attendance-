@@ -47,7 +47,8 @@
   "disputed": "The run exported a report, but an independent check recorded academic defects.",
   "response_returned": "A model returned output. Whether the pipeline accepted it is not recorded.",
   "elapsed": "Recorded seconds, or null when not recorded.",
-  "component": "Result of running the existing test's check on this row while indexing. VIA_FIXTURE_* means the existing test exercises identical content through fixture_ref. NOT_RUN means no existing test covers it.",
+  "component": "Result of running the existing test's check on this row while indexing. VIA_FIXTURE_* means the existing test exercises identical content through fixture_ref. Other values come from the per-occurrence replay in preflight-open-replay.json, which defines them. NOT_RUN means no check covers it.",
+  "open_replay": "Replayable rows covered by scripts/replay_open_occurrences.py. `unreplayable` counts rows that turned out to lack context; their missing_context names it. Stage results are not full-flow results.",
   "reconstructed_integration": "Supplied through anchor results only.",
   "recorded_full_flow": "Supplied through anchor results only.",
   "fresh_live": "Supplied through anchor results only. Historical outcomes stay in `outcome`.",
@@ -757,10 +758,17 @@
  },
  "evidence": {
   "component": {
-   "NOT_RUN": 6787,
-   "PASS": 928,
-   "RECOVERED": 8,
+   "ACCEPTED": 404,
+   "DIVERGED": 12,
+   "NEEDS_JUDGE": 5,
+   "NOT_RUN": 5780,
+   "OVERRIDDEN": 35,
+   "PARTIAL": 27,
+   "PASS": 1264,
+   "RECOVERED": 13,
+   "REJECTED": 182,
    "UNRECOVERED": 1,
+   "UNRESOLVED": 1,
    "VIA_FIXTURE_PASS": 1231,
    "VIA_FIXTURE_RECOVERED": 8,
    "VIA_FIXTURE_UNRECOVERED": 1
@@ -775,6 +783,59 @@
   },
   "fresh_live": {
    "NOT_RUN": 8964
+  }
+ },
+ "open_replay": {
+  "file": "docs/live-verification-v15/accelerated/preflight-open-replay.json",
+  "replayed": 1007,
+  "unreplayable": 0,
+  "still_open": 0,
+  "by_family": {
+   "attempts": {
+    "PASS": 127
+   },
+   "capture_checks": {
+    "ACCEPTED": 304,
+    "DIVERGED": 5,
+    "OVERRIDDEN": 35,
+    "REJECTED": 30
+   },
+   "capture_failure_files": {
+    "PASS": 1
+   },
+   "capture_logical": {
+    "ACCEPTED": 100,
+    "DIVERGED": 7,
+    "NEEDS_JUDGE": 5,
+    "PARTIAL": 27,
+    "RECOVERED": 5,
+    "REJECTED": 40
+   },
+   "capture_run": {
+    "REJECTED": 1,
+    "UNRESOLVED": 1
+   },
+   "checkpoints": {
+    "PASS": 21
+   },
+   "invalid_responses": {
+    "REJECTED": 111
+   },
+   "live_metrics": {
+    "PASS": 1
+   },
+   "pre_v15": {
+    "PASS": 7
+   },
+   "responses": {
+    "PASS": 127
+   },
+   "run_audits": {
+    "PASS": 9
+   },
+   "sparse_pages": {
+    "PASS": 43
+   }
   }
  },
  "aggregate_checks": {

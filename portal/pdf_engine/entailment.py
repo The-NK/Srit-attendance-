@@ -70,15 +70,27 @@ _ADDED_FACT = re.compile(
 )
 
 
+# Another form of the same word states the same fact. Negated forms ("unreliable") do not.
+_SAME_FACT = {
+    form: re.compile(rf"\b(?:{forms})\b")
+    for forms in ("reliable|reliably|reliability", "boundary|boundaries",
+                  "execute|executes|executed|executing|execution",
+                  "adhere|adheres|adhered|adhering|adherence")
+    for form in forms.split("|")
+}
+
+
 def unsupported_addition(claim, passage):
     """Return the added fact absent from the passage, or an empty string."""
     text = str(passage or "").casefold()
-    if not text.strip():
+    if not text.strip() or _foreign(text):
         return ""
     claim_text = _CITE.sub(" ", str(claim or ""))
     for match in _ADDED_FACT.finditer(claim_text):
         token = match.group(0).casefold()
         if token not in text and not (token.endswith("s") and token[:-1] in text):
+            if token in _SAME_FACT and _SAME_FACT[token].search(text):
+                continue
             return token
     return ""
 
@@ -135,6 +147,36 @@ _SUBJECT_STOP = frozenset({
     "allows", "include", "includes", "use", "uses", "make", "makes", "keep",
     "keeps", "need", "needs", "help", "helps", "lead", "leads", "cause", "causes",
 })
+# Words that only act as verbs (or adverbs before one) once a subject noun has been read.
+_SUBJECT_VERB = frozenset(
+    form
+    for verb in (
+        "contribute facilitate enhance improve ensure reduce increase decrease promote prevent mitigate "
+        "achieve produce generate create introduce propose present describe demonstrate indicate reveal "
+        "represent involve affect influence become occur arise emerge exist appear seem tend rely "
+        "apply employ adopt implement integrate combine optimise optimize minimise minimize maximise "
+        "maximize maintain preserve protect avoid eliminate remove simplify strengthen weaken hinder "
+        "limit restrict constrain govern regulate manage handle perform operate function yield deliver "
+        "obtain receive contain comprise consist constitute form define identify evaluate assess "
+        "examine analyse analyze compare measure capture store transmit consume allocate assign "
+        "enforce impose align translate transform convert foster encourage discourage exacerbate "
+        "amplify accelerate slow impair degrade boost lower raise drop fall rise grow vary differ "
+        "result stem derive originate hold take bring play pose face aim seek attempt "
+        "try begin start continue fail succeed matter correspond relate refer belong"
+    ).split()
+    for form in (verb, verb + "s", verb + "es", verb[:-1] + "ies" if verb.endswith("y") else verb)
+) | {"also", "often", "typically", "usually", "generally", "therefore", "thus", "thereby", "then",
+     "further", "still", "only", "both", "each", "all", "not", "cannot", "significantly", "effectively",
+     "directly", "greatly", "substantially", "potentially", "primarily", "mainly", "largely", "collectively"}
+# These also name things, so they end the subject only when a verb's complement follows.
+_NOUN_OR_VERB = frozenset({"limit", "limits", "function", "functions", "form", "forms", "measure", "measures",
+                           "store", "stores", "drop", "drops", "fall", "falls", "rise", "rises", "result",
+                           "results", "stem", "stems", "aim", "aims", "attempt", "attempts", "start", "starts",
+                           "yield", "yields", "present", "presents", "slow", "lower", "face", "faces", "play",
+                           "plays", "handle", "handles", "capture", "captures", "influence", "influences",
+                           "increase", "increases", "decrease", "decreases", "matter", "matters", "hold",
+                           "holds", "boost", "boosts", "pose", "poses"})
+_COMPLEMENT = frozenset({"in", "to", "from", "the", "a", "an", "its", "their", "this", "these", "that", "on", "at"})
 _DISCOURSE_SUBJECT = frozenset({
     "process", "approach", "method", "framework", "system", "result", "finding",
     "study", "work", "paper", "review", "analysis", "shift", "transition",
@@ -148,9 +190,12 @@ def _subject_head(claim):
     if not match:
         return ""
     taken = []
-    for word in re.findall(r"[A-Za-z][A-Za-z'-]*", match.group(1)):
-        low = word.casefold()
+    words = [word.casefold() for word in re.findall(r"[A-Za-z][A-Za-z'-]*", match.group(1))]
+    for index, low in enumerate(words):
         if low in _SUBJECT_STOP or low.endswith(("ed", "ing")):
+            break
+        if taken and low in _SUBJECT_VERB and (
+                low not in _NOUN_OR_VERB or words[index + 1:index + 2] and words[index + 1] in _COMPLEMENT):
             break
         taken.append(low)
         if len(taken) >= 3:
@@ -178,7 +223,7 @@ def unsupported_attachment(claim, passage):
     ):
         return "literature"
     head = _subject_head(claim)
-    if not head or head in _DISCOURSE_SUBJECT or len(head) < 4:
+    if _foreign(text) or not head or head in _DISCOURSE_SUBJECT or len(head) < 4:
         return ""
     passage_tokens = set(concept_tokens(text))
     head_tokens = set(concept_tokens(head))

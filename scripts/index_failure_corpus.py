@@ -17,6 +17,9 @@ Anchor results (default docs/live-verification-v15/accelerated/preflight-anchor-
 A key is an `anchor` or an `occurrence_id`. An anchor fills only its primary row (the run-level
 row) unless `apply_to` is "all" or a list of scopes. An occurrence_id overrides its anchor.
 `--apply-anchors` rewrites the existing index, so the capture folders are not needed again.
+
+Per-occurrence results from scripts/replay_open_occurrences.py (preflight-open-replay.json) fill the
+component columns of replayable rows that no existing test covers.
 """
 
 import argparse
@@ -44,6 +47,7 @@ CODE_CASE = ROOT / "tests" / "fixtures" / "live9e_code_recovery.json"
 INDEX_NAME = "preflight-corpus-index.json.gz"
 SUMMARY_NAME = "preflight-corpus-summary.json"
 ANCHOR_NAME = "preflight-anchor-results.json"
+REPLAY_NAME = "preflight-open-replay.json"
 LONG_WAIT = 721
 EVIDENCE = ("component", "reconstructed_integration", "recorded_full_flow", "fresh_live")
 ANCHOR_COLUMNS = EVIDENCE[1:]
@@ -75,7 +79,10 @@ DEFINITIONS = {
     "response_returned": "A model returned output. Whether the pipeline accepted it is not recorded.",
     "elapsed": "Recorded seconds, or null when not recorded.",
     "component": "Result of running the existing test's check on this row while indexing. VIA_FIXTURE_* means the "
-                 "existing test exercises identical content through fixture_ref. NOT_RUN means no existing test covers it.",
+                 "existing test exercises identical content through fixture_ref. Other values come from the per-occurrence "
+                 "replay in preflight-open-replay.json, which defines them. NOT_RUN means no check covers it.",
+    "open_replay": "Replayable rows covered by scripts/replay_open_occurrences.py. `unreplayable` counts rows that "
+                   "turned out to lack context; their missing_context names it. Stage results are not full-flow results.",
     "reconstructed_integration": "Supplied through anchor results only.",
     "recorded_full_flow": "Supplied through anchor results only.",
     "fresh_live": "Supplied through anchor results only. Historical outcomes stay in `outcome`.",
@@ -955,6 +962,23 @@ def apply_anchors(rows, mapping):
     return rows
 
 
+def apply_replay(rows, replayed):
+    """Fill open rows from per-occurrence replay results. Existing test results are kept."""
+    results = (replayed or {}).get("results") or {}
+    for r in rows:
+        got = results.get(r["occurrence_id"])
+        if not got or not r["replayable"] or (r["component"] != "NOT_RUN"
+                                              and not r["component_check"].startswith("replay:")):
+            continue
+        if "missing" in got:
+            r["replayable"], r["replay_boundary"] = False, "none"
+            r["missing_context"] = r["missing_context"] + [m for m in got["missing"] if m not in r["missing_context"]]
+            r["tags"] = r["tags"] + ["replay-context-missing"]
+        else:
+            r["component"], r["component_check"] = got["outcome"], "replay:" + got["check"]
+    return rows
+
+
 def counts(rows):
     n = len(rows)
     ok = sum(r["replayable"] for r in rows)
@@ -1001,6 +1025,14 @@ def summarize(rows, captures, aggregate_code, anchors):
         outcomes=tally(rows, "outcome"), replay_boundaries=tally(rows, "replay_boundary"),
         missing_context_reasons=dict(sorted(collections.Counter(m for r in rows for m in r["missing_context"]).items())),
         evidence={c: tally(rows, c) for c in EVIDENCE},
+        open_replay=dict(
+            file=f"docs/live-verification-v15/accelerated/{REPLAY_NAME}",
+            replayed=sum(r["component_check"].startswith("replay:") for r in rows),
+            unreplayable=sum("replay-context-missing" in r["tags"] for r in rows),
+            still_open=sum(r["replayable"] and r["component"] == "NOT_RUN" for r in rows),
+            by_family={f: tally([r for r in rows if r["family"] == f and r["component_check"].startswith("replay:")],
+                                "component")
+                       for f in sorted({r["family"] for r in rows if r["component_check"].startswith("replay:")})}),
         aggregate_checks={"test_replay_recovers_most_recorded_examples": aggregate_code},
         notable_runs=[{k: r[k] for k in keep} for r in notable],
         anchor_results=dict(file=f"docs/live-verification-v15/accelerated/{ANCHOR_NAME}", applied=sorted(anchors),
@@ -1049,6 +1081,8 @@ def main(argv=None):
         names, agg = old["captures"], old["aggregate_checks"]["test_replay_recovers_most_recorded_examples"]
     else:
         rows, names, agg = build(args.captures)
+    if (ACCEL / REPLAY_NAME).exists():
+        apply_replay(rows, load(ACCEL / REPLAY_NAME))
     apply_anchors(rows, anchors)
     summary = summarize(rows, names, agg, anchors)
     write(args.out, rows, summary)
