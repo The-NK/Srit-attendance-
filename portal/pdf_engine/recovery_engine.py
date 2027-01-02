@@ -167,8 +167,15 @@ class Attempt:
             return True
 
 
-def shared_limits():
-    return {"backoff": 0.0, "deadline": clock() + JOB_DEADLINE}
+def job_deadline(pages=None):
+    """JOB_DEADLINE for up to 9 pages, scaled with length like the stage budgets (4800 s at 24 pages)."""
+    from portal import stage_budget
+
+    return round(JOB_DEADLINE * stage_budget.scale(pages), 3)
+
+
+def shared_limits(pages=None):
+    return {"backoff": 0.0, "deadline": clock() + job_deadline(pages)}
 
 
 def expired(shared):

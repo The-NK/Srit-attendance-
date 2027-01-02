@@ -60,3 +60,8 @@ def test_committed_inventory_names_real_regressions():
         if "::" in row["regression"]:
             name, test = row["regression"].split("::")
             assert f"def {test}(" in (ROOT / "tests" / name).read_text(encoding="utf-8")
+
+
+def test_every_code_has_a_named_test(built):
+    index = inventory.tests_index(ROOT)
+    assert [row["code"] for row in built["codes"] if not index.get(row["code"])] == []

@@ -1802,7 +1802,9 @@ async def _run_render_pipeline(owner_id, draft_id, req, progress_cb=None, job_id
     if reference and not fresh:
         incidents.exhausted(budget, blocked=True)
         raise _exhausted_error(reference, budget.can_start_fresh())
-    with checkpoints.scope(identity, key, req.force or fresh):
+    from .pdf_engine.publication import delivery
+
+    with delivery(), checkpoints.scope(identity, key, req.force or fresh):
         result = await _render_with_stage_recovery(
             owner_id, draft_id, req, progress_cb, existing, budget=budget,
         )
@@ -1885,7 +1887,7 @@ async def _render_with_stage_recovery(owner_id, draft_id, req, progress_cb, exis
 
     recoveries = 0
     limit = min(_MAX_GENERATOR_RECOVERIES, recovery_engine.MAX_RECOVERIES)
-    shared = recovery_engine.shared_limits()
+    shared = recovery_engine.shared_limits(((existing or {}).get("draft") or {}).get("totalPages"))
     failed = set()
     defect_sets = []
     run = uuid.uuid4().hex[:12]
@@ -1945,6 +1947,8 @@ async def _render_with_stage_recovery(owner_id, draft_id, req, progress_cb, exis
                         _discard_assembled(job, replan=True)
                         retry, strategy = True, "regenerate-content"
                         defects = None
+                    elif job is not None and recoveries < limit and not room and budget.can_regenerate():
+                        raise failure  # Only time ran out; Resume may still regenerate.
                     else:
                         fresh = budget.stop(sig)
                         incidents.exhausted(budget)
@@ -2129,6 +2133,19 @@ async def _repair_generated_claims(d, plan):
         evidence.active.reset(token)
 
 
+async def _commit_claim_repair(job, d, plan):
+    """Commit a claim repair of the base plan, applying the same checks to a pending review draft."""
+    held = job.review_history() if isinstance(job, checkpoints.Job) else None
+    draft = None
+    if held is not None:
+        try:
+            draft = await _repair_generated_claims(d, held["plan"])
+        except ValueError as exc:
+            if _service_error(exc):
+                raise
+    job.commit_repair(plan, draft=draft)
+
+
 async def _render_impl(
     owner_id: str,
     draft_id: str,
@@ -2194,6 +2211,13 @@ async def _render_impl(
             job = checkpoints.current.get()
             if job is not None and d["source"] == "ai":
                 saved_plan = job.get("validated_plan")
+                from .pdf_engine.publication import required, reviewable
+
+                if isinstance(saved_plan, dict) and not saved_plan.get("academicPlan") and required() \
+                        and not reviewable(saved_plan):
+                    # Saved while the V15 pipeline was off; it has no evidence to review against.
+                    _discard_assembled(job, "stale-plan")
+                    saved_plan = None
                 if isinstance(saved_plan, dict) and saved_plan.get("academicPlan"):
                     from .pdf_engine.analysis_chain import validate_plan_tables
                     from .pdf_engine import evidence as saved_evidence, research_expansion
@@ -2338,7 +2362,7 @@ async def _render_impl(
             except PerformanceEvidenceError:
                 if recover_generated_performance(plan, d.get("notes", "")):
                     if job is not None:
-                        job.commit_repair(plan)
+                        job.commit_repair(plan, keep_draft=True)
         _emit("Step 4/4: Typesetting & auditing Modern, SRIT Classic & SRIT Original A4 PDFs…", 86)
         binaries: dict[str, bytes] = {}
         primary_qa: dict[str, Any] = {"pages": 0, "warnings": [], "fill": {}, "page_metrics": []}
@@ -2368,7 +2392,7 @@ async def _render_impl(
                     if await _recover_generated_layout(d, plan, qerr.failures, overflow_attempts):
                         layout_repairs += 1
                         if job is not None:
-                            job.commit_repair(plan)
+                            job.commit_repair(plan, keep_draft=True)
                         continue
                 sparse_pages: set[int] = set()
                 all_sparse = True
@@ -2415,7 +2439,7 @@ async def _render_impl(
                     raise
                 plan = repaired
                 if job is not None:
-                    job.commit_repair(plan)
+                    await _commit_claim_repair(job, d, plan)
                 continue
             except FieldOverflow:
                 # Field layout already retried locally. Prose edits cannot fix it.
@@ -2428,7 +2452,7 @@ async def _render_impl(
                     if layout_repairs < 4 and await _recover_generated_layout(d, plan, [err_msg], overflow_attempts):
                         layout_repairs += 1
                         if job is not None:
-                            job.commit_repair(plan)
+                            job.commit_repair(plan, keep_draft=True)
                         continue
                     raise
                 if not _length_repairable(err_msg):
@@ -2581,6 +2605,17 @@ async def _render_impl(
     from .pdf_engine import evidence as review_evidence
 
     review_contract = review_evidence.trusted(plan.get("evidenceContract")) or {}
+    if used_ai and publication.required() and review_contract.get("academicVersion") != 15:
+        from .reliability import FailureKind, ReliabilityError
+
+        unreviewable = checkpoints.current.get()
+        if unreviewable is not None:
+            _discard_assembled(unreviewable, "stale-plan")
+        raise ReliabilityError(
+            FailureKind.RECOVERABLE, "ACADEMIC_VERIFICATION_INCOMPLETE",
+            "The generated report has no verified evidence to review. Your completed research is saved.",
+            "Retry to continue from your saved work.", 503,
+        )
     if used_ai and review_contract.get("academicVersion") == 15:
         from .pdf_engine.planner import provider_call
         from .pdf_engine.content_recovery import prepare_generated_plan
@@ -2628,7 +2663,7 @@ async def _render_impl(
                     candidate.update(repaired)
                     review_job = checkpoints.current.get()
                     if review_job is not None:
-                        review_job.commit_repair(candidate)
+                        review_job.commit_repair(candidate, fit=True)
                     continue
                 except _QualityAuditError as exc:
                     if not only_sparse(exc.failures):
@@ -2637,7 +2672,7 @@ async def _render_impl(
                         ):
                             review_job = checkpoints.current.get()
                             if review_job is not None:
-                                review_job.commit_repair(candidate)
+                                review_job.commit_repair(candidate, fit=True)
                             continue
                         if any(classify_layout(message) != "sparse" for _, message in exc.failures):
                             raise ValueError(str(exc)) from exc
@@ -2667,11 +2702,13 @@ async def _render_impl(
                         raise
             raise ValueError("The repaired report could not be rendered.")
 
-        async def repaired_or_raise(candidate, error):
+        async def repaired_or_raise(candidate, error, base=False):
             repaired = await _repair_generated_claims(d, candidate)
             if repaired is None or repaired == candidate:
                 raise error
-            if job is not None:
+            if job is not None and base:
+                await _commit_claim_repair(job, d, repaired)
+            elif job is not None:
                 job.commit_repair(repaired)
             return repaired
 
@@ -2684,7 +2721,7 @@ async def _render_impl(
                         _render_binaries_sync, d, plan, styles_to_render, pinned_tpl,
                     )
                 except claim_errors as error:
-                    plan = await repaired_or_raise(plan, error)
+                    plan = await repaired_or_raise(plan, error, base=True)
                     binaries, primary_qa, qa_by_style, strict_audit = await run_render(
                         _render_binaries_sync, d, plan, styles_to_render, pinned_tpl,
                     )

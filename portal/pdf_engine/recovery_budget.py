@@ -345,6 +345,13 @@ class Budget:
             _store(self.path, inputs)
             return True
 
+    def can_regenerate(self):
+        if self.own_data:
+            return False
+        with _locked(self.path, create=False):
+            entry = _load(self.path).get(self.key) or {}
+        return entry.get("regenerations", 0) < MAX_REGENERATIONS
+
     def take_regeneration(self):
         if self.own_data:
             return False

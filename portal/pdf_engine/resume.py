@@ -32,10 +32,11 @@ async def main():
     try:
         with scope(("cli", args.job_id), data, args.force):
             plan = await stage("validated_plan", build_plan_async, data)
-            from . import evidence, independent_review, publication
+            from . import independent_review, publication
 
-            if data.get("source") == "ai" and (evidence.trusted(plan.get("evidenceContract")) or {}).get(
-                    "academicVersion") == 15:
+            if data.get("source") == "ai" and publication.required() and not publication.reviewable(plan):
+                raise ValueError("The signed research evidence is unavailable. Run again with --force.")
+            if data.get("source") == "ai" and publication.reviewable(plan):
                 from .checkpoints import current
                 from .planner import provider_call
 

@@ -47,7 +47,7 @@ def flow(client, monkeypatch, tmp_path):
                         render_hook=None, review_hook=None, cache=tmp_path / "cache", jobs=[], text="Body text.")
 
     async def build(d, **kwargs):
-        assert academic_plan.enabled()
+        assert getattr(f, "legacy", False) or academic_plan.enabled()
         f.builds += 1
         f.jobs.append(checkpoints.current.get())
         if f.plan_hook:

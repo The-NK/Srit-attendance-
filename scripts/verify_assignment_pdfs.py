@@ -432,6 +432,8 @@ def verify(root, live, selected=None, custom=None):
                         return fit_fixture(_key, d, build_fixture(_key, d), _template)
 
                     case_stack.enter_context(patch.object(routes_assignments, "build_plan_async", fixture_plan))
+                    # Fixed layout fixtures carry no signed evidence.
+                    case_stack.enter_context(patch("portal.pdf_engine.publication.required", lambda: False))
                 r = client.post(
                     base + "/render-pdf",
                     json={"action": "generate", "style": "modern", "includeAll": True},
