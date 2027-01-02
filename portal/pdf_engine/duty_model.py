@@ -258,13 +258,30 @@ _NOT_PROB = re.compile(r"\b(?:odds|log\w*|density|ratio|factor|scale|weight|mult
                        r"experiment|plot|paper)|(?:in|as)\s+(?:a\s+)?percent(?:age)?)\b", re.I)
 
 
+_ABOUT_PROB = re.compile(
+    r"\b(?:percent\w*|pct|basis\s+points?|bps|permille|probit|logit|elasticity|sensitivity|derivative|"
+    r"gradient|parameter|exponent|probabilit(?:y|ies)\s+(?:sampl\w*|weight\w*|integral|model|difference|"
+    r"change|shift|gap|bins?|levels?|states?|classes|outcomes|transform|plotting|paper|"
+    r"forecast\s+horizon|horizon|window|period|of\s+\w+\s+(?:in|as)\s+\w*points?))\b|%", re.I)
+_LEAD = re.compile(r"\b(?:of|for|per|to|in|with|under|over|from|at|on|by|used|given|between|across)\b", re.I)
+
+
+def _is_probability(meaning):
+    """Whether the input is itself a probability: 'service failure probability when closed'."""
+    m = _PROB.search(meaning)
+    if not m or _NOT_PROB.search(meaning) or _ABOUT_PROB.search(meaning):
+        return False
+    return not _LEAD.search(meaning[:m.start()]) and not re.match(
+        r"\s+(?:over|across)\s+which|\s+applies", meaning[m.end():])
+
+
 def input_issue(spec):
     """Probabilities outside their range and impossible inputs of the duty model."""
     rows, _ = _rows(spec)
     for r in rows:
         unit, meaning, v = str(r.get("unit") or "1").strip(), str(r.get("meaning") or ""), r["value"]
         top = 100 if unit in ("%", "percent") else 1 if unit in ("1", "dimensionless") else None
-        if top and _PROB.search(meaning) and not _NOT_PROB.search(meaning) and not 0 <= v <= top:
+        if top and not 0 <= v <= top and _is_probability(meaning):
             return (f"Input {r['symbol']} ({meaning}) = {v:g} is not a valid probability; it must lie between "
                     f"0 and {top}.")
     model = find(spec)

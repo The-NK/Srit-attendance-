@@ -75,17 +75,19 @@ def _moves(text):
             intrans = word in ("rose", "rise", "rises", "risen", "rising", "grew", "grow", "grows", "grown",
                                "growing", "growth", "fell", "fall", "falls", "fallen", "falling")
             noun = re.match(r"\s*(?:in|of)\b", after, re.I)
-            about = phrase
+            about, by = phrase, before
+            driver = not i and len(hits) > 1 and not _stems(before) and (
+                word.endswith("ing") or word in ("lower", "higher") or bool(noun))
             if noun:
                 target, cause = obj, subj
             elif passive or intrans or not obj:
-                target, cause, about = subj, obj, before
+                target, cause, about, by = subj, obj, before, ""
             else:
                 target, cause = obj, subj
             if target:
                 near = " ".join(before.split()[-6:]) + " " + m[0] + " " + " ".join(
                     re.split(r"\band\b", after)[0].split()[:8])
-                out.append((1 if m["up"] else -1, m[0], set(target), set(cause), near, n, _head(about)))
+                out.append((1 if m["up"] else -1, m[0], set(target), set(cause), near, n, _head(about), (by, clause, driver)))
     return out
 
 
@@ -133,14 +135,67 @@ def _background(cause, quote, n, target, said):
     return bool(own) and bool(own & set(_stems(later)))
 
 
+def _led(moves):
+    """Whether a change leads as the cause: 'Raising the price ceiling increases supply'."""
+    return any(m[7][2] for m in moves)
+
+
 def restated(claim, quote):
     """Whether opposite verbs in the two texts may describe different things."""
-    for d, _, target, cause, _, _, head in _moves(claim):
-        for e, said, other, agent, _, k, face in _moves(quote):
-            if d != e and (_other_property(head, face)
-                           or (not agent and _background(cause, quote, k, target, said))):
+    mine, theirs = _moves(claim), _moves(quote)
+    if _led(mine) or _led(theirs):
+        return True  # Left to the clause-aligned check, which recognises converse statements.
+    pairs = [(a, b) for a in mine for b in theirs if a[0] != b[0]]
+    if pairs and not any(a[2] & b[2] for a, b in pairs):
+        return True
+    for (d, _, target, cause, _, _, head, by), (e, said, other, agent, _, k, face, via) in pairs:
+        if _other_property(head, face) or (not agent and _background(cause, quote, k, target, said)):
+            return True
+        if target & other and (_other_agent(cause, agent, by, via) or _pronoun(d, quote)
+                               or _other_target(target, other)):
+            return True
+    return False
+
+
+_QUALIFIER = re.compile(r"\b(?:low|lower|poor|poorly|inadequate|insufficient|excess\w*|weak\w*|denatured|"
+                        r"inactiv\w*|impaired|untreated|uncontrolled|non-?\w+|anti-\w+|"
+                        r"(?:control|controll|manag|treat|cur|tackl|combat|fight|cut|cutt|restrict|regulat|replac|abandon|"
+                        r"abolish|ban|bann|end|ceas|quit|quitt|lift|eas|relax|tighten|overcom|overus|underus|"
+                        r"misus|neglect|delay|skip|miss)(?:ing|t)?|cessation|abolition|deregulation|repeal|abandonment|termination|suspension|closure|demise|collapse|end of|relief of|treatment of|management of|correction of)\b", re.I)
+
+
+def _opposed(a, b):
+    """'inactivity' against 'activity'."""
+    wa, wb = (set(re.findall(r"[a-z]{4,}", t.casefold())) for t in (a, b))
+    for x, y in ((wa, wb), (wb, wa)):
+        for w in x - y:
+            m = re.match(r"(?:in|im|un|dis|de|ir|il|non|a|anti|counter|mal)([a-z]{4,})", w)
+            if m and any(v[:5] == m[1][:5] for v in y):
                 return True
     return False
+
+
+def _other_agent(a, b, x, y):
+    """The two changes are attributed to different or opposed causes."""
+    (x, cx, _), (y, cy, _) = x, y
+    qa, qb = ({m[0].casefold() for m in _QUALIFIER.finditer(t)} for t in (x, y))
+    if qa != qb or _opposed(x, y):
+        return True
+    if not a or not b or max(len(a), len(b)) > 3:
+        return False
+    if a & b:
+        return bool(a - b and b - a)
+    return not (a & set(_stems(cy)) or b & set(_stems(cx)))
+
+
+def _other_target(a, b):
+    return max(len(a), len(b)) <= 3 and bool(a - b and b - a)
+
+
+def _pronoun(d, text):
+    """'..., while liberalisation lowers them.'"""
+    return any((1 if m["up"] else -1) == d and re.match(r"\s+(?:them|it|this|these|those)\b", text[m.end():])
+               for m in _DIR.finditer(text))
 
 
 def reversed_change(claim, quote):
@@ -148,13 +203,15 @@ def reversed_change(claim, quote):
     mine, theirs = _moves(claim), _moves(quote)
     if not mine or not theirs:
         return ""
+    if _led(mine) != _led(theirs):
+        return ""
     whole = set(_stems(claim))
     if len(whole & set(_stems(quote))) < 2:
         return ""
-    for d, word, target, cause, clause, n, head in mine:
+    for d, word, target, cause, clause, n, head, by in mine:
         if _TWIST.search(clause):
             continue
-        for e, said, other, agent, there, k, face in theirs:
+        for e, said, other, agent, there, k, face, via in theirs:
             if e == d or not _aligned(target, other) or _TWIST.search(there):
                 continue
             # The same thing moves the same way somewhere in the quote, or both ways in the claim.
@@ -168,8 +225,12 @@ def reversed_change(claim, quote):
                 continue
             # "Less A raises B" restates "more A lowers B".
             if any(i == n and (t - target) and any(j == k and y != x and _aligned(t, u) and not u & target
-                                                   for y, _, u, _, _, j, _ in theirs)
-                   for x, _, t, _, _, i, _ in mine):
+                                                   for y, _, u, _, _, j, *_ in theirs)
+                   for x, _, t, _, _, i, *_ in mine):
+                continue
+            if _other_agent(cause, agent, by, via) or _pronoun(d, quote) or _pronoun(e, claim):
+                continue
+            if _other_target(target, other):
                 continue
             if _other_property(head, face) or (not agent and _background(cause, quote, k, target, said)):
                 continue
@@ -227,8 +288,17 @@ def _contrast(a, b):
         if i == 2:
             x, y = (re.split(r"\b(?:and|or|to|using|via|by)\b", t)[0] for t in (x, y))
         sx, sy = set(_stems(x)), set(_stems(y))
-        if max(len(sx), len(sy)) <= 3 and sx - sy and sy - sx and not (i == 2 and sx & sy):
+        if max(len(sx), len(sy)) <= 4 and sx - sy and sy - sx:
             return True
+        if _opposed(x, y):
+            return True
+        lx, ly = ({w for w in re.findall(r"(?<=[a-z] )([A-Z]|[IVX]+|\d+)\b", t)} for t in (x, y))
+        if lx and ly and not lx & ly:
+            return True
+        for u, v in (("long", "short"), ("high", "low"), ("above", "below"), ("more", "less")):
+            wx, wy = (set(re.findall(r"[a-z]+", t.casefold())) for t in (x, y))
+            if (u in wx and v in wy) or (v in wx and u in wy):
+                return True
         for u in re.findall(r"\b[A-Z]{2,}\b", x):
             for v in re.findall(r"\b[A-Z]{2,}\b", y):
                 if u != v and (u.startswith(v) or v.startswith(u)):

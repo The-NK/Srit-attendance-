@@ -56,6 +56,12 @@ def trim_change(sentence):
         if not kg.change_issue(sentence[m.start():], sentence[:m.start()]):
             continue
         end = m.end("ub") if m["ub"] else m.end("b")
+        if m["ub"]:
+            # Without a comma the unit pattern also swallows the words that introduce the change.
+            lead = re.search(r"(?:^|\s)(?:an?|which|that|this|i|representing|corresponding|equivalent|marking|"
+                             r"indicating|or|meaning)(?:\s|$)", m["ub"], re.I)
+            if lead:
+                end = m.start("ub") + lead.start() if lead.start() else m.end("b")
         rest = sentence[m.end():]
         if rest.startswith(")"):
             rest = rest[1:]
@@ -130,13 +136,24 @@ def soften(sentence):
         return f"{head}{_case(word, 'suggests' if low == 'proves' else 'suggested' if low == 'proved' else 'suggest')}{tail}" \
             if low != "proven" else ""
     nxt = re.match(r"\s+([A-Za-z]+)\b", tail)
-    prev = re.search(r"\b(is|are|was|were|has|have|will|does|do)\s+$", head, re.I)
+    prev = re.search(r"\b(is|are|was|were|has|have|will|can|shall|does|do)\s+$", head, re.I)
+    if low.endswith("ly") and re.search(r"\b(?:should|must|would|ought|to|be|been|being|did|had|and|or|"
+                                        r"that)\s+$|,\s*$", head, re.I):
+        return ""
     if prev and low.endswith("ly"):
         aux = prev[1].casefold()
         swap = {"is": "may be", "are": "may be", "was": "may have been", "were": "may have been",
-                "has": "may have", "have": "may have", "will": "may"}.get(aux)
+                "has": "may have", "have": "may have", "will": "may", "can": "may"}.get(aux)
         return f"{head[:prev.start()]}{_case(prev[1], swap)}{tail}" if swap else ""
     if nxt and low.endswith("ly") and head.strip():
+        after = nxt[1].casefold()
+        if after in ("can", "will", "do", "does"):
+            return f"{head}may{tail[nxt.end():]}" if re.match(r"\s+(?!not\b|so\b)[a-z]", tail[nxt.end():]) else ""
+        if after in ("should", "must", "would", "shall", "ought", "need", "did", "had", "not", "no", "never",
+                     "the", "a", "an", "this", "that", "these", "those", "it", "they", "we", "more", "most",
+                     "less", "very", "so", "too", "one", "all", "some", "in", "on", "at", "for", "of", "to",
+                     "with", "as", "than", "and", "or", "be", "been", "being") or after.endswith("ly"):
+            return ""
         verb = _infinitive(nxt[1])
         return f"{head}may {verb}{tail[nxt.end():]}" if verb else ""
     return ""

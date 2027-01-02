@@ -232,28 +232,36 @@ _AIMED = re.compile(
     r"\b(?:goal|aim|objective|purpose)s?\s+of\s+(?:the|this|our|the\s+present)\s+(?:present\s+|current\s+)?"
     r"(?:work|paper|article|study|research|investigation|project)\s+(?:is|was|are|were)\s+to\s+(\w+)"
     r"|\b(?:we|(?:this|the|our)\s+(?:work|paper|article|study|research))\s+aims?(?:ed)?\s+to\s+(\w+)", re.I)
-_SURVEYING = re.compile(r"review|survey|summari[sz]e|describe|overview|map|document|examine|analy[sz]e|"
-                        r"investigate|explore|understand|identify|assess|evaluate|study", re.I)
+_BUILDING = re.compile(
+    r"increase|raise|improve|enhance|reduce|decrease|lower|minimi[sz]e|maximi[sz]e|optimi[sz]e|develop|design|"
+    r"propose|introduce|create|build|construct|implement|devise|achieve|enable|overcome|solve|mitigate|boost|"
+    r"strengthen|automate|accelerate|facilitate|ensure|deliver|offer|provide|present|apply|deploy|integrate|"
+    r"extend|adapt|formulate|engineer|fabricate|prototype|streamline|simplify|secure|cut|save|bridge|tackle|"
+    r"alleviate|remedy|fix|correct|control|improvise", re.I)
 
 
 _SURVEY_OF = re.compile(r"\s+(?:an?\s+|the\s+)?(?:[\w-]+\s+){0,3}?(?:overview|review|survey|summary|synthesis|"
                         r"analysis|assessment|evaluation|investigation|study|comparison)\b", re.I)
 
 
-def _surveys(m):
+def _builds(m):
+    """Whether the stated aim is to build or improve something; descriptive aims are left alone."""
     verb, rest = (m[1] or m[2]).casefold(), m.string[m.end():]
     while verb.endswith("ly"):
         nxt = re.match(r"\s+(\w+)", rest)
         if not nxt:
             return False
         verb, rest = nxt[1].casefold(), rest[nxt.end():]
-    if verb in ("provide", "give", "present", "offer", "conduct", "perform", "undertake", "carry", "do", "make"):
-        return bool(_SURVEY_OF.match(re.sub(r"^\s+out\b", "", rest)))
-    return bool(_SURVEYING.fullmatch(verb))
+    if verb in ("provide", "present", "offer", "deliver", "extend", "apply", "develop", "build", "create"):
+        if _SURVEY_OF.match(rest) or re.match(r"\s+(?:an?\s+|new\s+|further\s+)*(?:insights?|evidence|"
+                                              r"understanding|account|description|estimate|picture|perspective|"
+                                              r"knowledge|literature|guidance|recommendations?)\b", rest, re.I):
+            return False
+    return bool(_BUILDING.fullmatch(verb))
 
 
 def _aimed(quote):
-    return any(not _surveys(m) for m in _AIMED.finditer(quote))
+    return any(_builds(m) for m in _AIMED.finditer(quote))
 
 
 _POSSIBLE = re.compile(r"\b(?:could|might|may|potentially|can be (?:used|applied|employed|adopted|implemented|"
