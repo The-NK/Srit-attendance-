@@ -166,6 +166,43 @@ def _far_trip(world, i, event, slot, tick, reach, until):
     return 0
 
 
+def _value(holders, slot):
+    h, k = slot
+    v = holders[h]
+    for key in (k if isinstance(k, _Path) else (k,)):
+        v = v[key]
+    return v
+
+
+def _drains(first, runner, i, event, other, slot, start, tick, k, way, stale, limit):
+    """Whether recovery unwinds a level step by step, as in a thermostat or a leaky bucket.
+
+    Such a level is meant to rest between its thresholds; further quiet events bring it back.
+    """
+    levels = [(s, v) for s, v in stale if type(v) in (int, float)]
+    if way[0] != "direct" or not levels:
+        return False
+    try:
+        world = _World(first, runner)
+        _trip(world, i, event, slot, tick, k)
+        top = {s: _value(world.holders, s) for s, _ in levels}
+        if _recover(world, i, other, slot, start, way, tick, limit) is None:
+            return False
+        now = {s: _value(world.holders, s) for s, _ in levels}
+        moving = [(s, v) for s, v in levels if min(v, top[s]) < now[s] < max(v, top[s])]
+        for _ in range(max(limit, 2 * k) if moving else 0):
+            world.step(i, other, tick)
+            later = {s: _value(world.holders, s) for s, _ in moving}
+            if any((later[s] - v) * (top[s] - v) <= 1e-9 * (top[s] - v) ** 2 for s, v in moving):
+                return True
+            if all(later[s] == now[s] for s, _ in moving):
+                return False
+            now = later
+    except Exception:
+        return False
+    return False
+
+
 def _snapshot(world):
     from .code_boundaries import _clone
     return {h: _clone(v) for h, v in world.holders.items()}
@@ -234,6 +271,9 @@ def _examine(first, group, node, runner, deadline):
                         continue
                     again = _trip(world, i, event, slot, tick, k)
                     if again and again < k:
+                        if _drains(first, runner, i, event, other, slot, start, tick, k, way, stale,
+                                   max(LIMIT, reach if k > LIMIT else 0)):
+                            break
                         return dict(node=node, slot=slot, start=start, came=came, tripped=tripped, k=k,
                                     again=again, stale=stale, event=event)
                     break

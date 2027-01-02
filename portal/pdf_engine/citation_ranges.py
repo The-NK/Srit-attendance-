@@ -24,7 +24,24 @@ _INTERVAL = re.compile(
     r"\b(?:intervals?|ranges?|ranging|ranged|scales?|likert|scores?|scored|scoring|ratings?|rated|rating|"
     r"bounds?|bounded|integers?|indices|uniformly|randomly|clip(?:ped|ping)?|clamp(?:ed|ping)?|"
     r"normali[sz]ed|confidence|iqr|interquartile|quantiles?|percentiles?|quartiles?|matrix|matrices|"
-    r"vectors?|arrays?|tuples?|regex|bins?|buckets?|brackets?|ages|aged|pp|pages|chapters)\b", re.I)
+    r"vectors?|arrays?|tuples?|regex|bins?|buckets?|brackets?|ages|aged|pp|pages|chapters|"
+    r"credible interval|uncertainty|odds ratio|hazard ratio|risk ratio|effect size|at random|random)\b", re.I)
+# An interval named just before "reported", "shown" or "e.g." outranks that lead.
+_NAMED_INTERVAL = re.compile(r"\b(?:intervals?|ranges?|scales?|likert|iqr|interquartile|confidence|matrix|matrices|"
+                             r"vectors?|arrays?|tuples?|median age|(?:scores?|ratings?|values?) (?:reported|shown|"
+                             r"presented|recorded) (?:in|on|as)?)\b(?:e\.g|[^.;]){0,30}\.?\s*$", re.I)
+_STRICT_LEAD = re.compile(r"\b(?:citations?|references?|refs?|works|studies|papers|articles|sources|authors|"
+                          r"publications|literature|cited|cf)\b", re.I)
+# Numbered things and mathematical objects that take a bracketed span or list.
+_NUMBERED = re.compile(r"\b(?:grades|classes|channels|layers|neurons|steps|lines|instructions|items|trials|sessions|"
+                       r"blocks|exons|introns|residues|chromosomes|codons|nucleotides|verses|stanzas|cantos|"
+                       r"phases|stages|levels|tiers|cycles|runs|batches|frames|pixels|nodes|zones?|floors|"
+                       r"semesters|terms|periods?|segments?|subsets?|subintervals?|set|feasible region|"
+                       r"cluster|number|numbers|onto|adults|children|teenagers|infants|cohorts?)\s*$", re.I)
+_LISTED = re.compile(r"\b(?:points?|coordinates?|coords?|state|list|lists|kernel|column|row|weights|coefficients|"
+                     r"returns?|returning|denotes?|written|writes?|outputs?|yields?|gives?|like|is|are|was|"
+                     r"equals?|as|to|into|onto|the|a|an|set|pair|triple)\s*$", re.I)
+_ESTIMATE = re.compile(r"(?<![\w.\[,])(\d+(?:\.\d+)?)\s*%?\s*\(?\s*$")
 _NEAR = re.compile(r"\b(?:between|within|inside|outside|domain|spans?|spanning|index|values?|lies?|lying|"
                    r"falls?|varies|vary|varying|limits?|limited|restricted|confined|constrained|valid|allowed|"
                    r"permitted|acceptable|tolerance|rows|columns|bits|bytes|ports|pins|page|"
@@ -35,7 +52,10 @@ _UNIT = re.compile(r"\s*(?:%|°|(?:mm|cm|km|m|ms|s|sec|secs|min|mins|h|hr|hrs|kg
                    r"mv|w|kw|mw|ma|db|pa|kpa|mpa|bar|rpm|kb|mb|gb|mbps|kbps|fps|px|pts?|points?|units?|times|"
                    r"days?|weeks?|months?|years?|yrs?|hours?|minutes?|seconds?|milliseconds?|metres?|meters?|"
                    r"litres?|liters?|percent|scale|range|interval|band|window|bin|bracket|"
-                   r"epochs|iterations|"
+                   r"epochs|iterations|likert|nights?|inch|inches|feet|foot|ft|miles?|pounds?|lbs?|ounces?|gallons?|"
+                   r"(?:milli|kilo|micro|centi)?(?:grams?|metres?|meters?|litres?|liters?|watts?|volts?|joules?|"
+                   r"pascals?|hertz|newtons?|bytes?)|watts?|volts?|hertz|degrees?|atmospheres?|tonnes?|tons?|"
+                   r"hectares?|acres?|decades?|cycles|rounds|sessions|participants|patients|people|"
                    r"is|contains?|denotes?|represents?|means?)\b|%)", re.I)
 _CITE_VERB = re.compile(r"\s*(?:show|shows|report|reports|propose|proposes|describe|describes|discuss|"
                         r"discusses|review|reviews|present|presents|investigate|examine|study|suggest|suggests|"
@@ -65,13 +85,21 @@ def _is_citation(text, m, ranged):
     tail = re.split(r"(?<=[.!?])\s+", after)[0]
     if not re.search(r"[A-Za-z]{2,}", sentence + " " + tail):
         return False
-    lead = bool(_CITE_LEAD.search(before))
+    lead = _CITE_LEAD.search(before)
     if _UNIT.match(after) and not lead:
         return False
     if lead:
-        return True
+        return bool(_STRICT_LEAD.search(lead[0])) or not _NAMED_INTERVAL.search(sentence[-80:])
+    if ranged and _NUMBERED.search(sentence):
+        return False
+    est = _ESTIMATE.search(sentence)
+    if ranged and est:
+        nums = _numbers(m.group(1))
+        if nums and nums[0] <= float(est[1]) <= nums[-1]:
+            return False  # "hazard ratio was 3 [2-5]": an estimate and its interval.
     if not ranged:
-        return not (_INTERVAL.search(" ".join(sentence.split()[-3:])) or _NEAR.search(sentence))
+        return not (_INTERVAL.search(" ".join(sentence.split()[-3:])) or _NEAR.search(sentence)
+                    or _LISTED.search(sentence) or re.search(r"\b(?:matlab|octave)\b", sentence, re.I))
     recent = " ".join(sentence.split()[-5:])
     if _INTERVAL.search(recent) or _NEAR.search(sentence):
         return False

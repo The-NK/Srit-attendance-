@@ -56,17 +56,35 @@ for _base, _dim, _name, _prefixes in (
     for _p, _pre, _f in _prefixes:
         _add(_dim, float(_f), _p + _base, *[w for w in _word(_pre + _name) if w != "hertzs"])
 for _p, _pre, _f in (("", "", 3600.0), ("k", "kilo", 3.6e6), ("M", "mega", 3.6e9)):
-    _add("energy", _f, _p + "Wh", *[f"{_pre}watt{sep}{w}" for sep in ("-", " ", "") for w in ("hour", "hours")])
+    _add("energy", _f, _p + "Wh", *[f"{_pre}watt{sep}{w}" for sep in ("-", " ", "") for w in ("hour", "hours", "hr", "hrs")])
 
 _LOWER = {k.casefold(): v for k, v in _UNITS.items() if len(k) > 3 and k.islower() or " " in k or "." in k}
 _ALT = "|".join(re.escape(k) for k in sorted(_UNITS, key=len, reverse=True))
 _NUM = r"(?<![\w.,/^×*-])(?P<n>\d{1,3}(?:,\d{2,3})+(?:\.\d+)?|\d+(?:\.\d+)?)"
 _QTY = re.compile(_NUM + r"(?P<gap>\s?|-)" + rf"(?P<u>{_ALT})(?![\w²³^/·⋅*]|\s*(?:/|\bper\b|squared|cubed|square\b|"
-                  r"cubic\b|hour\b|hours\b|second\b|seconds\b|metres?\b|meters?\b|kelvin\b))", re.I)
+                  r"cubic\b|hour\b|hours\b|second\b|seconds\b|metres?\b|meters?\b|kelvin\b)|-[A-Za-z]|"
+                  r"\s*(?:sq|cu|cube|force|bytes?|bits?|samples|instructions)\b|"
+                  r"\s+(?:s|sec|min|h|hr|d|day|yr|m|kg|cm|km|K)\s*(?:\^|\*\*)?\s*[-−–]\s*\d|"
+                  r"\s*[x×]\s*\d)", re.I)
 _MONEY = re.compile(r"(?:[$€£₹]|\bRs\.?|\bINR|\bUSD|\bINR\s)\s*$|\b(?:salary|ctc|package|budget|cost|price|income|"
                     r"revenue|lakh|crore|rupees?|loan|turnover|funding|investment)\b", re.I)
+# "L" also abbreviates lakh. These words, anywhere in the sentence, make that reading plausible.
+_LAKH = re.compile(
+    r"[$€£₹]|\b(?:rs|inr|usd|rupees?|lakhs?|lacs?|crores?|p\.a|salar\w*|ctc|packages?|budget\w*|cost\w*|pric\w*|"
+    r"incomes?|revenues?|loans?|turnover|fund\w*|invest\w*|expenditures?|expens\w*|spend\w*|spent|outlays?|"
+    r"grants?|profits?|capital|capex|opex|emi|fees?|stipends?|deposits?|penalt\w*|valu(?:ed|ation)|worth|"
+    r"premiums?|subsid\w*|compensation|incentives?|wages?|payroll|bills?|tariffs?|donations?|tax\w*|debts?|"
+    r"equity|liabilit\w*|sales|sold|bought|purchas\w*|insured|quoted|financ\w*|monetary|earnings?|paid|pays?|"
+    r"payments?|payback|npv|maintenance|installation|construction|population|audience|viewership|attendance|"
+    r"enrol\w*|ridership|workforce|footfall|downloads|subscribers|voters|beneficiaries|passengers|customers|"
+    r"employees|users|students|patients|jobs)\b", re.I)
+_LAKH_OF = re.compile(r"\s*(?:units?|litres?|liters?|ltrs?|gallons?|kwh|mwh|tonnes?|tons?|kg|people|persons|"
+                      r"households|homes|vehicles|hectares?|acres?|cubic|square|metric|users|customers|"
+                      r"passengers|visitors|students|jobs|trees|bags|pieces|vehicles)\b", re.I)
 _PER = re.compile(r"^\s*(?:a|an|each|every)\s+(?:second|minute|hour|day|week|month|year|person|capita|household|"
-                  r"hectare|square|cubic|metre|meter|kilogram)\b|^\s*(?:daily|hourly|monthly|weekly)\b", re.I)
+                  r"hectare|square|cubic|metre|meter|kilogram|sec|min|hr|night|cycle|shift|head|family|trip|"
+                  r"home|house|unit|student|capita|batch|run|season|decade|acre)\b"
+                  r"|^\s*(?:daily|hourly|monthly|weekly|annually|yearly|nightly|quarterly|apiece)\b", re.I)
 
 
 def _unit(text):
@@ -92,8 +110,11 @@ def quantities(text, uncovered=True):
             continue
         if u in ("L", "l"):
             # "12 L" may be lakhs, "2L" a label.
-            if u == "l" or not m["gap"] or m["gap"] == "-" or _MONEY.search(text[max(0, m.start() - 60):m.start()]):
+            if u == "l" or not m["gap"] or m["gap"] == "-" or _MONEY.search(text[max(0, m.start() - 60):m.start()]) \
+                    or _LAKH.search(text) or _LAKH_OF.match(text[m.end():]):
                 continue
+        if m["gap"] == "-" and re.match(r"\s+[A-Za-z]", text[m.end():]):
+            continue  # "200-litre drums" sizes a component.
         if u in ("t", "g", "h", "N", "s") and not m["gap"].isspace():
             continue
         if re.search(r"(?:[×x*]\s*10\s*\^?|\d\s*(?:[-–]|to|and|or)\s*|between\s+)$", text[:m.start()]):
@@ -141,7 +162,10 @@ def _agrees(raw, value, unit, row):
     if not row["unit"] or row["unit"][0] != unit[0]:
         return False
     target = row["value"] * row["unit"][1] / unit[1]
-    return abs(value - target) <= max(_slack(raw, value), 5e-3 * target if target >= 1 else 0)
+    digits = raw.replace(",", "")
+    zeros = len(digits) - len(digits.rstrip("0")) if "." not in digits and value >= 100 else 0
+    rounded = min(0.5 * 10 ** zeros, 0.05 * target) if zeros else 0  # "1200 kilograms" for 1234 kg.
+    return abs(value - target) <= max(_slack(raw, value), rounded, 5e-3 * target if target >= 1 else 0)
 
 
 _ASIDE = re.compile(r"\b(?:if|suppose|supposing|assum\w* that|instead|rather than|for example|for instance|e\.g|"
@@ -159,6 +183,49 @@ _LINK = re.compile(r"^[^,;:()]{0,40}?\b(?:is|was|of|at|equals?|reaches|reached|c
                    r"amounted to|totals?|totall?ed|works out (?:to|at)|stands at|stood at|gives|gave|yields|"
                    r"yielded|as|to be|being)\s*(?:(?:about|a|an|the|exactly)\s+)?$", re.I)
 _CITE = re.compile(r"\[\d+(?:\s*,\s*\d+)*\]")
+_PERIODS = {"hourly": "h", "daily": "d", "weekly": "w", "monthly": "m", "quarterly": "q", "seasonal": "s",
+            "annual": "y", "yearly": "y", "lifetime": "l", "cumulative": "c"}
+_PERIOD = re.compile(r"\b(" + "|".join(_PERIODS) + r")\b|\bper[- ](hour|day|week|month|year|annum|season)\b", re.I)
+_PER_WORD = {"hour": "h", "day": "d", "week": "w", "month": "m", "year": "y", "annum": "y", "season": "s"}
+# Words that make the figure a part, a variant or another instance of the named quantity.
+_VARIANT = re.compile(
+    r"\b(?:per[- ](?:capita|person|head|household|home|unit)|combined|aggregate\w*|surplus|excess|shortfall|"
+    r"deficit|short|shy|upwards|north|south|fraction|quarter|third|fifth|tenth|percent|usable|unused|lost|"
+    r"loss(?:es)?|wasted|overflow|error|uncertainty|margin|target|gain|change|variation|sum|product|"
+    r"allowable|permissible|permitted|rated|burst|peak|average|mean|inlet|outlet|upstream|downstream|"
+    r"atmospheric|ambient|previous\w*|originally|initially|historically|formerly|last|within|inside|outside|"
+    r"under|without|before|after|during|when|whenever|provided|unless|assuming|given (?:a|an|the)|using|over|across|"
+    r"throughout|as long as|as well as|such that|consists?|made (?:up )?of|built of|composed|comprises?|includes?|excludes?|"
+    r"meets?|covers?|satisf\w*|surpass\w*|outstrips?|offsets?|requires?|needs?|fills?|leaves?|replaces?|"
+    r"saves?|uses?|has|have|needed|demanded|used|saved|net|weighs?|corresponds?|associated|intervals?|segments?|set of|row of|array|bank)\b|%", re.I)
+_SPAN_AFTER = re.compile(
+    r"^\s*(?:or\s+(?:more|less|fewer|greater|higher|lower|above|below|so)\b|one[- ]way\b|"
+    r"in\s+(?:mass|weight|length|width|height|depth|area|volume|diameter|radius)\b|"
+    r"(?:in|for|over|during|within|across|throughout)\s+(?:(?:a|an|one|the|this|that|each|every|\w+)\s+){0,2}?"
+    r"(?:seconds?|minutes?|hours?|days?|nights?|weeks?|months?|years?|decades?|seasons?|households?|homes?|"
+    r"houses?|persons?|people|winter|summer|spring|autumn|monsoon|startup|start-up|operation|january|february|"
+    r"march|april|may|june|july|august|september|october|november|december|(?:19|20)\d\d)\b|"
+    r"(?:when|whenever|while|during|before|after|upstream|downstream|initially|originally|previously|"
+    r"on average|last|at (?:startup|start-up|night|noon|peak)|on the (?:upstream|downstream) side)\b|(?:acting\s+)?(?:on|over|across)\s+(?:a|an|one|each|every)\b)", re.I)
+_BARE = re.compile(r"^\s*(?:(?:is|was|of|equals?|as|to be|being|amounts? to|amounted to|comes to|came to|"
+                   r"totals?|totall?ed|works out (?:to|at))\s*)?(?:(?:about|a|an|the|exactly)\s+)?$", re.I)
+_DERIVED = re.compile(r"\b(?:calculat|comput|estimat|determin|obtain|found|evaluat|measur|record|fix|set|taken|"
+                      r"assum|assess|predict|report|work|stands?|stood|held|kept|maintain|pegged)\w*\s+(?:at|as|to be)"
+                      r"\s*(?:(?:about|a|an|the|exactly)\s+)?$", re.I)
+_AMBIGUOUS = {"g", "t", "h", "s", "N", "sec", "secs", "hr", "hrs", "min", "mins", "kilo", "kilos", "meter",
+              "meters", "ha", "gm", "gms", "ml", "kl", "L"}
+
+
+def _periods(text):
+    return {_PERIODS[m[1].casefold()] if m[1] else _PER_WORD[m[2].casefold()] for m in _PERIOD.finditer(text)}
+
+
+def _link(before, rows):
+    """The words between the named quantity and its figure."""
+    heads = {_words(r["label"])[-1] for r in rows}
+    hits = [m for m in re.finditer(r"[A-Za-z]{3,}", before) if m[0].casefold()[:6] in heads
+            and _LINK.match(before[m.end():])]
+    return before[hits[-1].end():] if hits else ""
 
 
 def _named(before, rows):
@@ -206,6 +273,21 @@ def mismatch(sentence, analysis, known=""):
         named = _named(before, rows)
         if not named:
             continue
+        link = _link(before, named)
+        labels = " ".join(r["label"] for r in named)
+        mine = {w.casefold() for w in re.findall(r"[A-Za-z]+", labels)}
+        if any(m[0].casefold() not in mine for m in _VARIANT.finditer(" ".join(before[:len(before) - len(link)].split()[-4:]) + " " + link)):
+            continue
+        if _SPAN_AFTER.match(after) or any(_SPAN_AFTER.match(link[w.start():]) for w in re.finditer(r"\w+", link)) \
+                or re.search(r"\bon\s+(?:a|an|one)\b", link, re.I):
+            continue
+        said_period = _periods(" ".join(before[:len(before) - len(link)].split()[-4:]) + " " + link)
+        held = _periods(labels) or _periods(" ".join(r["label"] for r in rows))
+        if said_period and not said_period & (held or {"y", "d"}):
+            continue  # A monthly figure beside an annual one.
+        verb = re.search(r"\b(of|at|as|gives|gave|yields|yielded)\s*(?:(?:about|a|an|the|exactly)\s+)?$", link, re.I)
+        if verb and not _BARE.match(link) and not _DERIVED.search(link):
+            continue  # "fills a cistern of 10 cubic metres" sizes something else.
         # "maximum" in the verified label "maximum flexural stress" is part of the name.
         own = {w for r in named for w in re.findall(r"[a-z]+", r["label"].casefold())}
         if any(m[0].casefold() not in own for m in _ASIDE.finditer(before + " " + after)):
@@ -224,6 +306,9 @@ def mismatch(sentence, analysis, known=""):
         if all(r["unit"][0] != unit[0] for r in named):
             if not any(abs(r["value"] - value) <= _slack(raw, value) for r in named):
                 continue  # Another dimension and another figure: likely another quantity.
+            spelled = said[len(raw):].strip(" -")
+            if not _BARE.match(link) or spelled in _AMBIGUOUS and not (spelled == "L" and row["unit"][0] == "volume"):
+                continue  # "supplied at 5 kilovolts", or "2 g" for an acceleration.
             what = f"gives {row['label']} as {said}, but the verified analysis gives {shown}"
         else:
             row = next(r for r in named if r["unit"][0] == unit[0])
