@@ -69,6 +69,6 @@ In the 14-paragraph scenario, entailment calls fell from 8 to 4, fidelity from 6
 
 - Clean reviews and repairs that fit in one chunk cost the same. The wide repair saves calls but no virtual rounds.
 - Lockstep rounds make a fast chunk wait for the slowest one. The virtual clock hides that effect.
-- Search failures, provider routing, the discarded first generation and retries inside the section review are outside this change. The section review still retries during an outage; only the resulting error is marked.
+- Search failures, provider routing, the discarded first generation and retries inside the section review are outside this change. Section review now stops at once on an outage (`review-integrity.md`).
 - Optional steps in the planner (density polish, expansion of short pages, summary reconciliation) still fall back during an outage.
 - Tests are in `tests/test_v15_critical_path.py`.

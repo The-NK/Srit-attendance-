@@ -90,7 +90,7 @@ Calls are counted at the HTTP send in `_metered_provider_call` and `ProviderAdap
 - The unexplained 429 is inferred to cover the whole project. A project that allows search on only some models, and refuses the first one this way, loses search until the block expires.
 - A working key after three refused projects is found in a later round, at least a minute later. With more than six keys this takes longer.
 - State is per process and is lost on restart. Keys sharing a project are grouped only when declared or named in an error.
-- `preflight_capabilities` is not yet called by the job runner. Search checks the same state itself.
+- The job runner records `preflight_capabilities` in its metrics log and does not reject jobs from it, because saved work can finish without new calls. Search checks the same state itself.
 - The added Crossref lookups were exercised only with fake responses. The existing services have no general web index, so some official documentation and standards found through web grounding have no direct substitute.
 - Deferring slow models was not measured live. The first timeout on a model still costs the full read timeout.
 - Metrics follow `contextvars`. Work in a plain thread or executor without a copied context is not counted, and a cancelled call is recorded as `cancelled` even when an outer deadline caused it.

@@ -242,3 +242,23 @@ def test_state_is_bound_to_owner_job_and_input(store):
     foreign = recovery_budget.Budget("intruder", "d", D)
     foreign.path.write_bytes(budget.path.read_bytes())
     assert budget.exhausted() and not foreign.exhausted()
+
+
+def test_job_metrics_are_logged_without_content(client, monkeypatch, caplog):
+    import logging
+    from portal import job_metrics
+
+    base = ai_draft(client)
+
+    async def build(d, **kwargs):
+        job_metrics.record_call(429, stage="writing", provider="gemini")
+        raise engine.carry(RecoverableAcademicError("Stopped."), outage("AI_BUDGET_EXCEEDED"))
+
+    monkeypatch.setattr(routes, "build_plan_async", build)
+    with caplog.at_level(logging.INFO, logger=routes.__name__):
+        assert client.post(base + "/render-pdf", json={}).status_code == 429
+    line = next(r.getMessage() for r in caplog.records if "Assignment job metrics" in r.getMessage())
+    data = json.loads(line.split("metrics ", 1)[1])
+    assert data["outcome"] == "PROVIDER_LIMIT" and data["calls"]["total"] == 1
+    assert data["stages"]["pipeline-pass"]["runs"] == 1 and "generation" in data["preflight"]
+    assert "Query planning" not in line

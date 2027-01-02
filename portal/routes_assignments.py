@@ -1733,6 +1733,34 @@ def _safe_job_error(exc: HTTPException) -> tuple[str, dict]:
 
 
 async def _execute_render_pipeline(owner_id, draft_id, req, progress_cb=None, job_id=None):
+    from . import ai_provider, job_metrics
+
+    metrics = job_metrics.start()
+    outcome, preflight = "failed", {}
+    try:
+        try:
+            report = ai_provider.preflight_capabilities()
+            preflight = {name: row.get("state") for name, row in report["capabilities"].items()}
+        except Exception:
+            preflight = {}
+        result = await _run_render_pipeline(owner_id, draft_id, req, progress_cb, job_id)
+        outcome = "done"
+        return result
+    except asyncio.CancelledError:
+        outcome = "cancelled"
+        raise
+    except HTTPException as exc:
+        outcome = getattr(getattr(exc, "failure", None), "code", "") or str(exc.status_code)
+        raise
+    finally:
+        logging.getLogger(__name__).info("Assignment job metrics %s", json.dumps({
+            "outcome": outcome, "preflight": preflight, "storage": checkpoints.durability(),
+            **metrics.snapshot(),
+        }, sort_keys=True))
+        job_metrics.stop()
+
+
+async def _run_render_pipeline(owner_id, draft_id, req, progress_cb=None, job_id=None):
     existing = _load_owned_draft(draft_id, owner_id)
     default_id = checkpoints.digest((owner_id, draft_id))[:32]
     selected_id = job_id or req.jobId or default_id
@@ -1810,6 +1838,7 @@ def _discard_assembled(job):
 
 async def _render_with_stage_recovery(owner_id, draft_id, req, progress_cb, existing, budget=None):
     """Retry a generator-stage failure from saved checkpoints, without repeating finished work."""
+    from . import job_metrics
     from .pdf_engine import recovery_budget, recovery_engine
     from .reliability import ReliabilityError
 
@@ -1821,7 +1850,7 @@ async def _render_with_stage_recovery(owner_id, draft_id, req, progress_cb, exis
     while True:
         job = checkpoints.current.get()
         before = recovery_budget.progress_state(job) if budget else ""
-        with recovery_engine.attempt(shared) as observed:
+        with recovery_engine.attempt(shared) as observed, job_metrics.stage("pipeline-pass"):
             try:
                 current = _load_owned_draft(draft_id, owner_id) if recoveries else existing
                 return await _render_impl(owner_id, draft_id, req, progress_cb, current)
@@ -1937,6 +1966,7 @@ def _service_error(exc):
             code = getattr(exc, "provider_code", None) or getattr(exc, "code", "")
             category, detail, status = {
                 "AI_RATE_LIMIT": ("PROVIDER_LIMIT", "The generation service is rate limited.", 429),
+                "AI_BUDGET_EXCEEDED": ("PROVIDER_LIMIT", "The generation service reached its usage limit.", 429),
                 "AI_TIMEOUT": ("PROVIDER_TIMEOUT", "The generation service timed out.", 504),
                 "AI_INVALID_SCHEMA": ("PROVIDER_RESPONSE_INVALID", "The service returned incomplete content.", 502),
             }.get(code, ("PROVIDER_UNAVAILABLE", "The generation service is unavailable.", 503))
@@ -2427,6 +2457,9 @@ async def _render_impl(
         rendered = {}
         review_deadline = time.monotonic() + 900
 
+        from . import job_metrics
+
+        @job_metrics.timed("independent-review")
         async def run_review(candidate):
             return await asyncio.wait_for(
                 independent_review.enforce(
