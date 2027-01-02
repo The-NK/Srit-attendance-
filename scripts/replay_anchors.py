@@ -1,6 +1,6 @@
 """Run the reconstructed historical anchors through the production route, offline.
 
-    python scripts/replay_anchors.py [--only NAME ...] [--out results.json] [--dump DIR] [--captures DIR ...]
+    python scripts/replay_anchors.py [--only NAME ...] [--sizes] [--out results.json] [--dump DIR] [--captures DIR ...]
 """
 
 import argparse
@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--only", nargs="*", default=[])
+    parser.add_argument("--sizes", action="store_true", help="also run the other report sizes (size-*)")
     parser.add_argument("--out", type=Path)
     parser.add_argument("--dump", type=Path)
     parser.add_argument("--captures", type=Path, nargs="*", default=[], help="recorded capture folders")
@@ -44,7 +45,8 @@ def main(argv=None):
     results = []
     with TestClient(app.app, base_url="http://localhost:8000") as client:
         other = TestClient(app.app, base_url="http://localhost:8000")
-        for name, fn in sc.SCENARIOS.items():
+        chosen = dict(sc.SCENARIOS, **(sc.SIZE_SCENARIOS if args.sizes or args.only else {}))
+        for name, fn in chosen.items():
             if args.only and not any(name == o or (o.endswith("*") and name.startswith(o[:-1])) for o in args.only):
                 continue
             start = time.monotonic()
