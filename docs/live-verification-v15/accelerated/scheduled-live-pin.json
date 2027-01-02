@@ -1,0 +1,11 @@
+{
+  "check": "one fresh 9-page case study",
+  "notBefore": "2027-01-03T08:00:00Z",
+  "revision": "ef4d12bc7c6b23c47fd2ef946bb63ad7c903dc32",
+  "ci": "https://github.com/The-NK/Srit-attendance-/actions/runs/53288032538",
+  "checkout": "pinned detached worktree",
+  "submissions": 1,
+  "environment": {"SRIT_ALLOW_PAID_PROVIDERS": "0", "SRIT_REQUIRE_CAPABLE_MODELS": "1"},
+  "maxProviderCalls": 100,
+  "forbidden": ["repeated full reports", "benchmark restart", "paid usage", "merge", "deployment"]
+}

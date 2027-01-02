@@ -1,3 +1,11 @@
+# SRIT V15.1 — Systemic reliability correction (2027-01-02)
+
+**Verdict: NOT READY.** Do not merge or deploy without owner approval. Application revision `ef4d12bc7c6b23c47fd2ef946bb63ad7c903dc32` on `cursor/srit-recovery-speed-universe-98a1`, draft PR #7.
+
+Findings now persist on unchanged content. Bibliography uniqueness, direct claim support, complete sections, executed code boundary tests and diagram semantics are enforced, and Vertex requires explicit opt-in. Offline: pytest 2355 passed, Node 35, reports 14/14. Hosted CI passed on this revision. The one live 9-page run stopped after 114 s and 19 calls because code repair never met the existing 18-line limit, so live correctness and speed are unmeasured. Run the scheduled check after 2027-01-03 08:00 UTC once, pinned to this revision (`scheduled-live-pin.json`). Details: `docs/live-verification-v15/accelerated/systemic-reliability.md`. Rollback reference: `b7f5892e1afc4c3e4e83b6e31fcb54da88a6c715`.
+
+---
+
 # SRIT V15.1 — Final free-provider and production readiness (2027-01-02)
 
 **Verdict: NOT READY.** Do not merge or deploy without owner approval. Application revision `eb000650d763ec002ed4210ac1110c8bd4c5e682` on `cursor/srit-recovery-speed-universe-98a1`, draft PR #7.

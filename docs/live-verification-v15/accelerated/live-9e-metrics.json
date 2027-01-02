@@ -1,0 +1,185 @@
+{
+ "live9e": {
+  "commit": "ef4d12bc7c6b23c47fd2ef946bb63ad7c903dc32",
+  "name": "live9e",
+  "kind": "caseStudy",
+  "pages": 9,
+  "topic": "Circuit breaker pattern for fault tolerance in microservices",
+  "cap": 100,
+  "keys": 19,
+  "status": 503,
+  "seconds": 113.96,
+  "error": {
+   "detail": "SRIT could not verify its generated code example. Your form needs no changes. Resume to request a shorter example. Reference: 5630c7150390.",
+   "error": {
+    "category": "recoverable",
+    "code": "GENERATED_CODE_REPAIR_INCOMPLETE",
+    "message": "SRIT could not verify its generated code example. Your form needs no changes.",
+    "nextAction": "Resume to request a shorter example.",
+    "retryable": true,
+    "reference": "5630c7150390"
+   }
+  },
+  "verified": false,
+  "verifyError": "SystemExit('Verification failed for: live9e')",
+  "calls": 19,
+  "logicalCalls": 12,
+  "peak": 1,
+  "statuses": {
+   "429": 5,
+   "200": 12,
+   "ReadTimeout": 1,
+   "CancelledError": 1
+  },
+  "models": {
+   "gemini-3.5-flash-lite": 1,
+   "gemini-helium": 1,
+   "gemini-3-flash-preview": 10
+  },
+  "failedByModel": {
+   "gemini-helium 429": 3,
+   "gemini-helium ReadTimeout": 1,
+   "gemini-3.8-flash CancelledError": 1,
+   "z-ai/glm-5.3:free 429": 1,
+   "gemini-3-flash-preview 429": 1
+  },
+  "freeTier429": 1,
+  "daily429": 1,
+  "usage": {
+   "analysis-repair": {
+    "tier": "capable",
+    "requests": 9,
+    "succeeded": 8,
+    "failed": 1,
+    "seconds": 12.3,
+    "models": {
+     "gemini-3-flash-preview": 8
+    }
+   },
+   "planning": {
+    "tier": "capable",
+    "requests": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "seconds": 8.0,
+    "models": {
+     "gemini-3-flash-preview": 1
+    }
+   },
+   "research-plan": {
+    "tier": "light",
+    "requests": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "seconds": 0.6,
+    "models": {
+     "gemini-3.5-flash-lite": 1
+    }
+   },
+   "source-screen": {
+    "tier": "capable",
+    "requests": 5,
+    "succeeded": 2,
+    "failed": 3,
+    "seconds": 79.5,
+    "models": {
+     "gemini-helium": 1,
+     "gemini-3-flash-preview": 1
+    }
+   }
+  },
+  "openrouter": {
+   "mode": "free-only",
+   "state": "available",
+   "reason": "",
+   "retryAfterSeconds": 0,
+   "catalog": "verified",
+   "capableModels": [
+    "z-ai/glm-5.3:free"
+   ],
+   "lightModels": [
+    "google/gemma-4-26b-a4b-it:free",
+    "google/gemma-4-31b-it:free",
+    "prime-intellect/intellect-4:free"
+   ],
+   "coolingModels": {},
+   "dailyRemaining": 47,
+   "outcomes": {
+    "rate-limited": 1
+   },
+   "lastModel": ""
+  },
+  "events": {
+   "academic_fallback": 3,
+   "search_breaker_open": 1,
+   "search_probe": 1
+  },
+  "budget": {
+   "total": {
+    "calls": 12,
+    "callBudget": 70,
+    "seconds": 114.0,
+    "secondsBudget": 300,
+    "reviewCalls": 0,
+    "reviewCallBudget": 45
+   },
+   "stages": {
+    "academic-discovery": {
+     "calls": 0,
+     "seconds": 2.3,
+     "callBudget": 0,
+     "secondsBudget": 30
+    },
+    "analysis-repair": {
+     "calls": 8,
+     "seconds": 13.8,
+     "callBudget": 3,
+     "secondsBudget": 15,
+     "over": [
+      "calls"
+     ]
+    },
+    "pipeline-pass": {
+     "calls": 0,
+     "seconds": 113.8
+    },
+    "planning": {
+     "calls": 1,
+     "seconds": 8.2,
+     "callBudget": 3,
+     "secondsBudget": 90
+    },
+    "research-expansion": {
+     "calls": 0,
+     "seconds": 87.0,
+     "callBudget": 0,
+     "secondsBudget": 60,
+     "over": [
+      "seconds"
+     ]
+    },
+    "research-plan": {
+     "calls": 1,
+     "seconds": 0.8,
+     "callBudget": 2,
+     "secondsBudget": 10
+    },
+    "source-screen": {
+     "calls": 2,
+     "seconds": 80.0,
+     "callBudget": 4,
+     "secondsBudget": 45,
+     "over": [
+      "seconds"
+     ]
+    }
+   },
+   "over": [
+    "analysis-repair",
+    "research-expansion",
+    "source-screen"
+   ],
+   "within": false
+  }
+ }
+}
