@@ -80,8 +80,13 @@ def _recover(extra, **row):
     return independent_review._recover_omitted_citations({"reviews": {"s2.0": review}}, {"s2.0": section}, {}, {}, None)
 
 
-def test_after_retries_only_harmless_unlocatable_claims_are_set_aside():
-    assert len(_recover({"basis": "scope"})["s2.0"]["claims"]) == 1
+def test_after_retries_no_unlocatable_claim_is_set_aside():
+    assert not hasattr(independent_review, "_without_unresolved_claims")
+    for basis in ("scope", "foundational", "proposed", "illustrative"):
+        assert not _recover({"basis": basis})
+    good = {"block": "2.1", "statement": "2.1#1", "basis": "scope"}
+    assert len(_recover({}, claims=[good])["s2.0"]["claims"]) == 1
+    assert not _recover({}, claims=[good, "not a claim record"])
     assert not _recover({"basis": "computed"})
     assert not _recover({"basis": "published", "citation": "4"})
     assert not _recover({"basis": "scope"}, verdict="fail")

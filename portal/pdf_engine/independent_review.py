@@ -48,7 +48,7 @@ Foundational knowledge may be accepted without a citation when it is standard an
 Clearly labeled illustrative calculations and proposed procedures are acceptable; invented experiments,
 measurements, surveys, approvals or safety claims are not. Do not require mathematics in qualitative subjects.
 
-Return {"reviews":{"SECTION_ID":{
+Return {"snapshot":"copy the supplied snapshot value","reviews":{"SECTION_ID":{
  "verdict":"pass or fail",
  "assessment":"specific assessment of this section",
  "claims":[{"block":"BLOCK_ID","claim":"exact excerpt from that block",
@@ -66,6 +66,8 @@ Every claim must be copied verbatim as one contiguous excerpt from its block, in
 The claim field describes the REPORT; never put source text in claim. Put source text only in quote.
 Each section provides statementIndex, a numbered list of exact report statements. You may return
 "statement":"STATEMENT_ID" instead of copying claim text; the server will use that exact report statement.
+Copy the whole key, including the part after @. Never invent or alter an ID. Each table row has its own ID.
+A code listing has one ID marked kind code; the server executes code, so report only real defects in it as findings.
 Assess whether the cited passage supports every part of that report statement. Shared subject matter or
 support for only one part is insufficient. If the source does not establish the whole statement, record
 a major finding. Do not classify a cited claim as foundational to avoid checking its source.
@@ -1928,10 +1930,16 @@ def deterministic(plan, d, sources, analysis):
 
 
 def _statement_index(section):
-    """Index exact report statements so a reviewer need not reproduce long excerpts."""
+    """Index exact report statements so a reviewer need not reproduce long excerpts.
+
+    Prose has one entry per sentence, a table one per row (the header is row 1) and a code
+    listing a single entry for the whole listing.
+    """
     index = {}
     for block, content in section["blocks"].items():
         if block in section.get("codeBlocks", []):
+            if str(content).strip():
+                index[f"{block}#1"] = dict(block=block, text=content, kind="code")
             continue
         if isinstance(content, str):
             parts = [p.strip() for p in sentences(content) if p and p.strip()]
@@ -1940,6 +1948,8 @@ def _statement_index(section):
                 parts = [content]
         elif isinstance(content, dict) and "rows" in content:
             parts = [" | ".join(map(str, row)) for row in content["rows"]]
+            if not parts and str(content.get("title") or "").strip():
+                parts = [str(content["title"])]
         else:
             caption = str(content.get("caption") or "") if isinstance(content, dict) else ""
             parts = [caption] if caption else [json.dumps(content, ensure_ascii=False)]
@@ -1948,36 +1958,93 @@ def _statement_index(section):
     return index
 
 
+def _canonical_statement(value, index):
+    """The index key a wrapped or quoted identifier names, or the value unchanged."""
+    if not isinstance(value, str) or value in index:
+        return value
+    match = re.fullmatch(
+        r"[\s\"'`\[(]*(?:(?:statement(?:Index)?|id)\s*[:=]?\s*)?[\"'`\[(]*s?(\d+\.\d+)\s*#\s*(\d+)[\s\"'`\])]*",
+        value, flags=re.I,
+    )
+    if match and f"{match[1]}#{match[2]}" in index:
+        return f"{match[1]}#{match[2]}"
+    return value
+
+
+def _words(text):
+    return " ".join(re.findall(r"\w+", str(text or "").casefold()))
+
+
 def _resolve_statement(section, claim, block, text, sources):
     """Map an unambiguous reviewer reference to exact report content, or return None."""
     value = str(claim.get("statement")).strip()
     index = _statement_index(section)
     code = section.get("codeBlocks", [])
     blocks = section["blocks"]
+
+    def in_block(target):
+        entries = [e for e in index.values() if e["block"] == target]
+        citation = str(claim.get("citation") or "").strip("[] ")
+        if citation and len(entries) > 1:
+            entries = [e for e in entries if citation in citation_numbers(e["text"], sources)]
+        return entries[0] if len(entries) == 1 else None
+
     named = re.fullmatch(r"\[?(\d+\.\d+)(?:#\d+)?\]?", value)
     if named:
         target = named[1]
         if target not in blocks or (block and block != target):
             return None
         if target in code:
-            # Code listings have no index entry; the whole listing is the only content meant.
-            return dict(block=target, text=blocks[target])
+            # A listing is one unit, so any line number inside it means that listing.
+            return index.get(f"{target}#1")
         if "#" in value:
             return None
-        entries = [e for e in index.values() if e["block"] == target]
-        citation = str(claim.get("citation") or "").strip("[] ")
-        if citation and len(entries) > 1:
-            entries = [e for e in entries if citation in citation_numbers(e["text"], sources)]
-        return entries[0] if len(entries) == 1 else None
+        return in_block(target)
+    labelled = re.fullmatch(r"\[?(\d+\.\d+#\d+)\]?\s*[:\-–—]\s*(.+)", value, re.S)
+    if labelled:
+        entry = index.get(labelled[1])
+        if entry and _norm(labelled[2].strip("\"' ")) == _norm(entry["text"]) and block in ("", entry["block"]):
+            return entry
+        return None
+    invented = re.fullmatch(
+        r"(?:statement(?:Index)?\s*[:=]?\s*)?s?(\d+\.\d+)[._\-:](?:statement|stmt|st|s)?_?\d+", value, re.I,
+    )
+    if invented:
+        # The invented ordinal is ignored; only the block it names, and the citation, count.
+        target = invented[1]
+        if target not in blocks or (block and block != target):
+            return None
+        return in_block(target)
     for excerpt in (value, text):
         if not isinstance(excerpt, str) or len(excerpt.split()) < 4:
             continue
         needle = _norm(excerpt)
         exact = [e for e in index.values() if _norm(e["text"]) == needle]
+        if len(exact) > 1 and block:
+            exact = [e for e in exact if e["block"] == block]
         if len(exact) == 1:
             return exact[0]
-        if block in blocks and isinstance(blocks[block], str) and needle in _norm(blocks[block]):
-            return dict(block=block, text=excerpt)
+        if exact:
+            return None
+        content = blocks.get(block)
+        if isinstance(content, str):
+            if _norm(content).count(needle) == 1:
+                return dict(block=block, text=excerpt)
+            continue
+        if isinstance(content, dict):
+            wanted = _words(excerpt)
+            title = str(content.get("title") or "")
+            if title and _words(title) == wanted:
+                return dict(block=block, text=title)
+            rows = [e for e in index.values() if e["block"] == block
+                    and f" {wanted} " in f" {_words(e['text'])} "]
+            if len(rows) == 1:
+                return rows[0]
+            continue
+        if not block:
+            inside = [e for e in index.values() if needle in _norm(e["text"])]
+            if len(inside) == 1:
+                return inside[0]
     return None
 
 
@@ -2051,9 +2118,14 @@ def review_retry_prompt(error=""):
     if _UNKNOWN_STATEMENT in error:
         prompt += (
             "\nCopy each statement ID exactly as a key of that same section's statementIndex, in the form "
-            "block#number. A bare block ID, an ID from another section or an invented ID is invalid. "
-            "Blocks listed in codeBlocks have no statement IDs, so do not add claims for them."
+            "block#number followed by @ and the snapshot. A bare block ID, an ID from another section or an "
+            "invented ID is invalid."
         )
+    from . import review_integrity
+
+    if review_integrity.STALE in error or review_integrity.UNBOUND in error:
+        prompt += ("\nCopy the supplied snapshot value into the top-level snapshot field and copy each "
+                   "statement ID in full from this request's statementIndex.")
     if _NO_CLAIM in error:
         prompt += (
             "\nAn empty claims list is not a review. For every section named above, return at least one "
@@ -2082,27 +2154,61 @@ def _with_partial_claims(answer, partial):
     return answer
 
 
-def _without_unresolved_claims(row, claims, sid, section, sources, d, analysis, interpretive):
-    """After retries, set aside unlocatable claims that could not have raised a finding."""
-    if row.get("verdict") != "pass" or row.get("findings"):
-        return claims
-    kept = []
-    for claim in claims:
-        probe = {"reviews": {sid: dict(row, claims=[claim], findings=[])}}
-        _, errors = _validate_reviews(probe, {sid: section}, sources, d, analysis, interpretive)
-        if errors != [f"{sid}: {_UNKNOWN_STATEMENT}"]:
-            kept.append(claim)
-            continue
-        basis = str(claim.get("basis") or "").strip().lower()
-        citation = str(claim.get("citation") or "").strip("[] ")
-        content = section["blocks"].get(str(claim.get("block") or ""))
-        if basis in ("published", "") and citation:
-            # The citation is judged again from its passage below.
-            if not (isinstance(content, str) and citation in citation_numbers(content, sources)):
-                return claims
-        elif citation or basis not in ("foundational", "scope", "proposed", "illustrative"):
-            return claims
-    return kept or claims
+_PARTIAL_RETRY = (
+    "\nA section with a retry field was partly reviewed. Its keptClaims and keptFindings are saved; do not "
+    "repeat them. Return one corrected item for each entry in retry.unresolvedItems, adding "
+    '"resolves":"ITEM_ID" to it, plus one claim for each citation still in requiredCitations. '
+    "An unresolved item that is left out keeps the review incomplete."
+)
+
+
+def _partial_review(sid, section, sources, d, analysis, interpretive):
+    from . import review_integrity
+
+    def probe(claims=(), findings=()):
+        row = dict(verdict="pass", assessment="Item probe.", claims=list(claims), findings=list(findings))
+        accepted, errors = _validate_reviews(
+            {"reviews": {sid: row}}, {sid: section}, sources, d, analysis, interpretive, probe=True,
+        )
+        return accepted.get(sid), (errors[0].partition(": ")[2] if errors else "")
+
+    def probe_claim(claim):
+        review, reason = probe(claims=[claim])
+        if reason:
+            return None, None, reason
+        records = review["claims"]
+        key = json.dumps([[r["block"], _norm(r["claim"]), r.get("reviewerBasis") or r["basis"],
+                           r.get("citation"), r.get("supported")] for r in records], ensure_ascii=False)
+        return key, records[0], ""
+
+    def probe_finding(finding):
+        review, reason = probe(findings=[finding])
+        return (None, reason) if reason else (review["findings"][0], "")
+
+    return review_integrity.PartialReview(
+        probe_claim, probe_finding,
+        lambda record: _review_quote_mismatch({"claims": [record]}, sources),
+        lambda reason: "concludes that the statement is correct" in reason,
+    )
+
+
+def _coverage_gaps(review, section, sources):
+    """Required citations of a passing review that no evaluated claim covers."""
+    if not isinstance(review, dict):
+        return ["no review"]
+    if review.get("verdict") != "pass":
+        return []
+    claims = [c for c in review.get("claims") or [] if isinstance(c, dict)]
+    if not claims and not review.get("findings"):
+        return [_NO_CLAIM]
+    covered = {(str(c.get("block")), str(c.get("citation"))) for c in claims
+               if c.get("citation") and c.get("basis") in ("published", "foundational")}
+    return [
+        f"{block}: {number}" for block, content in section["blocks"].items()
+        if isinstance(content, str) and block not in section.get("codeBlocks", [])
+        for number in dict.fromkeys(citation_numbers(content, sources))
+        if (str(block), str(number)) not in covered
+    ]
 
 
 def _recover_omitted_citations(answer, remaining, sources, d, analysis, interpretive=False):
@@ -2114,8 +2220,11 @@ def _recover_omitted_citations(answer, remaining, sources, d, analysis, interpre
         row = answer["reviews"].get(sid)
         if not isinstance(row, dict):
             return {}
-        claims = [dict(claim) for claim in row.get("claims") or [] if isinstance(claim, dict)]
-        claims = _without_unresolved_claims(row, claims, sid, section, sources, d, analysis, interpretive)
+        if not isinstance(row.get("claims") or [], list) or not all(
+            isinstance(claim, dict) for claim in row.get("claims") or []
+        ):
+            return {}
+        claims = [dict(claim) for claim in row.get("claims") or []]
         reviewed = {
             (str(claim.get("block")), str(claim.get("citation")))
             for claim in claims if claim.get("citation")
@@ -2144,7 +2253,7 @@ def _recover_omitted_citations(answer, remaining, sources, d, analysis, interpre
     return accepted if not errors else {}
 
 
-def _validate_reviews(answer, requested, sources, d, analysis, interpretive=False):
+def _validate_reviews(answer, requested, sources, d, analysis, interpretive=False, probe=False):
     reviews = answer.get("reviews") if isinstance(answer, dict) else None
     if not isinstance(reviews, dict):
         raise ValueError("The independent reviewer returned no section reviews.")
@@ -2155,6 +2264,7 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
         try:
             if not isinstance(row, dict):
                 raise ValueError("missing review")
+            index = _statement_index(section)
             verdict = row.get("verdict")
             if verdict not in ("pass", "fail"):
                 raise ValueError("missing verdict")
@@ -2185,9 +2295,13 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
                     raise ValueError("finding has no evidence")
                 if re.fullmatch(r"\s*\[?\d+\.\d+#\d+\]?\s*", proof):
                     # A statement identifier given as evidence names that statement.
-                    named = _statement_index(section).get(proof.strip(" []"))
+                    named = index.get(proof.strip(" []"))
+                    if named and not f.get("block"):
+                        block = named["block"]
                     if named and named["block"] == block:
                         proof = named["text"]
+                    elif not named and proof.strip(" []").split("#")[0] in section["blocks"]:
+                        raise ValueError(f"finding evidence names an unknown statement in block {block}")
                 if _retracted(message):
                     raise ValueError(
                         f"the finding for {block} concludes that the statement is correct; "
@@ -2254,15 +2368,7 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
                     basis = "published"
                 # Accept a prefixed identifier only when its exact identifier exists in this section.
                 def statement_id(value):
-                    if not isinstance(value, str):
-                        return value
-                    match = re.fullmatch(
-                        r"\s*(?:statement(?:Index)?\s*[:=]\s*)?\[?s?(\d+\.\d+#\d+)\]?\s*",
-                        value, flags=re.I,
-                    )
-                    if match and match[1] in _statement_index(section):
-                        return match[1]
-                    return value
+                    return _canonical_statement(value, index)
 
                 text = statement_id(text)
                 if claim.get("statement") not in (None, ""):
@@ -2272,15 +2378,15 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
                 if (
                     claim.get("statement") in (None, "")
                     and isinstance(text, str)
-                    and text.strip() in _statement_index(section)
+                    and text.strip() in index
                 ):
                     selected_id = text.strip()
-                    selected = _statement_index(section)[selected_id]
+                    selected = index[selected_id]
                     if block and block != selected["block"]:
                         raise ValueError("claim statement refers to a different report block")
                     claim = dict(claim, statement=selected_id)
                 if claim.get("statement") not in (None, ""):
-                    selected = _statement_index(section).get(str(claim["statement"]))
+                    selected = index.get(str(claim["statement"]))
                     if selected is None:
                         selected = _resolve_statement(section, claim, block, text, sources)
                     if selected is None:
@@ -2338,9 +2444,19 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
                     content_text = content if isinstance(content, str) else json.dumps(content, ensure_ascii=False)
                     if isinstance(content, dict) and "rows" in content:
                         content_text += "\n" + "\n".join(" | ".join(map(str, r)) for r in content["rows"])
+                if block in section.get("codeBlocks", []) and (basis in BASES or basis in (None, "")):
+                    # A listing is the report's own procedure. Execution checks and the reviewer's
+                    # findings judge it; prose evidence rules do not apply to program text.
+                    record = dict(block=block, claim=text, basis="scope", supported=True)
+                    if basis not in (None, "", "scope"):
+                        record["reviewerBasis"] = basis
+                    if record not in checked_claims:
+                        checked_claims.append(record)
+                    continue
                 if basis not in BASES:
                     raise ValueError("invalid claim basis")
                 record = dict(block=block, claim=text, basis=basis, supported=True)
+                raised = len(findings)
                 cited_foundation = (
                     basis == "foundational"
                     and claim.get("citation") not in (None, "")
@@ -2420,8 +2536,15 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
                     message = _reconcile_student_basis(record, analysis, section, interpretive)
                     if message:
                         findings.append(_finding(section, block, "unsupported claim", "major", message, text))
+                if record in checked_claims:
+                    # An identical evaluation adds nothing. A conflicting one is kept, so its finding stands.
+                    del findings[raised:]
+                    continue
                 checked_claims.append(record)
 
+            if probe:
+                accepted[sid] = dict(claims=checked_claims, findings=findings)
+                continue
             # Every cited paragraph must have a corresponding reviewed citation.
             for block, content in section["blocks"].items():
                 if not isinstance(content, str) or block in section.get("codeBlocks", []):
@@ -2488,12 +2611,24 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
 
 
 async def review_sections(plan, d, call, selected=None):
+    from . import review_integrity
+
+    def incomplete(message):
+        return RecoverableAcademicError(
+            "Independent academic review is incomplete. Your work is saved; retry to continue. " + message[:700]
+        )
+
     contract, sources, analysis = source_evidence(plan, d)
     inventory = sections(plan, d["kind"])
     if not inventory:
         raise RecoverableAcademicError("There is no academic content to review.")
     if entailment.active():
-        await entailment.judge_plan(plan, sources, call, d.get("input", ""), protected_blocks(plan, analysis))
+        try:
+            await entailment.judge_plan(plan, sources, call, d.get("input", ""), protected_blocks(plan, analysis))
+        except Exception as exc:
+            if not review_integrity.is_outage(exc):
+                raise
+            raise review_integrity.carry_outage(incomplete(str(exc)), exc) from exc
     interpretive = "interpretive" in list(contract.get("disciplines") or []) and not analysis
     selected_ids = list(inventory) if selected is None else [s for s in inventory if s in set(selected)]
     code_results = {}
@@ -2537,6 +2672,10 @@ async def review_sections(plan, d, call, selected=None):
         meaning=entailment.active(),
     )))
 
+    snapshot = review_integrity.snapshot_id(inventory=inventory, sources=sources, **scope)
+    # The meaning-based path always supplies tagged IDs, so an untagged one needs a matching snapshot.
+    strict = entailment.active()
+
     async def review_batch(batch):
         requested = {sid: inventory[sid] for sid in batch}
 
@@ -2559,9 +2698,10 @@ async def review_sections(plan, d, call, selected=None):
                         remaining.pop(sid)
                 if not remaining:
                     return accepted
-            # Claims from an attempt whose only problem was a missing citation review are valid
-            # and are carried forward, so a retry need only add the missing citations.
+            # Valid items of an incomplete attempt are carried forward within this snapshot,
+            # so a retry need only correct the unresolved items and add missing citations.
             partial = {}
+            merged = {}
             for attempt in range(3):
                 review_input = {}
                 for sid, section in remaining.items():
@@ -2573,10 +2713,20 @@ async def review_sections(plan, d, call, selected=None):
                             cited = citation_numbers(content, sources)
                             if cited:
                                 required[block] = cited
+                    state = partial.get(sid)
+                    if state is not None:
+                        done = state.reviewed()
+                        required = {b: [n for n in ns if (str(b), str(n)) not in done] for b, ns in required.items()}
+                        required = {b: ns for b, ns in required.items() if ns}
                     review_input[sid] = dict(section, requiredCitations=required)
                     if error or entailment.active():
-                        review_input[sid]["statementIndex"] = _statement_index(section)
+                        review_input[sid]["statementIndex"] = review_integrity.bind_index(
+                            _statement_index(section), snapshot,
+                        )
+                    if state is not None:
+                        review_input[sid]["retry"] = state.request()
                 payload = dict(
+                    snapshot=snapshot,
                     title=plan["title"],
                     topic=d.get("input", ""),
                     reportType=d["kind"],
@@ -2602,10 +2752,39 @@ async def review_sections(plan, d, call, selected=None):
                 if not error and entailment.active():
                     prompt += ("\nFor each claim, select the corresponding statement ID from statementIndex "
                                "and return it in the statement field instead of copying the claim text.")
+                if any(sid in partial for sid in remaining):
+                    prompt += _PARTIAL_RETRY
+                grew = False
                 try:
-                    answer = _with_partial_claims(await call(prompt, payload), partial)
-                    valid, errors = _validate_reviews(answer, remaining, sources, d, analysis, interpretive)
+                    try:
+                        raw = await call(prompt, payload)
+                    except Exception as exc:
+                        if review_integrity.is_outage(exc):
+                            raise review_integrity.carry_outage(incomplete(str(exc)), exc) from exc
+                        raise
+                    answer, refused = review_integrity.unbind(raw, snapshot, strict)
+                    if not isinstance(answer, dict) or not isinstance(answer.get("reviews"), dict):
+                        raise ValueError("The independent reviewer returned no section reviews.")
+                    answer = {"reviews": dict(answer["reviews"])}
+                    held = {sid: f"{sid}: {why}" for sid, why in refused.items() if sid in remaining}
+                    for sid in remaining:
+                        state = partial.get(sid)
+                        row = answer["reviews"].get(sid)
+                        if state is None or sid in held or not isinstance(row, dict):
+                            continue
+                        before = (len(state.claims), len(state.pending))
+                        answer["reviews"][sid] = merged[sid] = state.absorb(row, attempt < 2)
+                        grew = grew or len(state.claims) > before[0] or len(state.pending) < before[1]
+                        if state.error():
+                            held[sid] = f"{sid}: {state.error()}"
+                    valid, errors = _validate_reviews(
+                        answer, {sid: s for sid, s in remaining.items() if sid not in held},
+                        sources, d, analysis, interpretive,
+                    )
+                    errors += list(held.values())
                 except (ValueError, asyncio.TimeoutError) as exc:
+                    if review_integrity.is_outage(exc):
+                        raise
                     answer, valid, errors = None, {}, [str(exc) or type(exc).__name__]
                 if valid and attempt < 2:
                     for sid, review in list(valid.items()):
@@ -2615,14 +2794,16 @@ async def review_sections(plan, d, call, selected=None):
                                 f"{sid}: quote is not an exact excerpt from the cited passage; "
                                 "copy the supporting sentence exactly, without a paraphrased ellipsis"
                             )
-                grew = False
                 for message in errors:
                     sid, _, reason = message.partition(": ")
                     review = ((answer or {}).get("reviews") or {}).get(sid) if isinstance(answer, dict) else None
-                    if reason.startswith("citation review missing") and isinstance(review, dict):
-                        claims = list(review.get("claims") or [])
-                        grew = grew or len(claims) > len(partial.get(sid, []))
-                        partial[sid] = claims
+                    if sid in partial or sid not in remaining or not review_integrity.PartialReview.usable(review):
+                        continue
+                    state = _partial_review(sid, remaining[sid], sources, d, analysis, interpretive)
+                    row = state.absorb(review, attempt < 2)
+                    if state.claims or state.findings or state.requote or state.pending:
+                        grew = grew or bool(state.claims and reason.startswith("citation review missing"))
+                        partial[sid], merged[sid] = state, row
                 accepted.update(valid)
                 if job is not None:
                     review_speed.save_many(job, {section_key(sid): reviewed for sid, reviewed in valid.items()})
@@ -2633,6 +2814,15 @@ async def review_sections(plan, d, call, selected=None):
                 logger.info("Independent review retry: %s", error[:1200])
                 if attempt >= 1 and not valid and not grew:
                     break
+            if partial:
+                rows = dict(answer["reviews"]) if isinstance(answer, dict) else {}
+                for sid, state in partial.items():
+                    if sid in remaining:
+                        if state.error():
+                            rows.pop(sid, None)
+                        else:
+                            rows[sid] = merged[sid]
+                answer = {"reviews": rows}
             recovered = _recover_omitted_citations(answer, remaining, sources, d, analysis, interpretive)
             if recovered:
                 accepted.update(recovered)
@@ -2642,10 +2832,7 @@ async def review_sections(plan, d, call, selected=None):
                 remaining = {sid: s for sid, s in remaining.items() if sid not in accepted}
                 if not remaining:
                     return accepted
-            raise RecoverableAcademicError(
-                "Independent academic review is incomplete. Your work is saved; retry to continue. "
-                + error[:700]
-            )
+            raise incomplete(error)
 
         key = review_cache_key(
             "independent-review-v15", requested=requested, inventory=inventory, sources=sources, **scope,
@@ -2666,7 +2853,9 @@ async def review_sections(plan, d, call, selected=None):
                 async def again(stale=stale, result=result):
                     try:
                         fresh = await run(stale)
-                    except RecoverableAcademicError:
+                    except RecoverableAcademicError as exc:
+                        if review_integrity.is_outage(exc):
+                            raise
                         fresh = {}
                     merged = {}
                     for sid in stale:
@@ -2693,10 +2882,16 @@ async def review_sections(plan, d, call, selected=None):
         reviewed_batches = [await review_batch(b) for b in batches]
     for result in reviewed_batches:
         completed.update(result)
-    return {
+    result = {
         sid: refresh_saved_review(review, d, analysis, inventory.get(sid), interpretive, sources)
         for sid, review in completed.items()
     }
+    for sid in selected_ids:
+        gaps = _coverage_gaps(result.get(sid), inventory[sid], sources)
+        if gaps:
+            raise incomplete(f"{sid}: evidence coverage is incomplete ({', '.join(gaps)})")
+        result[sid] = review_integrity.identify(result[sid], _statement_index(inventory[sid]))
+    return result
 
 
 async def technical_findings(plan, d, call, protected=frozenset(), analysis=None):
