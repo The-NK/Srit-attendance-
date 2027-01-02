@@ -1,3 +1,17 @@
+# SRIT V15.1 — Accelerated recovery, speed and Pocket Universe (2027-01-01)
+
+**Verdict: NOT READY.** Do not merge or deploy without owner approval. Branch `cursor/srit-recovery-speed-universe-98a1`, draft PR #7. Application revision `3ef692aaa237f43f30044b976393252f76c496a5`. Full record: `docs/live-verification-v15/accelerated/release-decision.md`.
+
+- `48776c2` ties performance-claim withdrawal to matching metrics and units. The incident was reconstructed; the original draft was unavailable.
+- `98a3aa0`, `05623ae` persist a recovery budget and re-review content repaired after review.
+- `e122925` overlaps review checks. Gains are synthetic only.
+- `70c2d85` adds the optional Pocket Universe to the preparing screen.
+- `fa289ef`, `3ef692a` handle unknown reviewer statement IDs. Not yet confirmed live.
+
+Offline: pytest 1679 passed. Live at `70c2d85`: 9-page and 17-page submissions both failed under degraded free-tier capacity; 24-page was not run. Next: one 9-page live check after quota resets. Rollback reference: `b7f5892e1afc4c3e4e83b6e31fcb54da88a6c715`.
+
+---
+
 # SRIT V15.1 — Academic reliability certification (2027-01-01)
 
 **Recommendation: do not merge or deploy.** Owner approval is still required. Merging may trigger Render auto-deploy. This certification did not merge, deploy, change Render settings, regenerate the report, use paid inference, or restart the 48-case live benchmark.
