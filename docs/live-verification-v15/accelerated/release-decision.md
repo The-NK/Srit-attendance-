@@ -3,9 +3,17 @@
 **Verdict: NOT READY.** Do not merge or deploy without explicit owner approval. `render.yaml` has `autoDeploy: true`.
 
 - Branch: `cursor/srit-recovery-speed-universe-98a1`, draft PR #7 against `main`.
-- Application revision: `6a4361e1a38e04ef432dacf6e8eebc1a1201dbde`. Later commits on this branch add documentation only. The final head and its hosted CI run are recorded on PR #7.
+- Application revision: `67c5c9f55d096ef40769c960f0f7f33be212e305`. Later commits on this branch add documentation only. The final head and its hosted CI run are recorded on PR #7.
 - Source: hotfix `1c2e6082789ec3ebb65d36289430545ec68af6f2`, which descends from `b7f5892e1afc4c3e4e83b6e31fcb54da88a6c715`.
 - Environment: Windows, Python 3.12, pytest 9.2.0, Node 22. Live runs used `SRIT_ALLOW_PAID_PROVIDERS=0` and `SRIT_REQUIRE_CAPABLE_MODELS=1`.
+
+## Pre-reset offline completion (`67c5c9f`)
+
+- `pocket-universe.md`: remaining optional interactions added. 37/37 browser scenarios passed in each of Edge, Firefox and WebKit; axe-core found 0 violations; 60 open/close cycles kept nodes and listeners flat. Downloads reached the DOM in about 7 ms with or without play.
+- `diagnostics.md`: private, bounded incident timelines for the account owner and the Author, kept 72 hours.
+- `layout-quality.md`: corrected the flow-diagram fill threshold and figure reference numbering. 38 sub-85% fixture pages remain as accepted exceptions.
+- `durable-storage.md`: no existing authorized durable storage. Backups now include checkpoints.
+- Fresh offline: pytest 1879 passed and 69 subtests at `a4526cb` (later commits change only frontend and docs); Node 34 passed; reports 14/14; student tools 4 passed, 2 skipped.
 
 ## Reliability and quota update (`85216e2`)
 
@@ -14,7 +22,7 @@
 - `recovery-and-checkpoints.md`: provider outages no longer charge the academic budget; checkpoints are bound and fenced; storage on Render Free remains ephemeral.
 - `critical-path.md`: breakdown of the 150 calls. In a synthetic wide repair, calls fell from 41 to 33 with rounds unchanged. A clean review is unchanged.
 - Each submission logs `Assignment job metrics` with physical calls and stage wall time.
-- Fresh offline at `85216e2`: pytest 1841 passed, 69 subtests passed, 0 failed.
+- Offline at `85216e2`: pytest 1841 passed, 69 subtests passed, 0 failed.
 - Live: not run on this revision. All six keys had exhausted the daily free-tier quota for `gemini-3-flash`, which resets at midnight Pacific. One 9-page check is deferred until then.
 
 ## Incident
@@ -44,16 +52,19 @@ The original student draft was unavailable. The `PERFORMANCE_EVIDENCE_REQUIRED` 
 | 04 Protection | VERIFIED | Existing account, isolation, cancellation and publication regressions in the full suite. The ledger is removed with the draft. |
 | 05 Academic correctness | BLOCKED | No live report completed, so there is no fresh live academic evidence. |
 | 06 Artifact contract | VERIFIED | 14/14 offline cases, 42 PDF/DOCX pairs, 498 pages. |
-| 07 Sparse pages | VERIFIED | All 43 sub-85% pages investigated in `sparse-pages.csv`. They remain open as fixture limitations. |
+| 07 Sparse pages | VERIFIED | All 43 investigated in `sparse-pages.csv`: 5 resolved, 38 accepted fixture exceptions. |
 | 08 Measured sizes | BLOCKED | 24-page run not attempted; neither attempted run completed. |
 | 09 Speed target | BLOCKED | Only synthetic review-stage figures. No live speedup is claimed. |
 | 10 Provider policy | VERIFIED | Both flags pinned in `render.yaml`; only Gemini was called live; existing provider regressions pass. Production environment values were not inspected. |
-| 11 Pocket Universe | BLOCKED | 18/18 mocked browser scenarios passed. Real screen reader, CPU/heap and non-Chromium proof is missing. |
+| 11 Pocket Universe | BLOCKED | Automated checks pass in three engines. No real screen reader or physical phone observation exists. |
 | 12 Overall evaluation | BLOCKED | Offline checks passed; focused live checks produced no completed report. |
-| 13 Hosted CI | PENDING | Recorded on PR #7 for the final head. Earlier heads through `f7f15d8` were green. |
+| 13 Hosted CI | PENDING | Recorded on PR #7 for the final head. See the PR checks. |
 | 14 Rollback and next steps | VERIFIED | Below. |
 
 ## Offline evidence
+
+- Fresh, `a4526cb`: page fill across 498 pages is 38 below 85%, 43 at 85–88%, 228 at 88–95%, 12 above 95%, 177 non-body.
+- The lines below describe earlier revisions.
 
 - Earlier, `3ef692a`: pytest 1679 passed, 69 subtests passed, 0 failed.
 - `70c2d85`: unittest 179 passed (overlaps pytest); Node 25 passed; student tools 4 passed, 2 skipped (assistant and presentations need `--live`); reports 14/14. Later commits touch only live review validation, so these were not rerun.
@@ -82,14 +93,14 @@ The original student draft was unavailable. The `PERFORMANCE_EVIDENCE_REQUIRED` 
 
 **F3 (minor, budget accounting).** The harness's own cap error and the first 17-page failure, which followed quota exhaustion, were counted against the recovery budget. Corrected in `recovery-and-checkpoints.md`; covered offline.
 
-**F4 (minor, layout).** 43 sparse offline fixture pages remain open.
+**F4 (minor, layout).** 5 of 43 sparse fixture pages resolved; 38 accepted as fixture exceptions. Final Case Study page budgets and opening-page density remain open (`layout-quality.md`).
 
 ## Limitations
 
 - The indexed appendix matrices were not executed row by row. Coverage is the named tests above.
-- Section [10] diagnostics beyond an opaque reference and budget log lines were not built. No owner timeline view exists.
+- Diagnostics have no UI and are lost with an ephemeral disk (`diagnostics.md`).
 - The offline report verifier substitutes fixture review results and cannot certify academic quality or speed.
-- Browser checks used mocked jobs and emulated viewports in Chromium only.
+- Browser checks used mocked jobs and emulated viewports. Profiling covered Chromium only.
 - Overlapped review may increase rate limiting on constrained keys.
 
 ## Rollback
@@ -102,4 +113,5 @@ Triggers: unauthorized access, unsupported published claims, corrupt downloads, 
 
 1. After the free-tier quota resets, run one 9-page submission from a pinned checkout, capturing reviewer responses privately.
 2. If it succeeds and capacity remains, run one 17-page check.
-3. Complete the missing Pocket Universe accessibility and profiling checks.
+3. Check Pocket Universe with a real screen reader and a physical phone.
+4. Owner decision on durable storage.

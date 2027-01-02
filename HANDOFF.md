@@ -1,3 +1,11 @@
+# SRIT V15.1 — Pre-reset offline completion (2027-01-01)
+
+**Verdict: NOT READY.** Do not merge or deploy without owner approval. Application revision `67c5c9f55d096ef40769c960f0f7f33be212e305` on `cursor/srit-recovery-speed-universe-98a1`, draft PR #7.
+
+Completed Pocket Universe interactions and automated checks in three browser engines, added private incident diagnostics, fixed figure reference numbering and a diagram fill threshold, and included checkpoints in backups. pytest 1879 passed, Node 34 passed, reports 14/14. No durable storage exists on Render Free. The live 9-page check waits for the quota reset. Details: `docs/live-verification-v15/accelerated/release-decision.md`. Rollback reference: `b7f5892e1afc4c3e4e83b6e31fcb54da88a6c715`.
+
+---
+
 # SRIT V15.1 — Reliability and quota intelligence (2027-01-01)
 
 **Verdict: NOT READY.** Do not merge or deploy without owner approval. Application revision `6a4361e1a38e04ef432dacf6e8eebc1a1201dbde` on `cursor/srit-recovery-speed-universe-98a1`, draft PR #7.
