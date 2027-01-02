@@ -571,14 +571,18 @@ def validate(answer, sections, entries, topic, disciplines, notes="", outline_on
         if result["type"] == "chain" and len(result["steps"]) < 2:
             # Any chain is printed as the verified results table, which needs at least two result rows.
             raise ValueError("Provide at least two connected calculation steps.")
+        from . import circular_checks
+
+        circular = circular_checks.issue(spec, result) if result["type"] == "chain" else ""
         if result["type"] == "chain" and len(result["steps"]) > 5:
             spec, result = analysis_chain.compact_chain(spec, limit=5)
         from .analysis_validity import issue as validity_issue
 
-        if validity_issue(result):
+        invalid = validity_issue(result) or circular
+        if invalid:
             pending = answer.get("code") if "software" in disciplines else None
             hint = _alignment_hint(pending.get("source"), result) if isinstance(pending, dict) else ""
-            raise ValueError(validity_issue(result) + (" " + hint if hint else ""))
+            raise ValueError(invalid + (" " + hint if hint else ""))
         stated = duty_model.with_conditions(spec, result)
         if stated is not spec:
             spec, result = stated, analysis_chain.solve(stated)

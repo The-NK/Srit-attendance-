@@ -6,6 +6,7 @@ import re
 from . import duty_model
 
 _NUM = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?)(\s?%)?(?![\w]|\.\d)")
+_SENTENCE = re.compile(r"((?<=[.!?;])\s+)")
 _FIELDS = ("researchQuestion", "objectives", "method", "limitations")
 _FAMILY = re.compile(r"\b(?:(?:effective|overall|system|service|end-to-end)\s+)*(?:availability|uptime)\b", re.I)
 
@@ -76,10 +77,20 @@ class _Change:
                 return f"{new:.{digits}f}{pct or ''}"
         return m[0]
 
+    def _sentence(self, text):
+        """Rewrite stale values, unless that would contradict a change the sentence states."""
+        moved = _NUM.sub(self._number, text)
+        if moved != text:
+            from .consistency_guards import change_issue
+
+            if change_issue(moved) and not change_issue(text):
+                return text
+        return moved
+
     def apply(self, text, family=False):
         if not isinstance(text, str):
             return text
-        text = _NUM.sub(self._number, text)
+        text = "".join(self._sentence(s) for s in _SENTENCE.split(text))
         for a, b in self.labels:
             text = re.sub(r"(?<!\w)" + re.escape(a) + r"(?!\w)", lambda m, b=b: _cased(b, m[0]), text, flags=re.I)
         if family and self.family:

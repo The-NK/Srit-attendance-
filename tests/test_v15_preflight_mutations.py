@@ -426,12 +426,23 @@ def test_unit_circular_check_text_is_refused():
     assert "no independent verification" in analysis_validity.issue(result)
 
 
-@pytest.mark.xfail(strict=True, reason="analysis_chain.solve keeps only the label of an '=' check, so "
-                                       "analysis_validity.tautological_check never sees it (other owner)")
 def test_unit_circular_check_is_refused():
-    spec = dict(chain(), checks=[{"label": "Volume balance", "left": "vol", "right": "area * depth", "relation": "="}])
-    assert "no independent verification" in analysis_validity.issue(analysis_chain.solve(spec))
-    assert analysis_validity.issue(analysis_chain.solve(chain())) == ""
+    # Solved output keeps only the label of an '=' check, so planning judges the specification.
+    from tests.test_v15_code_alignment import validate
+
+    good = chain(tank={"value": 100, "unit": "m^3", "meaning": "cistern capacity"})
+    good["steps"].append({"symbol": "spare", "label": "Spare cistern volume", "expression": "tank - vol",
+                          "unit": "m^3"})
+    spec = dict(good, checks=[{"label": "Volume balance", "left": "vol", "right": "area * depth", "relation": "="}])
+    assert analysis_chain.solve(spec)["checks"] == ["Volume balance"]
+    with pytest.raises(ValueError, match="no independent verification"):
+        validate(STATELESS, spec)
+    assert validate(STATELESS, good)["analysis"]["steps"][0]["value"] == pytest.approx(90)
+    fixed = dict(good, checks=[{"label": "Fits cistern", "left": "vol", "right": "tank", "relation": "<="}])
+    assert validate(STATELESS, fixed)["analysis"]["checks"]
+
+
+STATELESS = "def volume(area, depth):\n    return area * depth\nassert volume(120, 0.75) == 90\nassert volume(0, 2) == 0"
 
 
 def test_unit_computed_record_needs_grounded_inputs():
