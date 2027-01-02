@@ -2854,6 +2854,25 @@ async def _render_impl(
         plan.pop("independentReview", None)
     _emit("Step 4/4: Saving draft & preparing preview pages…", 95)
 
+    # Reviewed content is published only with a validated Word document for every style.
+    paired = {}
+    if publication.required() and review_contract.get("academicVersion") == 15:
+        from .pdf_engine import paired_export
+        from .reliability import FailureKind, ReliabilityError
+
+        try:
+            paired["documents"] = await run_render(
+                paired_export.prepare, {"input": d, "plan": plan, "template": pinned_tpl}, list(binaries))
+        except HTTPException:
+            raise
+        except Exception as exc:
+            logging.getLogger(__name__).error("Word export failed before publication type=%s", type(exc).__name__)
+            raise ReliabilityError(
+                FailureKind.RETRYABLE, "WORD_EXPORT_FAILED",
+                "The Word document could not be completed, so the report was not published.",
+                "Your work is saved. Resume to rebuild the files.", 503,
+            ) from None
+
     qa_warnings: list[str] = []
     for w in list(plan.get("qaWarnings") or []):
         if w and w not in qa_warnings:
@@ -2993,6 +3012,7 @@ async def _render_impl(
             report_title=plan["title"],
             binaries=binaries,
             snapshot={"input": d, "plan": plan, "template": pinned_tpl},
+            **paired,
         )
     except publication.Withdrawn:
         incidents.supersede()
@@ -3505,7 +3525,7 @@ async def _export_docx(draft_id: str, request: Request, render_id: Optional[str]
             if hashlib.sha256(pdf_path.read_bytes()).hexdigest() != meta.get("pdfSha256", {}).get(chosen):
                 raise HTTPException(status_code=409, detail="The saved report could not be verified. Update the PDF and retry.")
             snapshot = checkpoints.unpack(json.loads(encoded))
-            return snapshot, meta
+            return snapshot, meta, cache.stored_document(pdf_path.parent, meta, chosen)
         except PermissionError:
             raise HTTPException(status_code=403, detail="Access denied.")
         except FileNotFoundError:
@@ -3513,28 +3533,13 @@ async def _export_docx(draft_id: str, request: Request, render_id: Optional[str]
         except ValueError as exc:
             raise HTTPException(status_code=409, detail=str(exc))
 
-    snapshot, meta = load()
+    from .pdf_engine.paired_export import checked_word
 
-    def checked_word():
-        import zipfile
-        from docx import Document
-
-        for attempt in range(2):
-            try:
-                data = report_docx.build(snapshot["input"], snapshot["plan"], snapshot["template"], chosen)
-                if not isinstance(data, bytes):
-                    raise zipfile.BadZipFile("Incomplete Word package")
-                with zipfile.ZipFile(io.BytesIO(data)) as package:
-                    if "word/document.xml" not in package.namelist() or package.testzip() is not None:
-                        raise zipfile.BadZipFile("Incomplete Word package")
-                Document(io.BytesIO(data))
-                return data
-            except (zipfile.BadZipFile, TimeoutError):
-                if attempt:
-                    raise
+    snapshot, meta, binary = load()
 
     try:
-        binary = await run_render(checked_word)
+        if binary is None:
+            binary = await run_render(checked_word, snapshot, chosen)
     except HTTPException:
         raise
     except Exception as exc:

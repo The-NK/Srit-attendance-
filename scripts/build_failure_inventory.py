@@ -34,7 +34,7 @@ POLICY = {
     "PERFORMANCE_EVIDENCE_REQUIRED": ("generator", "missing_evidence", "assembled content", "assembled content regenerated once"),
     "MEASUREMENT_EVIDENCE_REQUIRED": ("generator", "missing_evidence", "assembled content", "assembled content regenerated once"),
     "PDF_EXPORT_INCOMPLETE": ("renderer", "renderer_crash", "one file", "plan kept"),
-    "WORD_EXPORT_FAILED": ("renderer", "renderer_crash", "one file", "PDF kept"),
+    "WORD_EXPORT_FAILED": ("renderer", "renderer_crash", "one file", "nothing published before release; PDF kept on later rebuild"),
     "TEMPLATE_FIELD_OVERFLOW": ("student", "invalid_input", "none", "none"),
     "RECOVERY_EXHAUSTED": ("generator", "local_budget", "none or one fresh start", "ledger blocks resubmission"),
     "PROVIDER_LIMIT": ("provider", "provider_quota", "none in job", "checkpoint kept"),

@@ -100,6 +100,7 @@ def store_rendered_variants(
     expected_pages: Optional[int] = None,
     guard=None,
     keep_previous: bool = False,
+    documents: Optional[dict[str, bytes]] = None,
 ) -> dict[str, Any]:
     """Persist all 3 immutable PDF binaries under one owner-scoped renderId."""
     with _cache_lock:
@@ -152,6 +153,12 @@ def store_rendered_variants(
             meta["pdfSha256"] = {style: hashlib.sha256(data).hexdigest() for style, data in binaries.items()}
             if snapshot_hash:
                 meta["contentSha256"] = snapshot_hash
+            if documents is not None:
+                if set(documents) != set(binaries) or not all(v.startswith(b"PK") for v in documents.values()):
+                    raise ValueError("The Word documents do not match the rendered PDF files.")
+                for style_id, data in documents.items():
+                    (target_dir / f"{style_id}.docx").write_bytes(data)
+                meta["docxSha256"] = {style: hashlib.sha256(data).hexdigest() for style, data in documents.items()}
             (target_dir / "meta.json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
             # `guard` raises when the publisher was cancelled or replaced while files were written.
             if guard is None:
@@ -260,6 +267,19 @@ def get_or_rasterize_page_png(
         except OSError:
             pass
     return png_bytes
+
+
+def stored_document(folder: Path, meta: dict, style: str) -> Optional[bytes]:
+    """The Word document published with this render, or None when it must be rebuilt."""
+    digests = meta.get("docxSha256")
+    expected = digests.get(style) if isinstance(digests, dict) else None
+    if not expected:
+        return None
+    try:
+        data = (folder / f"{style}.docx").read_bytes()
+    except OSError:
+        return None
+    return data if hashlib.sha256(data).hexdigest() == expected else None
 
 
 def available(render_id, style=None) -> bool:

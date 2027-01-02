@@ -209,7 +209,7 @@ def classify(code, exc, state=None):
     if code in ("PROVIDER_LIMIT", "PROVIDER_TIMEOUT", "PROVIDER_UNAVAILABLE", "PROVIDER_RESPONSE_INVALID"):
         upstream = provider_code(exc) or code
         return provider_class(upstream), upstream
-    if code == "PDF_EXPORT_INCOMPLETE":
+    if code in ("PDF_EXPORT_INCOMPLETE", "WORD_EXPORT_FAILED"):
         return RENDERING, ""
     if code not in _ACADEMIC:
         return OTHER, ""

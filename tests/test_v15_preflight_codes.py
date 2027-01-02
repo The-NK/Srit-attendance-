@@ -143,6 +143,9 @@ def test_measurement_evidence_required_regenerates_once(client, monkeypatch):
 
 def test_word_export_failed_keeps_the_pdf(flow, monkeypatch):
     variant = flow.generate().json()["variants"]["modern"]
+    # The stored copy is lost, so the download has to rebuild it.
+    for stored_copy in flow.cache.glob("*/*.docx"):
+        stored_copy.unlink()
 
     def broken(*a):
         raise RuntimeError("private")
