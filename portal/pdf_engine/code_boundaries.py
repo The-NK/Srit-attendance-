@@ -303,6 +303,12 @@ def _may_be_absent(tree, harness, recorder):
     """Whether a tested function can return nothing, which makes a presence check meaningful."""
     if any(r is None for r in recorder.results) or any(c["mutated"] for c in recorder.calls):
         return True
+    # `r = None ... return r`, `NONE = None` and `{'b': None}` hold an absent result in a name or container.
+    for n in ast.walk(tree):
+        held = n.value if isinstance(n, (ast.Assign, ast.AnnAssign)) else n if isinstance(n, (ast.Dict, ast.List)) \
+            else None
+        if held is not None and any(isinstance(x, ast.Constant) and x.value is None for x in ast.walk(held)):
+            return True
     for fn in ast.walk(tree):
         if not isinstance(fn, ast.FunctionDef) or fn.name in harness:
             continue

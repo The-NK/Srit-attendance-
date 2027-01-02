@@ -121,7 +121,7 @@ def _infinitive(verb):
         return v[:-3] + "y"
     if re.search(r"(?:ss|sh|ch|x|z|o)es$", v):
         return v[:-2]
-    if v.endswith("s") and not v.endswith(("ss", "us", "is")):
+    if v.endswith("s") and not v.endswith(("ss", "us", "is", "ias", "gas", "canvas")):
         return v[:-1]
     return v if not v.endswith("ed") else ""
 
@@ -138,6 +138,8 @@ def soften(sentence):
     if low.startswith("it is "):
         return f"{head}{_case(word, 'it is possible that')}{tail}"
     if low in ("in all cases", "in every case", "without exception"):
+        if head.rstrip().endswith(",") and re.match(r"\s*(?:[,.;!]|$)", tail):
+            head, tail = head.rstrip()[:-1], re.sub(r"^\s*,", "", tail)  # Drop the pair of commas.
         out = re.sub(r"\s+,", ",", f"{head.rstrip()} {tail.lstrip()}").strip()
         out = re.sub(r"\s+([.;])", r"\1", out).replace(",,", ",")
         return out[:1].upper() + out[1:] if head.strip() else ""
@@ -190,7 +192,13 @@ def fix_caption(caption, proposed):
         text = m[0]
         noun = re.match(r"(observations?|measurements?|readings?)\s+\w+\s+(\w+)$", text, re.I)
         if noun:
-            return f"{_case(text, word)} values {noun[2]}"
+            return f"{_case(text, word)} values" + (" for" if noun[2].casefold() == "by" else f" {noun[2]}")
+        if kg._physical(m.string, m):
+            return text
+        found = re.match(r"(?:field|site|on-?site|in[- ]situ|laboratory|lab|survey|trial|our|my)\s+"
+                         r"((?:survey |test )?(?:results?|findings))$", text, re.I)
+        if found:
+            return _case(text, f"{word} {found[1].casefold()}")
         if re.search(r"\s(?:observations?|measurements?|readings?|recordings?)$", text, re.I) \
                 and not re.match(r"(?:measured|observed|recorded|actual)\s", text, re.I):
             return _case(text, f"{word} values")
@@ -419,9 +427,11 @@ def reorder(plan):
     intro = next((i for i, t in enumerate(titles) if re.match(r"introduction\b", t, re.I)), None)
     close = next((i for i, t in enumerate(titles) if re.match(r"conclusions?\b", t, re.I)), None)
     order = list(range(len(chapters)))
-    distinct = len([n for n in nums if n]) == len({n for n in nums if n})
+    labels = [body[c[0]][1] for c in chapters]
+    keep = kg.main_chapters(names, labels)
+    distinct = len([n for n in nums[:keep] if n]) == len({n for n in nums[:keep] if n})
     if intro is not None and close is not None and close < intro:
-        numbered = [i for i in order if nums[i]]
+        numbered = [i for i in order[:keep] if nums[i]]
         if distinct and nums[intro] and nums[close]:
             # Unnumbered chapters, such as front matter or references, keep their slots.
             for slot, c in zip(numbered, sorted(numbered, key=lambda i: int(nums[i]))):
@@ -436,7 +446,7 @@ def reorder(plan):
                 end -= 1
             order.insert(end, close)
     for _ in range(2):
-        wrong = kg.misplaced([names[c] for c in order])
+        wrong = kg.misplaced([names[c] for c in order], [labels[c] for c in order])
         if not wrong:
             break
         i, side, j = wrong
@@ -473,10 +483,11 @@ def reorder(plan):
             pages = [_page(p, blocks=[_retext(b, renum) for b in p[2]]) for p in pages]
             if abstract:
                 abstract = [_retext(b, renum) for b in abstract]
-    if kg.order_issue({"body": pages}) or _misnumbered(pages, groups):
+    main = groups[:keep]  # Appendices keep their own numbering.
+    if kg.order_issue({"body": pages}) or _misnumbered(pages, main):
         sections = {m[2] + m[3] for p in pages for b in p[2] if b and b[0] == "h"
                     for m in [_SUBHEAD.match(str(b[1]))] if m}
-        pages, mapping = _renumber(pages, groups)
+        pages, mapping = _renumber(pages, main)
         # With a repeated number a reference in prose is ambiguous, so it stays as written.
         if distinct and any(o != n for o, n in mapping.items()):
             pages = [_page(p, blocks=[_retext(b, lambda t: _repoint(t, mapping, sections, roman)) for b in p[2]])

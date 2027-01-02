@@ -190,7 +190,16 @@ _EXACT = re.compile(r"\(\s*(?:in\s+)?(?:[$€£₹]|Rs\.?|INR|USD|EUR|GBP|rupees
                     r"|\bin\s+(?:Rs\.?|INR|USD|EUR|GBP|rupees|dollars|euros)\s*$", re.I)
 _BALANCE = re.compile(r"\b(?:income|revenue|receipts?|inflows?|credits?|debits?|assets?|liabilit\w*|expenses?|"
                       r"expenditure|payments?|profit|surplus|deficit|cash|in|out|gains?|absorbed|released|"
-                      r"broken|formed|input|output|supply|demand|imports?|exports?)\b", re.I)
+                      r"broken|formed|input|output|supply|demand|imports?|exports?|"
+                      r"scrap|salvage|resale|residual value|incentives?|benefits?|avoided|reimburse\w*|earnings?|"
+                      r"earned|sales|sold|fees? collected|recover(?:ed|y)|offsets?|proceeds|fees?|dividends?|deposits?|"
+                      r"precipitation|rainfall|evaporat\w*|evapotranspiration|transpiration|recharge|discharge|"
+                      r"abstraction|extraction|withdrawn|accumulat\w*|ablation|melt\w*|afforestation|"
+                      r"deforestation|accretion|erosion|deposition|births?|deaths?|immigra\w*|emigra\w*|"
+                      r"added|additions?|removals?|disposals?|purchases?|purchased|received|issued|consumed|"
+                      r"produced|generated|spent|spending|utili[sz]ed|available|availability|required|"
+                      r"requirements?|sinks?|sequestr\w*|uptake|emitted|intake|excret\w*|"
+                      r"inputs|outputs|supplies|demands|profits|balance|net)\b", re.I)
 
 
 def _signed_split(total, cells, tol):
@@ -318,8 +327,42 @@ _HANDLING = re.compile(r"\b(?:sensors?|controllers?|feedback|set[ -]?points?|gat
                        r"nodes?|servers?|transducers?|microcontrollers?|plc|scada|adc)\b", re.I)
 
 
+# "Magnetic field measurements" measures a physical field.
+_PHYSICAL_FIELD = re.compile(r"\b(?:electro)?(?:magnetic|electric|static|gravitational|sound|acoustic|near|far|free|"
+                             r"flow|velocity|temperature|pressure|stress|strain|wave|radiation|vector|scalar|"
+                             r"potential|stray|fringe|fringing|leakage|rf|em|e|b|h)[- ]$", re.I)
+# Captions about how or why measurements are made, which present no results.
+_ABOUT_MEASURING = re.compile(
+    r"\b(?:set-?ups?|apparatus|techniques?|principles?|guidelines?|practices|instruments?|instrumentation|"
+    r"equipment|arrangements?|layouts?|schedules?|checklists?|architectures?|(?:measurement|observation) (?:systems?|devices?|tools?)|"
+    r"data ?flow|flow of|flow ?chart|sequence of|types of|kinds of|classification|taxonomy|overview of|"
+    r"challenges?|limitations?|advantages?|disadvantages?|applications? of|sources of|errors? in|"
+    r"uncertaint\w* in|role of|use of|inputs? (?:from|for|to)|calibrat\w*|required|needed|necessary|"
+    r"used (?:in|for|to|by)|in support of|datasheets?|data sheets?|specifications?|handbooks?|manuals?|"
+    r"catalog\w*|by (?:integration|differentiation|interpolation|extrapolation|inspection|induction))\b", re.I)
+_QUALIFIER = re.compile(r"\b(?:propos\w*|plan\w*|expect\w*|intend\w*|anticipat\w*|hypothetical|simulat\w*|"
+                        r"theoretical|conceptual|future|illustrat\w*|assum\w*|predict\w*|estimat\w*|"
+                        r"experimental|research|sampling|survey|iterative|no)\b", re.I)
+_OLD_CAPTION = re.compile(r"\b(?:measured|observed|recorded|experimental|empirical|actual)\s+(?:outcomes?|results?|"
+                          r"values?|data|readings?|measurements?|observations?|performance|findings|response)\b"
+                          r"|\b(?:outcomes?|results?|data|values?|readings?)\s+(?:measured|observed|recorded|"
+                          r"collected|obtained)\b", re.I)
+
+
+def _physical(caption, m):
+    return m[0][:5].casefold() == "field" and bool(_PHYSICAL_FIELD.search(caption[:m.start()]))
+
+
+def _unlocated(m):
+    return m[0] if _QUALIFIER.search(m[0]) or re.match(r"\s*(?:loop|cycle|iteration)", m.string[m.end():], re.I) \
+        else " "
+
+
 def observed_caption(caption, kind=""):
-    m = _OBSERVED_CAPTION.search(caption)
+    m = next((x for x in _OBSERVED_CAPTION.finditer(caption) if not _physical(caption, x)), None)
+    if m and not _OLD_CAPTION.search(caption) and not re.search(r"ally", m[0], re.I) \
+            and _ABOUT_MEASURING.search(caption):
+        return ""
     lead = _STRONG_CAPTION.match(re.sub(r"^\s*(?:the\s+)?", "", caption, flags=re.I))
     if m and kind and not _CHART.search(str(kind)) and not (lead and not _HANDLING.search(caption)) and (
             re.search(r"data|values?|readings?|measurements?|observations?|response", m[0], re.I)
@@ -328,10 +371,10 @@ def observed_caption(caption, kind=""):
     if not m or _CITE.search(caption):
         return ""
     rest = caption
-    strong = _STRONG_CAPTION.search(caption)
+    strong = next((x for x in _STRONG_CAPTION.finditer(caption) if not _physical(caption, x)), None)
     if strong and not (kind and not _CHART.search(str(kind)) and _HANDLING.search(caption)):
         # "Experimentally recorded runoff in the design": the design is where it was recorded.
-        rest = caption[:strong.end()] + _LOCATED.sub(" ", caption[strong.end():])
+        rest = caption[:strong.end()] + _LOCATED.sub(_unlocated, caption[strong.end():])
         m = strong
     return "" if _NOT_OBSERVED.search(rest) else m[0]
 
@@ -450,14 +493,21 @@ _MANNER = re.compile(r"\b(?:see|seen|sees|show|shows|shown|defin\w*|stat\w*|mark
                      r"explain\w*|describ\w*|outlin\w*|identif\w*|distinguish\w*|separat\w*|delineat\w*|"
                      r"specif\w*|articulat\w*|present\w*|express\w*|visib\w*|read\w*|writ\w*|speak\w*|"
                      r"understand|understood|illustrat\w*|depict\w*|display\w*|document\w*|on|off|available|"
-                     r"connected|active|open|closed)\b", re.I)
+                     r"connected|active|open|closed|online|instruct\w*|differentiat\w*|indicat\w*|formulat\w*|"
+                     r"convey\w*|report\w*|demarcat\w*|delimit\w*|classif\w*|categori[sz]\w*|denot\w*|"
+                     r"highlight\w*|emphasi[sz]\w*|acknowledg\w*|recogni[sz]\w*|perceiv\w*|hear\w*|heard|"
+                     r"interpret\w*|comprehend\w*|grasp\w*|think\w*|thought|reason\w*|argu\w*|wrote|spoke\w*|"
+                     r"talk\w*|answer\w*|repl(?:y|ies|ied)|stand|stands|stood|emerg\w*|appear\w*)\b", re.I)
+_UNASSERTED = re.compile(r"n['’]t\b|\?\s*$|\b(?:must|shall|ought|nothing|none|nobody|no one|nowhere|few|seldom|"
+                         r"rarely|doubt\w*|false|untrue|myth|recommend\w*|advis\w*|urg\w*|essential|important|"
+                         r"imperative|ensure|ensuring|make sure|remember)\b|^\s*(?:always|never)\b", re.I)
 
 
 def firmness(sentence):
     """The match for an adverb of certainty or universality in a conclusion."""
     if claim_guards.DOUBT.search(sentence) or claim_guards.HEDGE.search(sentence.casefold()) \
             or re.search(r"\b(?:almost|nearly|virtually|usually|often|sometimes|can|could|may|might)\b",
-                         sentence, re.I):
+                         sentence, re.I) or _UNASSERTED.search(sentence):
         return None
     for m in FIRM.finditer(sentence):
         near = " ".join(sentence[:m.start()].split()[-1:] + sentence[m.end():].split()[:1])
@@ -521,8 +571,8 @@ def roman(n):
 def roman_match(title):
     """(prefix, numeral, end of numeral) for a roman-numbered chapter title."""
     m = ROMAN.match(str(title))
-    if not m:
-        return None
+    if not m or m[2] and not m[3].strip() and re.match(r"(?:of|in)\s", str(title)[m.end():]):
+        return None  # "Chapter V of the Act" names another work's chapter.
     k = 2 if m[2] else 5
     return m[k - 1], m[k], m.end(k)
 
@@ -533,8 +583,11 @@ def roman_numbered(titles):
     hits = [f for f in found if f]
     if len(hits) < 2 or any(re.match(r"\s*(?:chapter\s+)?\d{1,2}[.):]?\s+\D", str(t), re.I) for t in titles):
         return False
-    if any(f[0].strip() for f in hits) or any(len(f[1]) > 1 for f in hits):
+    if any(f[0].strip() for f in hits):
         return True
+    if any(len(f[1]) > 1 for f in hits):
+        vals = [roman_value(f[1]) for f in hits]
+        return len(hits) > 2 or max(vals) - min(vals) <= 2  # "IV. Fluids" and "I. Newton" are initials.
     # "V. Raman" and "I. Newton" are initials; "I." and "V." alone number chapters only in sequence.
     return [f[1] for f in hits] == ["I", "V"] and len(titles) >= 5
 
@@ -554,9 +607,24 @@ def _plain_title(name):
     return re.sub(r"\s*\(continued\)\s*$", "", _title(name), flags=re.I).strip(" .:")
 
 
-def misplaced(titles):
+BACK_MATTER = re.compile(r"(?:references?|bibliography|works cited|appendi\w*|annex\w*|supplementa\w*|"
+                         r"supporting (?:information|materials?)|glossary)\b", re.I)
+_PART = re.compile(r"(?:part|book|volume|section)\s+(?:\d+|[IVX]+|one|two|three|four|five|[A-Z])\b", re.I)
+
+
+def back_matter(title, label=""):
+    return bool(BACK_MATTER.match(_plain_title(title)) or BACK_MATTER.match(str(label or "").strip()))
+
+
+def main_chapters(titles, labels=None):
+    """How many leading chapters precede the back matter; later ones belong to it."""
+    labels = labels or [""] * len(titles)
+    return next((i for i, (t, l) in enumerate(zip(titles, labels)) if i and back_matter(t, l)), len(titles))
+
+
+def misplaced(titles, labels=None):
     """(index, 'intro'|'close', index of the core chapter) for an unnumbered misplaced end chapter."""
-    plain = [_plain_title(t) for t in titles]
+    plain = [_plain_title(t) for t in titles][:main_chapters(titles, labels)]
     core = [i for i, t in enumerate(plain) if _CORE.fullmatch(t)]
     if not core:
         return None
@@ -571,11 +639,12 @@ def misplaced(titles):
 
 def order_issue(plan):
     """(group, message) when the conclusion precedes the introduction or numbering runs backwards."""
-    chapters = []
+    chapters, labels = [], {}
     for g, page in enumerate(plan.get("body") or [], 1):
         name = str(page[0]) if isinstance(page, (list, tuple)) and page else ""
         if name and (not chapters or chapters[-1][1] != name):
             chapters.append((g, name))
+            labels[g] = page[1] if len(page) > 1 else ""
     whole = []
     for g, name in chapters:
         base = re.sub(r"\s*\(continued\)\s*$", "", name, flags=re.I)
@@ -585,26 +654,34 @@ def order_issue(plan):
     close = next((i for i, (_, n) in enumerate(chapters) if re.match(r"conclusions?\b", _title(n), re.I)), None)
     if intro is not None and close is not None and close < intro:
         return chapters[close][0], f'"{chapters[close][1]}" comes before "{chapters[intro][1]}".'
+    keep = main_chapters([n for _, n in whole], [labels[g] for g, _ in whole])
+    stop = whole[keep][0] if keep < len(whole) else float("inf")
     last = None
     for g, name in chapters:
+        if g >= stop:
+            break
         m = re.match(r"\s*(?:chapter\s+)?(\d{1,2})[.):]?\s+\D", name, re.I)
         if not m:
+            if _PART.match(name.strip()):
+                last = None
             continue
         n = int(m[1])
         if last is not None and n < last:
             return g, f'Chapter "{name}" follows chapter {last}.'
         last = n
-    if roman_numbered([n for _, n in whole]):
+    if roman_numbered([n for _, n in whole[:keep]]):
         last = None
-        for g, name in whole:
+        for g, name in whole[:keep]:
             r = roman_match(name)
             if not r:
+                if _PART.match(name.strip()):
+                    last = None
                 continue
             n = roman_value(r[1])
             if last is not None and n < last:
                 return g, f'Chapter "{name}" follows chapter {roman(last)}.'
             last = n
-    wrong = misplaced([n for _, n in whole])
+    wrong = misplaced([n for _, n in whole[:keep]])
     if wrong:
         i, side, j = wrong
         return whole[i][0], f'"{whole[i][1]}" comes {"after" if side == "intro" else "before"} "{whole[j][1]}".'
