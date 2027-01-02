@@ -121,11 +121,22 @@ def request(end, cap=float("inf")):
     try:
         yield state
     finally:
+        state["closed"] = True  # Work left behind by this request may not send.
         _request.reset(token)
 
 
 def current_request():
     return _request.get()
+
+
+def require_time():
+    """Refuse to start a send once the enclosing deadline has passed or its caller has given up."""
+    state = _request.get()
+    if state is not None and (state.get("closed") or time.monotonic() >= state["end"]):
+        raise TimeoutError("Request deadline passed")
+    left = window_left()
+    if state is not None and left is not None and left <= 0:
+        raise TimeoutError("Request deadline passed")
 
 
 def note_timeout():

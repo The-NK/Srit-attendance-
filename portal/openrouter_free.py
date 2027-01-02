@@ -272,7 +272,7 @@ def verify_endpoints(model, payload):
     live = []
     for e in endpoints:
         status, uptime = _num(e.get("status")), _num(e.get("uptime_last_30m"))
-        if (status is not None and status < 0) or (uptime is not None and uptime < 50):
+        if status is None or status < 0 or (uptime is not None and uptime < 50):
             continue
         if "response_format" in _list(e.get("supported_parameters")):
             live.append(e)

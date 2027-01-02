@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from email.utils import parsedate_to_datetime
 import httpx
 
-from . import job_metrics, model_health, model_tiers
+from . import job_metrics, model_health, model_tiers, provider_redaction
 
 log = logging.getLogger("srit-portal.ai")
 MODELS = (
@@ -78,6 +78,14 @@ RETIRED_TTL = 86400
 ATTEMPT_CAP = 65.0
 # A deadline cancellation after this long counts as a timeout of the model.
 SLOW_CANCEL = 20.0
+# Process-local ordinal per key, so logs can tell keys apart without carrying a fingerprint.
+_aliases = {}
+
+
+def alias(fp):
+    return f"k{_aliases.setdefault(fp, len(_aliases) + 1)}"
+
+
 deadline = contextvars.ContextVar("gemini_deadline", default=None)
 
 
@@ -111,6 +119,20 @@ def failure_kind(response):
     if code >= 500:
         return OVERLOAD
     return None
+
+
+def quota_scope(response):
+    """(project_wide, zero) facts of a 429. Only an explicit per-project id without a model is project-wide."""
+    err, details = _error_details(response)
+    message = str(err.get("message", "")) if isinstance(err, dict) else ""
+    violations = [v for d in details if isinstance(d.get("violations"), list)
+                  for v in d["violations"] if isinstance(v, dict)]
+    ids = [str(v.get("quotaId") or "").lower() for v in violations]
+    wide = any("perproject" in i and "permodel" not in i and "peruser" not in i and "search" not in i
+               for i in ids) and not re.search(r"model:\s*\S", message)
+    zero = bool(re.search(r"limit:\s*0(?![\d.])", message)) or any(
+        str(v.get("quotaValue", "")) == "0" for v in violations)
+    return wide, zero
 
 
 def key_specific(response):
@@ -151,9 +173,9 @@ def error(response, key):
     log.warning(
         "Gemini HTTP %s key=%s status=%s message=%s",
         response.status_code,
-        fingerprint(key),
-        str(status).replace(key, "***"),
-        str(message).replace(key, "***"),
+        alias(fingerprint(key)),
+        provider_redaction.redact(status, key, limit=60),
+        provider_redaction.redact(message, key),
     )
 
 
@@ -211,6 +233,24 @@ class Router:
     def ready_keys(self, model, keys, now):
         return [k for k in keys if self.key_ready_at(model, k) <= now]
 
+    def learn_projects(self, projects):
+        """Record which keys share a project and extend that project's quota pauses to all of them."""
+        self.key_project.update(projects)
+        for project in set(projects.values()):
+            members = [k for k, p in self.key_project.items() if p == project]
+            if len(members) < 2:
+                continue
+            for (scope, fp), until in list(self.key_cooldown.items()):
+                reason = self.key_reason.get((scope, fp))
+                if fp in members and reason in (RATE_LIMIT, DAILY_QUOTA):
+                    for other in members:
+                        if until > self.key_cooldown.get((scope, other), 0):
+                            self.key_cooldown[(scope, other)] = until
+                            self.key_reason[(scope, other)] = reason
+
+    def quota_groups(self, keys):
+        return len({self.key_project.get(fingerprint(k), fingerprint(k)) for k in keys})
+
     def pause_key(self, model, key, response, single_gateway=True):
         """Pause a key after a quota or credential rejection; return the pause in seconds.
 
@@ -223,16 +263,20 @@ class Router:
         fp = fingerprint(key)
         project = project_of(response)
         if project:
-            self.key_project[fp] = project
+            self.learn_projects({fp: project})
         if kind == CREDENTIAL:
             # 403 can deny a single model to a project, and a key rejected by one gateway may be
             # valid on the other; otherwise a rejected key holds for every model.
             key_wide = single_gateway and response.status_code != 403
             scope, wait = ("*" if key_wide else model), 3600.0
-        elif kind == DAILY_QUOTA:
-            scope, wait = model, max(rate_limit_delay(response), seconds_until_quota_reset())
         else:
-            scope, wait = model, rate_limit_delay(response)
+            wide, zero = quota_scope(response)
+            scope = "*" if wide else model
+            if kind == DAILY_QUOTA or zero:
+                # A quota of zero does not refill within the minute.
+                kind, wait = DAILY_QUOTA, max(rate_limit_delay(response), seconds_until_quota_reset())
+            else:
+                wait = rate_limit_delay(response)
         targets = {fp}
         if kind in (RATE_LIMIT, DAILY_QUOTA) and self.key_project.get(fp):
             targets |= {k for k, p in self.key_project.items() if p == self.key_project[fp]}
@@ -243,10 +287,10 @@ class Router:
                 self.key_reason[(scope, target)] = kind
         log.warning(
             "Gemini key %s paused for %s for %.0f s (%s)",
-            fp, "all-models" if scope == "*" else model, wait, kind,
+            alias(fp), "all-models" if scope == "*" else model, wait, kind,
         )
         if len(targets) > 1:
-            log.warning("Gemini key %s shares its project with %d paused key(s)", fp, len(targets) - 1)
+            log.warning("Gemini key %s shares its project with %d paused key(s)", alias(fp), len(targets) - 1)
         return wait
 
     def _daily_blocked(self, model, key, now):
@@ -441,6 +485,7 @@ class Router:
                 peers = [m for m in usable if model_tiers.is_light(m) == light_class]
                 levels.update(self.tracker.levels(peers, now, advance=True))
         stalls = 0
+        expired = False
 
         def priority(model):
             # Avoid immediately returning to a model that recently failed while
@@ -479,6 +524,8 @@ class Router:
                 continue
             if count >= 3:
                 break
+            if deadline.get() is not None and time.monotonic() >= deadline.get():
+                raise TimeoutError("Request deadline passed")
             start = attempts % len(ready)
             ready = ready[start:] + ready[:start]
             key = ready[0]
@@ -499,6 +546,9 @@ class Router:
                     began = time.monotonic()
                     cap = None
                     end = deadline.get()
+                    if end is not None and began >= end:
+                        expired = True
+                        break
                     # Every model, proven or not, leaves time for the next one of its class.
                     if stage is not None and end is not None and (count < 3 or model_tiers.strict()) and any(
                         model_tiers.is_light(m) == model_tiers.is_light(model)
@@ -583,7 +633,11 @@ class Router:
                             break  # A concurrent request has meanwhile found this model unavailable.
                         key = ready[1] if len(ready) > 1 else key
                         if self.key_ready_at(model, key) > time.monotonic():
-                            key = next(iter(self.ready_keys(model, ready, time.monotonic())), key)
+                            usable_now = self.ready_keys(model, ready, time.monotonic())
+                            if not usable_now:
+                                delay = max(0.0, min(self.key_ready_at(model, k) for k in keys) - time.monotonic())
+                                break  # A concurrent request has meanwhile found this quota spent.
+                            key = usable_now[0]
                         continue
                     if stage is not None and code in (408, 504):
                         self.tracker.timeout(model)
@@ -621,6 +675,8 @@ class Router:
                 log.warning("Network failure for %s", model)
             finally:
                 h.probing = False
+            if expired:
+                raise TimeoutError("Request deadline passed")
             if continue_to_next:
                 invalid_responses += 1
                 if invalid_responses >= 3:

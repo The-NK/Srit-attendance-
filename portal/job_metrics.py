@@ -230,6 +230,12 @@ def limited(seconds):
 
 async def measure(send, *, search=False, provider=None):
     """Await one physical request and count its outcome."""
+    from . import attempt_ledger, model_health
+
+    model_health.require_time()
+    if attempt_ledger.enabled():
+        inner = send
+        send = lambda: attempt_ledger.dispatch(inner, provider, search)  # noqa: E731
     if _active.get() is None:
         return await send()
     began = time.monotonic()

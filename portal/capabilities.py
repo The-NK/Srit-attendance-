@@ -127,6 +127,19 @@ def retired_model(response):
                   text))
 
 
+def _envelope(response):
+    try:
+        data = response.json()
+    except (ValueError, RecursionError):
+        return False
+    if not isinstance(data, dict):
+        return False
+    found = data.get("candidates") or []
+    return isinstance(found, list) and all(
+        isinstance(c, dict) and isinstance(c.get("groundingMetadata") or {}, dict)
+        and isinstance((c.get("groundingMetadata") or {}).get("groundingChunks") or [], list) for c in found)
+
+
 class SearchRouter:
     """Routes grounded search. While no route is proven, one caller probes and the others wait for it."""
 
@@ -210,7 +223,7 @@ class SearchRouter:
         if learned and fp not in self.projects:
             self.projects[fp] = learned
             if self.generation is not None:
-                self.generation.key_project[fp] = learned
+                self.generation.learn_projects({fp: learned})
         project = self.project(key)
         code = response.status_code
         kind = gr.failure_kind(response)
@@ -328,6 +341,11 @@ class SearchRouter:
                 transient += 1
                 continue
             last = (r, gw, model, key)
+            if r.status_code == 200 and not _envelope(r):
+                self.proven.pop((model, project), None)
+                self.cache.block("gemini", SEARCH, UNAVAILABLE, 60.0, model)
+                last, transient = (None, gw, model, key), transient + 1
+                continue
             if r.status_code == 200:
                 self.proven[(model, project)] = time.monotonic() + PROVEN_TTL
                 self.served.add(project)
