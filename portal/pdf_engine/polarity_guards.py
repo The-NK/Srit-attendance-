@@ -135,19 +135,24 @@ def _background(cause, quote, n, target, said):
     return bool(own) and bool(own & set(_stems(later)))
 
 
+def _led(moves):
+    """Whether a change leads as the cause: 'Raising the price ceiling increases supply'."""
+    return any(m[7][2] for m in moves)
+
+
 def restated(claim, quote):
     """Whether opposite verbs in the two texts may describe different things."""
     mine, theirs = _moves(claim), _moves(quote)
-    pairs = [(a, b) for a in mine for b in theirs if a[0] != b[0] and not a[7][2] and not b[7][2]]
-    if not pairs and any(m[7][2] for m in mine + theirs):
-        return True
+    if _led(mine) or _led(theirs):
+        return True  # Left to the clause-aligned check, which recognises converse statements.
+    pairs = [(a, b) for a in mine for b in theirs if a[0] != b[0]]
     if pairs and not any(a[2] & b[2] for a, b in pairs):
         return True
     for (d, _, target, cause, _, _, head, by), (e, said, other, agent, _, k, face, via) in pairs:
         if _other_property(head, face) or (not agent and _background(cause, quote, k, target, said)):
             return True
         if target & other and (_other_agent(cause, agent, by, via) or _pronoun(d, quote)
-                               or _other_target(target, other) or by[2] or via[2]):
+                               or _other_target(target, other)):
             return True
     return False
 
@@ -198,6 +203,8 @@ def reversed_change(claim, quote):
     mine, theirs = _moves(claim), _moves(quote)
     if not mine or not theirs:
         return ""
+    if _led(mine) != _led(theirs):
+        return ""
     whole = set(_stems(claim))
     if len(whole & set(_stems(quote))) < 2:
         return ""
@@ -223,8 +230,7 @@ def reversed_change(claim, quote):
                 continue
             if _other_agent(cause, agent, by, via) or _pronoun(d, quote) or _pronoun(e, claim):
                 continue
-            # "Raising the price ceiling increases supply": the first change is itself the cause.
-            if _other_target(target, other) or by[2] or via[2]:
+            if _other_target(target, other):
                 continue
             if _other_property(head, face) or (not agent and _background(cause, quote, k, target, said)):
                 continue
