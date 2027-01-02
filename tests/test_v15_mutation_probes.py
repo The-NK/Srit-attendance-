@@ -203,3 +203,20 @@ def test_corrected_arrow_conclusion_and_order():
     assert "The chapters are out of order" in reasons(copy.deepcopy(plan))
     assert gr.reorder(plan)
     clean(plan)
+
+
+def test_exact_recorded_rejections():
+    """Mapped tests for these classes match a looser pattern than the one recorded in the map."""
+    from pathlib import Path
+    rows = {r["class"]: r["expected_rejection"] for r in json.loads(
+        (Path(__file__).parent / "fixtures" / "mutation_map.json").read_text(encoding="utf-8"))}
+    rejected("Stored volume changed by 6.5 litres per household on average [1].",
+             "The mean change in stored volume was -6.5 litres per household.", re.escape(rows["sign"]))
+    rejected("A reserve of 450 km of filter gravel sat in the storage tank [1].",
+             "The storage tank held a reserve of 450 kg of filter gravel.", re.escape(rows["unit"]))
+    assert rows["breaker reset"] in code(STALE)
+    table = ["table", costs("Total", "7750"), [0.5, 0.5], "Component costs"]
+    assert rows["table total"] in reasons(report(MORE, table))
+    steps = ["Roof collection", "Leaf screening", "First flush diversion", "Cistern storage"]
+    assert rows["figure caption"] in reasons(report("Figure 1 traces collection.", [
+        "fig", "flow", "Five stages of rainwater collection.", steps]))
