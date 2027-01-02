@@ -65,6 +65,43 @@ def _lead(work):
     return set(w for w in first if len(w) > 2)
 
 
+_ORDINALS = {w: i for i, w in enumerate(
+    "first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth".split(), 1)}
+_EDITION = re.compile(r"\b(" + "|".join(_ORDINALS) + r"|\d{1,2})(?:st|nd|rd|th)?\s+(?:ed|edn|edition)\b"
+                      r"|\b(?:edition|edn)\s+(\d{1,2})\b")
+_PART = re.compile(r"\b(part|volume|vol|book)\s+(i{1,3}|iv|vi{0,3}|ix|x|one|two|three|four)\b")
+_PREPRINT = ("10.48550/", "10.1101/", "10.2139/", "10.21203/", "10.20944/", "10.31219/", "10.31234/",
+             "10.31235/", "10.31223/", "10.36227/", "10.22541/", "10.26434/", "10.5281/", "10.6084/",
+             "10.32942/", "10.5194/egusphere", "10.1002/essoar", "10.13140/", "10.24124/", "10.32388/")
+
+
+def _edition(work, tokens):
+    text = " ".join(tokens)
+    m = _EDITION.search(text) or _EDITION.search(" ".join(words(work.get("edition"))))
+    if m:
+        n = m[1] or m[2]
+        return _ORDINALS.get(n) or int(n)
+    raw = str(work.get("edition") or "").strip().casefold()
+    return int(raw) if raw.isdigit() else _ORDINALS.get(raw)
+
+
+def _distinct_editions(a, b, ta, tb):
+    """Two editions or parts of one title, or one title reissued years apart under another DOI."""
+    ea, eb = _edition(a, ta), _edition(b, tb)
+    if ea and eb and ea != eb:
+        return True
+    pa, pb = _PART.search(" ".join(ta)), _PART.search(" ".join(tb))
+    if pa and pb and pa[1][:3] == pb[1][:3] and pa[2] != pb[2]:
+        return True
+    da, db = (doi(w.get("doi")) or doi(w.get("url")) for w in (a, b))
+    if not da or not db or da == db or any(x.startswith(_PREPRINT) for x in (da, db)):
+        return False
+    try:
+        return abs(int(a.get("year")) - int(b.get("year"))) >= 3
+    except (TypeError, ValueError):
+        return False
+
+
 def same_work(a, b):
     """Whether two records describe one work."""
     if _keys(a) & _keys(b):
@@ -78,7 +115,7 @@ def same_work(a, b):
         apart = abs(int(a.get("year")) - int(b.get("year"))) > 2
     except (TypeError, ValueError):
         apart = False
-    if apart and strangers:
+    if apart and strangers or _distinct_editions(a, b, ta, tb):
         return False
     if "".join(ta) == "".join(tb):
         # Short generic titles such as "Introduction" need the same author.
@@ -125,7 +162,7 @@ def printed(refs, sources=None):
             title = _LEAD.sub("", str(text)).strip(" .")
         lead = source.get("authors") or ([str(text).split("(")[0]] if _LEAD.match(str(text)) else [])
         works.append(dict(title=title, url=url or source.get("url"), doi=source.get("doi") or doi(text),
-                          authors=lead, year=source.get("year")))
+                          authors=lead, year=source.get("year"), edition=source.get("edition")))
     return {i + 1: k + 1 for i, k in duplicates(works).items()}
 
 
