@@ -9,6 +9,9 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 ALLOWED_IMAGE_FORMATS = {"JPEG", "PNG", "WEBP"}
 MAX_IMAGE_DIMENSION = 1800
+# Decoded pixels, whatever the file size. JPEG is decoded at reduced scale, so it may be larger.
+MAX_IMAGE_PIXELS = 20_000_000
+MAX_JPEG_PIXELS = 100_000_000
 
 
 def _find_ttf_font(bold: bool = False) -> Optional[str]:
@@ -62,6 +65,31 @@ def sanitize_and_save_photo(
             if fmt not in ALLOWED_IMAGE_FORMATS:
                 raise ValueError("Unsupported image format. Please upload JPG, PNG, or WEBP.")
 
+            w, h = img.size
+            most = MAX_JPEG_PIXELS if fmt == "JPEG" else MAX_IMAGE_PIXELS
+            if w * h > most:
+                raise ValueError("This image's resolution is too high. Please upload a smaller copy.")
+            # The stored size follows from the original dimensions.
+            if img.getexif().get(0x0112) in (5, 6, 7, 8):
+                w, h = h, w
+            if int(rotation) % 360 in (90, 270):
+                w, h = h, w
+            target = None
+            if max(w, h) > MAX_IMAGE_DIMENSION:
+                scale = MAX_IMAGE_DIMENSION / float(max(w, h))
+                target = (max(1, int(w * scale)), max(1, int(h * scale)))
+                # Shrink before any full-size copy is made.
+                if fmt == "JPEG":
+                    side = max(1, int(MAX_IMAGE_DIMENSION * min(img.size) / max(img.size)))
+                    img.draft("RGB", (side, side))
+                factor = max(img.size) // MAX_IMAGE_DIMENSION
+                if factor >= 2:
+                    exif = img.getexif()
+                    if img.mode not in ("RGB", "RGBA", "L", "LA"):
+                        img = img.convert("RGBA" if img.has_transparency_data else "RGB")
+                    img = img.reduce(factor)
+                    img.getexif().update(exif)
+
             # Apply camera orientation before stripping EXIF
             transposed = ImageOps.exif_transpose(img)
 
@@ -78,10 +106,8 @@ def sanitize_and_save_photo(
                 # Pillow rotate is counter-clockwise; clockwise rotation uses -rot
                 clean = clean.rotate(-rot, expand=True)
 
-            w, h = clean.size
-            if max(w, h) > MAX_IMAGE_DIMENSION:
-                scale = MAX_IMAGE_DIMENSION / float(max(w, h))
-                clean = clean.resize((max(1, int(w * scale)), max(1, int(h * scale))), Image.Resampling.LANCZOS)
+            if target:
+                clean = clean.resize(target, Image.Resampling.LANCZOS)
     except (OSError, SyntaxError, EOFError, Image.DecompressionBombError):
         # Only decoding is guarded, so a failure to store the file stays a storage error.
         raise ValueError("This file could not be read as an image. Please upload a valid JPG, PNG, or WEBP.") from None
