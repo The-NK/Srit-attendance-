@@ -48,6 +48,8 @@ class _Scope:
         self.gate = None
         self.loop = None
         self.memo = {}
+        self.flying = {}
+        self.outage = None
 
     def semaphore(self):
         loop = asyncio.get_running_loop()
@@ -63,13 +65,93 @@ def scope(call):
     token = _scope.set(state)
 
     async def limited(prompt, payload):
-        async with state.semaphore():
-            return await call(prompt, payload)
+        try:
+            if state.limit <= 1:
+                return await call(prompt, payload)
+            async with state.semaphore():
+                return await call(prompt, payload)
+        except Exception as exc:
+            if outage(exc):
+                state.outage = exc
+            raise
 
     try:
-        yield limited if state.limit > 1 else call
+        yield limited
     finally:
         _scope.reset(token)
+
+
+def outage(exc):
+    """Whether the provider could not serve a request. An unusable answer is not an outage."""
+    seen = set()
+    while exc is not None and id(exc) not in seen:
+        seen.add(id(exc))
+        if getattr(exc, "provider_failure", False):
+            return getattr(exc, "provider_code", "") != "AI_INVALID_SCHEMA"
+        exc = exc.__cause__
+    return False
+
+
+def raise_outage(exc):
+    """Let a provider outage end the run, so that it never spends a correction attempt."""
+    if outage(exc):
+        raise exc
+
+
+def tagged(error, cause):
+    """Carry the provider failure behind ``cause`` onto ``error``, keeping its type."""
+    seen = set()
+    while cause is not None and id(cause) not in seen:
+        seen.add(id(cause))
+        if getattr(cause, "provider_failure", False):
+            if outage(cause):
+                error.provider_failure = True
+                error.provider_code = getattr(cause, "provider_code", "") or ""
+            break
+        cause = cause.__cause__
+    return error
+
+
+def first_failure(results):
+    """Raise the earliest failure, preferring a provider outage so that it is not hidden."""
+    failures = [r for r in results if isinstance(r, BaseException)]
+    if failures:
+        raise next((r for r in failures if outage(r)), failures[0])
+
+
+def seen_outage():
+    state = _scope.get()
+    return state.outage if state else None
+
+
+def forget_outage():
+    state = _scope.get()
+    if state:
+        state.outage = None
+
+
+async def once(name, make):
+    """Share one in-flight or finished result for ``name`` within this review run."""
+    state = _scope.get()
+    if state is None:
+        return await make()
+    if name in state.memo:
+        return copy.deepcopy(state.memo[name])
+    flying = state.flying.get(name)
+    if flying is not None:
+        return copy.deepcopy(await asyncio.shield(flying))
+    future = state.flying[name] = asyncio.get_running_loop().create_future()
+    try:
+        result = await make()
+    except BaseException as exc:
+        future.set_exception(exc if isinstance(exc, Exception) else asyncio.CancelledError())
+        future.exception()
+        raise
+    finally:
+        state.flying.pop(name, None)
+    state.memo[name] = copy.deepcopy(result)
+    future.set_result(result)
+    return result
 
 
 def parallel():
@@ -86,7 +168,7 @@ async def together(thunks, limit=None):
     """Run independent coroutines and return their results in order.
 
     After a failure no further work starts. Work already in flight finishes, because cancelling
-    a provider request marks that model unhealthy. The earliest failure in input order is raised.
+    a provider request marks that model unhealthy. A provider outage, or else the earliest failure in input order, is raised.
     """
     thunks = list(thunks)
     if limit is None:
@@ -108,9 +190,7 @@ async def together(thunks, limit=None):
                 raise
 
     results = await asyncio.gather(*(one(t) for t in thunks), return_exceptions=True)
-    for result in results:
-        if isinstance(result, BaseException):
-            raise result
+    first_failure(results)
     return results
 
 

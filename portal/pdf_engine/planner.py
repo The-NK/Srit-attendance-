@@ -1231,6 +1231,13 @@ async def _cached_call(instruction, payload, search=False):
     return await stage(key, provider_call, instruction, payload, search)
 
 
+def _provider_outage(exc):
+    """Whether the provider could not serve a request, so no correction was attempted."""
+    from .review_speed import outage
+
+    return outage(exc)
+
+
 async def provider_call(instruction: str, payload: Any, search: bool = False, timeout: float = 60.0) -> Any:
     """Async AI provider adapter using configured server Gemini or OpenAI credentials.
     Can be monkeypatched in unit tests without consuming provider quota."""
@@ -2710,7 +2717,7 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
             except RequiredFormulaError:
                 raise
             except ValueError as err:
-                if s2_try:
+                if s2_try or _provider_outage(err):
                     raise
                 logger.info("Step 2 outline validation failed (%s); retrying once.", err)
                 step2_prompt = prompt + f"\nREPAIR REQUIRED: Your previous outline failed validation ({err}). " + consistency_clause
@@ -3222,8 +3229,9 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                             # Preserve usable content for a previously missing page.
                             # Final assembly and evidence checks still apply.
                             mapped[sp["pageId"]] = cand
-            except Exception:
-                pass
+            except Exception as exc:
+                if _provider_outage(exc):
+                    raise  # Saving this batch would keep its defective pages for good.
             still_defective = [
                 sp for sp in defective
                 if _page_defect_reason(mapped.get(sp["pageId"]), sp)
@@ -3241,8 +3249,9 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                             issue = _page_defect_reason(cand, sp)
                             if not issue or issue.startswith("returned "):
                                 mapped[sp["pageId"]] = cand
-                except Exception:
-                    pass
+                except Exception as exc:
+                    if _provider_outage(exc):
+                        raise
 
         ordered: list[dict[str, Any]] = []
         for sp in batch:
@@ -3306,7 +3315,9 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
             ans = await _cached_call(tbl_prompt, payload)
             if isinstance(ans, dict):
                 return _parse_optional_table(ans.get("table"))
-        except Exception:
+        except Exception as exc:
+            if _provider_outage(exc):
+                raise
             return None
         return None
 
@@ -4003,7 +4014,9 @@ async def repair_length_async(
                 "No markdown, no LaTeX, no repeated sentences, no filler.",
                 dict(paragraphs=old),
             )
-        except Exception:
+        except Exception as exc:
+            if _provider_outage(exc):
+                raise
             return False
         new = result.get("paragraphs") if isinstance(result, dict) else None
         if not isinstance(new, list) or len(old) != len(new):
@@ -4057,6 +4070,7 @@ async def repair_length_async(
         reduction = int(all_words * (1 - prose_ratio))
         target_words = max(int(editable_words * 0.4), editable_words - reduction)
 
+    down = None
     if allow_ai:
         try:
             result = await _cached_call(
@@ -4067,8 +4081,9 @@ async def repair_length_async(
                 "source numbers and findings. Keep exactly the same number of paragraphs. No markdown or LaTeX.",
                 dict(paragraphs=old),
             )
-        except Exception:
+        except Exception as exc:
             result = None
+            down = exc if _provider_outage(exc) else None
         new = result.get("paragraphs") if isinstance(result, dict) else None
         if isinstance(new, list) and len(old) == len(new):
             new_clean = [clean(s, kind=kind, strip_abstract_cits=is_abs) for s in new]
@@ -4110,6 +4125,8 @@ async def repair_length_async(
                     )
                     del blocks[index]
                     return True
+    if down is not None:
+        raise down  # Neither the provider nor local trimming fitted the page.
     return False
 
 
@@ -4179,6 +4196,8 @@ async def repair_density_async(
         low, high = scale.get(n, (1.25, 1.45))
         return f"{max(words + 1, int(words * low))}-{max(words + 2, int(words * high))}"
 
+    down = []
+
     async def propose(rows: list[tuple[int, list[str], str]]) -> dict[int, Any]:
         pages = []
         for n, old, problem in rows:
@@ -4205,7 +4224,9 @@ async def repair_density_async(
                 "Do not pad with repetition.",
                 {"title": draft.get("title", ""), "pages": pages},
             )
-        except Exception:
+        except Exception as exc:
+            if _provider_outage(exc):
+                down.append(exc)
             return {}
         if not isinstance(answer, dict):
             return {}
@@ -4278,6 +4299,8 @@ async def repair_density_async(
     # One corrective round: an identical request would return the same cached answer.
     for _round in range(2):
         proposed = await propose([(n, old, problem) for n, _, _, old, problem in pending])
+        if down:
+            break  # Nothing was proposed, so there is nothing to correct.
         retry = []
         for n, blocks, indices, old, _ in pending:
             try:
@@ -4382,7 +4405,9 @@ async def repair_arithmetic_async(kind: str, plan: dict[str, Any]) -> bool:
             "Keep the exact wording, sentence count, citations [n], symbols, and units intact.",
             {"title": draft.get("title", ""), "fixes": items},
         )
-    except Exception:
+    except Exception as exc:
+        if _provider_outage(exc):
+            raise
         return False
 
     if not isinstance(answer, dict) or not isinstance(answer.get("fixes"), list):

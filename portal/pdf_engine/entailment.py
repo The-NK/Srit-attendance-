@@ -465,9 +465,7 @@ async def judge(texts, sources, call, topic=""):
         job = checkpoints.current.get()
         if job is not None:
             review_speed.save_many(job, {SAVED: state, BOUND: bound})
-    for result in results:
-        if isinstance(result, BaseException):
-            raise result
+    review_speed.first_failure(results)
 
 
 _ATTRIBUTED = re.compile(

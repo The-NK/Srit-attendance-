@@ -749,12 +749,22 @@ async def substance_findings(plan, d, call, protected, analysis, only=None):
             body.append(dict(block=key, section=section["section"], kind=group[index][0],
                              content=section["blocks"][key]))
     payload = dict(title=plan.get("title"), topic=d.get("input", ""), report=body, fixedBlocks=sorted(protected))
-    if only is not None:
-        if not only:
-            return []
-        payload["reportOnlyTheseBlocks"] = sorted(only)
+    if only is not None and not any(k in owner and k not in protected and kinds[k] in ("p", "fig") for k in only):
+        return []  # No defect reported for these blocks could count.
     if analysis:
         payload["verifiedResults"] = (analysis.get("table") or {}).get("rows")
+
+    def saved_key(body_):
+        return "substance-v1:" + checkpoints.digest((SUBSTANCE_PROMPT, body_, review_speed.policy()))
+
+    answer = None
+    if only is not None:
+        # A complete review of this same report already covers the changed blocks,
+        # unless it stopped at the eight-defect limit.
+        whole = review_speed.recall(saved_key(payload))
+        if isinstance(whole, dict) and isinstance(whole.get("defects"), list) and len(whole["defects"]) < 8:
+            answer = whole
+        payload["reportOnlyTheseBlocks"] = sorted(only)
 
     async def ask():
         for _ in range(2):
@@ -768,7 +778,9 @@ async def substance_findings(plan, d, call, protected, analysis, only=None):
                 return dict(defects=answer["defects"][:8])
         raise RecoverableAcademicError("The whole-report review is incomplete. Your work is saved; retry to continue.")
 
-    answer = await checkpoints.stage("substance-v1:" + checkpoints.digest((SUBSTANCE_PROMPT, payload, review_speed.policy())), ask)
+    if answer is None:
+        name = saved_key(payload)
+        answer = await review_speed.once(name, lambda: checkpoints.stage(name, ask))
     out = []
     for row in answer["defects"]:
         if not isinstance(row, dict):
@@ -1242,100 +1254,133 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
         role = role_issue(requests[k]["section"], text)
         return issues + ([role] if role else [])
 
-    async def run(chunk):
-        pending = {k: dict(requests[k]) for k in chunk}
-        for attempt in range(3):
-            payload = dict(title=plan.get("title"), topic=topic, paragraphs=pending,
-                           otherParagraphs=context, removedStatements=list(removed)[-25:],
-                           studentNotes=str(d.get("notes") or ""))
-            _quant_renew_section = re.compile(
-                r"\b(?:method|calculat|analy|result|perform|sensitiv|conclus|summar|eval|worked|example)",
-                re.I,
-            )
-            needs_results = any(
-                row.get("strategy") != "renew" or _quant_renew_section.search(str(row.get("section") or ""))
-                for row in pending.values()
-            )
-            if analysis and needs_results:
-                payload["verifiedResults"] = (analysis.get("table") or {}).get("rows")
-                payload["verifiedAssumptions"] = (analysis.get("paragraphs") or [""])[0]
-                if analysis.get("sensitivity"):
-                    payload["verifiedSensitivity"] = analysis["paragraphs"][-1]
-            if meaning and attempt == 2:
-                # Repeating the same edit has failed twice: rebuild from different evidence.
-                for k, row in pending.items():
-                    offered, _, must = meta[k]
-                    said = [b for j, b in prose.items() if j != k and not j.startswith("0.")]
-                    covered = _covered_tokens([prose[k], *said])
-                    spare = [m for m in pool if m["statement"] not in taken and suits(row["section"], m["statement"])
-                             and not procedural(m["statement"]) and not is_used(m, used)
-                             and _fit(row["section"], m["statement"]) >= 0
-                             and not _restates_text(m["statement"], covered)]
-                    if row["sourceMaterial"] and spare:
-                        own = set(concept_tokens(f"{row['section']} {row['paragraph']}"))
-                        spare.sort(key=lambda m: (m["citation"].strip("[]") not in must,
-                                                  -_fit(row["section"], m["statement"]),
-                                                  -len(own & set(concept_tokens(m["statement"])))))
-                        fresh = spare[:5] + [m for m in row["sourceMaterial"] if m["citation"].strip("[]") in must]
-                        taken.update(m["statement"] for m in fresh)
-                        offered.update(m["citation"].strip("[]") for m in fresh)
-                        row["sourceMaterial"] = fresh
-                    elif row.get("strategy") == "renew":
-                        row["sourceMaterial"] = [
-                            m for m in row["sourceMaterial"]
-                            if m["citation"].strip("[]") in must or not _restates_text(m["statement"], covered)
-                        ]
-                    row.pop("previousAttempt", None)
-                    row["strategy"] = "rebuild"
-            try:
-                answer = await call(MEANING_REWRITE_PROMPT if meaning else REWRITE_PROMPT, payload)
-            except (ValueError, asyncio.TimeoutError) as exc:
-                if getattr(exc, "provider_failure", False):
-                    raise
-                continue
-            changes = answer.get("changes") if isinstance(answer, dict) else None
-            if not isinstance(changes, dict) and isinstance(answer, dict):
-                changes = {k: v for k, v in answer.items() if k in pending and isinstance(v, str)}
-            changes = changes if isinstance(changes, dict) else {}
-            if meaning:
-                await entailment.judge([" ".join(t.split()) for k, t in changes.items()
-                                        if k in pending and isinstance(t, str)], sources, call, topic)
-            trial = {}
-            for k in list(pending):
-                text = changes.get(k)
-                if not isinstance(text, str) or len(text.split()) < 12:
-                    pending[k]["previousAttemptRejected"] = "Return the complete paragraph as one string."
-                    continue
-                text = " ".join(text.split())
-                if meaning:
-                    text = entailment.settle_text(text, sources, bool(analysis), meta[k][2])
-                issues = check(k, text)
-                max_words = requests[k]["targetWords"] + 6 if requests[k].get("pageTight") else requests[k]["targetWords"] * 1.35 + 10
-                if len(text.split()) > max_words:
-                    issues.append(f"Shorten to about {requests[k]['targetWords']} words.")
-                elif issues and attempt == 2:
-                    text, issues = _salvage(text, issues, lambda t: check(k, t))
-                trial[k] = (text, issues)
-            clean = {k: t for k, (t, issues) in trial.items() if not issues}
-            unfaithful = await _unfaithful(call, clean, requests, sources, topic)
-            for k, reason in unfaithful.items():
-                trial[k][1].append(reason)
-            for k, (text, issues) in trial.items():
-                if meaning and k in unfaithful:
-                    # A candidate judged to distort meaning is never installed.
-                    distorted.add(k)
-                elif k not in best or len(issues) <= best[k][0]:
-                    best[k] = (len(issues), text)
-                if issues:
-                    pending[k]["previousAttempt"] = text
-                    pending[k]["previousAttemptRejected"] = " ".join(issues[:4])[:1400]
-                else:
-                    pending.pop(k)
-            if not pending:
-                break
-
+    pending = {k: dict(requests[k]) for k in keys}
+    refused = {}  # (block, candidate) -> (issues, distorted), for candidates already rejected here.
     size = 6 if meaning else 4
-    await asyncio.gather(*(run(keys[i:i + size]) for i in range(0, len(keys), size)))
+
+    def same(text):
+        return " ".join(str(text).split())
+
+    def groups(left):
+        # Leftover paragraphs of several chunks share the fewest requests of the same size.
+        count = -(-len(left) // size)
+        step = -(-len(left) // count) if count else size
+        return [left[i:i + step] for i in range(0, len(left), step)]
+
+    async def propose(chunk, attempt):
+        asked = {k: pending[k] for k in chunk}
+        payload = dict(title=plan.get("title"), topic=topic, paragraphs=asked,
+                       otherParagraphs=context, removedStatements=list(removed)[-25:],
+                       studentNotes=str(d.get("notes") or ""))
+        _quant_renew_section = re.compile(
+            r"\b(?:method|calculat|analy|result|perform|sensitiv|conclus|summar|eval|worked|example)",
+            re.I,
+        )
+        needs_results = any(
+            row.get("strategy") != "renew" or _quant_renew_section.search(str(row.get("section") or ""))
+            for row in asked.values()
+        )
+        if analysis and needs_results:
+            payload["verifiedResults"] = (analysis.get("table") or {}).get("rows")
+            payload["verifiedAssumptions"] = (analysis.get("paragraphs") or [""])[0]
+            if analysis.get("sensitivity"):
+                payload["verifiedSensitivity"] = analysis["paragraphs"][-1]
+        if meaning and attempt == 2:
+            # Repeating the same edit has failed twice: rebuild from different evidence.
+            for k, row in asked.items():
+                offered, _, must = meta[k]
+                said = [b for j, b in prose.items() if j != k and not j.startswith("0.")]
+                covered = _covered_tokens([prose[k], *said])
+                spare = [m for m in pool if m["statement"] not in taken and suits(row["section"], m["statement"])
+                         and not procedural(m["statement"]) and not is_used(m, used)
+                         and _fit(row["section"], m["statement"]) >= 0
+                         and not _restates_text(m["statement"], covered)]
+                if row["sourceMaterial"] and spare:
+                    own = set(concept_tokens(f"{row['section']} {row['paragraph']}"))
+                    spare.sort(key=lambda m: (m["citation"].strip("[]") not in must,
+                                              -_fit(row["section"], m["statement"]),
+                                              -len(own & set(concept_tokens(m["statement"])))))
+                    fresh = spare[:5] + [m for m in row["sourceMaterial"] if m["citation"].strip("[]") in must]
+                    taken.update(m["statement"] for m in fresh)
+                    offered.update(m["citation"].strip("[]") for m in fresh)
+                    row["sourceMaterial"] = fresh
+                elif row.get("strategy") == "renew":
+                    row["sourceMaterial"] = [
+                        m for m in row["sourceMaterial"]
+                        if m["citation"].strip("[]") in must or not _restates_text(m["statement"], covered)
+                    ]
+                row.pop("previousAttempt", None)
+                row["strategy"] = "rebuild"
+        try:
+            answer = await call(MEANING_REWRITE_PROMPT if meaning else REWRITE_PROMPT, payload)
+        except (ValueError, asyncio.TimeoutError) as exc:
+            if getattr(exc, "provider_failure", False):
+                raise
+            return None
+        changes = answer.get("changes") if isinstance(answer, dict) else None
+        if not isinstance(changes, dict) and isinstance(answer, dict):
+            changes = {k: v for k, v in answer.items() if k in asked and isinstance(v, str)}
+        return changes if isinstance(changes, dict) else {}
+
+    # Every chunk advances one attempt at a time, so the candidates of all chunks are judged together.
+    for attempt in range(3):
+        if not pending:
+            break
+        chunks = groups(list(pending))
+        answers = await review_speed.together([lambda c=c: propose(c, attempt) for c in chunks])
+        changes, judged = {}, []
+        for chunk, got in zip(chunks, answers):
+            if got is not None:
+                judged += chunk
+                changes.update({k: got[k] for k in chunk if k in got})
+        if meaning:
+            await entailment.judge([same(t) for k, t in changes.items()
+                                    if isinstance(t, str) and len(t.split()) >= 12 and (k, same(t)) not in refused],
+                                   sources, call, topic)
+        trial, again = {}, {}
+        for k in judged:
+            text = changes.get(k)
+            if not isinstance(text, str) or len(text.split()) < 12:
+                pending[k]["previousAttemptRejected"] = "Return the complete paragraph as one string."
+                continue
+            text = same(text)
+            if meaning:
+                text = entailment.settle_text(text, sources, bool(analysis), meta[k][2])
+            if (k, text) in refused and refused[(k, text)][1]:
+                again[k] = refused[(k, text)][0][0]
+                trial[k] = (text, [])
+                continue
+            issues = check(k, text)
+            max_words = requests[k]["targetWords"] + 6 if requests[k].get("pageTight") else requests[k]["targetWords"] * 1.35 + 10
+            if len(text.split()) > max_words:
+                issues.append(f"Shorten to about {requests[k]['targetWords']} words.")
+            elif issues and attempt == 2:
+                text, issues = _salvage(text, issues, lambda t: check(k, t))
+                if not issues and (k, text) in refused and refused[(k, text)][1]:
+                    again[k] = refused[(k, text)][0][0]
+            trial[k] = (text, issues)
+        # The unchanged paragraph is never installed, so judging it again would buy nothing.
+        clean = {k: t for k, (t, issues) in trial.items() if not issues and k not in again and t != same(prose[k])}
+        unfaithful = dict(again)
+        unfaithful.update(await _unfaithful(call, clean, requests, sources, topic))
+        for k, reason in unfaithful.items():
+            trial[k][1].append(reason)
+        for k, (text, issues) in trial.items():
+            if issues:
+                refused[(k, text)] = (list(issues), k in unfaithful)
+                if isinstance(changes.get(k), str):
+                    refused.setdefault((k, same(changes[k])), (list(issues), False))
+            if meaning and k in unfaithful:
+                # A candidate judged to distort meaning is never installed.
+                distorted.add(k)
+            elif k not in best or len(issues) <= best[k][0]:
+                best[k] = (len(issues), text)
+            if issues:
+                pending[k]["previousAttempt"] = text
+                pending[k]["previousAttemptRejected"] = " ".join(issues[:4])[:1400]
+            else:
+                pending.pop(k)
+
     out = {
         k: text for k, (_, text) in best.items()
         if " ".join(str(text).split()) != " ".join(str(prose[k]).split())
@@ -1405,15 +1450,15 @@ async def _unfaithful(call, texts, requests, sources, topic):
         else:
             first[keys[k]] = k
             asked.append(item)
-    if asked:
+    async def judge(part):
         try:
-            answer = await call(FIDELITY_PROMPT, dict(topic=topic, statements=asked))
+            answer = await call(FIDELITY_PROMPT, dict(topic=topic, statements=part))
         except (ValueError, asyncio.TimeoutError) as exc:
             if getattr(exc, "provider_failure", False):
                 raise
             answer = None  # The full independent review still judges every repaired paragraph.
         rows = answer.get("results") if isinstance(answer, dict) else None
-        wanted = {item["id"] for item in asked}
+        wanted = {item["id"] for item in part}
         fresh, votes = {}, {}
         for row in rows if isinstance(rows, list) else []:
             if not isinstance(row, dict) or str(row.get("id")) not in wanted:
@@ -1433,7 +1478,13 @@ async def _unfaithful(call, texts, requests, sources, topic):
         # Only an explicit, consistent verdict is reused. Omitted or malformed rows are asked again.
         review_speed.remember({keys[k]: dict(reason=r) for k, r in fresh.items() if len(votes[k]) == 1})
         decided.update(fresh)
-        decided.update({k: fresh[o] for k, o in twins.items() if o in fresh})
+
+    if asked:
+        # No request judges more paragraphs than one repair chunk holds.
+        most = 6 if entailment.active() else 4
+        step = -(-len(asked) // -(-len(asked) // most))
+        await review_speed.together([lambda i=i: judge(asked[i:i + step]) for i in range(0, len(asked), step)])
+        decided.update({k: decided[o] for k, o in twins.items() if o in decided})
     return {k: decided[k] for k in texts if decided.get(k)}
 
 

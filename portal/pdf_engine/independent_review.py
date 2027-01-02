@@ -3803,43 +3803,48 @@ async def _batched_verdicts(prompt, items, call, saved_key, job, extra=None, bat
     if current:
         batches.append(current)
 
+    down = []  # The provider outage that stopped this check.
+
     async def ask(asked):
+        if down:
+            return {}, down[0]
         payload = dict(extra or {}, statements=[dict(id=item, text=items[item]) for item in asked])
         try:
             answer = await call(prompt, payload)
         except (ValueError, asyncio.TimeoutError) as exc:
+            if review_speed.outage(exc):
+                down.append(exc)
+                return {}, exc
             logger.info("Technical correctness check retry: %s", exc)
-            return {}, bool(getattr(exc, "provider_failure", False))
-        return _read_verdicts(answer, set(asked)), False
+            return {}, exc if getattr(exc, "provider_failure", False) else None
+        return _read_verdicts(answer, set(asked)), None
 
     async def one(batch):
-        results, outage = {}, False
+        results, outage = {}, None
         for _ in range(2):
             got, outage = await ask([item for item in batch if item not in results])
             results.update(got)
-            if len(results) == len(batch):
+            if len(results) == len(batch) or down:
                 break
         left = [item for item in batch if item not in results]
-        if results and len(left) > 1 and not outage:
+        if results and len(left) > 1 and outage is None:
             # Split what two attempts left unresolved into at most two smaller requests.
             half = (len(left) + 1) // 2
             for part in (left[:half], left[half:]):
                 got, outage = await ask(part)
                 results.update(got)
-                if outage:
+                if outage is not None:
                     break
         records = {item: _verdict_record(results[item]) for item in batch if item in results}
         verdicts.update(records)
         keep(records)
         if len(results) != len(batch):
-            raise RecoverableAcademicError(
+            raise review_speed.tagged(RecoverableAcademicError(
                 "The technical correctness check is incomplete. Your work is saved; retry to continue."
-            )
+            ), down[0] if down else None)
 
     if entailment.active():
-        for result in await asyncio.gather(*(one(b) for b in batches), return_exceptions=True):
-            if isinstance(result, BaseException):
-                raise result
+        review_speed.first_failure(await asyncio.gather(*(one(b) for b in batches), return_exceptions=True))
     else:
         for b in batches:
             await one(b)
@@ -4910,6 +4915,7 @@ async def balance_pages(plan, d, call, needs, sources, analysis, protected=froze
     result = copy.deepcopy(plan)
     pending, problem = dict(request), ""
     spent = set()
+    refused = set()  # (block, addition) already rejected for this request.
 
     def without_spent(row):
         left = [m for m in row["sourceMaterial"] if m["statement"] not in spent]
@@ -4947,6 +4953,7 @@ async def balance_pages(plan, d, call, needs, sources, analysis, protected=froze
                                     ", in the vocabulary of this subject and only where it belongs")
             answer = await call(base + rules, payload)
         except (ValueError, asyncio.TimeoutError) as exc:
+            review_speed.raise_outage(exc)
             problem = str(exc) or "The request timed out."
             continue
         additions = answer.get("additions") if isinstance(answer, dict) else None
@@ -4954,13 +4961,18 @@ async def balance_pages(plan, d, call, needs, sources, analysis, protected=froze
         problems = []
         before = None
         if entailment.active():
-            await entailment.judge([a for k, a in additions.items() if k in pending and isinstance(a, str)], sources, call,
-                                   d.get("input", ""))
+            await entailment.judge([a for k, a in additions.items() if k in pending and isinstance(a, str)
+                                    and (k, " ".join(a.split())) not in refused], sources, call, d.get("input", ""))
         for key, row in list(pending.items()):
             addition = additions.get(key)
             if not isinstance(addition, str) or not addition.strip():
                 problems.append(f"{key}: no sentences were returned.")
                 continue
+            mark = (key, " ".join(addition.split()))
+            if mark in refused:
+                problems.append(f"{key}: the same rejected sentences were returned again.")
+                continue
+            refused.add(mark)
             # Keep each acceptable sentence; one weak sentence need not discard the rest.
             good, count = [], 0
             for sentence in _whole_sentences(addition):
@@ -5013,6 +5025,7 @@ async def balance_pages(plan, d, call, needs, sources, analysis, protected=froze
                 problems.append(f"{key}: {new[0]['message']}")
                 continue
             result, before = trial, None
+            refused.discard(mark)
             left = row["addWords"] - count
             if left > 20:
                 pending[key] = dict(row, paragraph=_prose(result)[key], addWords=left)
@@ -5052,6 +5065,8 @@ async def _chunked_repair(call, payload, size=4):
     # Chunks own disjoint blocks and each sees the same original context.
     for got, error in await review_speed.together([lambda s=s: one(s) for s in range(0, len(keys), size)]):
         changes.update(got)
+        if error is not None:
+            review_speed.raise_outage(error)  # A chunk the provider never answered was not attempted.
         failure = error if error is not None else failure
     if not changes and failure is not None:
         raise failure
@@ -5087,10 +5102,28 @@ OPEN_SUBSTANCE = "substance-open-v1"
 EXAMINED_SUBSTANCE = "substance-examined-v1"
 
 
+CARRIED_REVIEWS = "independent-review-carried-v15"
+
+
+def _carried_key(plan, d, contract, sources, analysis):
+    """Binds reviews kept across an interruption to one exact draft and every other reviewer input."""
+    return review_cache_key(
+        "carried", draft=content_digest(plan), units=plan.get("units"), contract=contract, sources=sources,
+        analysis=analysis, academic=plan.get("academicPlan"), request=d, meaning=entailment.active(),
+    )
+
+
 async def enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=False):
     contract = evidence.trusted(plan.get("evidenceContract")) if grounded else None
     with entailment.scope(contract) as judged, review_speed.scope(call) as limited:
-        out, result = await _enforce(plan, d, limited, max_repairs=max_repairs, rerender=rerender, grounded=grounded)
+        try:
+            out, result = await _enforce(plan, d, limited, max_repairs=max_repairs, rerender=rerender, grounded=grounded)
+        except RecoverableAcademicError as exc:
+            down = review_speed.seen_outage()
+            if down is not None and not review_speed.outage(exc) \
+                    and str(exc).startswith("Independent academic review is incomplete."):
+                review_speed.tagged(exc, down)
+            raise
         if judged and isinstance(result, dict):
             record = entailment.sealed(out, source_evidence(out, d)[1])
             if record:
@@ -5111,12 +5144,16 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
     history = []
     removed, earlier_error, earlier_failures, layout_pending = [], "", 0, False
     baseline = _page_words(working)
+    resumed = False
     if grounded:
         job = checkpoints.current.get()
         saved = job.get(PENDING_REVIEW) if job is not None else None
         if isinstance(saved, dict) and isinstance(saved.get("plan"), dict) and content_digest(saved["plan"]) == content_digest(working):
+            resumed = True
             past = [h for h in saved.get("history") or [] if isinstance(h, dict)]
-            earlier_failures = int(saved.get("failedRuns") or 0) + (1 if past else 0)
+            # A run that a provider outage interrupted did not fail review.
+            owed = bool(past) and not saved.get("interrupted")
+            earlier_failures = int(saved.get("failedRuns") or 0) + (1 if owed else 0)
             earlier_error = next((h["repairError"] for h in reversed(past) if h.get("repairError")), "")
             removed = list(saved.get("removed") or [])
             layout_pending = bool(saved.get("layoutPending"))
@@ -5139,14 +5176,40 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
 
     retire_objectives(working)
 
-    def save_draft(findings, pending_layout=False):
+    paused = []
+
+    def interrupted_by(exc):
+        return review_speed.outage(exc) or (
+            review_speed.seen_outage() is not None
+            and str(exc).startswith("Independent academic review is incomplete."))
+
+    def pause(exc):
+        """An outage leaves the draft without counting this run as a failed one."""
+        job = checkpoints.current.get()
+        if grounded and job is not None and not paused and interrupted_by(exc) \
+                and (resumed or isinstance(job.get(PENDING_REVIEW), dict)):
+            save_draft([], layout_pending, interrupted=True)
+
+    async def pausing(work):
+        try:
+            return await work
+        except (ValueError, asyncio.TimeoutError) as exc:
+            pause(exc)
+            raise
+
+    def save_draft(findings, pending_layout=False, interrupted=False):
         job = checkpoints.current.get()
         if grounded and job is not None:
-            job.put(PENDING_REVIEW, dict(
+            if interrupted:
+                paused.append(True)
+            record = dict(
                 plan=working, findings=findings, history=history, removed=removed[-40:],
                 failedRuns=earlier_failures, layoutPending=pending_layout,
                 baseline={str(k): v for k, v in baseline.items()},
-            ))
+            )
+            if interrupted:
+                record["interrupted"] = True
+            job.put(PENDING_REVIEW, record)
 
     async def fit(candidate, prefer=(), last=False):
         from .subject_review import restore_example
@@ -5182,7 +5245,8 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                     raise
                 except SparseLayout:
                     pass
-                except ValueError:
+                except ValueError as exc:
+                    review_speed.raise_outage(exc)
                     candidate = unfitted  # The optional addition did not fit; the corrected text stands.
         if rerender is None:
             return candidate
@@ -5228,6 +5292,7 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                     except SparseLayout:
                         break
                     except ValueError as again:
+                        review_speed.raise_outage(again)
                         error = again
                 else:
                     raise error
@@ -5238,7 +5303,7 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
         return done + (entailment.detach_standard(candidate, sources, protected) if analysis else [])
 
     if entailment.active():
-        await entailment.judge_plan(working, sources, call, d.get("input", ""), protected)
+        await pausing(entailment.judge_plan(working, sources, call, d.get("input", ""), protected))
         if settle_citations(working):
             save_draft([])
     substance = []
@@ -5264,6 +5329,7 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
         ``whole`` is "changed" or "all" when a whole-report check follows this review.
         """
         args = () if selected is None else (selected,)
+        review_speed.forget_outage()
         if not (entailment.active() and review_speed.parallel()):
             return await review_sections(candidate, d, call, *args)
         await entailment.judge_plan(candidate, sources, call, d.get("input", ""), protected_blocks(candidate, analysis))
@@ -5292,7 +5358,44 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
             return found
         return await paragraph_repair.substance_findings(candidate, d, call, protected, analysis, only)
 
-    reviews = await review_ahead(working, whole="changed")
+    def carry(candidate, kept, recheck):
+        """Remember the reviews this run would keep, so that a resumed run reviews the same sections."""
+        if ledger_job is not None:
+            ledger_job.put(CARRIED_REVIEWS, dict(
+                key=_carried_key(candidate, d, contract, sources, analysis), recheck=sorted(recheck),
+                reviews={sid: r for sid, r in kept.items() if sid not in recheck},
+            ))
+
+    def carried_reviews():
+        saved = ledger_job.get(CARRIED_REVIEWS) if resumed and ledger_job is not None else None
+        if not isinstance(saved, dict) or saved.get("key") != _carried_key(working, d, contract, sources, analysis):
+            return None
+        kept, recheck = saved.get("reviews"), set(saved.get("recheck") or [])
+        now = sections(working, d["kind"])
+        if not isinstance(kept, dict) or not kept or not recheck or set(kept) | recheck != set(now) \
+                or set(kept) & recheck or _summary_ids(now) - recheck:
+            return None
+        interpretive = "interpretive" in list(contract.get("disciplines") or []) and not analysis
+        out = {}
+        for sid, r in kept.items():
+            if not isinstance(r, dict) or not isinstance(r.get("findings"), list) or _review_quote_mismatch(r, sources):
+                return None
+            out[sid] = refresh_saved_review(r, d, analysis, now[sid], interpretive, sources)
+            if out[sid].get("verdict") != "pass" or _blocking(out[sid]["findings"]):
+                return None
+        return out, recheck
+
+    async def recheck_sections(candidate, kept, recheck):
+        carry(candidate, kept, recheck)
+        updated = await pausing(review_ahead(candidate, recheck, whole="changed"))
+        return {**kept, **updated}
+
+    held = carried_reviews()
+    if held:
+        reviews = await recheck_sections(working, *held)
+    else:
+        reviews = await pausing(review_ahead(working, whole="changed"))
+    failed_drafts = {content_digest(working)}
 
     for attempt in range(max_repairs + 1):
         local = deterministic(working, d, sources, analysis)
@@ -5308,7 +5411,7 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                 if finding["severity"] == "minor" and _UNSUPPORTED_REVIEW.search(finding["message"]):
                     finding["severity"] = "major"
                     reviewed["verdict"] = "fail"
-        technical = await technical_now(working)
+        technical = await pausing(technical_now(working))
         if entailment.active():
             # Later rounds and resumes judge only changed blocks. A defect left untouched stays open.
             now = {k: v for s in sections(working, d["kind"]).values() for k, v in s["blocks"].items()}
@@ -5316,7 +5419,7 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
             first_pass = attempt == 0
             only = unexamined(now_digests)
             substance = [f for f in substance if only is not None and f["block"] in now and f["block"] not in only]
-            substance = substance + await substance_now(working, only)
+            substance = substance + await pausing(substance_now(working, only))
             if first_pass and carried:
                 # Resuming must not clear a defect by asking a more lenient reader about unchanged text.
                 owner = {k: s for s in sections(working, d["kind"]).values() for k in s["blocks"]}
@@ -5348,6 +5451,12 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
             except RecoverableAcademicError:
                 raise
             except (ValueError, asyncio.TimeoutError) as exc:
+                if review_speed.outage(exc):
+                    save_draft([], True, interrupted=True)
+                    raise review_speed.tagged(RecoverableAcademicError(
+                        "The corrected report could not be fitted to its pages. Your work is saved; retry to continue. "
+                        + str(exc)[:300]
+                    ), exc) from exc
                 history.append(dict(attempt=attempt, findings=[], repairError=str(exc)[:700]))
                 save_draft([], True)
                 raise RecoverableAcademicError(
@@ -5387,6 +5496,7 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
         ))
         if attempt == max_repairs:
             for _cleanup in range(2):
+                judged_draft = content_digest(working)
                 cleared, gone = clear_removable_defects(working, blocking, sources, protected)
                 if not cleared:
                     break
@@ -5395,7 +5505,14 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                 working = validate_content(working, d)
                 protected = protected_blocks(working, analysis)
                 if grounded:
-                    working = await fit(working, last=True)
+                    try:
+                        working = await fit(working, last=True)
+                    except (ValueError, asyncio.TimeoutError) as exc:
+                        if review_speed.outage(exc):
+                            save_draft([], True, interrupted=True)
+                        raise
+                if content_digest(working) == judged_draft:
+                    break  # This exact text already failed review; its verdicts stand.
                 reviews = await review_ahead(working, whole="all")
                 local = deterministic(working, d, sources, analysis)
                 technical = await technical_now(working)
@@ -5425,6 +5542,7 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                 history[-1]["findings"] = copy.deepcopy(findings)
             break
 
+        failed_drafts.add(content_digest(working))
         local_candidate = copy.deepcopy(working)
         if repair_local_defects(local_candidate, blocking, protected, d["kind"]):
             history[-1]["localRepair"] = True
@@ -5547,10 +5665,10 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                 for pg in re.findall(r"Content on page (\d+) is too long", prev_err)
                 if 1 <= int(pg) - base_page + 1 <= body_len
             }
-            rewritten = await paragraph_repair.rewrite(
+            rewritten = await pausing(paragraph_repair.rewrite(
                 working, d, call, {k: v for k, v in targets.items() if k not in settled},
                 sources, analysis, protected, removed, inventory, tight_groups=tight_groups,
-            )
+            ))
             if rewritten:
                 history[-1]["rewrittenParagraphs"] = sorted(rewritten)
                 repair_payload["blocks"] = {k: v for k, v in repair_payload["blocks"].items() if k not in rewritten}
@@ -5566,7 +5684,8 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                     answer = await _chunked_repair(call, repair_payload)
                 else:
                     answer = await call(REPAIR_PROMPT, repair_payload)
-            except (ValueError, asyncio.TimeoutError):
+            except (ValueError, asyncio.TimeoutError) as exc:
+                review_speed.raise_outage(exc)
                 if not final and not rewritten:
                     raise
                 answer = {}
@@ -5720,6 +5839,12 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                         "The corrected report could not be fitted to its pages. Your work is saved; retry to continue. "
                         + str(exc)[:300]
                     ) from exc
+                except (ValueError, asyncio.TimeoutError) as exc:
+                    if review_speed.outage(exc):
+                        # The correction stands; the next run fits and reviews it.
+                        working = corrected
+                        save_draft(_blocking(deterministic(working, d, sources, analysis)), True, interrupted=True)
+                    raise
                 layout_pending = False
             elif rerender is not None:
                 candidate = await rerender(candidate)
@@ -5734,9 +5859,14 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                     "The repair restored a national or official figure that no official source passage states. "
                     "Remove the figure. Do not copy a figure from a secondary passage or from the finding."
                 )
+            if content_digest(candidate) in failed_drafts:
+                raise ValueError("The repair returned text that already failed review. Make a different correction.")
         except RecoverableAcademicError:
             raise
         except (ValueError, asyncio.TimeoutError) as exc:
+            if review_speed.outage(exc):
+                pause(exc)
+                raise
             logger.info("Targeted academic repair rejected: %s", exc)
             history[-1]["repairError"] = str(exc)[:700]
             continue
@@ -5748,7 +5878,7 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
             save_draft([])
         if set(before) != set(after):
             # Layout repair should preserve structure; otherwise review the whole document again.
-            reviews = await review_ahead(candidate, whole="changed")
+            reviews = await pausing(review_ahead(candidate, whole="changed"))
         else:
             changed_sections = {
                 sid for sid in after if before[sid] != after[sid]
@@ -5758,8 +5888,7 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
             recheck |= {
                 f["sectionId"] for f in blocking if f["sectionId"] in after
             }
-            updated = await review_ahead(candidate, recheck, whole="changed")
-            reviews = {**reviews, **updated}
+            reviews = await recheck_sections(candidate, reviews, recheck)
         working = candidate
         job = checkpoints.current.get()
         if job is not None:
