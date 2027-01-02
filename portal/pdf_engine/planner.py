@@ -1603,7 +1603,9 @@ async def _expand_short_pages_async(
                         pages_out[i]["table"] = cand["table"]
 
     groups = [short_indices[s : s + 2] for s in range(0, len(short_indices), 2)]
-    await asyncio.gather(*(_expand_group(g) for g in groups))
+    from portal.host_limits import gather
+
+    await gather(*(_expand_group(g) for g in groups))
 
 
 def _sanitize_citations(text: str, max_src: int) -> str:
@@ -3348,7 +3350,9 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
           _call_key(instruction, dict(page_payload, pages=b, allPagesOverview=all_pages_overview))) for b in batches),
         subject_contract.get("academicVersion") == 15,
     )
-    batch_results = await asyncio.gather(*(
+    from portal.host_limits import gather
+
+    batch_results = await gather(*(
         stage(f"sections[{b[0]['pageId']}]:{section_key}", _run_batch, b) for b in batches
     ))
     result: list[dict[str, Any]] = [obj for group_objs in batch_results for obj in group_objs]

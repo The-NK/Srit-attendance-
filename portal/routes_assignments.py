@@ -90,6 +90,7 @@ from portal.templates_repo import (
 
 from contextlib import asynccontextmanager
 from portal.report_runtime import run_render
+from portal import host_limits
 
 
 @asynccontextmanager
@@ -1476,6 +1477,8 @@ def _prepare_render_input(existing: dict[str, Any], style_override: Optional[str
 _render_jobs: dict[str, dict[str, Any]] = {}
 RENDER_JOB_TTL_SECONDS = 900  # 15 minutes
 RENDER_JOB_MAX_ITEMS = 120
+RENDER_JOBS_ACTIVE = host_limits.ACTIVE_JOBS
+RENDER_JOB_INLINE_BYTES = host_limits.INLINE_BYTES
 
 
 def _job_active(job) -> bool:
@@ -1498,6 +1501,19 @@ def _prune_render_jobs() -> None:
         for jid, job in oldest[: len(_render_jobs) - RENDER_JOB_MAX_ITEMS]:
             if not _job_active(job):
                 _render_jobs.pop(jid, None)
+    for jid in host_limits.excess(_render_jobs, RENDER_JOB_INLINE_BYTES):
+        if not _job_active(_render_jobs[jid]):
+            _render_jobs.pop(jid, None)
+
+
+def _admit_render(existing) -> int:
+    """Refuse new work beyond what this process can hold. Returns the photo weight admitted."""
+    active = [j.get("weight", 0) for j in list(_render_jobs.values()) if _job_active(j)]
+    active += [e.get("weight", 0) for e in list(_direct_renders.values()) if not e["task"].done()]
+    weight = host_limits.photo_bytes(existing.get("files"))
+    if not host_limits.admits(active, weight, RENDER_JOBS_ACTIVE):
+        raise HTTPException(status_code=503, detail="Several reports are being generated. Please retry shortly.")
+    return weight
 
 
 class _QualityAuditError(ValueError):
@@ -2028,8 +2044,9 @@ async def _execute_direct_render(owner_id, draft_id, req):
                 detail="Another report is being generated for this draft. Wait for it to finish or cancel it.",
             )
 
+    weight = _admit_render(existing)
     task = asyncio.create_task(_execute_render_pipeline(owner_id, draft_id, req))
-    entry = dict(task=task, fingerprint=fingerprint, loop=loop, waiters=0)
+    entry = dict(task=task, fingerprint=fingerprint, loop=loop, waiters=0, weight=weight)
     _direct_renders[key] = entry
 
     def finished(done):
@@ -3224,9 +3241,11 @@ async def start_assignment_pdf_job(draft_id: str, req: RenderPdfRequest, request
         if any(not t.done() for t in waiting):
             raise HTTPException(status_code=409, detail="The previous report is stopping. Please retry shortly.")
 
+    weight = _admit_render(existing)
     started_at = time.time()
     job: dict[str, Any] = {
         "jobId": job_id,
+        "weight": weight,
         "ownerId": actor.owner_id,
         "draftId": draft_id,
         "fingerprint": fingerprint,
@@ -3259,6 +3278,10 @@ async def start_assignment_pdf_job(draft_id: str, req: RenderPdfRequest, request
             res = await _execute_render_pipeline(actor.owner_id, draft_id, req, progress_cb=_on_progress, job_id=job_id)
             if job["status"] != "canceled":
                 job["result"] = res
+                if req.includeInlinePages:
+                    for old in host_limits.excess(_render_jobs, RENDER_JOB_INLINE_BYTES):
+                        if old != job_id:
+                            _render_jobs.pop(old, None)
                 job["status"] = "done"
                 job["stage"] = "Ready"
                 job["progress"] = 100
