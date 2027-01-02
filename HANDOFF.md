@@ -1,8 +1,8 @@
 # SRIT V15.1 — Reliability and quota intelligence (2027-01-01)
 
-**Verdict: NOT READY.** Do not merge or deploy without owner approval. Application revision `85216e297aacc2c0c26b333102ea5158abbd8aba` on `cursor/srit-recovery-speed-universe-98a1`, draft PR #7.
+**Verdict: NOT READY.** Do not merge or deploy without owner approval. Application revision `6a4361e1a38e04ef432dacf6e8eebc1a1201dbde` on `cursor/srit-recovery-speed-universe-98a1`, draft PR #7.
 
-Added capability-aware search routing, snapshot-bound review IDs, separate handling of provider outages, fenced checkpoints, shared repair judgments and per-job metrics. pytest 1841 passed. Call reductions are synthetic. No live run on this revision because daily free-tier quota was exhausted. Checkpoints remain on ephemeral disk under Render Free. Details: `docs/live-verification-v15/accelerated/release-decision.md`. Rollback reference: `b7f5892e1afc4c3e4e83b6e31fcb54da88a6c715`.
+Added capability-aware search routing, snapshot-bound review IDs, separate handling of provider outages, fenced checkpoints, shared repair judgments and per-job metrics. pytest 1841 passed at `85216e2`; 676 related tests passed after the planning fix. Call reductions are synthetic. No live run on this revision because daily free-tier quota was exhausted. Checkpoints remain on ephemeral disk under Render Free. Details: `docs/live-verification-v15/accelerated/release-decision.md`. Rollback reference: `b7f5892e1afc4c3e4e83b6e31fcb54da88a6c715`.
 
 ---
 

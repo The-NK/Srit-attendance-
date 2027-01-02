@@ -3,7 +3,7 @@
 **Verdict: NOT READY.** Do not merge or deploy without explicit owner approval. `render.yaml` has `autoDeploy: true`.
 
 - Branch: `cursor/srit-recovery-speed-universe-98a1`, draft PR #7 against `main`.
-- Application revision: `85216e297aacc2c0c26b333102ea5158abbd8aba`. Later commits on this branch add documentation only. The final head and its hosted CI run are recorded on PR #7.
+- Application revision: `6a4361e1a38e04ef432dacf6e8eebc1a1201dbde`. Later commits on this branch add documentation only. The final head and its hosted CI run are recorded on PR #7.
 - Source: hotfix `1c2e6082789ec3ebb65d36289430545ec68af6f2`, which descends from `b7f5892e1afc4c3e4e83b6e31fcb54da88a6c715`.
 - Environment: Windows, Python 3.12, pytest 9.2.0, Node 22. Live runs used `SRIT_ALLOW_PAID_PROVIDERS=0` and `SRIT_REQUIRE_CAPABLE_MODELS=1`.
 
@@ -32,7 +32,7 @@ The original student draft was unavailable. The `PERFORMANCE_EVIDENCE_REQUIRED` 
 | `e122925` | Overlapped review checks and reuse of bound verdicts (`performance.md`). |
 | `70c2d85` | Optional Pocket Universe on the preparing screen (`pocket-universe.md`). |
 | `fa289ef`, `3ef692a` | Handling of unknown reviewer statement references (finding F1). |
-| `2314283`..`85216e2` | Recovery engine, checkpoint fencing, quota routing, review integrity, repair batching, job metrics. |
+| 2314283`..`6a4361e` | Recovery engine, checkpoint fencing, quota routing, review integrity, repair batching, job metrics. |
 
 ## Gates
 
