@@ -7,7 +7,8 @@ reviews.jsonl. The checkpoint is loaded into a throwaway database and re-signed 
 secret. Every deterministic gate, repair, layout and export step is the real one. Model answers
 come from the captured review where the section is unchanged and from a permissive stand-in
 otherwise, so a pass here shows that the engine can finish the draft. It is not an academic
-verdict and not a timing measurement.
+verdict and not a timing measurement. Its output is labelled non-evidence. For replay that fails
+on unmatched requests see scripts/strict_replay.py and scripts/replay_anchors.py.
 """
 
 import argparse
@@ -51,7 +52,15 @@ def captured_reviews(path):
     return found
 
 
+NON_EVIDENCE = dict(evidenceClass="non-evidence", releaseEvidence=False,
+                    evidenceNote="Permissive stand-in replies. Use scripts/strict_replay.py for bound replay.")
+
+
 class StandIn:
+    """NON-EVIDENCE. Approves whatever it is shown, so it supports structural checks only."""
+
+    evidence_class = "non-evidence"
+
     def __init__(self, captured):
         self.captured = captured
         self.calls = collections.Counter()
@@ -132,7 +141,7 @@ def main():
     analysis = verified_analysis.from_contract(contract)
     kind = contract["kind"]
     figures = [f["caption"] for f in review.figure_index(draft).values()]
-    report = dict(offlineReplay=True, mode="cold" if args.cold else "resume", capturedCommit=outcome.get("commit"),
+    report = dict(offlineReplay=True, **NON_EVIDENCE, mode="cold" if args.cold else "resume", capturedCommit=outcome.get("commit"),
                   missingBefore=verified_analysis.missing(draft, analysis, kind), figuresBefore=len(figures),
                   preflight=verified_analysis.preflight(contract["analysisSpec"], dict(
                       kind=kind, input=contract["topic"], notes=""), review.source_evidence(original, {})[1]))
