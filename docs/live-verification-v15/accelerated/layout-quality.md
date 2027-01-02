@@ -88,9 +88,14 @@ The test now uses the audited frame in every style. Diagram sizing is unchanged,
 
 Eleven rendered pages across nine saved plans improved, all landing between 90.9% and 92.1% at 18–19 pt leading. No page got worse.
 
+## Figure reference numbering
+
+`ensure_figure_references` in `portal/pdf_engine/content_recovery.py` inserted a paragraph while iterating with `enumerate`, so the same figure was counted twice. Later references carried the wrong number and sat beside the wrong figure. This affected `truss`, `truss-detailed`, `motor` and `mathematics`. None of the 122 saved live plans contained the generated sentence, but a live figure following an equation or table without a reference would have triggered it. The loop now steps past the inserted paragraph (`tests/test_v15_figure_references.py`).
+
+After this fix the offline verifier passed 14/14 cases. Text changed on 51 of 498 pages. Distribution: 38 below 85%, 43 at 85–88%, 228 at 88–95%, 12 above 95%, 177 non-body. Five pages rose above 85% because they now carry the reference that belongs to their figure: page 8 of `mathematics` in all styles and page 15 of `motor` in Classic and Original. No new page fell below 85%. `sparse-pages.csv` keeps the original measurements and adds `fill_after_figure_fix_pct`. The 38 remaining pages are accepted fixture exceptions.
+
 ## Open findings outside this change
 
-- **Misnumbered figure references.** `ensure_figure_references` in `portal/pdf_engine/content_recovery.py` inserts a paragraph while iterating with `enumerate`, which skips the next figure. Later references then carry the wrong number and sit beside the wrong figure. This affects 13 pages per style in `truss`, `truss-detailed`, `motor` and `mathematics`. None of the 122 saved live plans contains the generated sentence, but a live figure that follows an equation or table and has no reference would trigger it. The module is outside the layout code covered here.
 - **Final Case Study page.** All 17 replayed Case Study pages below 85% that end the report share one shape: two sections and a four-row table. The planner budgets 255 words there, and those pages held 203–240. The under-85% deepening pass skips the final body page by design. Changing the budget needs live validation.
 - **Opening page density.** 50 of 234 replayed opening pages exceed 95%. Most Case Study cases were well over the 225-word budget. The opening ladder also stops at 15.5 pt leading and still aims at y = 754. Lowering that target would only tighten spacing.
 - **Fixture structure.** Case Study fixtures print only the first heading of a merged page, so Scope and Conclusion are absent. The production planner and bundled samples keep them.
