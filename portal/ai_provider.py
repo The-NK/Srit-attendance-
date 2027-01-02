@@ -120,7 +120,7 @@ _loop_semaphores: "weakref.WeakKeyDictionary[asyncio.AbstractEventLoop, asyncio.
 TRANSIENT_STATUS_CODES = frozenset({429, 500, 502, 503, 504})
 
 DEFAULT_GEMINI_MODEL = "gemini-helium"
-from . import capabilities, job_metrics, model_health, model_tiers, openrouter_free
+from . import attempt_ledger, capabilities, job_metrics, model_health, model_tiers, openrouter_free, provider_redaction
 from .gemini_router import Router, MODELS, fingerprint as _router_fp
 GEMINI_FALLBACK_MODELS = MODELS
 router = Router()
@@ -133,8 +133,21 @@ def _search_router():
     if os.getenv("SRIT_GEMINI_KEY_PROJECTS"):
         declared = capabilities.declared_projects(provider_key_sources("gemini"))
         grounding_router.projects.update(declared)
-        router.key_project.update(declared)
+        router.learn_projects(declared)
     return grounding_router
+
+
+def credential_inventory() -> dict[str, dict[str, int]]:
+    """Counts of distinct credentials and quota groups per configured provider. Never identifiers."""
+    _search_router()
+    out = {}
+    for name in _providers.DEFAULT_ORDER:
+        keys = [k for _, k in _providers.discover_keys(name)]
+        if keys:
+            groups = router.quota_groups(keys) if name == "gemini" else \
+                1 if name == "openrouter" and _providers.free_openrouter() else len(keys)
+            out[name] = {"credentials": len(keys), "quotaGroups": groups}
+    return out
 
 
 def _search_providers(status) -> list[str]:
@@ -366,11 +379,7 @@ def _extract_upstream_error_detail(resp: httpx.Response, api_key: str) -> str:
         msg = ""
     if not msg:
         return ""
-    if api_key:
-        msg = msg.replace(api_key, "[REDACTED]")
-    msg = re.sub(r"\b(?:AQ\.|AIza|sk-)[A-Za-z0-9._-]{8,}", "[REDACTED]", msg)
-    msg = re.sub(r"\s+", " ", msg).strip()
-    return msg[:160]
+    return provider_redaction.redact(msg, api_key, limit=160)
 
 
 def _extract_gemini_text(data: dict[str, Any]) -> str:
@@ -997,6 +1006,40 @@ def _parse_llm_json_basic(text: str) -> Any:
     return json.loads(candidate, strict=False)
 
 
+def _unambiguous(text):
+    """Reject well-formed JSON whose meaning is ambiguous: conflicting duplicate keys or non-finite numbers."""
+    cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", (text or "").lstrip("\ufeff").strip(), flags=re.S)
+
+    def unique(pairs):
+        out = {}
+        for key, value in pairs:
+            if key in out and out[key] != value:
+                raise _Ambiguous("Conflicting duplicate key")
+            out[key] = value
+        return out
+
+    def constant(_):
+        raise _Ambiguous("Non-finite number")
+    try:
+        json.loads(cleaned, object_pairs_hook=unique, parse_constant=constant)
+    except _Ambiguous:
+        raise
+    except ValueError:
+        pass  # The lenient parser decides whether this is recoverable.
+
+
+class _Ambiguous(ValueError):
+    pass
+
+
+def _answer_object(text):
+    _unambiguous(text)
+    parsed = _parse_llm_json_lenient(text)
+    if not isinstance(parsed, dict) or not parsed:
+        raise ValueError("Missing JSON object")
+    return parsed
+
+
 def _gemini_object(response):
     data = response.json()
     if not isinstance(data, dict):
@@ -1006,10 +1049,13 @@ def _gemini_object(response):
         raise ValueError("Missing candidate")
     if candidates[0].get("finishReason") not in (None, "STOP"):
         raise ValueError("Incomplete candidate")
-    parsed = _parse_llm_json_lenient(_extract_gemini_text(data))
-    if not isinstance(parsed, dict) or not parsed:
-        raise ValueError("Missing JSON object")
-    return parsed
+    content = candidates[0].get("content")
+    parts = content.get("parts") if isinstance(content, dict) else None
+    if isinstance(parts, list) and not any(
+            isinstance(p, dict) and isinstance(p.get("text"), str) and p["text"] and not p.get("thought")
+            for p in parts):
+        raise ValueError("Missing answer text")  # Reasoning alone is not an answer.
+    return _answer_object(_extract_gemini_text(data))
 
 
 def _valid_gemini_object(response):
@@ -1027,13 +1073,17 @@ async def _call_llm_json(system_prompt: str, user_prompt: str, timeout: float = 
         if left <= 0:
             raise AIProviderError("AI generation timed out.", "AI_TIMEOUT", 504)
         limit = min(limit, left)
+    attempt_ledger.count("logical")
     try:
         if model_tiers.stage() is None:
-            return await asyncio.wait_for(_generate_json(system_prompt, user_prompt, timeout), limit)
-        with model_health.request(time.monotonic() + limit, limit if left is not None else float("inf")):
-            return await asyncio.wait_for(_generate_json(system_prompt, user_prompt, timeout), limit)
+            answer = await asyncio.wait_for(_generate_json(system_prompt, user_prompt, timeout), limit)
+        else:
+            with model_health.request(time.monotonic() + limit, limit if left is not None else float("inf")):
+                answer = await asyncio.wait_for(_generate_json(system_prompt, user_prompt, timeout), limit)
     except asyncio.TimeoutError:
         raise AIProviderError("AI generation timed out.", "AI_TIMEOUT", 504) from None
+    attempt_ledger.count("succeeded")
+    return answer
 
 
 # Least time worth handing back to Gemini after the free fallback refused.
@@ -1246,8 +1296,14 @@ async def _generate_json(system_prompt: str, user_prompt: str, timeout: float = 
                                 "AI_INVALID_SCHEMA", 502,
                             )
                             continue
-                        last_error = None
-                        break
+                        try:
+                            return _answer_object(text)
+                        except (ValueError, RecursionError):
+                            last_error = AIProviderError(
+                                "The AI returned an incomplete section. Click Generate again to resume.",
+                                "AI_INVALID_SCHEMA", 502,
+                            )
+                            continue
                     if resp is None:
                         last_error = AIProviderError(
                             f"{adapter.spec.display_name} servers are momentarily busy. Your inputs are saved — please retry shortly.",
@@ -1281,10 +1337,8 @@ async def _generate_json(system_prompt: str, user_prompt: str, timeout: float = 
                 raise last_error
 
             try:
-                parsed = _parse_llm_json_lenient(text)
-                if isinstance(parsed, dict) and parsed:
-                    return parsed
-            except (json.JSONDecodeError, RecursionError):
+                return _answer_object(text)
+            except (ValueError, RecursionError):
                 pass
             raise AIProviderError("The AI returned an incomplete section. Click Generate again to resume.", "AI_INVALID_SCHEMA", 502)
     except AIProviderError:
@@ -1292,7 +1346,7 @@ async def _generate_json(system_prompt: str, user_prompt: str, timeout: float = 
     except httpx.TimeoutException:
         raise AIProviderError("AI generation timed out. Your existing draft was preserved — please retry.", "AI_TIMEOUT", 504)
     except httpx.HTTPError as e:
-        logger.warning("AI provider network error: %s", e)
+        logger.warning("AI provider network error: %s", type(e).__name__)
         raise AIProviderError("Could not reach the AI provider right now. Manual editing remains available.", "AI_NETWORK", 502)
     finally:
         sem.release()
@@ -1440,7 +1494,7 @@ async def _grounded(topic: str, timeout: float) -> tuple[list[tuple[str, str]], 
                     if found:
                         break
     except Exception as exc:
-        logger.info("Grounded web search unavailable or skipped: %s", exc)
+        logger.info("Grounded web search unavailable or skipped: %s", getattr(exc, "code", None) or type(exc).__name__)
     finally:
         sem.release()
 

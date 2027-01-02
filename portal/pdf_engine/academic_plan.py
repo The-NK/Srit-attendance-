@@ -862,10 +862,11 @@ async def credibility_check(entries, topic, call):
             dict(topic=topic, sources=sources),
         )
         results = answer.get("results") if isinstance(answer, dict) else None
-        rows = [r for r in results if isinstance(r, dict)] if isinstance(results, list) else []
+        rows = [r for r in results if isinstance(r, dict) and isinstance(r.get("citation"), (int, str))] \
+            if isinstance(results, list) else []
         if not citations <= {r.get("citation") for r in rows} or any(
             not isinstance(r.get("credible"), bool) for r in rows if r.get("citation") in citations
-        ):
+        ) or len({(r["citation"], r["credible"]) for r in rows if r["citation"] in citations}) > len(citations):
             error = "Return one result with a boolean credible field for every source citation."
             continue
         rejected = {

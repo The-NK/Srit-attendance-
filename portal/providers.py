@@ -23,6 +23,8 @@ Safety defaults:
     billed service reached silently with a Gemini key, so it always needs the explicit opt-in.
   - Optional process-level call and token budgets via SRIT_MAX_PROVIDER_CALLS /
     SRIT_MAX_PROVIDER_TOKENS halt cleanly with AI_BUDGET_EXCEEDED before issuing upstream calls.
+    That budget counts successful responses. SRIT_MAX_PHYSICAL_ATTEMPTS with SRIT_ATTEMPT_LEDGER
+    caps every physical attempt atomically and across restarts (see portal.attempt_ledger).
 """
 
 from __future__ import annotations
@@ -38,9 +40,11 @@ from urllib.parse import unquote, urlsplit
 
 import httpx
 
-from portal import job_metrics, model_tiers, openrouter_free
+from portal import attempt_ledger, job_metrics, model_tiers, openrouter_free
 
 logger = logging.getLogger("srit-portal.providers")
+if attempt_ledger.enabled():
+    attempt_ledger.install()
 
 
 @dataclass(frozen=True)
@@ -488,6 +492,7 @@ class ProviderBudget:
     def check_before_call(self) -> None:
         from portal.ai_provider import AIProviderError
 
+        attempt_ledger.require()
         max_calls = self._limit("SRIT_MAX_PROVIDER_CALLS")
         max_tokens = self._limit("SRIT_MAX_PROVIDER_TOKENS")
         with self._lock:
@@ -515,10 +520,14 @@ class ProviderBudget:
     def remaining(self) -> dict[str, Optional[int]]:
         max_calls = self._limit("SRIT_MAX_PROVIDER_CALLS")
         max_tokens = self._limit("SRIT_MAX_PROVIDER_TOKENS")
+        physical = attempt_ledger.remaining()
         with self._lock:
+            left = None if max_calls is None else max(0, max_calls - self.calls)
+            if physical is not None:
+                left = physical if left is None else min(left, physical)
             return {
                 "callsUsed": self.calls,
-                "callsRemaining": None if max_calls is None else max(0, max_calls - self.calls),
+                "callsRemaining": left,
                 "tokensUsed": self.tokens,
                 "tokensRemaining": None if max_tokens is None else max(0, max_tokens - self.tokens),
             }
@@ -556,6 +565,7 @@ class ProviderAdapter:
     def __init__(self, spec: ProviderSpec) -> None:
         self.spec = spec
         self._key_cooldowns: dict[str, float] = {}
+        self._held: dict[str, int] = {}
         self._rr_idx = 0
 
     def endpoint(self, environ: Optional[dict[str, str]] = None) -> str:
@@ -563,21 +573,24 @@ class ProviderAdapter:
         return _configured_url(self.spec, env)
 
     def ordered_keys(self, environ: Optional[dict[str, str]] = None) -> list[str]:
+        """Keys that may be used now. Keys in cooldown are left out."""
         keys = [k for _, k in discover_keys(self.spec.name, environ=environ)]
-        if len(keys) <= 1:
-            return keys
-        start = self._rr_idx % len(keys)
-        self._rr_idx = (self._rr_idx + 1) % len(keys)
-        rotated = keys[start:] + keys[:start]
-        now = time.monotonic()
-        ready = [k for k in rotated if self._key_cooldowns.get(k, 0.0) <= now]
-        return ready or rotated
+        if len(keys) > 1:
+            start = self._rr_idx % len(keys)
+            self._rr_idx = (self._rr_idx + 1) % len(keys)
+            keys = keys[start:] + keys[:start]
+        return [k for k in keys if not self.cooling(k)]
 
-    def cooldown(self, key: str, seconds: float) -> None:
+    def cooling(self, key: str) -> bool:
+        return self._key_cooldowns.get(key, 0.0) > time.monotonic()
+
+    def cooldown(self, key: str, seconds: float, status: int = 429) -> None:
         self._key_cooldowns[key] = max(self._key_cooldowns.get(key, 0.0), time.monotonic() + seconds)
+        self._held[key] = status
 
     def clear_cooldowns(self) -> None:
         self._key_cooldowns.clear()
+        self._held.clear()
 
     def build_request(
         self, system_prompt: str, user_prompt: str, model: str, api_key: str, *, json_mode: bool = True
@@ -606,6 +619,11 @@ class ProviderAdapter:
         require_authorized(self.spec.name, url)
         keys = self.ordered_keys()
         if not keys:
+            held = [k for _, k in discover_keys(self.spec.name)]
+            if held:  # Every key is cooling down, so answer as the provider last did.
+                status = 429 if any(self._held.get(k) == 429 for k in held) else self._held.get(held[0], 429)
+                return httpx.Response(status, json={"error": {"message": "Cooldown in effect"}}), \
+                    select_model(self.spec), ""
             return None, select_model(self.spec), ""
         model = select_model(self.spec)
         gate = provider_gate(self.spec.name)
@@ -617,6 +635,8 @@ class ProviderAdapter:
             for api_key in keys:
                 if time.monotonic() >= deadline:
                     return last_resp, model, last_key
+                if self.cooling(api_key):
+                    continue
                 BUDGET.check_before_call()
                 headers, payload = self.build_request(
                     system_prompt, user_prompt, model, api_key, json_mode=self.spec.supports_json_mode
@@ -625,6 +645,8 @@ class ProviderAdapter:
                 try:
                     async with gate.slot():
                         require_authorized(self.spec.name, url)
+                        if self.cooling(api_key):
+                            continue
                         resp = await job_metrics.measure(
                             lambda: client.post(url, headers=headers, json=payload, **no_redirects(client)),
                             provider=self.spec.name)
@@ -639,7 +661,7 @@ class ProviderAdapter:
                     BUDGET.record(tokens)
                     return resp, model, api_key
                 if resp.status_code in (401, 403):
-                    self.cooldown(api_key, 3600.0)
+                    self.cooldown(api_key, 3600.0, resp.status_code)
                     continue
                 if resp.status_code == 429:
                     self.cooldown(api_key, _retry_after_seconds(resp, 45.0))
@@ -738,7 +760,9 @@ class AnthropicAdapter(ProviderAdapter):
         blocks = data.get("content")
         if not isinstance(blocks, list):
             raise ValueError("Missing content blocks")
-        texts = [str(b.get("text") or "") for b in blocks if isinstance(b, dict) and b.get("type") == "text"]
+        texts = [b.get("text") or "" for b in blocks if isinstance(b, dict) and b.get("type") == "text"]
+        if not all(isinstance(t, str) for t in texts):
+            raise ValueError("Non-text content block")
         joined = "".join(texts).strip()
         if not joined:
             raise ValueError("Empty completion")

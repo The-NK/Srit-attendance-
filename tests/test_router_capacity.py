@@ -123,7 +123,7 @@ def test_invalid_credential_is_paused_for_every_model(caplog):
     response, _gw, model, key = asyncio.run(run(router, keys, post))
     assert response.status_code == 200 and model == MODELS[1] and key == "synthetic-good-key"
     assert ("synthetic-revoked-key" not in {k for _, k in calls})
-    assert "synthetic-revoked-key" not in caplog.text and fingerprint("synthetic-revoked-key") in caplog.text
+    assert "synthetic-revoked-key" not in caplog.text and fingerprint("synthetic-revoked-key") not in caplog.text and "paused for" in caplog.text
     assert router.capacity(keys)["pausedKeys"] == {CREDENTIAL: 1}
 
 
