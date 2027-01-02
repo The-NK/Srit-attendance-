@@ -13,9 +13,9 @@
   "codes": 43,
   "producerSites": 89,
   "exceptionClasses": 27,
-  "httpSites": 141,
-  "raiseSites": 867,
-  "retryLoops": 20,
+  "httpSites": 143,
+  "raiseSites": 881,
+  "retryLoops": 21,
   "unmapped": 0,
   "codesWithoutNamedTest": []
  },
@@ -39,7 +39,7 @@
    "retryCost": "up to 2 further passes",
    "durableOutcome": "review sections kept",
    "producers": [
-    "portal/routes_assignments.py:2779 _render_impl"
+    "portal/routes_assignments.py:2838 _render_impl"
    ],
    "consumers": [
     "portal/ai_provider.py",
@@ -70,10 +70,10 @@
    "retryCost": "up to 2 further passes",
    "durableOutcome": "checkpoint kept or assembled content discarded",
    "producers": [
-    "portal/routes_assignments.py:2580 _render_impl",
-    "portal/routes_assignments.py:2592 _render_impl",
-    "portal/routes_assignments.py:2620 _render_impl",
-    "portal/routes_assignments.py:2806 _render_impl"
+    "portal/routes_assignments.py:2639 _render_impl",
+    "portal/routes_assignments.py:2651 _render_impl",
+    "portal/routes_assignments.py:2679 _render_impl",
+    "portal/routes_assignments.py:2865 _render_impl"
    ],
    "consumers": [
     "portal/ai_provider.py",
@@ -86,7 +86,7 @@
     "tests/test_report_reliability.py::test_exhausted_generator_recovery_stops_without_a_third_retry",
     "tests/test_v15_corpus_index.py::test_capture_indexing_is_deterministic_and_drops_fingerprints"
    ],
-   "regressionCount": 10
+   "regressionCount": 11
   },
   {
    "code": "AI_BAD_REQUEST",
@@ -150,7 +150,7 @@
     "tests/test_v15_attempt_cap.py::test_threads_at_99_cannot_reach_101",
     "tests/test_v15_attempt_cap.py::test_unusable_configuration_fails_closed"
    ],
-   "regressionCount": 15
+   "regressionCount": 16
   },
   {
    "code": "AI_CIRCUIT_OPEN",
@@ -261,7 +261,7 @@
     "portal/ai_provider.py:1253 _generate_json",
     "portal/ai_provider.py:1308 _generate_json",
     "portal/ai_provider.py:1325 _generate_json",
-    "portal/openrouter_free.py:88 <module>"
+    "portal/openrouter_free.py:89 <module>"
    ],
    "consumers": [
     "portal/ai_provider.py",
@@ -305,7 +305,7 @@
     "portal/ai_provider.py:1574 validate_academic_sections_output",
     "portal/ai_provider.py:1932 answer_academic_question",
     "portal/ai_provider.py:1947 answer_academic_question",
-    "portal/openrouter_free.py:91 <module>"
+    "portal/openrouter_free.py:92 <module>"
    ],
    "consumers": [
     "portal/ai_provider.py",
@@ -321,7 +321,7 @@
     "tests/test_v15_adapter_faults.py::test_content_fault",
     "tests/test_v15_claim_hotfix.py::test_provider_block_keeps_research_and_private_details"
    ],
-   "regressionCount": 12
+   "regressionCount": 13
   },
   {
    "code": "AI_KEY_MISSING",
@@ -341,7 +341,7 @@
    "retryCost": "none in job",
    "durableOutcome": "checkpoint kept",
    "producers": [
-    "portal/routes_assignments.py:2736 _render_impl",
+    "portal/routes_assignments.py:2795 _render_impl",
     "portal/ai_provider.py:1102 _generate_json",
     "portal/ai_provider.py:1377 _grounded",
     "portal/ai_provider.py:1750 answer_academic_question"
@@ -377,7 +377,7 @@
    "durableOutcome": "checkpoint kept",
    "producers": [
     "portal/ai_provider.py:1350 _generate_json",
-    "portal/openrouter_free.py:90 <module>"
+    "portal/openrouter_free.py:91 <module>"
    ],
    "consumers": [
     "portal/ai_provider.py",
@@ -413,7 +413,7 @@
     "portal/ai_provider.py:1098 _generate_json",
     "portal/ai_provider.py:1206 _generate_json",
     "portal/providers.py:396 require_authorized",
-    "portal/openrouter_free.py:92 <module>"
+    "portal/openrouter_free.py:93 <module>"
    ],
    "consumers": [
     "portal/ai_provider.py",
@@ -506,7 +506,7 @@
     "portal/ai_provider.py:1203 _generate_json",
     "portal/ai_provider.py:1246 _generate_json",
     "portal/ai_provider.py:1319 _generate_json",
-    "portal/openrouter_free.py:87 <module>"
+    "portal/openrouter_free.py:88 <module>"
    ],
    "consumers": [
     "portal/ai_provider.py",
@@ -548,8 +548,8 @@
     "portal/ai_provider.py:1952 answer_academic_question",
     "portal/ai_provider.py:1985 answer_academic_question",
     "portal/model_health.py:72 outage",
-    "portal/openrouter_free.py:89 <module>",
-    "portal/pdf_engine/academic_plan.py:1159 create"
+    "portal/openrouter_free.py:90 <module>",
+    "portal/pdf_engine/academic_plan.py:1169 create"
    ],
    "consumers": [
     "portal/ai_provider.py",
@@ -586,7 +586,7 @@
    "producers": [
     "portal/ai_provider.py:1212 _generate_json",
     "portal/ai_provider.py:1957 answer_academic_question",
-    "portal/openrouter_free.py:93 <module>"
+    "portal/openrouter_free.py:94 <module>"
    ],
    "consumers": [
     "portal/ai_provider.py",
@@ -794,7 +794,7 @@
    "retryCost": "up to 2 further passes",
    "durableOutcome": "checkpoint kept",
    "producers": [
-    "portal/routes_assignments.py:2543 _render_impl"
+    "portal/routes_assignments.py:2602 _render_impl"
    ],
    "consumers": [
     "portal/ai_provider.py",
@@ -910,8 +910,8 @@
    "retryCost": "one regeneration",
    "durableOutcome": "assembled content regenerated once",
    "producers": [
-    "portal/routes_assignments.py:2564 _render_impl",
-    "portal/routes_assignments.py:2800 _render_impl"
+    "portal/routes_assignments.py:2623 _render_impl",
+    "portal/routes_assignments.py:2859 _render_impl"
    ],
    "consumers": [
     "portal/pdf_engine/recovery_engine.py",
@@ -970,7 +970,7 @@
    "retryCost": "up to 2 further passes",
    "durableOutcome": "plan kept",
    "producers": [
-    "portal/routes_assignments.py:2535 _render_impl"
+    "portal/routes_assignments.py:2594 _render_impl"
    ],
    "consumers": [
     "portal/pdf_engine/recovery_engine.py",
@@ -1027,8 +1027,8 @@
    "retryCost": "one regeneration",
    "durableOutcome": "assembled content regenerated once",
    "producers": [
-    "portal/routes_assignments.py:2551 _render_impl",
-    "portal/routes_assignments.py:2793 _render_impl"
+    "portal/routes_assignments.py:2610 _render_impl",
+    "portal/routes_assignments.py:2852 _render_impl"
    ],
    "consumers": [
     "portal/pdf_engine/recovery_engine.py",
@@ -1060,8 +1060,8 @@
    "retryCost": "none in job",
    "durableOutcome": "checkpoint kept",
    "producers": [
-    "portal/routes_assignments.py:2071 _service_error",
-    "portal/routes_assignments.py:2072 _service_error"
+    "portal/routes_assignments.py:2130 _service_error",
+    "portal/routes_assignments.py:2131 _service_error"
    ],
    "consumers": [
     "portal/ai_provider.py",
@@ -1093,8 +1093,8 @@
    "retryCost": "none in job",
    "durableOutcome": "checkpoint kept, budget charged",
    "producers": [
-    "portal/routes_assignments.py:2074 _service_error",
-    "portal/routes_assignments.py:2075 _service_error"
+    "portal/routes_assignments.py:2133 _service_error",
+    "portal/routes_assignments.py:2134 _service_error"
    ],
    "consumers": [
     "portal/ai_provider.py",
@@ -1127,7 +1127,7 @@
    "retryCost": "none in job",
    "durableOutcome": "checkpoint kept",
    "producers": [
-    "portal/routes_assignments.py:2073 _service_error"
+    "portal/routes_assignments.py:2132 _service_error"
    ],
    "consumers": [
     "portal/ai_provider.py",
@@ -1158,7 +1158,7 @@
    "retryCost": "none in job",
    "durableOutcome": "checkpoint kept",
    "producers": [
-    "portal/routes_assignments.py:2076 _service_error"
+    "portal/routes_assignments.py:2135 _service_error"
    ],
    "consumers": [
     "portal/ai_provider.py",
@@ -1190,8 +1190,8 @@
    "retryCost": "none in job",
    "durableOutcome": "ledger blocks resubmission",
    "producers": [
-    "portal/routes_assignments.py:1859 _exhausted_error",
-    "portal/routes_assignments.py:1866 _exhausted_error"
+    "portal/routes_assignments.py:1912 _exhausted_error",
+    "portal/routes_assignments.py:1919 _exhausted_error"
    ],
    "consumers": [
     "portal/ai_provider.py",
@@ -1206,7 +1206,7 @@
     "tests/test_v15_incidents.py::test_exhausted_reference_matches_everywhere",
     "tests/test_v15_planning_outage.py::test_route_still_charges_invalid_planning"
    ],
-   "regressionCount": 8
+   "regressionCount": 9
   },
   {
    "code": "SESSION_EXPIRED",
@@ -1284,7 +1284,7 @@
    "retryCost": "none in job",
    "durableOutcome": "none",
    "producers": [
-    "portal/routes_assignments.py:2573 _render_impl"
+    "portal/routes_assignments.py:2632 _render_impl"
    ],
    "consumers": [
     "portal/pdf_engine/recovery_engine.py"
@@ -1370,18 +1370,19 @@
    "retryCost": "none in job",
    "durableOutcome": "nothing published before release; PDF kept on later rebuild",
    "producers": [
-    "portal/routes_assignments.py:2870 _render_impl",
-    "portal/routes_assignments.py:3552 _export_docx"
+    "portal/routes_assignments.py:2929 _render_impl",
+    "portal/routes_assignments.py:3620 _export_docx"
    ],
    "consumers": [
     "portal/pdf_engine/recovery_engine.py"
    ],
    "note": "",
    "regressions": [
+    "tests/test_v15_code_export_gate.py::test_clipped_listing_is_not_published",
     "tests/test_v15_paired_export.py::test_word_failure_publishes_nothing_and_keeps_the_previous_pair",
     "tests/test_v15_preflight_codes.py::test_word_export_failed_keeps_the_pdf"
    ],
-   "regressionCount": 2
+   "regressionCount": 3
   }
  ],
  "exceptionClasses": {
@@ -1390,7 +1391,7 @@
    "bases": [
     "ValueError"
    ],
-   "line": 1503,
+   "line": 1556,
    "publicCode": "ACADEMIC_VERIFICATION_INCOMPLETE",
    "note": "",
    "regressions": [
@@ -1590,7 +1591,7 @@
    "bases": [
     "ValueError"
    ],
-   "line": 4255,
+   "line": 4267,
    "publicCode": "ACADEMIC_VERIFICATION_INCOMPLETE",
    "note": "",
    "regressions": [
@@ -1649,14 +1650,16 @@
    "line": 17,
    "publicCode": "HTTP_409",
    "note": "",
-   "regressions": []
+   "regressions": [
+    "tests/test_v15_disk_loss.py::test_lost_checkpoints_leave_no_verdicts_and_fence_the_old_writer"
+   ]
   },
   "_Skip": {
    "file": "portal/pdf_engine/quality_gate.py",
    "bases": [
     "Exception"
    ],
-   "line": 408,
+   "line": 411,
    "publicCode": "",
    "note": "Control flow caught inside its own module.",
    "regressions": []
@@ -1717,13 +1720,13 @@
   {
    "file": "portal/routes_assignments.py",
    "symbol": "_safe_job_error",
-   "line": 1745,
+   "line": 1798,
    "expression": "HTTP_{}"
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "_service_error",
-   "line": 2077,
+   "line": 2136,
    "expression": "category"
   },
   {
@@ -1759,7 +1762,7 @@
   {
    "file": "portal/openrouter_free.py",
    "symbol": "Outcome.error",
-   "line": 376,
+   "line": 377,
    "expression": "code"
   }
  ],
@@ -1784,7 +1787,7 @@
    "DatabaseError": 1
   },
   "portal/diagram_renderer.py": {
-   "ValueError": 3
+   "ValueError": 4
   },
   "portal/gemini_router.py": {
    "TimeoutError": 2
@@ -1818,7 +1821,7 @@
    "RecoverableAcademicError": 1
   },
   "portal/pdf_engine/cache.py": {
-   "ValueError": 9,
+   "ValueError": 10,
    "FileNotFoundError": 4,
    "PermissionError": 1,
    "IndexError": 1
@@ -1834,8 +1837,14 @@
   "portal/pdf_engine/circular_checks.py": {
    "ValueError": 2
   },
+  "portal/pdf_engine/claim_export_check.py": {
+   "ValueError": 6
+  },
   "portal/pdf_engine/claim_recovery.py": {
    "ValueError": 3
+  },
+  "portal/pdf_engine/claim_tracker.py": {
+   "_failed": 3
   },
   "portal/pdf_engine/classic.py": {
    "ValueError": 2
@@ -1888,7 +1897,8 @@
    "ValueError": 1
   },
   "portal/pdf_engine/paired_export.py": {
-   "BadZipFile": 2
+   "BadZipFile": 2,
+   "ValueError": 1
   },
   "portal/pdf_engine/paragraph_repair.py": {
    "RecoverableAcademicError": 1
@@ -1965,7 +1975,7 @@
    "HTTPException": 11
   },
   "portal/routes_assignments.py": {
-   "HTTPException": 72,
+   "HTTPException": 74,
    "ValueError": 46,
    "InvalidRender": 1,
    "_QualityAuditError": 1,
@@ -1984,84 +1994,77 @@
   {
    "file": "portal/routes_assignments.py",
    "symbol": "_load_owned_draft",
-   "line": 268,
+   "line": 270,
    "status": "404",
    "message": "Draft not found."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "save_student_profile",
-   "line": 469,
+   "line": 471,
    "status": "400",
    "message": "Explicit consent is required to save and reuse your optional profile."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "get_branch_preview",
-   "line": 552,
+   "line": 554,
    "status": "404",
    "message": "No institutional template is available for this custom branch."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "admin_upload_template_asset",
-   "line": 631,
+   "line": 633,
    "status": "400",
    "message": "Asset kind must be 'logo' or 'letterhead'."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "admin_upload_template_asset",
-   "line": 634,
+   "line": 636,
    "status": "400",
    "message": "Asset image must be between 1 byte and 5 MB."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "admin_upload_template_asset",
-   "line": 639,
+   "line": 641,
    "status": "400",
    "message": "{e}"
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "create_assignment_draft",
-   "line": 693,
+   "line": 695,
    "status": "400",
    "message": "Cannot duplicate across different report types."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "update_assignment_draft",
-   "line": 752,
+   "line": 754,
    "status": "400",
    "message": "Draft payload must be a JSON object."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "update_assignment_draft",
-   "line": 826,
+   "line": 828,
    "status": "422",
    "message": "Choose 'topic' or 'title' input mode."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "update_assignment_draft",
-   "line": 828,
+   "line": 830,
    "status": "422",
    "message": "Choose 'ai' or 'sample' content source."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "update_assignment_draft",
-   "line": 834,
-   "status": "422",
-   "message": "Choose a whole number of pages."
-  },
-  {
-   "file": "portal/routes_assignments.py",
-   "symbol": "update_assignment_draft",
-   "line": 838,
+   "line": 836,
    "status": "422",
    "message": "Choose a whole number of pages."
   },
@@ -2077,425 +2080,446 @@
    "symbol": "update_assignment_draft",
    "line": 842,
    "status": "422",
-   "message": "Mini Project total PDF pages must be between 12 and 24."
+   "message": "Choose a whole number of pages."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "update_assignment_draft",
    "line": 844,
    "status": "422",
+   "message": "Mini Project total PDF pages must be between 12 and 24."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "update_assignment_draft",
+   "line": 846,
+   "status": "422",
    "message": "Case Study total PDF pages must be between 6 and 18."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "update_assignment_draft",
-   "line": 929,
+   "line": 931,
    "status": "404",
    "message": "Draft not found."
-  },
-  {
-   "file": "portal/routes_assignments.py",
-   "symbol": "upload_assignment_photo",
-   "line": 1023,
-   "status": "400",
-   "message": "Invalid file kind."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "upload_assignment_photo",
    "line": 1025,
    "status": "400",
+   "message": "Invalid file kind."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "upload_assignment_photo",
+   "line": 1027,
+   "status": "400",
    "message": "Use up to {} photos per report."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "upload_assignment_photo",
-   "line": 1029,
+   "line": 1031,
    "status": "400",
    "message": "Image must be between 1 byte and 8 MB."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "upload_assignment_photo",
-   "line": 1037,
+   "line": 1039,
    "status": "413",
    "message": "Use smaller images, up to 11 MB combined."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "upload_assignment_photo",
-   "line": 1044,
+   "line": 1046,
    "status": "400",
    "message": "{e}"
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "get_assignment_file",
-   "line": 1095,
+   "line": 1097,
    "status": "404",
    "message": "File not found."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "update_assignment_file",
-   "line": 1109,
+   "line": 1111,
    "status": "404",
    "message": "File not found."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "reorder_assignment_files",
-   "line": 1132,
+   "line": 1134,
    "status": "400",
    "message": "fileIds must be a list."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "delete_assignment_file",
-   "line": 1154,
+   "line": 1156,
    "status": "404",
    "message": "File not found."
   },
   {
    "file": "portal/routes_assignments.py",
+   "symbol": "_admit_render",
+   "line": 1536,
+   "status": "503",
+   "message": "Several reports are being generated. Please retry shortly."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "_await_turn",
+   "line": 1552,
+   "status": "503",
+   "message": "Several reports are being generated. Please retry shortly."
+  },
+  {
+   "file": "portal/routes_assignments.py",
    "symbol": "_internal_render_error",
-   "line": 1708,
+   "line": 1761,
    "status": "{status}",
    "message": "{} Retry to continue from your saved work. Reference: {}."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "_run_render_pipeline",
-   "line": 1804,
+   "line": 1857,
    "status": "422",
    "message": "{exc}"
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "_render_with_stage_recovery",
-   "line": 1916,
+   "line": 1969,
    "status": "409",
    "message": "A newer generation replaced this one."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "_execute_direct_render",
-   "line": 2012,
+   "line": 2065,
    "status": "409",
    "message": "Another report is being generated for this draft. Wait for it to finish or cancel it."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "_execute_direct_render",
-   "line": 2024,
+   "line": 2077,
    "status": "{job.get('statusCode') or 409}",
    "message": "{job.get('detail') or 'Generation was can}"
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "_execute_direct_render",
-   "line": 2026,
+   "line": 2079,
    "status": "409",
    "message": "Another report is being generated for this draft. Wait for it to finish or cancel it."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "_render_impl",
-   "line": 2181,
+   "line": 2240,
    "status": "422",
    "message": "{e}"
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "_render_impl",
-   "line": 2183,
+   "line": 2242,
    "status": "422",
    "message": "{e.detail}"
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "_render_impl",
-   "line": 2598,
+   "line": 2657,
    "status": "422",
    "message": "{e}"
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "_render_impl",
-   "line": 2912,
+   "line": 2971,
    "status": "409",
    "message": "A newer generation replaced this one."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "_render_impl",
-   "line": 2923,
+   "line": 2982,
    "status": "404",
    "message": "Draft not found."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "_render_impl",
-   "line": 2989,
+   "line": 3048,
    "status": "409",
    "message": "The draft was edited during generation. Your newer edits were preserved. Update or generate the PDF again to preview the current draft."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "_render_impl",
-   "line": 3002,
+   "line": 3061,
    "status": "409",
    "message": "The draft changed before export. Your newer edits are saved."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "_render_impl",
-   "line": 3019,
+   "line": 3078,
    "status": "409",
    "message": "A newer generation replaced this one."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "_render_impl",
-   "line": 3021,
+   "line": 3080,
    "status": "422",
    "message": "{e}"
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "_render_impl",
-   "line": 3026,
+   "line": 3085,
    "status": "422",
    "message": "Expected {} pages, rendered {}."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "_render_impl",
-   "line": 3064,
+   "line": 3123,
    "status": "409",
    "message": "The draft was edited during generation. Your newer edits were preserved. Update or generate the PDF again to preview the current draft."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "_render_impl",
-   "line": 3070,
+   "line": 3129,
    "status": "409",
    "message": "A newer generation replaced this one."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "start_assignment_pdf_job",
-   "line": 3150,
+   "line": 3209,
    "status": "422",
    "message": "{e}"
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "start_assignment_pdf_job",
-   "line": 3152,
+   "line": 3211,
    "status": "422",
    "message": "{e.detail}"
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "start_assignment_pdf_job",
-   "line": 3178,
+   "line": 3237,
    "status": "409",
    "message": "Unavailable job ID"
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "start_assignment_pdf_job",
-   "line": 3181,
+   "line": 3240,
    "status": "409",
    "message": "Another report is being generated for this draft. Wait for it to finish or cancel it."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "start_assignment_pdf_job",
-   "line": 3198,
+   "line": 3257,
    "status": "409",
    "message": "Another report is being generated for this draft. Wait for it to finish or cancel it."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "start_assignment_pdf_job",
-   "line": 3205,
+   "line": 3264,
    "status": "409",
    "message": "Another report is being generated for this draft. Wait for it to finish or cancel it."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "start_assignment_pdf_job",
-   "line": 3222,
+   "line": 3281,
    "status": "409",
    "message": "The previous report is stopping. Please retry shortly."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "start_assignment_pdf_job",
-   "line": 3225,
+   "line": 3284,
    "status": "409",
    "message": "The previous report is stopping. Please retry shortly."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "poll_assignment_pdf_job",
-   "line": 3344,
+   "line": 3412,
    "status": "404",
    "message": "Render job not found or expired."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "serve_rendered_pdf",
-   "line": 3420,
+   "line": 3488,
    "status": "403",
    "message": "Access denied."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "serve_rendered_pdf",
-   "line": 3422,
+   "line": 3490,
    "status": "404",
    "message": "{e}"
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "serve_rendered_pdf",
-   "line": 3424,
+   "line": 3492,
    "status": "409",
    "message": "{e}"
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "serve_rendered_pdf_page_png",
-   "line": 3463,
+   "line": 3531,
    "status": "403",
    "message": "Access denied."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "serve_rendered_pdf_page_png",
-   "line": 3465,
+   "line": 3533,
    "status": "404",
    "message": "{e}"
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "serve_rendered_pdf_page_png",
-   "line": 3467,
+   "line": 3535,
    "status": "409",
    "message": "{e}"
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "_latest_render_id",
-   "line": 3492,
+   "line": 3560,
    "status": "409",
    "message": "Generate or update the PDF before downloading the Word document."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "_export_docx",
-   "line": 3505,
+   "line": 3573,
    "status": "404",
    "message": "Draft not found."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "_export_docx",
-   "line": 3510,
+   "line": 3578,
    "status": "404",
    "message": "Rendered report not found or expired."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "_export_docx.load",
-   "line": 3521,
+   "line": 3589,
    "status": "409",
    "message": "Update the PDF to prepare an editable Word document."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "_export_docx.load",
-   "line": 3524,
+   "line": 3592,
    "status": "409",
    "message": "The saved report could not be verified. Update the PDF and retry."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "_export_docx.load",
-   "line": 3526,
+   "line": 3594,
    "status": "409",
    "message": "The saved report could not be verified. Update the PDF and retry."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "_export_docx.load",
-   "line": 3530,
+   "line": 3598,
    "status": "403",
    "message": "Access denied."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "_export_docx.load",
-   "line": 3532,
+   "line": 3600,
    "status": "404",
    "message": "Rendered report not found or expired. Update the PDF and retry."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "_export_docx.load",
-   "line": 3534,
+   "line": 3602,
    "status": "409",
    "message": "{exc}"
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "_export_docx",
-   "line": 3550,
+   "line": 3618,
    "status": "503",
    "message": ""
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "_export_docx",
-   "line": 3555,
+   "line": 3623,
    "status": "503",
    "message": "The Word document could not be completed. Your verified PDF is saved. Retry the download. Reference: {}."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "_export_docx",
-   "line": 3566,
+   "line": 3634,
    "status": "409",
    "message": "Draft changed during export. Update the PDF and retry."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "export_assignment_docx",
-   "line": 3596,
+   "line": 3664,
    "status": "413",
    "message": "Export request is too large."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "export_assignment_docx",
-   "line": 3600,
+   "line": 3668,
    "status": "400",
    "message": "Invalid export request."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "export_assignment_docx",
-   "line": 3602,
+   "line": 3670,
    "status": "400",
    "message": "Export accepts only a render reference and a style."
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "export_assignment_docx",
-   "line": 3605,
+   "line": 3673,
    "status": "400",
    "message": "Invalid export request."
   },
@@ -2973,13 +2997,13 @@
   {
    "file": "portal/routes_assignments.py",
    "symbol": "_render_impl",
-   "line": 2385,
+   "line": 2444,
    "bound": "range(12)"
   },
   {
    "file": "portal/routes_assignments.py",
    "symbol": "_render_impl.rerender_reviewed",
-   "line": 2654,
+   "line": 2713,
    "bound": "range(3)"
   },
   {
@@ -3015,19 +3039,25 @@
   {
    "file": "portal/pdf_engine/academic_plan.py",
    "symbol": "create",
-   "line": 994,
+   "line": 1004,
    "bound": "range(3)"
   },
   {
    "file": "portal/pdf_engine/academic_plan.py",
    "symbol": "repair_saved_code",
-   "line": 1294,
+   "line": 1308,
    "bound": "range(3)"
   },
   {
    "file": "portal/pdf_engine/claim_recovery.py",
    "symbol": "_repair_measurements",
    "line": 153,
+   "bound": "range(2)"
+  },
+  {
+   "file": "portal/pdf_engine/entailment.py",
+   "symbol": "judge.run",
+   "line": 1038,
    "bound": "range(2)"
   },
   {
@@ -3039,37 +3069,37 @@
   {
    "file": "portal/pdf_engine/independent_review.py",
    "symbol": "review_sections.review_batch.run",
-   "line": 2851,
+   "line": 2863,
    "bound": "range(3)"
   },
   {
    "file": "portal/pdf_engine/independent_review.py",
    "symbol": "_enforce.fit",
-   "line": 5604,
+   "line": 5619,
    "bound": "range(5)"
   },
   {
    "file": "portal/pdf_engine/independent_review.py",
    "symbol": "_enforce",
-   "line": 5865,
+   "line": 5888,
    "bound": "range(max_repairs + 1)"
   },
   {
    "file": "portal/pdf_engine/independent_review.py",
    "symbol": "_enforce",
-   "line": 5988,
+   "line": 6015,
    "bound": "range(2)"
   },
   {
    "file": "portal/pdf_engine/paired_export.py",
    "symbol": "checked_word",
-   "line": 13,
+   "line": 16,
    "bound": "range(2)"
   },
   {
    "file": "portal/pdf_engine/paragraph_repair.py",
    "symbol": "rewrite",
-   "line": 1467,
+   "line": 1471,
    "bound": "range(attempts)"
   },
   {
@@ -3087,20 +3117,20 @@
   {
    "file": "portal/pdf_engine/planner.py",
    "symbol": "repair_density_async",
-   "line": 4357,
+   "line": 4369,
    "bound": "range(2)"
   }
  ],
  "handlers": {
-  "ValueError": 98,
-  "Exception": 91,
+  "ValueError": 99,
+  "Exception": 95,
   "(ValueError, asyncio.TimeoutError)": 23,
   "(ValueError, TypeError, KeyError, ArithmeticError)": 19,
   "(TypeError, ValueError)": 16,
-  "OSError": 12,
+  "OSError": 13,
   "asyncio.CancelledError": 12,
+  "(ValueError, RecursionError)": 11,
   "SyntaxError": 11,
-  "(ValueError, RecursionError)": 10,
   "(SyntaxError, ValueError, RecursionError)": 10,
   "_ERRORS": 9,
   "HTTPException": 8,
@@ -3113,10 +3143,10 @@
   "PermissionError": 5,
   "json.JSONDecodeError": 5,
   "AIProviderError": 5,
+  "InvalidOperation": 5,
   "PerformanceEvidenceError": 4,
   "(ValueError, TypeError, RecursionError)": 4,
   "httpx.HTTPError": 4,
-  "InvalidOperation": 4,
   "(ValueError, TypeError, KeyError)": 4,
   "SparseLayout": 4,
   "(httpx.HTTPError, TimeoutError, asyncio.TimeoutError)": 3,
