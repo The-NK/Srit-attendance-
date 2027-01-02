@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from email.utils import parsedate_to_datetime
 import httpx
 
-from . import job_metrics, model_health, model_tiers, provider_redaction
+from . import host_limits, job_metrics, model_health, model_tiers, provider_redaction
 
 log = logging.getLogger("srit-portal.ai")
 MODELS = (
@@ -566,6 +566,8 @@ class Router:
                             with job_metrics.limited(cap):
                                 r = await asyncio.wait_for(post(base, model, key, payload), cap)
                     except (httpx.HTTPError, TimeoutError, asyncio.CancelledError) as exc:
+                        if isinstance(exc, asyncio.CancelledError) and host_limits.abandoned():
+                            raise
                         took = time.monotonic() - began
                         slow = SLOW_CANCEL if stage is None else min(
                             SLOW_CANCEL, model_health.deadlines(stage, tier == model_tiers.LIGHT)[2])
@@ -664,7 +666,7 @@ class Router:
                     break
             except asyncio.CancelledError:
                 # The enclosing deadline expired while this model was responding.
-                if self.health[model] is h:
+                if self.health[model] is h and not host_limits.abandoned():
                     h.healthy = False
                     h.consecutive_failures += 1
                     h.cooldown_until = time.monotonic() + 60

@@ -201,7 +201,8 @@ def pipeline(client, monkeypatch):
     return f"/api/tools/assignments/drafts/{did}"
 
 
-def test_memory_error_in_writing_stops_sibling_batches(client, pipeline, monkeypatch):
+@pytest.mark.parametrize("fault", [MemoryError, RuntimeError])
+def test_failure_in_writing_stops_sibling_batches(client, pipeline, monkeypatch, fault):
     live, started = set(), []
 
     async def provider(instruction, payload, search=False):
@@ -209,7 +210,7 @@ def test_memory_error_in_writing_stops_sibling_batches(client, pipeline, monkeyp
             started.append(1)
             if len(started) == 1:
                 await asyncio.sleep(0.05)
-                raise MemoryError()
+                raise fault()
             me = asyncio.current_task()
             live.add(me)
             try:
@@ -285,7 +286,43 @@ def test_retained_inline_pages_are_bounded(monkeypatch):
     assert set(jobs) == {"plain", "2", "3"}
 
 
-def test_concurrent_generation_is_bounded(flow, monkeypatch):
+def test_concurrent_generation_is_queued_and_bounded(flow, monkeypatch):
+    monkeypatch.setattr(routes, "RENDER_JOBS_ACTIVE", 1)
+    monkeypatch.setattr(routes, "RENDER_JOBS_QUEUED", 2)
+    entered, real = [], routes._execute_render_pipeline
+
+    async def spy(owner, draft, *args, **kwargs):
+        entered.append(draft)
+        return await real(owner, draft, *args, **kwargs)
+    monkeypatch.setattr(routes, "_execute_render_pipeline", spy)
+    gate = Gate()
+    flow.plan_hook = gate.wait
+    second, third, fourth = (ai_draft(flow.client, studentName=f"Student {n}") for n in "ABC")
+    first = flow.start().json()["jobId"]
+    try:
+        assert gate.reached.wait(10)
+        assert flow.start().json()["reused"] is True  # Joining running work needs no new place.
+        queued = [flow.client.post(base + "/render-pdf/start", json={}) for base in (second, third)]
+        assert [q.status_code for q in queued] == [202, 202]
+        ids = [q.json()["jobId"] for q in queued]
+        state = flow.client.get(f"{second}/render-pdf/jobs/{ids[0]}").json()
+        assert state["status"] == "running" and state["stage"].startswith("Queued")
+        assert flow.client.get(second + "/render-pdf/jobs").json()["job"]["stage"].startswith("Queued")
+        assert flow.client.post(fourth + "/render-pdf/start", json={}).status_code == 503
+        assert flow.client.post(fourth + "/render-pdf", json={}).status_code == 503
+        assert flow.client.delete(f"{second}/render-pdf/jobs/{ids[0]}").json()["status"] == "canceled"
+        time.sleep(0.3)
+        assert entered == [flow.base.rsplit("/", 1)[1]]  # Waiting work never entered the pipeline.
+    finally:
+        gate.opened.set()
+    assert wait_job(flow.client, flow.base, first)["status"] == "done"
+    assert wait_job(flow.client, third, ids[1])["status"] == "done"
+    assert entered == [flow.base.rsplit("/", 1)[1], third.rsplit("/", 1)[1]]
+    idle()
+
+
+def test_direct_render_waits_its_turn_and_waiting_is_bounded(flow, monkeypatch):
+    import threading
     monkeypatch.setattr(routes, "RENDER_JOBS_ACTIVE", 1)
     gate = Gate()
     flow.plan_hook = gate.wait
@@ -293,14 +330,19 @@ def test_concurrent_generation_is_bounded(flow, monkeypatch):
     first = flow.start().json()["jobId"]
     try:
         assert gate.reached.wait(10)
-        assert flow.start().json()["reused"] is True  # Joining running work needs no new place.
-        assert flow.client.post(second + "/render-pdf/start", json={}).status_code == 503
-        assert flow.client.post(second + "/render-pdf", json={}).status_code == 503
+        with monkeypatch.context() as m:
+            m.setattr(routes, "RENDER_QUEUE_WAIT", 0)
+            late = wait_job(flow.client, second, flow.client.post(second + "/render-pdf/start", json={}).json()["jobId"])
+            assert late["status"] == "error" and late["statusCode"] == 503
+        got = []
+        caller = threading.Thread(target=lambda: got.append(flow.client.post(second + "/render-pdf", json={})))
+        caller.start()
+        until(lambda: routes._render_work()[1])
     finally:
         gate.opened.set()
-    assert wait_job(flow.client, flow.base, first)["status"] == "done"
+    caller.join(20)
+    assert got[0].status_code == 200 and wait_job(flow.client, flow.base, first)["status"] == "done"
     idle()
-    assert flow.client.post(second + "/render-pdf", json={}).status_code == 200
 
 
 @pytest.mark.parametrize("k", [1, 2])
@@ -336,3 +378,85 @@ def test_lost_storage_and_restart_are_reported_cleanly(flow):
     assert flow.client.get(done["result"]["variants"]["modern"]["downloadUrl"]).status_code == 404
     assert flow.client.get(flow.base + "/render-pdf/jobs").json()["job"] is None
     assert flow.generate().status_code == 200
+
+
+def test_sibling_cancellation_does_not_blame_the_provider():
+    from portal import host_limits
+    from portal.gemini_router import MODELS, Router
+    from tests.test_resume_router import run
+
+    async def hang(*args):
+        await asyncio.sleep(30)
+
+    async def fail():
+        await asyncio.sleep(0.01)
+        raise ValueError("bad batch")
+
+    async def go():
+        router = Router()
+        with pytest.raises(ValueError):
+            await host_limits.gather(host_limits.gather(run(router, hang)), fail())
+        assert router.health[MODELS[0]].consecutive_failures == 0
+        with pytest.raises(TimeoutError):  # An enclosing deadline still counts.
+            await asyncio.wait_for(host_limits.gather(run(router, hang)), 0.01)
+        assert router.health[MODELS[0]].consecutive_failures == 1
+        assert len(asyncio.all_tasks()) == 1
+    asyncio.run(go())
+
+
+def test_no_plain_gather_can_orphan_siblings():
+    import ast
+    for path in Path("portal").rglob("*.py"):
+        if path.name in ("host_limits.py", "subject_review.py"):  # The latter cancels in `finally`.
+            continue
+        for node in ast.walk(ast.parse(path.read_text(encoding="utf8"))):
+            if isinstance(node, ast.Call) and ast.unparse(node.func) == "asyncio.gather":
+                assert any(k.arg == "return_exceptions" for k in node.keywords), f"{path}:{node.lineno}"
+
+
+def test_images_are_decoded_one_at_a_time(tmp_path, monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    real, live, peak = diagram_renderer.Image.open, [], []
+
+    def watched(*args, **kwargs):
+        live.append(1)
+        peak.append(len(live))
+        time.sleep(0.02)
+        live.pop()
+        return real(*args, **kwargs)
+    data = encoded((50, 50))
+    monkeypatch.setattr(diagram_renderer.Image, "open", watched)
+    with ThreadPoolExecutor(4) as pool:
+        list(pool.map(lambda i: diagram_renderer.sanitize_and_save_photo(data, tmp_path / f"{i}.jpg"), range(4)))
+    assert max(peak) == 1
+
+
+def test_strip_reduction_matches_a_whole_resize():
+    from PIL import ImageChops, ImageStat
+    image = Image.effect_mandelbrot((900, 700), (-2, -1.2, 1, 1.2), 40).convert("RGBA")
+    whole = image.convert("RGB").resize((400, 311), Image.Resampling.LANCZOS)
+    strips = diagram_renderer.shrink_in_strips(image, (400, 311))
+    assert max(ImageStat.Stat(ImageChops.difference(whole, strips)).mean) < 1
+
+
+def test_retained_renders_have_a_disk_budget(tmp_path, monkeypatch):
+    import json
+    from portal.pdf_engine import cache
+    monkeypatch.setattr(cache, "PDF_CACHE_DIR", tmp_path)
+    monkeypatch.setattr(cache, "get_pdf_page_count", lambda _: 1)
+
+    def store(draft, age=0):
+        meta = cache.store_rendered_variants(owner_id="o", draft_id=draft, revision_hash="r", template_revision=1,
+                                             report_title="t", binaries={"modern": b"%PDF-" + b"x" * 1000})
+        path = tmp_path / meta["renderId"] / "meta.json"
+        path.write_text(json.dumps(dict(meta, createdAt=meta["createdAt"] - age)))
+        return meta["renderId"]
+    old, recent = store("a", 2000), store("c")
+    store("b", 3000)
+    size = sum(f.stat().st_size for f in (tmp_path / old).iterdir())
+    monkeypatch.setattr(cache, "MAX_DISK_BYTES", size * 3 + size // 2)
+    new = store("d")
+    assert {p.name for p in tmp_path.iterdir()} == {old, recent, new}
+    monkeypatch.setattr(cache, "MAX_DISK_BYTES", 1)
+    newest = store("e")
+    assert {p.name for p in tmp_path.iterdir()} == {recent, new, newest}  # Fresh renders are kept.

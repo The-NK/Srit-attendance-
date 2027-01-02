@@ -30,7 +30,7 @@ import preflight_report_matrix as m  # noqa: E402
 MIB = 2 ** 20
 SIZES = {9: "caseStudy", 17: "mini", 24: "mini"}
 DEFAULT = ["sample-9", "sample-17", "sample-24", "ai-9", "ai-17", "concurrent-4x24", "concurrent-ai-4x17",
-           "inline-24", "repeat-6x24", "photos-8", "photos-3x8", "bigphoto"]
+           "inline-24", "repeat-6x24", "photos-8", "photos-3x8", "bigphoto", "mixed"]
 REQUEST = {"action": "generate", "style": "modern", "includeAll": True}
 
 
@@ -254,6 +254,41 @@ def drive(case, url):
                 if row.get("status") == 503:  # Admission control: the student retries later.
                     rows[i] = dict(finish(clients[i], bases[i]), deferred=True)
             for k in clients:
+                k.close()
+            return rows
+        if parts[0] == "mixed":
+            # A photo-heavy render while another student uploads large images.
+            shots = [image((2400, 1800), quality=60) for _ in range(8)]
+            base = new_draft(c, 9, kind="seminar")
+            for i, shot in enumerate(shots):
+                r = c.post(base + "/files", files={"file": (f"p{i}.jpg", shot, "image/jpeg")})
+                if r.status_code != 200:
+                    return [{"ok": False, "status": r.status_code, "error": r.text[:200]}]
+            big = [("image/png", image((5000, 4000), "PNG", noise=False)),
+                   ("image/png", image((3500, 3500), "PNG", noise=False)),
+                   ("image/jpeg", image((8000, 6000), noise=False))]
+            others = [client() for _ in range(3)]
+            targets = [new_draft(k, 9, kind="seminar") for k in others]
+            stop = threading.Event()
+
+            def upload(i):
+                codes, n = [], i
+                while not stop.is_set() or not codes:
+                    mime, data = big[n % len(big)]
+                    r = others[i].post(targets[i] + "/files", files={"file": ("big", data, mime)})
+                    codes.append(r.status_code)
+                    if r.status_code == 200:
+                        for f in r.json()["files"]:
+                            others[i].delete(f"{targets[i]}/files/{f['id']}")
+                    n += 1
+                    stop.wait(0.5)
+                return {"ok": set(codes) == {200}, "uploads": len(codes), "statuses": sorted(set(codes))}
+
+            with ThreadPoolExecutor(4) as pool:
+                job = pool.submit(finish, c, base)
+                job.add_done_callback(lambda _: stop.set())
+                rows = [f.result() for f in [job] + [pool.submit(upload, i) for i in range(3)]]
+            for k in others:
                 k.close()
             return rows
         if parts[0] == "bigphoto":

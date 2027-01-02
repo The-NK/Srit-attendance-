@@ -21,6 +21,7 @@ import httpx
 
 from . import background_sources as background
 from . import research_ledger as ledger
+from portal.host_limits import gather
 from portal import job_metrics, model_health, stage_budget
 
 from .research import (_centuries, _stem, canonical_topic, clean_text, fallback_phrases, grounding_blocked,
@@ -1017,7 +1018,7 @@ async def expand(d, record, disciplines, call, client=None, rejected=()):
     try:
         named = plan.get("overview")
         guessed = "" if named or not grounding_blocked() else background.fallback_overview(queries[0])
-        books, (overview, cited) = await asyncio.gather(
+        books, (overview, cited) = await gather(
             quietly(background.textbook(client, plan.get("textbook"), focus), []),
             quietly(background.overview(client, guessed or named, focus), (None, [])))
         if guessed:
@@ -1085,7 +1086,7 @@ async def expand(d, record, disciplines, call, client=None, rejected=()):
                 logger.info("Official statistics unavailable: %s", type(exc).__name__)
                 return None
 
-        verdicts, official = await asyncio.gather(screen(), statistics())
+        verdicts, official = await gather(screen(), statistics())
         if verdicts is None:
             return _fallback(original, need, "unscreened")
         rows = {str(r.get("id")): r for r in verdicts["results"] if isinstance(r, dict)}
@@ -1212,10 +1213,10 @@ async def expand(d, record, disciplines, call, client=None, rejected=()):
                 entry["limitation"] += " " + ledger._PREPRINT_LIMIT
             return entry
 
-        deepened = [e for e in await asyncio.gather(*(deepen(c) for c in shortlist)) if e]
+        deepened = [e for e in await gather(*(deepen(c) for c in shortlist)) if e]
         if len(deepened) < slots:
             spare = [c for c in accepted if not any(c is s for s in shortlist)][:slots - len(deepened) + 1]
-            deepened += [e for e in await asyncio.gather(*(deepen(c) for c in spare)) if e]
+            deepened += [e for e in await gather(*(deepen(c) for c in spare)) if e]
     finally:
         if own:
             await client.aclose()

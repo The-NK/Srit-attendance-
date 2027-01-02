@@ -8,6 +8,7 @@ from urllib.parse import quote, unquote
 
 import httpx
 
+from portal.host_limits import gather
 from .research import _centuries, _stem, clean_text, terms
 
 # Saved research holding an archival text from an older selection rule is rebuilt; raise when the rule changes.
@@ -864,7 +865,7 @@ async def build(d, sources, reading, disciplines):
         timeout=8, follow_redirects=True,
         headers={"User-Agent": "SRIT-academic-report/1.0 (educational report research)"},
     ) as client:
-        ledger = list(await asyncio.gather(*(
+        ledger = list(await gather(*(
             verify_source(client, i, title, url, records[i - 1], topic, disciplines)
             for i, (title, url) in enumerate(sources, 1)
         )))
@@ -933,7 +934,7 @@ async def build(d, sources, reading, disciplines):
                 known.add(url.casefold())
                 if len(selected) >= 3:
                     break
-            extra = await asyncio.gather(*(
+            extra = await gather(*(
                 verify_source(
                     client, 0, title, url, dict(passage=abstract), topic, disciplines
                 )

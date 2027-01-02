@@ -7,11 +7,40 @@ from typing import Any, Optional
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
+from portal import host_limits
+
 ALLOWED_IMAGE_FORMATS = {"JPEG", "PNG", "WEBP"}
 MAX_IMAGE_DIMENSION = 1800
 # Decoded pixels, whatever the file size. JPEG is decoded at reduced scale, so it may be larger.
 MAX_IMAGE_PIXELS = 20_000_000
 MAX_JPEG_PIXELS = 100_000_000
+# Above this, an image is flattened and reduced in strips so that only one full-size copy exists.
+STRIP_PIXELS = 4_000_000
+
+
+def _flatten(img):
+    if img.mode in ("RGBA", "LA") or (img.mode == "P" and "transparency" in img.info):
+        clean = Image.new("RGB", img.size, (255, 255, 255))
+        rgba = img if img.mode == "RGBA" else img.convert("RGBA")
+        clean.paste(rgba, mask=rgba.getchannel("A"))
+        return clean
+    return img.convert("RGB")
+
+
+def shrink_in_strips(img, size):
+    """A metadata-free RGB copy of `img` at `size`, built a few rows at a time."""
+    w, h = img.size
+    out = Image.new("RGB", size)
+    ratio = h / size[1]
+    margin = math.ceil(3 * ratio) + 1  # Lanczos support.
+    for top in range(0, size[1], 128):
+        bottom = min(size[1], top + 128)
+        y0, y1 = top * ratio, min(h, bottom * ratio)
+        a, b = max(0, int(y0) - margin), min(h, math.ceil(y1) + margin)
+        strip = _flatten(img.crop((0, a, w, b)))
+        out.paste(strip.resize((size[0], bottom - top), Image.Resampling.LANCZOS,
+                               box=(0, y0 - a, w, y1 - a)), (0, top))
+    return out
 
 
 def _find_ttf_font(bold: bool = False) -> Optional[str]:
@@ -52,6 +81,7 @@ def _load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageF
     return ImageFont.load_default()
 
 
+@host_limits.one_decode
 def sanitize_and_save_photo(
     raw_bytes: bytes,
     dest_path: Path,
@@ -82,12 +112,12 @@ def sanitize_and_save_photo(
                 if fmt == "JPEG":
                     side = max(1, int(MAX_IMAGE_DIMENSION * min(img.size) / max(img.size)))
                     img.draft("RGB", (side, side))
-                factor = max(img.size) // MAX_IMAGE_DIMENSION
-                if factor >= 2:
+                if img.size[0] * img.size[1] > STRIP_PIXELS:
                     exif = img.getexif()
-                    if img.mode not in ("RGB", "RGBA", "L", "LA"):
-                        img = img.convert("RGBA" if img.has_transparency_data else "RGB")
-                    img = img.reduce(factor)
+                    turned = (exif.get(0x0112) in (5, 6, 7, 8)) != (int(rotation) % 360 in (90, 270))
+                    small = shrink_in_strips(img, target[::-1] if turned else target)
+                    img.close()
+                    img = small
                     img.getexif().update(exif)
 
             # Apply camera orientation before stripping EXIF
@@ -98,22 +128,18 @@ def sanitize_and_save_photo(
                 transposed = ImageOps.exif_transpose(img)
 
             # Strip ALL metadata (EXIF, GPS, XMP, ICC comment) by copying raw pixels into a clean canvas
-            if transposed.mode in ("RGBA", "LA") or (transposed.mode == "P" and "transparency" in transposed.info):
-                clean = Image.new("RGB", transposed.size, (255, 255, 255))
-                rgba = transposed if transposed.mode == "RGBA" else transposed.convert("RGBA")
-                clean.paste(rgba, mask=rgba.getchannel("A"))
-            elif target and transposed.mode == "RGB":
-                clean = transposed  # The resize below makes the copy.
+            if target and transposed.mode == "RGB":
+                clean = transposed
                 clean.info = {}
             else:
-                clean = transposed.convert("RGB")
+                clean = _flatten(transposed)
 
             rot = int(rotation) % 360
             if rot in (90, 180, 270):
                 # Pillow rotate is counter-clockwise; clockwise rotation uses -rot
                 clean = clean.rotate(-rot, expand=True)
 
-            if target:
+            if target and clean.size != target:
                 clean = clean.resize(target, Image.Resampling.LANCZOS)
     except (OSError, SyntaxError, EOFError, Image.DecompressionBombError):
         # Only decoding is guarded, so a failure to store the file stays a storage error.

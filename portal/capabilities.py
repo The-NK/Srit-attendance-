@@ -15,7 +15,7 @@ import weakref
 import httpx
 
 from . import gemini_router as gr
-from . import job_metrics, model_tiers
+from . import host_limits, job_metrics, model_tiers
 
 log = logging.getLogger("srit-portal.ai")
 
@@ -330,7 +330,7 @@ class SearchRouter:
                     r = await post(base, model, key, tune(model, body))
             except asyncio.CancelledError:
                 # The search deadline expired on a slow model. A prompt cancellation says nothing about it.
-                if time.monotonic() - began >= 8:
+                if time.monotonic() - began >= 8 and not host_limits.abandoned():
                     self.proven.pop((model, project), None)
                     self.cache.block("gemini", SEARCH, UNAVAILABLE, 60.0, model)
                 raise

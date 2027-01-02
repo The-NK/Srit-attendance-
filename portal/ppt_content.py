@@ -15,6 +15,8 @@ from urllib.parse import urlsplit
 
 from PIL import Image, ImageOps
 
+from portal import host_limits
+
 LAYOUTS = {"title", "agenda", "content", "two_column", "diagram", "table", "chart", "image", "closing"}
 _BAD_XML = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]")
 _FILLER = re.compile(
@@ -334,6 +336,7 @@ def _sanitize_image(data: str) -> str:
     return result
 
 
+@host_limits.one_decode
 def _encode_image(data: str) -> str:
     m = re.fullmatch(r"data:image/(png|jpeg|webp);base64,([A-Za-z0-9+/=\r\n]+)", data)
     if not m:

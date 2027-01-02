@@ -30,6 +30,7 @@ from decimal import Decimal, InvalidOperation
 
 import httpx
 
+from portal.host_limits import gather
 from portal import capabilities, job_metrics, model_health, model_tiers
 
 logger = logging.getLogger("srit-portal.openrouter")
@@ -568,7 +569,7 @@ class FreeRouter:
             except (httpx.HTTPError, TimeoutError, asyncio.TimeoutError):
                 return "unverified-endpoints"
 
-        verdicts = await asyncio.gather(*(check(m) for m in found))
+        verdicts = await gather(*(check(m) for m in found))
         if found and all(v == "unverified-endpoints" for v in verdicts):
             raise ValueError("endpoints")
         with self.lock:
