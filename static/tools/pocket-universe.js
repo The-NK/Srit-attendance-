@@ -178,6 +178,15 @@
         return [x, py * cp - pz * sp, pz * cp + py * sp];
       }
 
+      // Terrain is sampled once per mount into a wrapping longitude/latitude table.
+      const TW = 256, TH = 128, field = new Float32Array(TW * TH);
+      for (let j = 0; j < TH; j++) for (let i = 0; i < TW; i++) field[j * TW + i] = terrain(i / TW * TAU, (j / (TH - 1) - .5) * Math.PI, offset);
+      function height(lon, lat) {
+        const u = ((lon / TAU) % 1 + 1) % 1 * TW, v = clamp((lat / Math.PI + .5) * (TH - 1), 0, TH - 1.001);
+        const i = u | 0, j = v | 0, fu = u - i, fv = v - j, a = j * TW + i % TW, b = j * TW + (i + 1) % TW;
+        const top = field[a] + (field[b] - field[a]) * fu, low = field[a + TW] + (field[b + TW] - field[a + TW]) * fu;
+        return top + (low - top) * fv;
+      }
       function surface() {
         const r = Math.round(clamp(R * (drag ? .6 : 1.1) * quality, 40, 120)), sz = r * 2;
         globe.height = globe.width = sz;
@@ -190,7 +199,7 @@
             if (q2 <= 0) continue;
             const z = Math.sqrt(q2), py = y * cp + z * sp, pz = z * cp - y * sp;
             const lat = Math.asin(clamp(py, -1, 1)), lon = Math.atan2(x, pz) + angle;
-            const v = terrain(lon, lat, offset), land = v > sea;
+            const v = height(lon, lat), land = v > sea;
             let t = land ? Math.min(1, (v - sea) * 1.3) : Math.max(.02, 1 + (v - sea) * 1.2);
             if (Math.abs(v - sea) < .019) t = 1;
             const light = .13 + 1.02 * Math.max(0, -.68 * x - .64 * y + .27 * z), rim = (1 - z) ** 4;
@@ -613,7 +622,7 @@
       }
       function plant(x, y) {
         if (x * x + y * y > .97) return;
-        const [lon, lat] = toPlanet(x, y), v = terrain(lon, lat, offset);
+        const [lon, lat] = toPlanet(x, y), v = height(lon, lat);
         if (trees.length >= 32) trees.shift();
         trees.push({ lon, lat, v, born: phase });
         paint();
@@ -622,7 +631,7 @@
       function plantOnLand() {
         for (let i = 0; i < 40; i++) {
           const x = (random() - .5) * 1.2, y = (random() - .5) * 1.2;
-          if (terrain(...toPlanet(x, y), offset) > sea) return plant(x, y);
+          if (height(...toPlanet(x, y)) > sea) return plant(x, y);
         }
         plant(0, 0);
       }
