@@ -934,9 +934,17 @@ async def create(d, layout, contract, research, call, mini_topics, heads, chapte
     )
     primary = disciplines[0] if disciplines else "interpretive"
     if research.get("expansion"):
-        payload["guidance"] = guidance + [
+        from .research_expansion import unscreened
+
+        use = (
+            "These sources were not screened for relevance. Judge each one yourself and mark it irrelevant "
+            "when it does not serve the requested topic. Assign each relevant source to at least one body "
+            "section and "
+            if unscreened(research) else
             "These sources were screened for relevance. Assign each source to at least one body section and "
-            "spread different parts of long passages over different sections. Base objectives only on what the "
+        )
+        payload["guidance"] = guidance + [
+            use + "spread different parts of long passages over different sections. Base objectives only on what the "
             "passages establish. Name assumptions that match the model actually computed, and choose input "
             "values accepted for the named material or system."
         ]
