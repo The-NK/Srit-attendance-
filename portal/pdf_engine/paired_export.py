@@ -43,12 +43,17 @@ def prepare(snapshot, styles):
 
 def pair(snapshot, binaries):
     """(PDFs, Word documents) that both carry the approved claim map of this snapshot."""
+    documents = prepare(snapshot, list(binaries))
+    return stamp_pdfs(snapshot.get("plan"), binaries), documents
+
+
+def stamp_pdfs(plan, binaries):
+    """The PDFs carrying the approved claim map of the plan, each checked independently."""
     from . import claim_export, claim_export_check
 
-    documents = prepare(snapshot, list(binaries))
-    mapping = claim_export_check.approved_map(snapshot.get("plan"))
+    mapping = claim_export_check.approved_map(plan)
     if mapping is None:
-        return binaries, documents
+        return binaries
     text = claim_export.manifest(mapping)
     return {style: claim_export_check.require(claim_export.stamp_pdf(data, text), "pdf", mapping)
-            for style, data in binaries.items()}, documents
+            for style, data in binaries.items()}

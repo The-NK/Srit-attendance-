@@ -14,8 +14,8 @@ import zipfile
 
 from lxml import etree
 
-# Share of the checked statements that must be found in the rendered text of a file.
-FLOOR = 0.8
+# Equations are left to the layout audit: Word stores them as math runs.
+_CHECKED = ("p", "fig", "table", "code")
 
 
 def _digest(obj):
@@ -74,25 +74,27 @@ def _read_docx(data):
     return held, "\n".join("".join(t.text or "" for t in p.iter(w + "t")) for p in root.iter(w + "p"))
 
 
-def _letters(text):
-    return re.sub(r"[^a-z]", "", unicodedata.normalize("NFKD", str(text)).casefold())
+def _flat(text):
+    """Letters and digits only, so wrapping, hyphenation and spacing do not matter."""
+    return "".join(ch for ch in unicodedata.normalize("NFKC", str(text)).casefold() if ch.isalnum())
 
 
-def coverage(mapping, text):
-    """(found, checked) approved prose statements present in rendered text."""
-    page = _letters(text)
-    found = checked = 0
-    for row in mapping["claims"].values():
-        if row.get("kind") != "p":
+def missing(mapping, text):
+    """(IDs of approved statements absent from rendered text, number checked)."""
+    page, lost, checked = _flat(text), [], 0
+    for ident, row in mapping["claims"].items():
+        kind = row.get("kind")
+        if kind not in _CHECKED or (str(row.get("location", "")).startswith("0.") and mapping.get("kind") != "mini"):
             continue
-        runs = sorted((r for r in re.findall(r"[A-Za-z][A-Za-z ,]{20,}", row["text"])), key=len, reverse=True)
-        if not runs:
+        body = str(row.get("text") or "")
+        parts = body.split(" | ") if kind == "table" else [body]
+        parts = [p for p in map(_flat, parts) if p]
+        if not parts:
             continue
         checked += 1
-        probe = _letters(runs[0])
-        # Either half may sit beside a line or page break.
-        found += probe[:16] in page or probe[-16:] in page
-    return found, checked
+        if any(p not in page for p in parts):
+            lost.append(ident)
+    return lost, checked
 
 
 def check(data, kind, mapping):
@@ -111,9 +113,9 @@ def check(data, kind, mapping):
     }
     if seen != expected:
         return [f"{kind}: claim map differs from the approved map"]
-    found, checked = coverage(mapping, text)
-    if checked >= 5 and found < FLOOR * checked:
-        return [f"{kind}: only {found} of {checked} approved statements are in the document"]
+    lost, checked = missing(mapping, text)
+    if lost:
+        return [f"{kind}: {len(lost)} of {checked} approved statements are missing from the document ({lost[0]})"]
     return []
 
 

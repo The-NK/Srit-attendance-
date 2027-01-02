@@ -308,3 +308,93 @@ def test_independent_check_refuses_mismatched_exports(exported, monkeypatch):
     monkeypatch.setattr(claim_export, "stamp_pdf", lambda data, text: data)
     with pytest.raises(ValueError, match="no claim map"):
         paired_export.pair(snapshot, {"modern": pdf})
+
+
+# ------------------------------------------------------------------ fail closed, rewrite, CLI, audit
+
+def test_map_failure_is_retried_then_withholds_approval(draft, monkeypatch):
+    plan, d = draft
+    real, calls = claim_map.build, []
+
+    def flaky(*a, **k):
+        calls.append(1)
+        if len(calls) == 1:
+            raise KeyError("transient")
+        return real(*a, **k)
+    monkeypatch.setattr(claim_map, "build", flaky)
+    with job():
+        out, _ = enforce(plan, d, Transport(Model(plan)))
+    assert claim_tracker.approved(out)
+
+    def broken(*a, **k):
+        raise KeyError("permanent")
+    monkeypatch.setattr(claim_map, "build", broken)
+    with job(), pytest.raises(review.RecoverableAcademicError, match="not approved"):
+        enforce(plan, d, Transport(Model(plan)))
+
+
+def test_rewrite_sees_the_claims_that_rest_on_its_paragraph(draft):
+    plan, d = draft
+    group, i = review._locate(plan, "1.1")
+    parts = group[i][1].split(". ")
+    group[i] = ["p", ". ".join([parts[0], "The colony holds 470 nesting pairs", *parts[2:]])]
+    plan["body"][-1][2][0][1] += " The 470 nesting pairs need protection."
+    transport = Transport(Model(plan, ["1.1", "2.1"]))
+    with job():
+        enforce(plan, d, transport)
+    asked = {k: v for p in transport.of("rewrite") for k, v in p["paragraphs"].items()}
+    assert asked["1.1"]["dependentClaims"]["statements"] == ["The 470 nesting pairs need protection."]
+    assert "dependentClaims" not in asked["2.1"]
+
+
+def test_one_missing_statement_is_refused(exported):
+    snapshot, _, (pdf, docx) = exported
+    m = check.approved_map(snapshot["plan"])
+    for kind, data in (("pdf", pdf), ("docx", docx)):
+        _, text = (check._read_pdf if kind == "pdf" else check._read_docx)(data)
+        lost, checked = check.missing(m, text)
+        assert not lost and checked >= 5
+        other = copy.deepcopy(m)
+        cid = next(c for c, r in other["claims"].items() if r["kind"] == "p")
+        other["claims"][cid]["text"] += " and an invented ending"
+        assert check.missing(other, text)[0] == [cid]
+
+
+def test_stamped_pdf_keeps_its_pages_and_audit(exported):
+    from portal.pdf_engine.quality_gate import audit_pdf_bytes
+    from portal.pdf_engine.report import get_pdf_page_count
+
+    snapshot, (pdf, _), (pdf2, _) = exported
+    assert get_pdf_page_count(pdf2) == get_pdf_page_count(pdf) == 6
+    kw = dict(expected_pages=6, kind="caseStudy", style="modern", plan=snapshot["plan"], photo_pages=0, strict_fill=True)
+    before = audit_pdf_bytes(pdf, **kw)
+    assert before["ok"] and audit_pdf_bytes(pdf2, **kw) == before
+
+
+def test_cli_resume_stamps_its_exports(exported, tmp_path, monkeypatch):
+    import asyncio
+    from portal.pdf_engine import checkpoints, resume
+
+    snapshot, (pdf, _), _ = exported
+    plan = copy.deepcopy(snapshot["plan"])
+
+    async def nothing():
+        return None
+
+    async def build(d):
+        return {k: v for k, v in plan.items() if k != "independentReview"}
+
+    async def approve(p, d, call, **kw):
+        return plan, dict(plan["independentReview"])
+    monkeypatch.setattr(checkpoints.db, "get_db_path", lambda: tmp_path / "t.db")
+    monkeypatch.setattr(resume, "refresh_models", nothing)
+    monkeypatch.setattr(resume, "build_plan_async", build)
+    monkeypatch.setattr(review, "enforce", approve)
+    monkeypatch.setattr(resume, "_render_binaries_sync", lambda d, p, styles, t: ({s: pdf for s in styles},))
+    source, out = tmp_path / "in.json", tmp_path / "out"
+    source.write_text(json.dumps({"source": "ai", "input": "x", "kind": "caseStudy", "pages": 6}))
+    monkeypatch.setattr("sys.argv", ["resume", str(source), "--job-id", "cli", "--output", str(out)])
+    asyncio.run(resume.main())
+    m = check.approved_map(plan)
+    files = list(out.iterdir())
+    assert len(files) == 3 and all(check.check(f.read_bytes(), "pdf", m) == [] for f in files)
