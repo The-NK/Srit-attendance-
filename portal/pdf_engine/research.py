@@ -141,14 +141,27 @@ async def hydrate_passage(doi, topic=""):
     return passage if len(passage) >= 100 else ""
 
 
+async def _hydrate_all(dois, topic, limit=3):
+    """Fetch each distinct DOI once, a few at a time."""
+    gate = asyncio.Semaphore(limit)
+
+    async def one(doi):
+        async with gate:
+            return await hydrate_passage(doi, topic)
+
+    unique = list(dict.fromkeys(dois))
+    return dict(zip(unique, await asyncio.gather(*(one(doi) for doi in unique))))
+
+
 async def _recover_short_abstracts(topic, keywords, pending, accepted):
     """Verify title-relevant papers whose search abstract was too short to use as evidence."""
     known = {url for _, _, url, _ in accepted}
     hydrated = []
+    passages = await _hydrate_all([doi for _, doi, url in pending[:6] if url not in known], topic)
     for title, doi, url in pending[:6]:
         if url in known:
             continue
-        passage = await hydrate_passage(doi, topic)
+        passage = passages[doi]
         score = _scholarly_score(topic, keywords, title, passage, doi) if passage else None
         if score is None:
             continue
@@ -449,6 +462,7 @@ async def broader_scholarly_sources(topic):
                 continue
             consider(title, doi, abstract)
     if sum(score > -50 for score, *_rest in candidates) < 2:
+        passages = await _hydrate_all([doi for _, doi in pending[:6]], topic)
         for title, doi in pending[:6]:
-            consider(title, doi, await hydrate_passage(doi, topic))
+            consider(title, doi, passages[doi])
     return [(title, url, note) for _, title, url, note in sorted(candidates, reverse=True)]

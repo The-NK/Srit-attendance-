@@ -9,7 +9,7 @@ import re
 from portal.claim_checks import (
     _FILLER, claim_issues, concept_tokens, duplicate_label, sentences, similarity,
 )
-from . import analysis_chain, checkpoints, entailment, evidence, paragraph_repair
+from . import analysis_chain, checkpoints, entailment, evidence, paragraph_repair, review_speed
 from .academic_plan import RecoverableAcademicError, quotation_text
 
 logger = logging.getLogger(__name__)
@@ -1982,7 +1982,7 @@ def _scope_citations(section, block, missing, claims, sources=None):
 
 def review_cache_key(prefix, **parts):
     """Saved reviews are valid only under the review criteria that produced them."""
-    return f"{prefix}:" + checkpoints.digest(dict(parts, criteria=REVIEW_PROMPT))
+    return f"{prefix}:" + checkpoints.digest(dict(parts, criteria=REVIEW_PROMPT, policy=review_speed.policy()))
 
 
 def _review_quote_mismatch(review, sources):
@@ -2463,7 +2463,15 @@ async def review_sections(plan, d, call, selected=None):
         if academic.get("retiredObjectives") or (effective_planned and effective_objs != academic.get("objectives"))
         else {}
     )
-    for batch in batches:
+    # Every other input the reviewer sees binds a saved review.
+    scope = dict(scope, basis=checkpoints.digest(dict(
+        title=plan.get("title"), topic=d.get("input", ""), kind=d["kind"], notes=str(d.get("notes") or ""),
+        disciplines=contract.get("disciplines", []), planned=effective_planned, code=code_results,
+        analysis=[analysis["type"], analysis["paragraphs"], analysis["table"]] if analysis else None,
+        meaning=entailment.active(),
+    )))
+
+    async def review_batch(batch):
         requested = {sid: inventory[sid] for sid in batch}
 
         async def run(requested=requested):
@@ -2551,8 +2559,7 @@ async def review_sections(plan, d, call, selected=None):
                         partial[sid] = claims
                 accepted.update(valid)
                 if job is not None:
-                    for sid, reviewed in valid.items():
-                        job.put(section_key(sid), reviewed)
+                    review_speed.save_many(job, {section_key(sid): reviewed for sid, reviewed in valid.items()})
                 remaining = {sid: s for sid, s in remaining.items() if sid not in accepted}
                 if not remaining:
                     return accepted
@@ -2612,6 +2619,13 @@ async def review_sections(plan, d, call, selected=None):
                     return merged
 
                 result = dict(result, **await checkpoints.stage("independent-review-requote-v15:" + key, again))
+        return result
+
+    if entailment.active():
+        reviewed_batches = await review_speed.together([lambda b=b: review_batch(b) for b in batches])
+    else:
+        reviewed_batches = [await review_batch(b) for b in batches]
+    for result in reviewed_batches:
         completed.update(result)
     return {
         sid: refresh_saved_review(review, d, analysis, inventory.get(sid), interpretive, sources)
@@ -2634,12 +2648,32 @@ async def technical_findings(plan, d, call, protected=frozenset(), analysis=None
 
     def saved_key(block):
         return "technical-check-v15:" + checkpoints.digest(dict(
-            title=plan.get("title"), text=statements[block], results=verified, criteria=TECHNICAL_PROMPT,
+            title=plan.get("title"), topic=d.get("input", ""), text=statements[block], results=verified,
+            criteria=TECHNICAL_PROMPT, policy=review_speed.policy(),
         ))
 
     extra = dict(verifiedResults=verified) if verified else {}
-    verdicts = await _batched_verdicts(
-        TECHNICAL_PROMPT, statements, call, saved_key, job, extra=dict(title=plan.get("title"), topic=d.get("input", ""), **extra),
+    contract = evidence.trusted(plan.get("evidenceContract"))
+
+    def technical():
+        return _batched_verdicts(
+            TECHNICAL_PROMPT, statements, call, saved_key, job,
+            extra=dict(title=plan.get("title"), topic=d.get("input", ""), **extra),
+        )
+
+    async def coherent_check():
+        if paragraph_repair.active(contract):
+            return await paragraph_repair.model_findings(plan, d, call, protected, analysis)
+        return []
+
+    # Each check reads only the unchanged plan and covers a distinct failure mode.
+    checks = [
+        technical, coherent_check,
+        lambda: absolute_claim_findings(plan, d, call, statements, owner, job),
+        lambda: statistic_findings(plan, call, statements, owner, job),
+    ]
+    verdicts, coherent, absolute, statistics = await review_speed.together(
+        checks, None if entailment.active() else 1,
     )
     findings = []
     for block, verdict in verdicts.items():
@@ -2656,16 +2690,7 @@ async def technical_findings(plan, d, call, protected=frozenset(), analysis=None
         finding for finding in findings
         if not cited_passage_supports_technical_excerpt(plan, finding, d.get("input", ""))
     ]
-    contract = evidence.trusted(plan.get("evidenceContract"))
-    coherent = []
-    if paragraph_repair.active(contract):
-        coherent = await paragraph_repair.model_findings(plan, d, call, protected, analysis)
-    return (
-        findings
-        + await absolute_claim_findings(plan, d, call, statements, owner, job)
-        + await statistic_findings(plan, call, statements, owner, job)
-        + coherent
-    )
+    return findings + absolute + statistics + coherent
 
 
 def cited_passage_supports_technical_excerpt(plan, finding, topic=""):
@@ -2714,15 +2739,23 @@ async def absolute_claim_findings(plan, d, call, statements, owner, job):
     if not candidates:
         return []
     flagged = {}
-    for attempt in range(ABSOLUTE_PASSES):
-        def saved_key(item, attempt=attempt):
+
+    def one_pass(attempt):
+        def saved_key(item):
             return "absolute-check-v15:" + checkpoints.digest(dict(
                 title=plan.get("title"), text=candidates[item], attempt=attempt, criteria=ABSOLUTE_PROMPT,
+                policy=review_speed.policy(),
             ))
 
-        verdicts = await _batched_verdicts(
+        return _batched_verdicts(
             ABSOLUTE_PROMPT, candidates, call, saved_key, job, extra=dict(title=plan.get("title")),
         )
+
+    # Every pass is still a separate request.
+    passes = await review_speed.together(
+        [lambda a=a: one_pass(a) for a in range(ABSOLUTE_PASSES)], None if entailment.active() else 1,
+    )
+    for verdicts in passes:
         for item, verdict in verdicts.items():
             if verdict.get("correct") is False and not _retracted(str(verdict.get("reason") or "")):
                 flagged.setdefault(item, verdict)
@@ -3398,6 +3431,7 @@ async def statistic_findings(plan, call, statements, owner, job):
     def saved_key(item):
         return "statistic-check-v16:" + checkpoints.digest(dict(
             title=plan.get("title"), text=candidates[item], criteria=STATISTIC_PROMPT,
+            tolerance=STATISTIC_TOLERANCE, policy=review_speed.policy(),
         ))
 
     async def judged(prompt, payload):
@@ -3430,14 +3464,70 @@ async def statistic_findings(plan, call, statements, owner, job):
     return findings
 
 
+def _saved_verdict(saved):
+    return isinstance(saved, dict) and isinstance(saved.get("correct"), bool)
+
+
+def _read_verdicts(answer, asked):
+    """One usable row per requested id. Conflicting rows for one id leave that id unresolved."""
+    rows = answer.get("results") if isinstance(answer, dict) else None
+    found, conflicted = {}, set()
+    for row in rows if isinstance(rows, list) else []:
+        if not isinstance(row, dict) or str(row.get("id")) not in asked:
+            continue
+        item, verdict = str(row["id"]), _technical_verdict(row)
+        if verdict is None:
+            continue
+        if item in found and _technical_verdict(found[item]) != verdict:
+            conflicted.add(item)
+        found[item] = row
+    return {item: row for item, row in found.items() if item not in conflicted}
+
+
+def _verdict_record(row):
+    record = dict(
+        correct=_technical_verdict(row),
+        evidence=str(row.get("evidence") or "")[:700],
+        reason=str(row.get("reason") or "")[:400],
+    )
+    if row.get("rejectedFigures"):
+        record["rejectedFigures"] = row["rejectedFigures"]
+    return record
+
+
 async def _batched_verdicts(prompt, items, call, saved_key, job, extra=None, batch=None):
-    """Judge texts in small batches, reusing saved verdicts; fail closed when any verdict stays missing."""
-    verdicts, pending = {}, []
+    """Judge texts in small batches, reusing saved verdicts; fail closed when any verdict stays missing.
+
+    Identical texts are judged once and every id receives that verdict. A retry asks only for
+    unresolved ids. Verdicts resolved before a failure are kept for the next attempt.
+    """
+    verdicts, pending, twins, first = {}, [], {}, {}
+    held = review_speed.memo() if job is None else None
+    keys = {item: saved_key(item) for item in items} if job is not None or held is not None else {}
+
+    def lookup(item):
+        if job is not None:
+            return job.get(keys[item])
+        return copy.deepcopy(held.get(keys[item])) if held is not None else None
+
+    def keep(records):
+        entries = {keys[item]: record for item, record in records.items()} if keys else {}
+        if job is not None:
+            review_speed.save_many(job, entries)
+        elif held is not None:
+            held.update(copy.deepcopy(entries))
+
     for item in items:
-        saved = job.get(saved_key(item)) if job is not None else None
-        if isinstance(saved, dict):
+        saved = lookup(item)
+        if _saved_verdict(saved):
             verdicts[item] = saved
+            continue
+        # Share a verdict only when both the text and its cache identity match.
+        identity = (items[item], keys.get(item))
+        if identity in first:
+            twins[item] = first[identity]
         else:
+            first[identity] = item
             pending.append(item)
     batches, current, size = [], [], 0
     most, chars = batch or ((12, 6500) if entailment.active() else (TECHNICAL_BATCH_STATEMENTS, TECHNICAL_BATCH_CHARS))
@@ -3452,36 +3542,38 @@ async def _batched_verdicts(prompt, items, call, saved_key, job, extra=None, bat
     if current:
         batches.append(current)
 
+    async def ask(asked):
+        payload = dict(extra or {}, statements=[dict(id=item, text=items[item]) for item in asked])
+        try:
+            answer = await call(prompt, payload)
+        except (ValueError, asyncio.TimeoutError) as exc:
+            logger.info("Technical correctness check retry: %s", exc)
+            return {}, bool(getattr(exc, "provider_failure", False))
+        return _read_verdicts(answer, set(asked)), False
+
     async def one(batch):
-        payload = dict(extra or {}, statements=[dict(id=item, text=items[item]) for item in batch])
-        results = {}
+        results, outage = {}, False
         for _ in range(2):
-            try:
-                answer = await call(prompt, payload)
-            except (ValueError, asyncio.TimeoutError) as exc:
-                logger.info("Technical correctness check retry: %s", exc)
-                continue
-            rows = answer.get("results") if isinstance(answer, dict) else None
-            for row in rows if isinstance(rows, list) else []:
-                if isinstance(row, dict) and str(row.get("id")) in batch and _technical_verdict(row) is not None:
-                    results[str(row["id"])] = row
-            if set(results) == set(batch):
+            got, outage = await ask([item for item in batch if item not in results])
+            results.update(got)
+            if len(results) == len(batch):
                 break
-        if set(results) != set(batch):
+        left = [item for item in batch if item not in results]
+        if results and len(left) > 1 and not outage:
+            # Split what two attempts left unresolved into at most two smaller requests.
+            half = (len(left) + 1) // 2
+            for part in (left[:half], left[half:]):
+                got, outage = await ask(part)
+                results.update(got)
+                if outage:
+                    break
+        records = {item: _verdict_record(results[item]) for item in batch if item in results}
+        verdicts.update(records)
+        keep(records)
+        if len(results) != len(batch):
             raise RecoverableAcademicError(
                 "The technical correctness check is incomplete. Your work is saved; retry to continue."
             )
-        for item in batch:
-            row = results[item]
-            verdicts[item] = dict(
-                correct=_technical_verdict(row),
-                evidence=str(row.get("evidence") or "")[:700],
-                reason=str(row.get("reason") or "")[:400],
-            )
-            if row.get("rejectedFigures"):
-                verdicts[item]["rejectedFigures"] = row["rejectedFigures"]
-            if job is not None:
-                job.put(saved_key(item), verdicts[item])
 
     if entailment.active():
         for result in await asyncio.gather(*(one(b) for b in batches), return_exceptions=True):
@@ -3490,6 +3582,8 @@ async def _batched_verdicts(prompt, items, call, saved_key, job, extra=None, bat
     else:
         for b in batches:
             await one(b)
+    for item, original in twins.items():
+        verdicts[item] = copy.deepcopy(verdicts[original])
     return verdicts
 
 
@@ -4597,8 +4691,9 @@ async def balance_pages(plan, d, call, needs, sources, analysis, protected=froze
         additions = answer.get("additions") if isinstance(answer, dict) else None
         additions = additions if isinstance(additions, dict) else {}
         problems = []
+        before = None
         if entailment.active():
-            await entailment.judge([a for a in additions.values() if isinstance(a, str)], sources, call,
+            await entailment.judge([a for k, a in additions.items() if k in pending and isinstance(a, str)], sources, call,
                                    d.get("input", ""))
         for key, row in list(pending.items()):
             addition = additions.get(key)
@@ -4641,7 +4736,8 @@ async def balance_pages(plan, d, call, needs, sources, analysis, protected=froze
                 continue
             trial = copy.deepcopy(result)
             group, index = _locate(trial, key)
-            before = {(f["block"], f["category"], f["evidence"]) for f in _blocking(deterministic(result, d, sources, analysis))}
+            if before is None:
+                before = {(f["block"], f["category"], f["evidence"]) for f in _blocking(deterministic(result, d, sources, analysis))}
             try:
                 group[index] = _replace(group[index], f"{group[index][1]} {' '.join(good)}", d["kind"])
                 trial = validate_content(trial, d)
@@ -4655,7 +4751,7 @@ async def balance_pages(plan, d, call, needs, sources, analysis, protected=froze
             if new:
                 problems.append(f"{key}: {new[0]['message']}")
                 continue
-            result = trial
+            result, before = trial, None
             left = row["addWords"] - count
             if left > 20:
                 pending[key] = dict(row, paragraph=_prose(result)[key], addWords=left)
@@ -4673,7 +4769,8 @@ async def _chunked_repair(call, payload, size=4):
     """Repair many blocks in smaller requests so that each stays within the provider time limit."""
     keys = list(payload["blocks"])
     changes, failure = {}, None
-    for start in range(0, len(keys), size):
+
+    async def one(start):
         chunk = set(keys[start:start + size])
         rows = [f for f in payload["findings"] if f["block"] in chunk or f["category"] == "heading mismatch"]
         ids = {f["sectionId"] for f in rows}
@@ -4687,11 +4784,14 @@ async def _chunked_repair(call, payload, size=4):
         try:
             answer = await call(REPAIR_PROMPT, part)
         except (ValueError, asyncio.TimeoutError) as exc:
-            failure = exc
-            continue
+            return {}, exc
         got = answer.get("changes") if isinstance(answer, dict) else None
-        if isinstance(got, dict):
-            changes.update({k: v for k, v in got.items() if k in chunk})
+        return ({k: v for k, v in got.items() if k in chunk} if isinstance(got, dict) else {}), None
+
+    # Chunks own disjoint blocks and each sees the same original context.
+    for got, error in await review_speed.together([lambda s=s: one(s) for s in range(0, len(keys), size)]):
+        changes.update(got)
+        failure = error if error is not None else failure
     if not changes and failure is not None:
         raise failure
     return {"changes": changes}
@@ -4728,8 +4828,8 @@ EXAMINED_SUBSTANCE = "substance-examined-v1"
 
 async def enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=False):
     contract = evidence.trusted(plan.get("evidenceContract")) if grounded else None
-    with entailment.scope(contract) as judged:
-        out, result = await _enforce(plan, d, call, max_repairs=max_repairs, rerender=rerender, grounded=grounded)
+    with entailment.scope(contract) as judged, review_speed.scope(call) as limited:
+        out, result = await _enforce(plan, d, limited, max_repairs=max_repairs, rerender=rerender, grounded=grounded)
         if judged and isinstance(result, dict):
             record = entailment.sealed(out, source_evidence(out, d)[1])
             if record:
@@ -4880,12 +4980,58 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
         await entailment.judge_plan(working, sources, call, d.get("input", ""), protected)
         if settle_citations(working):
             save_draft([])
-    reviews = await review_sections(working, d, call)
     substance = []
     ledger_job = checkpoints.current.get() if entailment.active() else None
     carried = (ledger_job.get(OPEN_SUBSTANCE) if ledger_job is not None else None) or []
     saved_examined = ledger_job.get(EXAMINED_SUBSTANCE) if ledger_job is not None else None
     examined = dict(saved_examined) if isinstance(saved_examined, dict) and saved_examined else None
+
+    ahead = {}
+
+    def digests(candidate):
+        return {k: checkpoints.digest(v) for s in sections(candidate, d["kind"]).values() for k, v in s["blocks"].items()}
+
+    def unexamined(now_digests):
+        return None if examined is None else {k for k, dig in now_digests.items() if examined.get(k) != dig}
+
+    def ahead_key(candidate, only=None):
+        return (content_digest(candidate), frozenset(protected), None if only is None else frozenset(only))
+
+    async def review_ahead(candidate, selected=None, whole=None):
+        """Review sections while the independent checks of the same text run alongside.
+
+        ``whole`` is "changed" or "all" when a whole-report check follows this review.
+        """
+        args = () if selected is None else (selected,)
+        if not (entailment.active() and review_speed.parallel()):
+            return await review_sections(candidate, d, call, *args)
+        await entailment.judge_plan(candidate, sources, call, d.get("input", ""), protected_blocks(candidate, analysis))
+        ahead.clear()
+        mark = ahead_key(candidate)
+        thunks = [lambda: review_sections(candidate, d, call, *args),
+                  lambda: technical_findings(candidate, d, call, protected, analysis)]
+        only = unexamined(digests(candidate)) if whole == "changed" else None
+        if whole:
+            thunks.append(lambda: paragraph_repair.substance_findings(candidate, d, call, protected, analysis, only))
+        out = await review_speed.together(thunks)
+        ahead["technical"] = (mark, out[1])
+        if whole:
+            ahead["substance"] = (ahead_key(candidate, only), out[2])
+        return out[0]
+
+    async def technical_now(candidate):
+        mark, found = ahead.pop("technical", (None, None))
+        if mark == ahead_key(candidate):
+            return found
+        return await technical_findings(candidate, d, call, protected, analysis)
+
+    async def substance_now(candidate, only=None):
+        mark, found = ahead.pop("substance", (None, None))
+        if mark == ahead_key(candidate, only):
+            return found
+        return await paragraph_repair.substance_findings(candidate, d, call, protected, analysis, only)
+
+    reviews = await review_ahead(working, whole="changed")
 
     for attempt in range(max_repairs + 1):
         local = deterministic(working, d, sources, analysis)
@@ -4901,16 +5047,15 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                 if finding["severity"] == "minor" and _UNSUPPORTED_REVIEW.search(finding["message"]):
                     finding["severity"] = "major"
                     reviewed["verdict"] = "fail"
-        technical = await technical_findings(working, d, call, protected, analysis)
+        technical = await technical_now(working)
         if entailment.active():
             # Later rounds and resumes judge only changed blocks. A defect left untouched stays open.
             now = {k: v for s in sections(working, d["kind"]).values() for k, v in s["blocks"].items()}
             now_digests = {k: checkpoints.digest(v) for k, v in now.items()}
             first_pass = attempt == 0
-            only = None if examined is None else {k for k, dig in now_digests.items() if examined.get(k) != dig}
+            only = unexamined(now_digests)
             substance = [f for f in substance if only is not None and f["block"] in now and f["block"] not in only]
-            substance = substance + await paragraph_repair.substance_findings(
-                working, d, call, protected, analysis, only)
+            substance = substance + await substance_now(working, only)
             if first_pass and carried:
                 # Resuming must not clear a defect by asking a more lenient reader about unchanged text.
                 owner = {k: s for s in sections(working, d["kind"]).values() for k in s["blocks"]}
@@ -4951,9 +5096,9 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
             if content_digest(fitted) != content_digest(working):
                 working = fitted
                 save_draft([])
-                reviews = await review_sections(working, d, call)
+                reviews = await review_ahead(working)
                 local = deterministic(working, d, sources, analysis)
-                technical = await technical_findings(working, d, call, protected, analysis)
+                technical = await technical_now(working)
                 findings = _combine(local, technical, *(r["findings"] for r in reviews.values()))
                 blocking = _blocking(findings)
                 inventory = sections(working, d["kind"])
@@ -4990,13 +5135,11 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                 protected = protected_blocks(working, analysis)
                 if grounded:
                     working = await fit(working, last=True)
-                reviews = await review_sections(working, d, call)
+                reviews = await review_ahead(working, whole="all")
                 local = deterministic(working, d, sources, analysis)
-                technical = await technical_findings(working, d, call, protected, analysis)
+                technical = await technical_now(working)
                 if entailment.active():
-                    substance = await paragraph_repair.substance_findings(
-                        working, d, call, protected, analysis,
-                    )
+                    substance = await substance_now(working)
                     technical = technical + substance
                 findings = _combine(local, technical, *(r["findings"] for r in reviews.values()))
                 blocking = _blocking(findings)
@@ -5344,7 +5487,7 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
             save_draft([])
         if set(before) != set(after):
             # Layout repair should preserve structure; otherwise review the whole document again.
-            reviews = await review_sections(candidate, d, call)
+            reviews = await review_ahead(candidate, whole="changed")
         else:
             changed_sections = {
                 sid for sid in after if before[sid] != after[sid]
@@ -5354,7 +5497,7 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
             recheck |= {
                 f["sectionId"] for f in blocking if f["sectionId"] in after
             }
-            updated = await review_sections(candidate, d, call, selected=recheck)
+            updated = await review_ahead(candidate, recheck, whole="changed")
             reviews = {**reviews, **updated}
         working = candidate
         job = checkpoints.current.get()

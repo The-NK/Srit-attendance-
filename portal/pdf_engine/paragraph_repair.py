@@ -11,7 +11,7 @@ import re
 from functools import lru_cache
 
 from portal.claim_checks import concept_tokens, sentences as _split_sentences, similarity
-from . import analysis_chain, checkpoints, entailment
+from . import analysis_chain, checkpoints, entailment, review_speed
 
 VERSION = 1
 
@@ -697,7 +697,8 @@ async def model_findings(plan, d, call, protected, analysis):
         extra.update(verifiedResults=verified, variedCases=analysis_chain.has_sensitivity(analysis))
 
     def saved_key(block):
-        return "coherence-check-v1:" + checkpoints.digest(dict(extra=extra, text=items[block], criteria=COHERENCE_PROMPT))
+        return "coherence-check-v1:" + checkpoints.digest(dict(
+            extra=extra, text=items[block], criteria=COHERENCE_PROMPT, policy=review_speed.policy()))
 
     verdicts = await _batched_verdicts(COHERENCE_PROMPT, items, call, saved_key, checkpoints.current.get(), extra=extra,
                                        batch=(16, 9000))
@@ -767,7 +768,7 @@ async def substance_findings(plan, d, call, protected, analysis, only=None):
                 return dict(defects=answer["defects"][:8])
         raise RecoverableAcademicError("The whole-report review is incomplete. Your work is saved; retry to continue.")
 
-    answer = await checkpoints.stage("substance-v1:" + checkpoints.digest((SUBSTANCE_PROMPT, payload)), ask)
+    answer = await checkpoints.stage("substance-v1:" + checkpoints.digest((SUBSTANCE_PROMPT, payload, review_speed.policy())), ask)
     out = []
     for row in answer["defects"]:
         if not isinstance(row, dict):
@@ -1384,25 +1385,56 @@ async def _unfaithful(call, texts, requests, sources, topic):
                                      f"\nParagraph: {text}\nSources:\n{evidence_text or '(none)'}"
                                      + ("\nSame section, which it must not repeat:\n" + "\n".join(requests[k]["sameSection"])
                                         if requests[k].get("sameSection") else "")))
-    try:
-        answer = await call(FIDELITY_PROMPT, dict(topic=topic, statements=items))
-    except (ValueError, asyncio.TimeoutError) as exc:
-        if getattr(exc, "provider_failure", False):
-            raise
-        return {}  # The full independent review still judges every repaired paragraph.
-    rows = answer.get("results") if isinstance(answer, dict) else None
-    out = {}
-    for row in rows if isinstance(rows, list) else []:
-        if isinstance(row, dict) and row.get("correct") is False and str(row.get("id")) in texts:
-            key = str(row["id"])
-            ev = str(row.get("evidence") or "").strip()
-            norm_ev = _norm(ev)
-            if norm_ev and norm_ev not in _norm(texts[key]) and norm_ev in _norm(sources_by_key.get(key, "")):
+
+    def saved_key(item):
+        cited = [n for n in dict.fromkeys(citation_numbers(texts[item["id"]], sources)) if (sources.get(n) or {}).get("passage")]
+        return review_speed.key(
+            "fidelity-check-v1", content=item["text"], criterion=FIDELITY_PROMPT, topic=topic,
+            source=[[n, sources[n].get("url"), sources[n].get("passage")] for n in cited],
+        )
+
+    keys = {item["id"]: saved_key(item) for item in items}
+    decided, asked, twins, first = {}, [], {}, {}
+    for item in items:
+        k = item["id"]
+        saved = review_speed.recall(keys[k])
+        if isinstance(saved, dict) and isinstance(saved.get("reason"), str):
+            decided[k] = saved["reason"]
+        elif keys[k] in first:
+            twins[k] = first[keys[k]]
+        else:
+            first[keys[k]] = k
+            asked.append(item)
+    if asked:
+        try:
+            answer = await call(FIDELITY_PROMPT, dict(topic=topic, statements=asked))
+        except (ValueError, asyncio.TimeoutError) as exc:
+            if getattr(exc, "provider_failure", False):
+                raise
+            answer = None  # The full independent review still judges every repaired paragraph.
+        rows = answer.get("results") if isinstance(answer, dict) else None
+        wanted = {item["id"] for item in asked}
+        fresh, votes = {}, {}
+        for row in rows if isinstance(rows, list) else []:
+            if not isinstance(row, dict) or str(row.get("id")) not in wanted:
                 continue
-            reason = " ".join(str(row.get("reason") or "").split())[:300]
-            if reason and not _retracted(reason):
-                out[key] = reason
-    return out
+            key = str(row["id"])
+            if isinstance(row.get("correct"), bool):
+                votes.setdefault(key, set()).add(row["correct"])
+                fresh.setdefault(key, "")
+            if row.get("correct") is False:
+                ev = str(row.get("evidence") or "").strip()
+                norm_ev = _norm(ev)
+                if norm_ev and norm_ev not in _norm(texts[key]) and norm_ev in _norm(sources_by_key.get(key, "")):
+                    continue
+                reason = " ".join(str(row.get("reason") or "").split())[:300]
+                if reason and not _retracted(reason):
+                    fresh[key] = reason
+        # Only an explicit, consistent verdict is reused. Omitted or malformed rows are asked again.
+        review_speed.remember({keys[k]: dict(reason=r) for k, r in fresh.items() if len(votes[k]) == 1})
+        decided.update(fresh)
+        decided.update({k: fresh[o] for k, o in twins.items() if o in fresh})
+    return {k: decided[k] for k in texts if decided.get(k)}
 
 
 def _salvage(text, issues, check):

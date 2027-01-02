@@ -2425,7 +2425,10 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                 if found and analysis_validity.restated_step(spec, found):
                     verdict = await stage(key + ":reviewed", check, spec, raw, provider_call, *args)
                     found = verdict.get("issue", "") if isinstance(verdict, dict) else ""
+                settled[key] = verdict
                 return found
+
+            settled = {}
 
             issue = await judged(
                 "analysis-formula-v15:" + digest((raw, spec, academic_plan.FORMULA_PROMPT, academic_plan.REALISM_PROMPT)),
@@ -2436,8 +2439,7 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                 validity_key = "analysis-validity-v2:" + digest((raw, spec, method, analysis_validity.METHOD_PROMPT))
                 issue = await judged(validity_key, analysis_validity.check, supplied_notes, method)
                 if not issue and spec.get("sensitivity"):
-                    verdict = await stage(validity_key, analysis_validity.check, spec, raw, provider_call,
-                                          supplied_notes, method)
+                    verdict = settled[validity_key]  # The verdict that just cleared this analysis.
                     coupled = verdict.get("coupled") if isinstance(verdict, dict) else None
                     if coupled:
                         from .analysis_chain import without_coupled
