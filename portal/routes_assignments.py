@@ -834,7 +834,9 @@ async def update_assignment_draft(draft_id: str, request: Request):
             raise HTTPException(status_code=422, detail="Choose a whole number of pages.")
         try:
             tp_int = int(tp_raw)
-        except (TypeError, ValueError):
+        except (TypeError, ValueError, OverflowError):
+            raise HTTPException(status_code=422, detail="Choose a whole number of pages.")
+        if isinstance(tp_raw, float) and tp_raw != tp_int:
             raise HTTPException(status_code=422, detail="Choose a whole number of pages.")
         if report_type == "mini" and not (12 <= tp_int <= 24):
             raise HTTPException(status_code=422, detail="Mini Project total PDF pages must be between 12 and 24.")
@@ -1167,18 +1169,22 @@ def _load_prepared_seminar_photos(files: list[dict[str, Any]]) -> list[bytes]:
     photos: list[bytes] = []
     for f in files[:MAX_PHOTOS_PER_DRAFT]:
         spath = f.get("storedPath")
+        lost = "An uploaded photo is missing or damaged. Remove it and upload it again."
         if not spath or not Path(spath).exists():
-            continue
+            raise ValueError(lost)
         raw = Path(spath).read_bytes()
         rot = int(f.get("rotation") or 0) % 360
-        with Image.open(io.BytesIO(raw)) as pic:
-            pic = ImageOps.exif_transpose(pic).convert("RGB")
-            if rot:
-                pic = pic.rotate(-rot, expand=True)
-            pic.thumbnail((1800, 1800))
-            buf = io.BytesIO()
-            pic.save(buf, "JPEG", quality=90)
-            photos.append(buf.getvalue())
+        try:
+            with Image.open(io.BytesIO(raw)) as pic:
+                pic = ImageOps.exif_transpose(pic).convert("RGB")
+        except (OSError, SyntaxError, ValueError, Image.DecompressionBombError):
+            raise ValueError(lost) from None
+        if rot:
+            pic = pic.rotate(-rot, expand=True)
+        pic.thumbnail((1800, 1800))
+        buf = io.BytesIO()
+        pic.save(buf, "JPEG", quality=90)
+        photos.append(buf.getvalue())
     return photos
 
 
@@ -2995,19 +3001,6 @@ async def _render_impl(
         raise HTTPException(status_code=422, detail=str(e))
 
     render_id = cache_meta["renderId"]
-    after_cache = _load_owned_draft(draft_id, owner_id)
-    if after_cache["revisionHash"] != rev_hash:
-        from .pdf_engine import cache
-
-        with cache._cache_lock:
-            import shutil
-
-            shutil.rmtree(cache.PDF_CACHE_DIR / render_id, ignore_errors=True)
-        incidents.supersede()
-        raise HTTPException(
-            status_code=409,
-            detail="The draft was edited during generation. Your newer edits were preserved. Update or generate the PDF again to preview the current draft.",
-        )
     total_pages = int(cache_meta["totalPages"])
     if total_pages != expected_total:
         raise HTTPException(status_code=422, detail=f"Expected {expected_total} pages, rendered {total_pages}.")
@@ -3045,6 +3038,16 @@ async def _render_impl(
         }
 
     scorecard_by_style = await run_render(_score_all)
+    # The previous render is revoked only after this check; failing here withdraws the new one.
+    if _load_owned_draft(draft_id, owner_id)["revisionHash"] != rev_hash:
+        incidents.supersede()
+        raise HTTPException(
+            status_code=409,
+            detail="The draft was edited during generation. Your newer edits were preserved. Update or generate the PDF again to preview the current draft.",
+        )
+    if isinstance(publisher, checkpoints.Job) and not publisher.active():
+        incidents.supersede()
+        raise HTTPException(status_code=409, detail="A newer generation replaced this one.")
     primary_scorecard = scorecard_by_style.get(primary_style) or (next(iter(scorecard_by_style.values())) if scorecard_by_style else None)
 
     _emit("Ready", 100)
@@ -3271,7 +3274,7 @@ def _result_gone(result, existing):
     from .pdf_engine import cache
 
     return result.get("revisionHash") != existing["revisionHash"] or (
-        bool(result.get("renderId")) and not cache.available(result["renderId"]))
+        bool(result.get("renderId")) and not cache.available(result["renderId"], result.get("style")))
 
 
 @router.get("/assignments/drafts/{draft_id}/render-pdf/jobs")
@@ -3460,10 +3463,10 @@ def _latest_render_id(owner_id: str, draft_id: str) -> str:
     if cache.PDF_CACHE_DIR.exists():
         for entry in cache.PDF_CACHE_DIR.iterdir():
             try:
-                meta = json.loads((entry / "meta.json").read_text(encoding="utf-8"))
+                meta = cache._read_manifest(entry / "meta.json")
                 if meta.get("ownerId") == owner_id and meta.get("draftId") == draft_id:
                     candidates.append((int(meta.get("createdAt", 0)), str(meta["renderId"])))
-            except (OSError, ValueError, KeyError, TypeError):
+            except (OSError, ValueError, KeyError, TypeError, OverflowError):
                 continue
     if not candidates:
         raise HTTPException(status_code=409, detail="Generate or update the PDF before downloading the Word document.")

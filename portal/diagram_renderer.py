@@ -56,36 +56,40 @@ def sanitize_and_save_photo(
 ) -> tuple[int, int, str]:
     """Validate an uploaded image, apply EXIF orientation, strip ALL EXIF/GPS metadata,
     apply optional rotation, constrain extreme resolution, and save cleanly."""
-    with Image.open(io.BytesIO(raw_bytes)) as img:
-        fmt = (img.format or "").upper()
-        if fmt not in ALLOWED_IMAGE_FORMATS:
-            raise ValueError("Unsupported image format. Please upload JPG, PNG, or WEBP.")
+    try:
+        with Image.open(io.BytesIO(raw_bytes)) as img:
+            fmt = (img.format or "").upper()
+            if fmt not in ALLOWED_IMAGE_FORMATS:
+                raise ValueError("Unsupported image format. Please upload JPG, PNG, or WEBP.")
 
-        # Apply camera orientation before stripping EXIF
-        transposed = ImageOps.exif_transpose(img)
+            # Apply camera orientation before stripping EXIF
+            transposed = ImageOps.exif_transpose(img)
 
-        # Strip ALL metadata (EXIF, GPS, XMP, ICC comment) by copying raw pixels into a clean canvas
-        if transposed.mode in ("RGBA", "LA") or (transposed.mode == "P" and "transparency" in transposed.info):
-            clean = Image.new("RGB", transposed.size, (255, 255, 255))
-            rgba = transposed.convert("RGBA")
-            clean.paste(rgba, mask=rgba.split()[3])
-        else:
-            clean = transposed.convert("RGB")
+            # Strip ALL metadata (EXIF, GPS, XMP, ICC comment) by copying raw pixels into a clean canvas
+            if transposed.mode in ("RGBA", "LA") or (transposed.mode == "P" and "transparency" in transposed.info):
+                clean = Image.new("RGB", transposed.size, (255, 255, 255))
+                rgba = transposed.convert("RGBA")
+                clean.paste(rgba, mask=rgba.split()[3])
+            else:
+                clean = transposed.convert("RGB")
 
-        rot = int(rotation) % 360
-        if rot in (90, 180, 270):
-            # Pillow rotate is counter-clockwise; clockwise rotation uses -rot
-            clean = clean.rotate(-rot, expand=True)
+            rot = int(rotation) % 360
+            if rot in (90, 180, 270):
+                # Pillow rotate is counter-clockwise; clockwise rotation uses -rot
+                clean = clean.rotate(-rot, expand=True)
 
-        w, h = clean.size
-        if max(w, h) > MAX_IMAGE_DIMENSION:
-            scale = MAX_IMAGE_DIMENSION / float(max(w, h))
-            clean = clean.resize((max(1, int(w * scale)), max(1, int(h * scale))), Image.Resampling.LANCZOS)
+            w, h = clean.size
+            if max(w, h) > MAX_IMAGE_DIMENSION:
+                scale = MAX_IMAGE_DIMENSION / float(max(w, h))
+                clean = clean.resize((max(1, int(w * scale)), max(1, int(h * scale))), Image.Resampling.LANCZOS)
+    except (OSError, SyntaxError, EOFError, Image.DecompressionBombError):
+        # Only decoding is guarded, so a failure to store the file stays a storage error.
+        raise ValueError("This file could not be read as an image. Please upload a valid JPG, PNG, or WEBP.") from None
 
-        dest_path.parent.mkdir(parents=True, exist_ok=True)
-        # Save as clean JPEG without EXIF/GPS bytes
-        clean.save(dest_path, format="JPEG", quality=88, optimize=True)
-        return clean.size[0], clean.size[1], "image/jpeg"
+    dest_path.parent.mkdir(parents=True, exist_ok=True)
+    # Save as clean JPEG without EXIF/GPS bytes
+    clean.save(dest_path, format="JPEG", quality=88, optimize=True)
+    return clean.size[0], clean.size[1], "image/jpeg"
 
 
 def render_rotated_copy(src_path: Path, dest_path: Path, rotation: int) -> Path:

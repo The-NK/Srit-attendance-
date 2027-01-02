@@ -19,6 +19,23 @@ DEFAULT_TTL_SECONDS = 2 * 3600  # 2 hours
 _cache_lock = threading.Lock()
 
 
+_MISSING = "Rendered PDF not found or expired."
+
+
+def _read_manifest(meta_file: Path) -> dict[str, Any]:
+    """Read a render manifest, refusing damaged or incomplete records."""
+    try:
+        meta = json.loads(meta_file.read_text(encoding="utf-8"))
+        if not isinstance(meta, dict) or not isinstance(meta.get("pdfSha256", {}), dict):
+            raise ValueError(_MISSING)
+        if not all(isinstance(meta.get(k), str) for k in ("renderId", "ownerId", "draftId", "revisionHash")):
+            raise ValueError(_MISSING)
+        int(meta["expiresAt"]), int(meta["totalPages"])
+    except (ValueError, KeyError, TypeError, OverflowError, RecursionError):
+        raise FileNotFoundError(_MISSING) from None
+    return meta
+
+
 def _cleanup_expired() -> None:
     if not PDF_CACHE_DIR.exists():
         return
@@ -32,8 +49,14 @@ def _cleanup_expired() -> None:
                 if now - int(entry.stat().st_mtime) > DEFAULT_TTL_SECONDS:
                     shutil.rmtree(entry, ignore_errors=True)
                 continue
-            meta = json.loads(meta_file.read_text(encoding="utf-8"))
-            if int(meta.get("expiresAt", 0)) < now:
+            try:
+                meta = _read_manifest(meta_file)
+            except FileNotFoundError:
+                # A damaged manifest has no expiry; age it out like an orphaned folder.
+                if now - int(meta_file.stat().st_mtime) > DEFAULT_TTL_SECONDS:
+                    shutil.rmtree(entry, ignore_errors=True)
+                continue
+            if int(meta["expiresAt"]) < now:
                 shutil.rmtree(entry, ignore_errors=True)
         except Exception:
             pass
@@ -76,6 +99,7 @@ def store_rendered_variants(
     snapshot: Optional[dict[str, Any]] = None,
     expected_pages: Optional[int] = None,
     guard=None,
+    keep_previous: bool = False,
 ) -> dict[str, Any]:
     """Persist all 3 immutable PDF binaries under one owner-scoped renderId."""
     with _cache_lock:
@@ -136,20 +160,25 @@ def store_rendered_variants(
                 with guard():
                     target_dir.rename(PDF_CACHE_DIR / render_id)
 
-        # Invalidate any older renders for this exact owner + draft so stale downloads cannot linger
-        for entry in PDF_CACHE_DIR.iterdir():
-            if not entry.is_dir() or entry.name == render_id:
-                continue
-            meta_file = entry / "meta.json"
-            try:
-                if meta_file.exists():
-                    old_meta = json.loads(meta_file.read_text(encoding="utf-8"))
-                    if old_meta.get("ownerId") == owner_id and old_meta.get("draftId") == draft_id:
-                        shutil.rmtree(entry, ignore_errors=True)
-            except Exception:
-                pass
+        if not keep_previous:
+            _remove_renders(owner_id, draft_id, keep=render_id)
 
         return meta
+
+
+def _remove_renders(owner_id: str, draft_id: str, keep: Optional[str] = None) -> None:
+    """Invalidate older renders for this exact owner + draft so stale downloads cannot linger."""
+    for entry in PDF_CACHE_DIR.iterdir():
+        if not entry.is_dir() or entry.name == keep:
+            continue
+        meta_file = entry / "meta.json"
+        try:
+            if meta_file.exists():
+                old_meta = json.loads(meta_file.read_text(encoding="utf-8"))
+                if old_meta.get("ownerId") == owner_id and old_meta.get("draftId") == draft_id:
+                    shutil.rmtree(entry, ignore_errors=True)
+        except Exception:
+            pass
 
 
 def invalidate_draft_renders(owner_id: str, draft_id: str) -> None:
@@ -157,17 +186,7 @@ def invalidate_draft_renders(owner_id: str, draft_id: str) -> None:
     if not PDF_CACHE_DIR.exists():
         return
     with _cache_lock:
-        for entry in PDF_CACHE_DIR.iterdir():
-            if not entry.is_dir():
-                continue
-            meta_file = entry / "meta.json"
-            try:
-                if meta_file.exists():
-                    meta = json.loads(meta_file.read_text(encoding="utf-8"))
-                    if meta.get("ownerId") == owner_id and meta.get("draftId") == draft_id:
-                        shutil.rmtree(entry, ignore_errors=True)
-            except Exception:
-                pass
+        _remove_renders(owner_id, draft_id)
 
 
 def load_verified_render(
@@ -187,16 +206,10 @@ def load_verified_render(
     pdf_file = target_dir / f"{style}.pdf"
     if not meta_file.exists() or not pdf_file.exists():
         raise FileNotFoundError("Rendered PDF not found or expired.")
-    try:
-        meta = json.loads(meta_file.read_text(encoding="utf-8"))
-        if not isinstance(meta, dict) or not isinstance(meta.get("pdfSha256", {}), dict):
-            raise ValueError("Invalid render metadata.")
-        expires = int(meta.get("expiresAt", 0))
-    except (ValueError, TypeError, RecursionError):
-        raise FileNotFoundError("Rendered PDF not found or expired.") from None
+    meta = _read_manifest(meta_file)
     if meta.get("ownerId") != owner_id or meta.get("draftId") != draft_id:
         raise PermissionError("Access denied.")
-    if expires < int(time.time()):
+    if int(meta["expiresAt"]) < int(time.time()):
         shutil.rmtree(target_dir, ignore_errors=True)
         raise FileNotFoundError("Rendered PDF expired. Please re-render.")
     if expected_revision_hash and meta.get("revisionHash") != expected_revision_hash:
@@ -235,21 +248,39 @@ def get_or_rasterize_page_png(
         if cached.startswith(b"\x89PNG\r\n\x1a\n") and cached.rstrip().endswith(b"IEND\xaeB`\x82"):
             return cached
     png_bytes = rasterize_pdf_page(pdf_file.read_bytes(), page_num_1based - 1, scale=scale)
-    from portal.reliability import atomic_write
-
-    atomic_write(png_path, png_bytes)
+    # The preview cache is optional: serve the page even when it cannot be stored.
+    # The folder is never recreated, so a withdrawn render stays gone.
+    partial = png_path.with_name(f".{uuid.uuid4().hex}.tmp")
+    try:
+        partial.write_bytes(png_bytes)
+        partial.replace(png_path)
+    except OSError:
+        try:
+            partial.unlink(missing_ok=True)
+        except OSError:
+            pass
     return png_bytes
 
 
-def available(render_id) -> bool:
+def available(render_id, style=None) -> bool:
     """Whether a published render can still be downloaded."""
     try:
-        meta = json.loads((PDF_CACHE_DIR / Path(str(render_id)).name / "meta.json").read_text(encoding="utf-8"))
-        return int(meta.get("expiresAt", 0)) >= int(time.time())
-    except (OSError, ValueError, TypeError, AttributeError):
+        meta = _read_manifest(PDF_CACHE_DIR / Path(str(render_id)).name / "meta.json")
+        styles = meta.get("styles") or [next(iter(STYLES))]
+        load_verified_render(render_id=str(render_id), owner_id=meta["ownerId"], draft_id=meta["draftId"],
+                             style=style or styles[0])
+    except (OSError, ValueError, TypeError, KeyError, IndexError):
         return False
+    return True
 
 
 def withdraw(render_id) -> None:
     with _cache_lock:
         shutil.rmtree(PDF_CACHE_DIR / Path(str(render_id)).name, ignore_errors=True)
+
+
+def supersede_older(meta) -> None:
+    """Revoke the draft's other renders once `meta` is the delivered one."""
+    with _cache_lock:
+        if (PDF_CACHE_DIR / meta["renderId"]).is_dir():
+            _remove_renders(meta["ownerId"], meta["draftId"], keep=meta["renderId"])

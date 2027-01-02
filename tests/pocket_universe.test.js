@@ -438,3 +438,133 @@ test('lost status keeps the last confirmed stage; expired session ends the scene
   assert.equal(h.$('formStatusText').textContent, 'Session expired.');
   assert.ok(h.hidden('universeHost'));
 });
+
+async function startedHost() {
+  const h = makeHost([running]);
+  h.calls = [];
+  h.ctx.fetch = async (url, o) => { h.calls.push(url); return { ok: true, url, o }; };
+  h.shown = 0;
+  h.ctx.displayRenderedPDF = () => { h.shown++; h.ctx.sceneAtDisplay = h.$('universeRoot').children.length; };
+  h.run = h.ctx.executeRender('generate');
+  await flush(); await flush(); await flush();
+  return h;
+}
+
+function assertSettled(h, calls) {
+  assert.equal(h.shown, 1);
+  assert.equal(h.calls.length, calls, 'no request after completion');
+  assert.equal(h.calls.filter(u => u.endsWith('/start')).length, 1);
+  assert.equal(h.ctx.renderOp, null);
+  assert.equal(h.ctx.renderBundle, h.done.result);
+  assert.ok(h.hidden('universeHost') && h.hidden('universePanel'));
+  assert.ok(!h.$('pdfStage').classList.contains('universe-open'));
+  assert.equal(h.$('universeRoot').children.length, 0);
+  assert.equal(h.$('universeNote').textContent, '');
+  assert.equal(h.$('genProgressLabel').textContent, 'Your report is ready.');
+  assert.equal(h.stats.listeners + h.stats.observers + h.stats.frames.size, 0);
+}
+
+test('a module load that settles after completion changes nothing', async () => {
+  for (const outcome of ['load', 'error']) {
+    for (const focused of ['universeOpen', 'fTopicInput']) {
+      const h = await startedHost();
+      h.$(focused).focus();
+      const staleOpen = h.$('universeOpen').onclick;
+      const opening = staleOpen();
+      await staleOpen();
+      assert.equal(h.doc.head.children.length, 1, 'a second click shares the pending load');
+      h.queue[0] = h.done;
+      await h.run; // Rendering never waits for the pending module.
+      const calls = h.calls.length;
+      const expected = h.$(focused === 'universeOpen' ? 'downloadPdfBtn' : focused);
+      assert.equal(h.doc.activeElement, expected);
+      let mounted = 0;
+      if (outcome === 'load') h.ctx.window.PocketUniverse = { mount() { mounted++; } };
+      h.doc.head.children[0][outcome === 'load' ? 'onload' : 'onerror']();
+      await opening; await staleOpen();
+      await flush(); await flush();
+      assert.equal(mounted, 0);
+      assert.equal(h.doc.activeElement, expected);
+      assert.equal(h.$('universeOpen').hasAttribute('aria-busy'), false);
+      assertSettled(h, calls);
+    }
+  }
+});
+
+test('a late load from an earlier job serves only the job that asked again', async () => {
+  for (const askAgain of [false, true]) {
+    const h = await startedHost();
+    const first = h.$('universeOpen').onclick();
+    h.queue[0] = h.done;
+    await h.run;
+    h.queue[0] = running;
+    const next = h.ctx.executeRender('generate');
+    await flush(); await flush(); await flush();
+    const second = askAgain ? h.$('universeOpen').onclick() : null;
+    assert.equal(h.doc.head.children.length, 1);
+    let mounted = 0;
+    const api = loadScene();
+    h.ctx.window.PocketUniverse = { mount: (...a) => { mounted++; return api.mount(...a); } };
+    h.doc.head.children[0].onload();
+    await first; await second;
+    assert.equal(mounted, askAgain ? 1 : 0);
+    assert.equal(h.hidden('universePanel'), !askAgain);
+    h.queue[0] = h.done;
+    await next;
+    assert.equal(h.stats.listeners + h.stats.observers + h.stats.frames.size, 0);
+  }
+});
+
+test('completion during an active drag releases capture in every mode', async () => {
+  const modes = [[], ['Gravity'], ['Stars'], ['Align rings'], ['Gravity', 'Flyby'], ['30 s align rings']];
+  for (const reduced of [false, true]) {
+    for (const path of modes) {
+      const h = await startedHost();
+      h.media.matches = reduced;
+      h.ctx.window.PocketUniverse = loadScene();
+      await h.$('universeOpen').onclick();
+      const root = h.$('universeRoot');
+      for (const name of path) find(root, name).onclick();
+      const cv = root.children[0];
+      const captured = new Set();
+      cv.setPointerCapture = id => captured.add(id);
+      cv.releasePointerCapture = id => { captured.delete(id); cv.fire('lostpointercapture', { pointerId: id }); };
+      cv.focus();
+      const at = { pointerId: 4, button: 0, clientX: 230, clientY: 130, pointerType: reduced ? 'touch' : 'mouse' };
+      cv.fire('pointerdown', at);
+      cv.fire('pointermove', { ...at, clientX: 170, clientY: 160 });
+      assert.ok(captured.has(4));
+      const late = ['pointermove', 'pointerup', 'pointercancel', 'lostpointercapture'].flatMap(t => [...cv.handlers[t]]);
+      h.queue[0] = h.done;
+      await h.run;
+      const calls = h.calls.length;
+      assert.equal(captured.size, 0);
+      assert.equal(h.ctx.sceneAtDisplay, 0);
+      assert.equal(h.doc.activeElement, h.$('downloadPdfBtn'));
+      h.stats.failDraw = true;
+      for (const f of late) f({ ...at, preventDefault() {} });
+      assert.equal(cv.width, 0);
+      assert.equal(h.doc.activeElement, h.$('downloadPdfBtn'));
+      assertSettled(h, calls);
+    }
+  }
+});
+
+test('a scene that throws on teardown cannot block downloads', async () => {
+  const h = await startedHost();
+  h.ctx.window.PocketUniverse = { mount: root => { root.append(h.doc.createElement()); return { destroy() { throw new Error('x'); } }; } };
+  await h.$('universeOpen').onclick();
+  h.queue[0] = h.done;
+  await h.run;
+  assert.equal(h.ctx.sceneAtDisplay, 0);
+  assertSettled(h, h.calls.length);
+});
+
+test('a replaced or expired report offers a rerender without new generation', async () => {
+  const h = makeHost([{ status: 'error', statusCode: 409, detail: 'This report was replaced or has expired.' }]);
+  h.ctx.currentBundle.draft.reportPlan = {};
+  h.ctx.fetch = async (url, o) => ({ ok: !url.endsWith('/d1'), url, o });
+  await h.ctx.executeRender('generate', { jobId: 'j1' });
+  assert.equal(h.ctx.resume.action, 'rerender');
+  assert.equal(h.ctx.resume.jobId, undefined);
+});

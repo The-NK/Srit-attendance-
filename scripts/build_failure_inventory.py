@@ -89,6 +89,7 @@ CLASSES = {
 }
 INTERNAL = {n: "Control flow caught inside its own module." for n in
             ("_Endless", "_Exhausted", "_Return", "_Break", "_Continue", "_Skip")}
+INTERNAL["_Ambiguous"] = "ValueError for conflicting or non-finite JSON in a provider reply; handled as malformed output."
 
 READ_BACK = [
     ("forged-approval", "portal/routes_assignments.py", "Client-supplied independentReview with a recomputed hash",
@@ -114,6 +115,9 @@ READ_BACK = [
     ("cancel-after-storage", "portal/pdf_engine/publication.py",
      "Cancellation after storage left the render downloadable",
      "fixed", "test_v15_preflight_closure.py::test_cancel_after_storage_withdraws_the_render"),
+    ("failed-replacement-revokes", "portal/pdf_engine/publication.py",
+     "A failure or cancellation after storage had already revoked the previous render",
+     "fixed", "test_v15_export_publication.py::test_failure_after_storage_keeps_the_previous_render"),
     ("rerender-without-review", "portal/routes_assignments.py",
      "Student-edited plans are published as unreviewed by design", "accepted", ""),
 ]

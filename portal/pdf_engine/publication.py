@@ -72,10 +72,16 @@ def announce(revision):
 
 
 async def publish(store, publisher, **kwargs):
-    """Store renders off the event loop. Cancellation or takeover withdraws them before they appear."""
+    """Store renders off the event loop. Cancellation or takeover withdraws them before they appear.
+
+    Inside `delivery` the draft's previous render stays until the result is delivered.
+    """
     from . import cache, checkpoints
 
     lock, revoked = threading.Lock(), []
+    held = _stored.get()
+    if held is not None:
+        kwargs["keep_previous"] = True
 
     @contextmanager
     def guard():
@@ -87,14 +93,18 @@ async def publish(store, publisher, **kwargs):
     work = asyncio.ensure_future(asyncio.to_thread(store, guard=guard, **kwargs))
     try:
         stored = await asyncio.shield(work)
-        held = _stored.get()
         if held is not None:
-            held.append(stored["renderId"])
+            held.append(stored)
         return stored
     except asyncio.CancelledError:
         with lock:
             revoked.append(True)
-        await asyncio.wait([work])
+        # The writer thread cannot be stopped, so wait for it even through repeated cancellation.
+        while not work.done():
+            try:
+                await asyncio.wait([work])
+            except asyncio.CancelledError:
+                pass
         if not work.cancelled() and work.exception() is None:
             cache.withdraw(work.result()["renderId"])
         raise
@@ -102,16 +112,22 @@ async def publish(store, publisher, **kwargs):
 
 @contextmanager
 def delivery():
-    """Withdraw renders stored by a submission that is cancelled before its result is delivered."""
+    """Replace a draft's render only when the submission delivers its result.
+
+    Any failure or cancellation before then withdraws the new render and keeps the previous one.
+    """
     from . import cache
 
     held = []
     token = _stored.set(held)
     try:
         yield
-    except asyncio.CancelledError:
-        for render_id in held:
-            cache.withdraw(render_id)
+    except BaseException:
+        for stored in held:
+            cache.withdraw(stored["renderId"])
         raise
+    else:
+        if held:
+            cache.supersede_older(held[-1])
     finally:
         _stored.reset(token)
