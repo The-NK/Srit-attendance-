@@ -584,7 +584,7 @@ def settle(plan, d, sources, analysis, protected=(), shift=True):
         else:
             text = str(b[1])
             whole = next((s for s in pr.sentences(text) if proof in s), proof)
-            new = _repair_sentence(whole, category, plan, key, analysis, f"{d.get('input') or ''} {known}")
+            new = _repair_sentence(whole, category, plan, key, analysis, f"{d.get('input') or ''} {d.get('notes') or ''} {known}")
             if new and new != whole:
                 group[j] = _set(b, "p", text.replace(whole, new, 1))
                 if not any(k == key and e in new for k, _, _, e in kg.scan(plan, d, analysis, protected, known)):
