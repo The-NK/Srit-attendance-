@@ -9,8 +9,10 @@ decide support in place of word overlap. Numbers must still occur in the support
 import asyncio
 import contextvars
 import hashlib
+import json
 import logging
 import re
+import unicodedata
 from contextlib import contextmanager
 
 from portal.claim_checks import concept_tokens, sentences
@@ -55,62 +57,220 @@ reason: when unsupported, what differs and what the source actually says, under 
 standard: only when unsupported. true if the whole sentence is accurate, uncontroversial textbook knowledge of
 the field (a definition or basic principle) that needs no citation, contains no numbers, and does not refer to
 any study, author or finding. Otherwise false.
-checks: before deciding, compare the claim with the source on each of these six points and answer each with
-"ok" (the claim keeps it), "na" (neither the claim nor the source involves it) or "conflict":
+checks: before deciding, compare the claim with the source sentences that bear on it on each of these six
+points. Answer every point with exactly one of the strings "ok", "na" or "conflict", never true, false or null:
+"ok" when the claim keeps the same meaning, also in other words, in the passive, or as the same relation seen
+from the other side ("A is larger than B" and "B is smaller than A"); "na" when the claim does not involve the
+point; "conflict" only when the claim clearly contradicts or overstates the source on that point.
 - direction: each quantity rises, falls or stays level as in the source, also when worded with other verbs;
 - negation: nothing the source denies is affirmed, and nothing it affirms is denied, also through antonyms;
 - causality: the same thing is the cause and the same thing the effect, and an association stays an association;
 - comparator: the same baseline is used and the same side comes out ahead;
 - population: the same people, species, place, material or setting, no wider than the source;
 - certainty: the claim is no more certain than the source and keeps its hedges.
-Any "conflict" makes supported false. When a claim lists "focus", examine those points with particular care.
+A paraphrase, a synonym, a detail the claim leaves out, a narrower or more cautious claim, and a point that
+only other sentences of the source discuss are not conflicts. Leaving out a group or setting that the title or
+the surrounding text makes plain is not a conflict unless the claim generalises. When unsure, answer "ok" or
+"na" and decide under supported.
+Any "conflict" makes supported false; then explain it in reason. A claim that the source merely does not
+mention is unsupported with no "conflict". When a claim lists "focus", examine those points with particular
+care, and still answer all six.
 Return {"results":[{"id":"ID","supported":true or false,"evidence":[1],"reason":"","standard":false}]} for every claim,
-with "checks" added to every result, for example "checks":{"direction":"ok","negation":"na","causality":"ok",\
-"comparator":"na","population":"ok","certainty":"ok"}."""
+and put a "checks" object inside each result, beside "supported", with all six keys. For example:
+{"id":"c0","supported":true,"evidence":[1],"reason":"","standard":false,"checks":{"direction":"ok",\
+"negation":"na","causality":"ok","comparator":"na","population":"ok","certainty":"ok"}}."""
 
 DIMENSIONS = ("direction", "negation", "causality", "comparator", "population", "certainty")
-_CHECK_VALUES = {"ok": "ok", "pass": "ok", "match": "ok", "consistent": "ok", "true": "ok",
-                 "na": "na", "n/a": "na", "none": "na", "not applicable": "na",
-                 "conflict": "conflict", "fail": "conflict", "mismatch": "conflict", "false": "conflict"}
+_CHECK_VALUES = {
+    **dict.fromkeys(("ok", "okay", "pass", "passed", "passes", "match", "matches", "matched", "matching",
+                     "consistent", "same", "kept", "preserved", "maintained", "aligned", "agrees", "agree",
+                     "supported", "correct", "valid", "good", "fine", "no conflict", "no conflicts",
+                     "not conflict", "non conflict", "no mismatch", "no issue", "no issues", "✓", "✔", "✅"), "ok"),
+    **dict.fromkeys(("na", "n/a", "n.a", "n a", "none", "not applicable", "inapplicable", "not relevant",
+                     "irrelevant", "not present", "absent", "not involved", "not mentioned", "not stated",
+                     "-", "--", "—"), "na"),
+    **dict.fromkeys(("conflict", "conflicts", "conflicting", "conflicted", "in conflict", "fail", "failed",
+                     "fails", "failure", "mismatch", "mismatched", "mismatches", "inconsistent", "contradiction",
+                     "contradicts", "contradicted", "contradictory", "reversed", "reversal", "not ok", "not okay",
+                     "not consistent", "not matching", "does not match", "no match", "✗", "✘", "❌"), "conflict"),
+}
+_CHECK_NAMES = {"uncertainty": "certainty", "hedging": "certainty", "hedge": "certainty", "modality": "certainty",
+                "cause": "causality", "causal": "causality", "causation": "causality",
+                "cause and effect": "causality", "cause effect": "causality",
+                "comparison": "comparator", "comparators": "comparator", "baseline": "comparator",
+                "populations": "population", "directions": "direction",
+                "negations": "negation", "polarity": "negation"}
+_CHECK_FIELDS = ("checks", "check", "checklist", "dimension_checks", "dimensionChecks", "dimensions")
+_STATUS_FIELDS = ("status", "result", "verdict", "value", "answer", "check", "outcome", "state", "assessment")
+_NAME_FIELDS = ("dimension", "name", "check", "point", "aspect", "criterion", "type", "key", "category", "id")
 _FOCUS = {
-    "direction": r"\b(?:increas|decreas|reduc|rais|lower|rose|rise|fell|fall|grew|grow|declin|improv|worsen|"
-                 r"higher|boost|gain|loss|drop)\w*",
+    "direction": r"\b(?:increas|decreas|reduc|rais|lower|rose|rise|risen|rising|fell|fall|grew|grow|grown|declin|"
+                 r"improv|worsen|higher|boost|gain|loss|drop|shorten|prolong|doubl|halv)\w*",
     "negation": r"\b(?:not|no|never|neither|nor|without|cannot|lack\w*|fail\w*|absen\w*|unable|unaffected|"
                 r"unchanged|ineffective)\b|n't",
-    "causality": r"\b(?:caus\w*|lead\w*|led|result\w*|due to|because|trigger\w*|induc\w*|driv\w*|drove|"
-                 r"stem\w*|attribut\w*|associat\w*|correlat\w*|linked|depend\w*|effect\w*|impact\w*)\b",
+    "causality": r"\b(?:caus\w*|lead(?:s|ing)? to|led to|result(?:s|ed|ing)? (?:in|from)|due to|because|"
+                 r"trigger\w*|induc\w*|driv(?:es|en)|drove|stem(?:s|med)? from|attribut\w*|associat\w*|"
+                 r"correlat\w*|linked|depend\w*|effects? (?:of|on)|impacts? (?:of|on))\b",
     "comparator": r"\b(?:than|compar\w*|versus|vs|relative to|outperform\w*|superior|inferior|exceed\w*|"
                   r"surpass\w*|control group|placebo|baseline)\b",
     "population": r"\b(?:among|amongst|in (?:adults|children|mice|rats|humans|patients|women|men)|adults|"
                   r"children|adolescents|elderly|women|men|mice|rats|patients|rural|urban|population|"
-                  r"cohort|sample|general\w*|universal\w*|worldwide|globally|in vitro|simulat\w*)\b",
-    "certainty": r"\b(?:may|might|could|possibl\w*|suggest\w*|likely|probabl\w*|hypothes\w*|prov\w*|confirm\w*|"
-                 r"establish\w*|demonstrat\w*|clearly|definitely|certainly|conclusiv\w*|unclear|uncertain\w*|"
-                 r"preliminary|whether)\b",
+                  r"cohort|sample|in general|generali[sz]\w*|universal\w*|worldwide|globally|in vitro)\b",
+    "certainty": r"\b(?:may|might|could|possibl\w*|suggest\w*|likely|unlikely|probabl\w*|hypothes\w*|"
+                 r"prov(?:e|es|ed|en)|confirm\w*|demonstrat\w*|clearly|definitely|certainly|conclusiv\w*|"
+                 r"unclear|uncertain\w*|preliminary)\b",
 }
 _FOCUS = {k: re.compile(v, re.I) for k, v in _FOCUS.items()}
 
 
 def focus(claim, passage):
-    """The dimensions on which this claim and its source are most exposed to a reversal."""
-    text = f"{claim} {passage}"
+    """The dimensions on which this claim and the source sentences nearest to it are most exposed."""
+    parts = sentences(str(passage or ""))
+    if len(parts) > 2:
+        mine = set(concept_tokens(claim))
+        parts = sorted(parts, key=lambda p: -len(mine & set(concept_tokens(p))))[:2]
+    text = " ".join([str(claim), *parts])
     return [k for k in DIMENSIONS if _FOCUS[k].search(text)]
+
+
+def _word(value):
+    return " ".join(re.sub(r"[_]+|(?<=\w)-(?=\w)", " ", str(value)).strip().strip("\"'`.").casefold().split())
+
+
+def _check_name(name):
+    name = re.sub(r"\s*(?:check|status)$", "", _word(name))
+    return _CHECK_NAMES.get(name, name)
+
+
+def _check_value(value):
+    """ok, na, conflict, a boolean, None for an empty answer, or '' when unreadable."""
+    if value is None or isinstance(value, bool):
+        return value
+    if isinstance(value, dict):
+        fields = {str(k).casefold(): v for k, v in value.items()}
+        if fields.get("conflict") is True or fields.get("has_conflict") is True:
+            return "conflict"
+        for k in _STATUS_FIELDS:
+            if k in fields:
+                return _check_value(fields[k]) if not isinstance(fields[k], (dict, list)) else ""
+        if fields.get("conflict") is False or fields.get("has_conflict") is False:
+            return "ok"
+        return ""
+    if isinstance(value, list):
+        return _check_value(value[0]) if len(value) == 1 and isinstance(value[0], str) else ""
+    if not isinstance(value, str):
+        return ""
+    text = _word(value)
+    if text in ("", "null"):
+        return None
+    if text in ("true", "false"):
+        return text == "true"
+    if text in _CHECK_VALUES:
+        return _CHECK_VALUES[text]
+    # "ok (same direction)", "conflict: the source reports a fall".
+    m = re.match(r"([^:(,;–—]+?)\s*(?:[:(,;–—]|\s-\s)\s*(.*)", text)
+    if m and m[1] in _CHECK_VALUES:
+        found = _CHECK_VALUES[m[1]]
+        if found != "conflict" and re.search(r"\b(?:but|however|except|conflict\w*|mismatch\w*|revers\w*)\b", m[2]) \
+                and not re.search(r"\b(?:no|not|without|nothing)\b", m[2]):
+            return ""
+        return found
+    if re.match(r"(?:partial |minor |major |possible |potential )?conflict\b", text):
+        return "conflict"
+    return ""
+
+
+def _check_pairs(raw):
+    """[(name, value)] from the shapes in which a model returns a checklist, or None."""
+    if isinstance(raw, dict):
+        return list(raw.items())
+    if isinstance(raw, str):
+        text = raw.strip()
+        if text.startswith(("{", "[")):
+            try:
+                inner = json.loads(text)
+            except (ValueError, RecursionError):
+                return None
+            return _check_pairs(inner) if isinstance(inner, (dict, list)) else None
+        raw = [p for p in re.split(r"[,;\n|]+", text) if p.strip()]
+    if not isinstance(raw, list) or not raw:
+        return None
+    if len(raw) == len(DIMENSIONS) and all(isinstance(v, str) and _word(v) in _CHECK_VALUES for v in raw):
+        return list(zip(DIMENSIONS, raw))
+    pairs = []
+    for item in raw:
+        if isinstance(item, str):
+            m = re.fullmatch(r"\s*([\w /-]{2,30}?)\s*[:=]\s*(.+)", item, re.S)
+            if not m:
+                return None
+            pairs.append((m[1], m[2]))
+        elif isinstance(item, dict):
+            fields = {str(k).casefold(): v for k, v in item.items()}
+            name = next((k for k in _NAME_FIELDS if isinstance(fields.get(k), str)
+                         and _check_name(fields[k]) in DIMENSIONS), None)
+            if name:
+                pairs.append((fields[name], {k: v for k, v in fields.items() if k != name}))
+            elif len(item) == 1:
+                pairs.extend(item.items())
+            else:
+                return None
+        elif isinstance(item, (list, tuple)) and len(item) == 2:
+            pairs.append(tuple(item))
+        else:
+            return None
+    return pairs
+
+
+def _read(raw):
+    """(answers, complete, lenient, stray conflict) for one checklist."""
+    pairs = _check_pairs(raw)
+    if pairs is None:
+        return {}, False, False, False
+    out, flags, empty, clean, stray = {}, {}, set(), True, False
+    for name, value in pairs:
+        name, value = _check_name(name), _check_value(value)
+        if name not in DIMENSIONS:
+            stray = stray or value == "conflict"
+        elif value is None:
+            empty.add(name)
+        elif isinstance(value, bool):
+            flags[name] = value
+        elif not value:
+            clean = False
+        elif out.get(name) != "conflict":
+            out[name] = value
+    if out and empty:
+        # A blank beside explicit answers means the point does not arise.
+        out.update({k: "na" for k in empty if k not in out})
+    complete = clean and not flags and len(out) == len(DIMENSIONS)
+    # Booleans have no fixed polarity. One value throughout, beside an approval, reports no conflict.
+    uniform = clean and flags and len(set(flags.values())) == 1 and len(set(out) | set(flags)) == len(DIMENSIONS)
+    return out, bool(complete), bool(uniform), stray
+
+
+def _readable(raw):
+    """Whether every named dimension of a checklist has an explicit answer."""
+    return all(_check_value(v) in ("ok", "na", None) for k, v in _check_pairs(raw) or ()
+               if _check_name(k) in DIMENSIONS)
 
 
 def read_checks(raw):
     """({dimension: ok|na|conflict}, complete) for the per-dimension answers of one verdict."""
-    if not isinstance(raw, dict):
-        return {}, False
-    out, clean = {}, True
-    for name, value in raw.items():
-        name = str(name).strip().casefold()
-        name = {"uncertainty": "certainty", "cause": "causality", "comparison": "comparator"}.get(name, name)
-        value = _CHECK_VALUES.get(str(value).strip().casefold())
-        if name in DIMENSIONS and value:
-            out[name] = value
-        else:
-            clean = False
-    return out, clean and len(out) == len(DIMENSIONS)
+    return _read(raw)[:2]
+
+
+def _row_checks(row, answer, cid):
+    """The checklist of one result, wherever the model put it."""
+    for k in _CHECK_FIELDS:
+        if row.get(k) is not None and (k == "checks" or _check_pairs(row[k]) is not None):
+            return row[k]
+    flat = {k: v for k, v in row.items() if _check_name(k) in DIMENSIONS}
+    if len(flat) >= 2:
+        return flat
+    outer = answer.get("checks") if isinstance(answer, dict) else None
+    if isinstance(outer, dict):
+        return outer.get(cid, outer.get(str(row.get("id"))))
+    return None
 
 
 def _checked_reason(conflicts, reason):
@@ -161,6 +321,15 @@ def _same_fact(token, text):
         before = re.split(r"[.;:!?]", text[:match.start()])[-1]
         before = " ".join(before.split()[-6:])
         after = " ".join(re.split(r"[.;:!?]", text[match.end():])[0].split()[:4])
+        # "reduces latency and improves reliability": a loss in a neighbouring clause is about something else.
+        joint = r"\b(?:and|while|whilst|but|whereas)\s+"
+        own = re.split(joint, before)[-1]
+        if _GAINED.match(own) and not re.search(r"\b(?:not|never|cannot|whether|if|may|might|could|would|should)\b"
+                                                r"|n't\b", before):
+            before = own
+        parts = re.split(joint, after, maxsplit=1)
+        if len(parts) == 2 and re.match(r"(?:reduc|decreas|lower|cut|limit)\w*\s+\w", parts[1]):
+            after = parts[0]
         if _DOUBTED.search(before) or _DOUBTED.search(after):
             continue
         # Naming a quality as a topic does not assert that anything has it.
@@ -438,7 +607,10 @@ _REFERS_BACK = re.compile(r"^\s*(?:\w+,\s+)?(?:the|this|our|it|its)\s+(?:[\w-]+\
 
 def _foreign(text):
     """Whether the text is mostly outside the Latin script, where English wording rules do not apply."""
-    letters = [c for c in str(text) if c.isalpha()]
+    text = str(text)
+    if not text.isascii():
+        text = unicodedata.normalize("NFKC", text)  # Mathematical and full-width Latin letters are Latin.
+    letters = [c for c in text if c.isalpha()]
     return bool(letters) and sum(c.isascii() for c in letters) < len(letters) / 2
 
 
@@ -765,7 +937,8 @@ async def judge(texts, sources, call, topic=""):
         rows = answer.get("results") if isinstance(answer, dict) else None
         rows = rows if isinstance(rows, list) else []
         # Once a judge answers per dimension, an approval that skips them is asked again.
-        if any(isinstance(r, dict) and r.get("checks") is not None for r in rows):
+        if any(isinstance(r, dict) and _row_checks(r, answer, claim_id(r, todo)) not in (None, {}, [], "")
+               for r in rows):
             structured.add(True)
         seen = {}
         for row in rows:
@@ -778,8 +951,8 @@ async def judge(texts, sources, call, topic=""):
                 continue
             (sid, key), (claim, n) = todo[cid]
             reason = " ".join(str(row.get("reason") or "").split())[:300]
-            checks, complete = read_checks(row.get("checks"))
-            conflicts = [k for k in DIMENSIONS if checks.get(k) == "conflict"]
+            checks, complete, uniform, stray = _read(_row_checks(row, answer, cid))
+            conflicts = [k for k in DIMENSIONS if checks.get(k) == "conflict"] or (["another point"] if stray else [])
             if conflicts:
                 # A failed dimension binds even when the overall answer approves.
                 state.setdefault(sid, {})[key] = dict(ok=False, reason=_checked_reason(conflicts, reason),
@@ -789,10 +962,16 @@ async def judge(texts, sources, call, topic=""):
             if row["supported"] and structured and not complete:
                 if not last:
                     continue
-                state.setdefault(sid, {})[key] = dict(
-                    ok=False, reason=_checked_reason("an incomplete check", "The per-dimension review was unusable."))
-                todo.pop(cid)
-                continue
+                # Asked twice, the judge approved and answered every exposed point without a conflict.
+                wanted = focus(claim, sources[n].get("passage") or "")
+                covered = bool(wanted) and all(k in checks for k in wanted) and _readable(
+                    _row_checks(row, answer, cid))
+                if not (uniform or covered):
+                    state.setdefault(sid, {})[key] = dict(
+                        ok=False, reason=_checked_reason("an incomplete check",
+                                                         "The per-dimension review was unusable."))
+                    todo.pop(cid)
+                    continue
             if row["supported"]:
                 quote = _window(numbered[n], evidence_indexes(row.get("evidence"), numbered[n]), claim)
                 if quote and not _quote_matches(quote, sources[n]["passage"]):
@@ -826,7 +1005,7 @@ async def judge(texts, sources, call, topic=""):
                         clash = claim_guards.conflict(claim, quote, sources[n])
                         if clash:
                             record = dict(ok=False, reason=clash)
-                if record["ok"] and complete:
+                if record["ok"] and checks:
                     record["checks"] = checks
             else:
                 record = dict(ok=False, reason=reason)

@@ -11,7 +11,7 @@ from functools import lru_cache
 
 from portal.claim_checks import _STOP, sentences
 
-_CITE = re.compile(r"\s*\[\d+(?:\s*,\s*\d+)*\]")
+_CITE = re.compile(r"(?<!\s)\s*\[\d+(?:\s*,\s*\d+)*\]")
 
 # ------------------------------------------------------------------ vocabulary
 
@@ -675,6 +675,8 @@ def reversed_direction(claim, quote):
                 continue
             if _other_cause(a, b, claim, quote) or _context_differs(a["clause"], b["clause"]):
                 continue
+            if _swapped_sides(a, b, claim, quote):
+                continue
             if _other_condition(a, b):
                 continue
             if _converse(a, mine) or _converse(b, theirs):
@@ -688,6 +690,14 @@ def reversed_direction(claim, quote):
             return (f"The claim states the opposite direction ('{a['word']}') from the supporting sentences "
                     f"('{b['word']}').")
     return _correlation(claim, quote)
+
+
+def _swapped_sides(a, b, claim, quote):
+    """'A has more X than B' restated as 'B has less X than A'."""
+    return any(_cmp_sign(f, p, g, q) and s != r and _same(x, w) and _same(y, v) and not x & v and not y & w
+               and a["word"].casefold() in one.casefold() and b["word"].casefold() in two.casefold()
+               for x, y, f, s, p, _, _, one in _comparisons(claim)
+               for v, w, g, r, q, _, _, two in _comparisons(quote))
 
 
 def _converse(m, moves):
@@ -753,6 +763,8 @@ def _corr(text):
         for m in _CORR.finditer(c):
             if re.search(r"\b(?:not|no|neither|nor)\s+(?:\w+\s+)?$", c[:m.start()], re.I):
                 continue
+            if m["s"].lower().startswith("direct") and re.search(r"relat|link|associat", m[0], re.I):
+                continue  # "directly related" usually means unmediated, whatever the sign.
             s = -1 if m["s"].lower().startswith(("neg", "inv")) else 1
             out.append((s, m[0], _set(c[:m.start()] + " " + c[m.end():]), c))
     return out
@@ -862,6 +874,9 @@ def _causes(text):
                         continue
                     if re.match(r"\s+(?:of|in|by)\b", right) and not verb.endswith((" to", " in", " on")):
                         continue
+                    if re.match(r"(?:increas|decreas|diminish|improv|worsen|accelerat)", verb) and re.match(
+                            r"\s+(?:\w+ly\s+)?(?:with|as|when|after|following|under)\b", right, re.I):
+                        continue  # "Earnings increase with education": the subject is what changes.
                     if re.search(r"\b(?:is|are|was|were|be|been|being)\s+(?:\w+ly\s+)?$", left, re.I):
                         continue
                     if verb.endswith("ing") and not _set(left):
@@ -1290,7 +1305,8 @@ singapore:singaporean spain:spanish sweden:swedish switzerland:swiss syria:syria
 tanzania:tanzanian thailand:thai turkey:turkish uganda:ugandan ukraine:ukrainian venezuela:venezuelan
 vietnam:vietnamese zambia:zambian zimbabwe:zimbabwean
 britain:british|england|english|scotland|scottish|wales|welsh|uk|united_kingdom
-america:american|usa|united_states|u\.s\.
+america:american|usa|united_states|u\.s\.|new_england|new_mexico
+australia:new_south_wales
 punjab:punjabi kerala:keralite gujarat:gujarati bengal:bengali bihar:bihari maharashtra:maharashtrian
 karnataka:kannada rajasthan:rajasthani haryana:haryanvi assam:assamese odisha:orissa telangana:telangana
 california:californian texas:texan florida:floridian""".replace("\\.", ".")
@@ -1318,11 +1334,17 @@ def _places(text):
                                                        r"proficiency|learners?|medium|literature|words?|"
                                                        r"as a|classes|course|instruction)", text[m.end():], re.I)
                      or re.search(r"(?:speak\w*|learn\w*|in|into|from|teach\w*)\s+$", text[:m.start()], re.I)
-                     and w not in ("jordan", "turkey")):
+                     and w not in ("jordan", "turkey")
+                     and not re.match(r"\s+(?:adults?|adolescents?|children|patients?|women|men|workers?|"
+                                      r"households?|students?|farmers?|firms?|companies|cities|villages|"
+                                      r"schools?|hospitals?|participants|cohorts?|populations?|infants?|"
+                                      r"consumers?|voters?|banks?|universities)\b", text[m.end():], re.I)):
             continue
         if w in ("america", "american") and re.search(r"(?:latin|south|central|north)\s+$", text[:m.start()], re.I):
             continue
         if w == "guinea":
+            continue
+        if w in ("indian", "indians") and re.search(r"(?:american|native)\s+$", text[:m.start()], re.I):
             continue
         out.setdefault(_PLACE_OF[w], m[1])
     return out
@@ -1336,8 +1358,22 @@ def _place_clash(a, b):
     return bool(a) and bool(b)
 
 
+# An animal named as food, a pest, a pet or a device is not the population studied.
+_NOT_SUBJECT = re.compile(
+    r"\b(?:fish|salmon|tuna|chicken|poultry|cow'?s?|goat'?s?|swine|insect|dog|cats?|bird|mosquito|rat|mouse)"
+    r"[- ](?:consumption|intake|oil|oils|nets?|ownership|owners?|owning|bites?|repellents?|control|milk|meat|"
+    r"products?|allerg\w*|dander|clicks?|clicking|pointers?|cursors?|buttons?|movements?|input|events?|"
+    r"eggs?|soup|broth|manure|dung|farmers?|keepers?|walkers?|walking|handlers?)\b|"
+    r"\b(?:eat\w*|ate|eaten|consum\w*|intake of|own\w*|keep\w*|walk\w*|click\w*|bitten by|bites? (?:of|from|by))"
+    r"\s+(?:(?:a|an|the|more|less|oily|fatty|fresh|their|of)\s+)*"
+    r"(?:fish|salmon|chicken|poultry|insects?|dogs?|cats|mosquito(?:es)?)\b|"
+    r"\b(?:computer|optical|wireless|keyboard and|keyboard or|with a|using a|use a|uses a|used a)\s+mouse\b|"
+    r"\bmouse\s+(?:and|or)\s+keyboard\b", re.I)
+
+
 def _pops(text):
     out = {}
+    text = _NOT_SUBJECT.sub(" ", text)
     for k, groups in _POP_RE.items():
         for g, rx in groups.items():
             m = rx.search(text)
@@ -1420,6 +1456,13 @@ def swapped_population(claim, quote, passage=""):
                 if k == "material" and not re.search(r"\b(?:structures?|bridges?|beams?|frames?|buildings?|"
                                                      r"pipes?|columns?|joints?|panels?)\b", claim, re.I):
                     continue
+            if k == "setting" and re.search(r"\bmigra\w*|\bmoved?\b|\bmoving\b|\bexodus\b|urbani[sz]",
+                                            claim + " " + quote, re.I):
+                continue  # Leaving villages and arriving in cities is one movement.
+            if k == "age" and re.search(r"\b(?:later in life|later life|in later|decades later|years later|"
+                                        r"life[- ]?course|longitudinal|grown up|grow up|as adults)\b",
+                                        claim + " " + quote, re.I):
+                continue  # The same people at two ages.
             if k == "sex" and re.search(r"\b(?:maternal|paternal)\b", " ".join([*groups.values(), *other.values()]),
                                         re.I):
                 continue
@@ -1548,6 +1591,10 @@ def _hedged_part(sentence):
             continue
         if w == "whether":
             continue
+        if w == "may" and re.match(r"\s+(?:also\s+)?(?:refer to (?:the )?(?:appendix|section|chapter|table|figure|supplement)|"
+                                   r"consult|wish to|choose to|opt to|vote|resign|petition|waive|delegate|sue|"
+                                   r"revoke|veto|appoint|grant|apply for|apply to the|withdraw from|enter into)\b", after, re.I):
+            continue  # A permission or an option, which states no doubt.
         if w in ("preliminary", "tentative", "tentative") and not re.match(
                 r"\s+(?:\w+\s+)?(?:evidence|results?|findings?|data|stud\w*|analys\w*|indications?|"
                 r"conclusions?|observations?|trials?|investigations?|work|support|links?|associations?)",
@@ -1609,6 +1656,17 @@ def inflated_certainty(claim, quote):
                 if blocking and re.search(r"\b(?:to|not|be|yet|further|whether)\s+(?:\w+\s+)?$",
                                           (rest + " " + others)[:blocking.start()], re.I):
                     blocking = None
+                if not blocking:
+                    # The source itself uses the word, outside the reach of the hedge.
+                    root = _VERY_FIRM.search(firm[0])[0].casefold()[:6]
+                    cut = rest.find(hedge)
+                    for own in re.finditer(rf"\b{re.escape(root)}", rest, re.I):
+                        apart = own.start() < cut or re.search(r"[,;]|\b(?:but|while|whereas|although)\b",
+                                                               rest[cut:own.start()], re.I)
+                        lead_in = rest[max(0, own.start() - 30):own.start()]
+                        if apart and not _DOUBTS.search(lead_in) and not re.search(r"\bto\s+$", lead_in, re.I):
+                            blocking = own
+                            break
             else:
                 blocking = _SOURCED_FIRM.search(rest + " " + others)
                 if re.search(r"\bwhether\b", rest, re.I):
