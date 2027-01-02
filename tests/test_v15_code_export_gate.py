@@ -62,6 +62,16 @@ def test_pdf_audit_refuses_lost_code_and_lost_label(base, monkeypatch):
         assert any("code label missing" in e for e in pdf_errors(report.render(d, plan), plan))
 
 
+def test_hyphen_ending_a_code_line_is_not_lost(base):
+    d, plan = base
+    plan = with_code(plan, "x = 1  # half-\ny = 2\nassert x + y == 3")
+    pages = quality_gate._page_texts_and_geometry(report.render(d, plan))
+    errors = []
+    quality_gate._audit_glyphs(pages, errors)
+    quality_gate._audit_plan_content(pages, plan, "caseStudy", errors)
+    assert errors == []
+
+
 @pytest.mark.parametrize("kind", ["caseStudy", "mini", "seminar"])
 def test_word_gate_accepts_intact_listings_in_every_style(kind):
     d = _make_render_input(kind, "modern")

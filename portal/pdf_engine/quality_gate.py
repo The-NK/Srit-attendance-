@@ -1113,7 +1113,8 @@ def _page_texts_and_geometry(pdf_bytes: bytes) -> list[dict[str, Any]]:
                 w, h = page.get_size()
                 tp = page.get_textpage()
                 try:
-                    text = tp.get_text_range() or ""
+                    # PDFium reports a hyphen that ends a line as U+FFFE.
+                    text = (tp.get_text_range() or "").replace("\ufffe", "-")
                     rects: list[tuple[float, float, float, float, str]] = []
                     for r in range(tp.count_rects()):
                         l, b, rr, t = tp.get_rect(r)
