@@ -1,0 +1,25 @@
+{
+  "runId": "live9f",
+  "owner": "bc-aada8aed-76ca-4523-93e2-8f1bf70798a1",
+  "acknowledgedAt": "2027-01-02T14:45:29Z",
+  "candidate": "33496940908a222144961528f4dbd22381151f60",
+  "superseded": "00f51429acde1e5ac390e9a0532b5f2a19115b66",
+  "handoff": "d715f272e985a83808ee0b0fff1cda8eaf8348a7",
+  "pinDigest": "484db31aa1f813b69f219e4978fb0afed40fb1b3f4b30d016419136df7e9a333",
+  "dispatch": "HOLD",
+  "timer": {"id": "sub_dc49899d-142f-474b-98f7-44bdb70fb266", "count": 1, "note": "Kept unchanged. Its prompt still names 00f5142 but defers to the owner checkpoint, which forbids that revision."},
+  "runner": {
+    "sha256": "23c9909c00a69c147e0df331ddcb89c64cef6327d01f8d0e5fcf22396c6f435d",
+    "guardVersion": 1,
+    "SRIT_MAX_PHYSICAL_ATTEMPTS": 100,
+    "providers": "Gemini Studio only",
+    "behaviour": "Refetches the branch, requires dispatch ELIGIBLE and passing CI on the candidate, creates a detached worktree, waits for 08:10:00 UTC, runs live_dispatch_guard claim against a durable store and applies the returned environment. Older unguarded runners are disabled."
+  },
+  "offlineChecks": {
+    "realPin": "HOLD, exit 2, nothing created",
+    "synthetic": "stale head, wrong digest, failed CI, wrong CI SHA and second claim refused; check claims nothing; claim grants the 100-attempt ledger",
+    "durableStore": "exclusive create and ledger cap enforced on a throwaway ledger"
+  },
+  "notChecked": "The generation half of the runner after a claim was not executed.",
+  "attemptsUsed": 0
+}
