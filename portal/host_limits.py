@@ -10,8 +10,9 @@ def setting(name, default, most):
         return default
 
 
-# Each running generation holds its plan, checkpoints and rendered files until it ends.
-ACTIVE_JOBS = setting("ASSIGNMENT_ACTIVE_JOBS", 8, 64)
+# Each running generation holds its plan, checkpoints and rendered files until it ends. At 0.1 CPU
+# four 24-page renders already take most of the 180 s a render may wait for its slot.
+ACTIVE_JOBS = setting("ASSIGNMENT_ACTIVE_JOBS", 4, 64)
 # Photos make every held copy of a report tens of megabytes.
 PHOTO_BYTES = 6 * 1024 * 1024
 # Finished jobs that carry inline page images.
