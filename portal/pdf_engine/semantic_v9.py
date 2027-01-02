@@ -331,6 +331,12 @@ def performance_parts(text):
     return claim_parts(text)
 
 
+def performance_metrics(text):
+    """Canonical metric names for local checks. Full entailment still runs downstream."""
+    aliases = {"transactions per second": "throughput", "cache hit": "cache hit rate"}
+    return {aliases.get(m[0].casefold(), m[0].casefold()) for m in _PERF.finditer(text)}
+
+
 def performance_claim_issues(plan, *, locations=None):
     """Require traceable metadata on numerical performance claims.
     Proof records must still be independently verified; matching metadata isn't proof.
@@ -398,9 +404,16 @@ def performance_claim_issues(plan, *, locations=None):
                         or entry.get("periodMismatch")
                     ):
                         continue
-                    available = prov_quantities(str(entry.get("passage") or ""))
-                    if pair in available or equivalent_quantity(pair, available):
-                        return True
+                    # A matching number elsewhere in the passage is insufficient.
+                    # Bind to the same metric in a single sentence or table-like clause.
+                    wanted = performance_metrics(sentence)
+                    for line in performance_parts(str(entry.get("passage") or ""))[::2]:
+                        for clause in re.split(r"[;|]", line):
+                            if not wanted or not wanted.issubset(performance_metrics(clause)):
+                                continue
+                            available = prov_quantities(clause)
+                            if pair in available or equivalent_quantity(pair, available):
+                                return True
         return False
 
     def chunks():
@@ -442,6 +455,7 @@ def performance_claim_issues(plan, *, locations=None):
                         not first_person_measure.search(sentence)
                         and number in markers and 1 <= number <= len(sources)
                         and sources[number - 1] == record.get("url")
+                        and _ledger_supported(sentence, m[1], unit)
                     )
                 return True
 
