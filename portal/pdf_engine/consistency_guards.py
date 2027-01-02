@@ -136,7 +136,14 @@ def change_issue(sentence, context=""):
     return ""
 
 
-_TOTAL = re.compile(r"^(?:grand |overall )?total(?:\s*\(.*\))?:?$|^(?:sum|overall total)$", re.I)
+_TOTAL = re.compile(r"^(?:grand |overall )?totals?(?:\s*\(.*\))?:?$|^(?:sum|overall total)$", re.I)
+_NAMED_TOTAL = re.compile(r"^(?:grand |overall )?total\s+([a-z][a-z ]{1,30}?)\s*(?:\(.*\))?:?$", re.I)
+
+
+def _noun(text):
+    """A column name without its unit note or plural ending."""
+    words = re.sub(r"\(.*?\)|\[.*?\]", " ", str(text)).casefold().split()
+    return " ".join(w[:-1] if w.endswith("s") and not w.endswith("ss") else w for w in words)
 _CELL = re.compile(rf"^(?P<pre>[$€£₹]|Rs\.?|INR|USD)?\s*(?P<n>[-−]?{_N})\s*(?P<post>%|[A-Za-zµ°/³²^]{{1,12}})?$")
 _NOT_ADDITIVE = re.compile(
     r"\b(?:rate|ratio|average|avg|mean|median|mode|index|year|rank|id|no\.|s\.?\s?no|sl|serial|score|rating|price|"
@@ -191,12 +198,19 @@ def total_issue(rows):
     if not isinstance(rows, (list, tuple)) or len(rows) < 4 or not all(isinstance(r, (list, tuple)) for r in rows):
         return ""
     head, body, last = rows[0], rows[1:-1], rows[-1]
-    if not last or not _TOTAL.match(str(last[0]).strip()) or any(len(r) != len(head) for r in rows):
+    if not last or any(len(r) != len(head) for r in rows):
+        return ""
+    label = str(last[0]).strip()
+    # "Total cost" totals only the column that holds the cost.
+    named = None if _TOTAL.match(label) else _NAMED_TOTAL.match(label)
+    if not named and not _TOTAL.match(label):
         return ""
     if _ADJUSTED.search(str(last[0])) or any(_SUBTOTAL.search(str(r[0])) for r in body):
         return ""
     for col in range(1, len(head)):
         name = str(head[col])
+        if named and _noun(named[1]) != _noun(name):
+            continue
         cells, total = [_cell(r[col]) for r in body], _cell(last[col])
         if not total or not all(cells) or len({c[2] for c in [*cells, total]}) != 1:
             continue

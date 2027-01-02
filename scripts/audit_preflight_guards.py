@@ -19,7 +19,8 @@ sys.path.insert(0, str(ROOT))
 
 from portal.claim_checks import sentences  # noqa: E402
 from portal.pdf_engine import (analysis_chain, bibliography, claim_guards as cg, consistency_guards as kg,  # noqa: E402
-                               diagram_semantics as ds, entailment, evidence, polarity_guards)
+                               diagram_semantics as ds, entailment, evidence, polarity_guards,
+                               relation_guards as rg)
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 
@@ -89,6 +90,34 @@ def _mutations(claim, quote, src):
     if m:
         yield "certainty", claim[:m.start()] + "definitely " + claim[m.end():], \
             lambda c: cg.inflated_certainty(c, quote)
+    # The mutants above often alter something the quote never states. These alter the quote's own words.
+    first = (sentences(quote) or [""])[0]
+    m = re.search(r"\b(is|are|was|were|can|has|have)\s+(?=[a-z])", first)
+    if m and not polarity_guards._ANY_NEG.search(quote) and len(first.split()) >= 6:
+        yield "negation of quoted sentence", first[:m.end()] + "not " + first[m.end():], \
+            lambda c: cg.flipped_negation(c, quote)
+    m = re.search(r"\b(" + "|".join(flip) + r")\b", first)
+    if m and not cg._TWIST.search(quote):
+        yield "direction of quoted sentence", first[:m.start()] + flip[m[1]] + first[m.end():], \
+            lambda c: cg.reversed_direction(c, quote)
+    swaps = {"children": "adults", "adults": "children", "women": "men", "men": "women", "rural": "urban",
+             "urban": "rural", "mice": "humans", "rats": "humans", "India": "Brazil", "China": "Kenya"}
+    for word, other in swaps.items():
+        if re.search(rf"\b{word}\b", claim) and re.search(rf"\b{word}\b", quote):
+            yield "population", re.sub(rf"\b{word}\b", other, claim), \
+                lambda c: rg.swapped_population(c, quote, src.get("passage") or quote)
+            break
+    for a, b, at, bt, verb, _ in rg._causes(rg._clean(first)):
+        if verb in first.casefold() and at.strip() and bt.strip():
+            yield "causality", f"{bt.strip()} causes {at.strip()}.", \
+                lambda c: rg.reversed_cause(c, quote, src.get("passage") or quote)
+            break
+    cmp_flip = {"higher": "lower", "lower": "higher", "greater": "lower", "faster": "slower", "better": "worse",
+                "more": "less", "larger": "smaller", "smaller": "larger"}
+    m = re.search(r"\b(" + "|".join(cmp_flip) + r")\b(?=[^.;]{0,40}\bthan\b)", first)
+    if m:
+        yield "comparator", first[:m.start()] + cmp_flip[m[1]] + first[m.end():], \
+            lambda c: rg.reversed_comparison(c, quote, src.get("passage") or quote)
 
 
 def judged_pairs(path):
@@ -192,7 +221,8 @@ def main(extra):
                 for rule, msg in (("quantity", cg.quantity_conflict(*pair)), ("year", cg.changed_year(pair[0], src)),
                                   ("direction", cg.reversed_direction(*pair)),
                                   ("certainty", cg.inflated_certainty(*pair)),
-                                  ("negation", cg.flipped_negation(*pair))):
+                                  ("negation", cg.flipped_negation(*pair)),
+                                  ("relation", cg.relation_conflict(*pair, src))):
                     if msg:
                         hit(rule, name, f"{msg} << {pair[0][:200]} || {pair[1][:240]}")
     for item in extra:
@@ -204,6 +234,9 @@ def main(extra):
                 msg = cg.reversed_direction(claim, quote) or cg.flipped_negation(claim, quote)
                 if msg:
                     hit(f"{label} polarity", p.parent.name, f"{msg} << {claim[:200]} || {quote[:240]}")
+                msg = cg.inflated_certainty(claim, quote) or cg.relation_conflict(claim, quote, {"passage": quote})
+                if msg:
+                    hit(f"{label} relation", p.parent.name, f"{msg} << {claim[:200]} || {quote[:240]}")
                 if ok:
                     for rule, mutated, check in _mutations(claim, quote, {}):
                         if rule in ("direction", "negation"):

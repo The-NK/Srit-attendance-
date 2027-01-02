@@ -11,7 +11,7 @@ from decimal import Decimal, InvalidOperation
 
 from portal.claim_checks import concept_tokens
 
-from . import polarity_guards
+from . import polarity_guards, relation_guards
 
 _CITE = re.compile(r"\s*\[\d+(?:\s*,\s*\d+)*\]")
 _NUM = r"(?<![\w.,])(?P<sign>[-−–](?=\d))?(?P<num>\d+(?:,\d{2,3})*(?:\.\d+)?|\.\d+)(?!\d|,\d|\.\d)"
@@ -55,7 +55,7 @@ for _dim, _table in {
                "nanometre": "1e-9", "millimetre": "1e-3", "centimetre": "1e-2", "metre": "1", "kilometre": "1000"},
     "mass": {"µg": "1e-6", "μg": "1e-6", "mg": "1e-3", "g": "1", "kg": "1000", "microgram": "1e-6",
              "milligram": "1e-3", "gram": "1", "kilogram": "1000", "tonne": "1e6"},
-    "volume": {"mL": "1e-3", "ml": "1e-3", "L": "1", "millilitre": "1e-3", "litre": "1"},
+    "volume": {"mL": "1e-3", "ml": "1e-3", "L": "1", "millilitre": "1e-3", "litre": "1", "gallon": "3.78541"},
     "time": {"ns": "1e-9", "µs": "1e-6", "ms": "1e-3", "millisecond": "1e-3", "microsecond": "1e-6",
              "nanosecond": "1e-9", "sec": "1", "second": "1", "min": "60", "minute": "60", "h": "3600",
              "hr": "3600", "hour": "3600", "day": "86400", "week": "604800"},
@@ -313,11 +313,16 @@ def reversed_direction(claim, quote):
     """The same statement with its direction of change flipped."""
     if _foreign(quote):
         return ""
-    return _reversed_whole(claim, quote) or polarity_guards.reversed_change(claim, quote)
+    found = _reversed_whole(claim, quote) or polarity_guards.reversed_change(claim, quote)
+    if found and not relation_guards.restated(claim, quote):
+        return found
+    return relation_guards.reversed_direction(claim, quote)
 
 
 def flipped_negation(claim, quote):
-    return "" if _foreign(quote) else polarity_guards.flipped_negation(claim, quote)
+    if _foreign(quote):
+        return ""
+    return polarity_guards.flipped_negation(claim, quote) or relation_guards.flipped_negation(claim, quote)
 
 
 def _reversed_whole(claim, quote):
@@ -372,6 +377,12 @@ def certainty(text):
 
 
 def inflated_certainty(claim, quote):
+    if _foreign(quote):
+        return ""
+    return _certain_over_hedge(claim, quote) or relation_guards.inflated_certainty(claim, quote)
+
+
+def _certain_over_hedge(claim, quote):
     claim, quote = _clean(claim), _clean(quote)
     word = certainty(claim)
     if not word or _foreign(quote) or _SURE.search(quote):
@@ -384,4 +395,16 @@ def inflated_certainty(claim, quote):
 def conflict(claim, quote, source):
     """The first explicit conflict between an accepted claim and its source, or ''."""
     return (quantity_conflict(claim, quote) or changed_year(claim, source)
-            or reversed_direction(claim, quote) or flipped_negation(claim, quote) or inflated_certainty(claim, quote))
+            or reversed_direction(claim, quote) or flipped_negation(claim, quote) or inflated_certainty(claim, quote)
+            or relation_conflict(claim, quote, source))
+
+
+def relation_conflict(claim, quote, source):
+    """A reversed cause or comparison, or another group studied."""
+    if _foreign(quote):
+        return ""
+    # The title may name the group or comparator that the quoted sentences leave implicit.
+    passage = f"{source.get('title') or ''}. {source.get('passage') or quote}"
+    return (relation_guards.reversed_cause(claim, quote, passage)
+            or relation_guards.reversed_comparison(claim, quote, passage)
+            or relation_guards.swapped_population(claim, quote, passage))
