@@ -9,6 +9,7 @@ from scripts.replay_flow import norm
 def test_smallest_size_publishes_every_style(client, second_client):
     record = sc.SIZE_SCENARIOS["size-case6"](client, second_client)
     assert record["physicalCalls"] == 0 and set(record["styles"]) == set(matrix.STYLES)
+    assert all(s["claimMap"]["claims"] for s in record["styles"].values())
 
 
 def test_sized_content_is_distinct_and_sourced():
@@ -30,3 +31,4 @@ def test_sized_content_is_distinct_and_sourced():
     assert matrix.verdict(case, [good]) == "VERIFIED_OFFLINE"
     assert matrix.verdict(case, [dict(good, minFill=84)]) == "FAILED"
     assert matrix.verdict(case, [dict(evidence="strict-replay", error="x")]) == "FAILED"
+    assert matrix.claim_map_issues(dict(evidence="strict-replay", plan={}), b"", b"") == ["claim map: missing"]

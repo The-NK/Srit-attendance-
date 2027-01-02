@@ -790,6 +790,46 @@ def reexport(d, plan, seed, styles):
     return files
 
 
+def with_claim_map(d, plan, files):
+    """Attach a claim map to a saved plan and stamp its exports as production does."""
+    from portal.pdf_engine import claim_export, paired_export
+    from scripts.check_claim_map_corpus import mapped
+
+    if not isinstance(plan.get("evidenceContract"), dict):
+        return plan, files
+    plan = mapped(d, plan)
+    pdfs = paired_export.stamp_pdfs(plan, {s: f[0] for s, f in files.items()})
+    text = claim_export.manifest(plan["independentReview"]["claimMap"])
+    return plan, {s: (pdfs[s], claim_export.stamp_docx(f[1], text)) for s, f in files.items()}
+
+
+def claim_map_issues(run, pdf, word):
+    """Strict replays must carry the map production stamped; other AI runs need one under the policy."""
+    from portal.pdf_engine import claim_export_check, reliability
+
+    if run["evidence"] == "sample":
+        return []
+    strict = run["evidence"] == "strict-replay"
+    try:
+        mapping = claim_export_check.approved_map(run["plan"])
+    except ValueError as exc:
+        return [f"claim map: {exc}"]
+    if mapping is None:
+        return ["claim map: missing"] if strict or reliability.for_plan(run["plan"]) else []
+    if strict and not mapping["claims"]:
+        return ["claim map: empty"]
+    return [f"claim map: {i}" for i in claim_export_check.check(pdf, "pdf", mapping)
+            + claim_export_check.check(word, "docx", mapping)]
+
+
+def claim_map_facts(run):
+    if run["evidence"] != "strict-replay":
+        return {}
+    held = (run["plan"].get("independentReview") or {}).get("claimMap") or {}
+    return dict(claimMap=dict(digest=held.get("digest"), claims=len(held.get("claims") or {}),
+                              dependencies=len(held.get("dependencies") or {})))
+
+
 # ---------------------------------------------------------------- contract and extras
 
 def check_contract(client):
@@ -864,7 +904,8 @@ def inspect_pair(run, kind, pages, photos, style, seed, out, label, renderer=Non
     fills = [r["fill"] for r in p["pages"] if r["body"] and "fill" in r]
     return dict(evidence=run["evidence"], source=run.get("source"), pages=len(p["pages"]),
                 issues=check_plan(run["plan"], kind) + [i for i in run["issues"] if i.startswith(style)]
-                + ["pdf: " + i for i in p["issues"]] + ["docx: " + i for i in w["issues"]],
+                + ["pdf: " + i for i in p["issues"]] + ["docx: " + i for i in w["issues"]]
+                + claim_map_issues(run, pdf, word), **claim_map_facts(run),
                 minFill=min(fills, default=None), flagged=p["flagged"], docx=w["facts"], pageMetrics=p["pages"],
                 seconds=round(run["seconds"], 2), syntheticCalls=run["calls"],
                 pdfSha256=hashlib.sha256(pdf).hexdigest())
@@ -979,7 +1020,7 @@ def matrix(args):
                     def saved():
                         name, d, plan = load_saved(ROOT, kind, pages, seed)
                         t = time.perf_counter()
-                        files = reexport(d, plan, seed, styles)
+                        plan, files = with_claim_map(d, plan, reexport(d, plan, seed, styles))
                         return dict(plan=plan, files=files, issues=[], fields=d, seconds=time.perf_counter() - t,
                                     evidence="reexport", source=name, calls=0)
                     attempt("reexport", saved)
