@@ -1,0 +1,1650 @@
+{
+ "base": "33496940908a222144961528f4dbd22381151f60",
+ "generator": "python scripts/replay_anchors.py --captures <live9c> <live9d> <live9e> --out <file>",
+ "note": "Reconstructed integration on one 9-page case study. Research retrieval is substituted and model replies come from a closed-set oracle. No recorded full-flow pass exists.",
+ "results": [
+  {
+   "case": "control",
+   "steps": {
+    "1": "independent Fraction values 1/50 s, 251/50 s, 5000, 1/502 match the exported plan"
+   },
+   "seconds": 6.11,
+   "submissions": [
+    {
+     "status": 200,
+     "code": ""
+    }
+   ],
+   "exports": {
+    "pdfPages": 9,
+    "docxTables": 6,
+    "docxImages": 4,
+    "otherUserDenied": true
+   },
+   "logicalCalls": 19,
+   "adapterCalls": 19,
+   "physicalCalls": 0,
+   "builds": 1,
+   "submissionCount": 1,
+   "trace": [
+    [
+     "built",
+     "e7ad3d1e36e4"
+    ],
+    [
+     "review",
+     "303e30f4e6f3"
+    ],
+    [
+     "reviewed",
+     "303e30f4e6f3"
+    ]
+   ],
+   "ledger": {},
+   "scenario": "control",
+   "passed": true,
+   "wallSeconds": 7.03,
+   "evidenceClass": "reconstructed integration"
+  },
+  {
+   "case": "live9e-strict",
+   "steps": {},
+   "seconds": 5.62,
+   "submissions": [
+    {
+     "status": 200,
+     "code": ""
+    }
+   ],
+   "exports": {
+    "pdfPages": 9,
+    "docxTables": 6,
+    "docxImages": 4,
+    "otherUserDenied": true
+   },
+   "logicalCalls": 20,
+   "adapterCalls": 20,
+   "physicalCalls": 0,
+   "builds": 1,
+   "submissionCount": 1,
+   "trace": [
+    [
+     "built",
+     "e7ad3d1e36e4"
+    ],
+    [
+     "review",
+     "303e30f4e6f3"
+    ],
+    [
+     "reviewed",
+     "303e30f4e6f3"
+    ]
+   ],
+   "ledger": {},
+   "provenance": [
+    "reconstructed",
+    "recorded"
+   ],
+   "scenario": "strict-roundtrip",
+   "passed": true,
+   "wallSeconds": 11.75,
+   "evidenceClass": "reconstructed integration"
+  },
+  {
+   "case": "INC-00",
+   "steps": {
+    "2": "Semantic quality gate: Unsupported performance quantity 37 %: supply independently verified evidence. at ['(6, 1, 2, None)', '(7, 2, 1, 1)', '(7, 2, 2, 1)', '(7, 2, 3, 1)', '(7, 4, 1, None)']",
+    "5": "paragraph, table, chart and conclusion withdrawn in the first submission",
+    "7": "PDF and DOCX lack 37% and keep the student observation and the published 18%"
+   },
+   "seconds": 7.45,
+   "submissions": [
+    {
+     "status": 200,
+     "code": ""
+    }
+   ],
+   "exports": {
+    "pdfPages": 9,
+    "docxTables": 6,
+    "docxImages": 4,
+    "otherUserDenied": true
+   },
+   "rejection": [
+    "performance-rejected",
+    "Semantic quality gate: Unsupported performance quantity 37 %: supply independently verified evidence.",
+    [
+     "(6, 1, 2, None)",
+     "(7, 2, 1, 1)",
+     "(7, 2, 2, 1)",
+     "(7, 2, 3, 1)",
+     "(7, 4, 1, None)"
+    ]
+   ],
+   "logicalCalls": 19,
+   "adapterCalls": 19,
+   "physicalCalls": 0,
+   "builds": 1,
+   "submissionCount": 1,
+   "trace": [
+    [
+     "built",
+     "299c523662d2"
+    ],
+    [
+     "performance-rejected",
+     "Semantic quality gate: Unsupported performance quantity 37 %: supply independently verified evidence."
+    ],
+    [
+     "review",
+     "783b787cba2b"
+    ],
+    [
+     "reviewed",
+     "783b787cba2b"
+    ]
+   ],
+   "ledger": {},
+   "scenario": "INC-00",
+   "passed": true,
+   "wallSeconds": 7.64,
+   "evidenceClass": "reconstructed integration"
+  },
+  {
+   "case": "INC-00-resume",
+   "steps": {
+    "3": "interrupted with PROVIDER_LIMIT; nothing published",
+    "6": "explicit Resume reused research, plan and written sections"
+   },
+   "seconds": 9.53,
+   "submissions": [
+    {
+     "status": 429,
+     "code": "PROVIDER_LIMIT"
+    },
+    {
+     "status": 200,
+     "code": ""
+    }
+   ],
+   "savedKeys": [
+    "academic-plan-v15",
+    "analysis-formula-v15",
+    "analysis-validity-v2",
+    "call",
+    "checked-outline",
+    "coherence-check-v1",
+    "coherence-shared-v1",
+    "diagrams[]",
+    "entailment-basis-v1",
+    "entailment-v1",
+    "expanded-research-v5",
+    "render_pdf",
+    "research",
+    "sections[]",
+    "source-credibility-v15",
+    "substance-v1",
+    "technical-check-v15",
+    "validated_plan",
+    "verified-research-v15"
+   ],
+   "savedStillHoldsClaim": false,
+   "exports": {
+    "pdfPages": 9,
+    "docxTables": 6,
+    "docxImages": 4,
+    "otherUserDenied": true
+   },
+   "logicalCalls": 20,
+   "adapterCalls": 20,
+   "physicalCalls": 0,
+   "builds": 1,
+   "submissionCount": 2,
+   "trace": [
+    [
+     "built",
+     "299c523662d2"
+    ],
+    [
+     "performance-rejected",
+     "Semantic quality gate: Unsupported performance quantity 37 %: supply independently verified evidence."
+    ],
+    [
+     "review",
+     "783b787cba2b"
+    ],
+    [
+     "review-failed",
+     "Independent academic review is incomplete. Your work is saved; retry to continue. Replayed provider failure AI_BUDGET_EXCEEDED."
+    ],
+    [
+     "review",
+     "783b787cba2b"
+    ],
+    [
+     "reviewed",
+     "783b787cba2b"
+    ]
+   ],
+   "ledger": {},
+   "scenario": "INC-00-resume",
+   "passed": true,
+   "wallSeconds": 9.81,
+   "evidenceClass": "reconstructed integration"
+  },
+  {
+   "case": "INC-00-auto",
+   "steps": {
+    "4": "the unwithdrawable claim was refused and its plan discarded",
+    "5": "automatic continuation rebuilt assembled content once and reused the plan"
+   },
+   "seconds": 6.2,
+   "submissions": [
+    {
+     "status": 200,
+     "code": ""
+    }
+   ],
+   "exports": {
+    "pdfPages": 9,
+    "docxTables": 6,
+    "docxImages": 4,
+    "otherUserDenied": true
+   },
+   "logicalCalls": 24,
+   "adapterCalls": 24,
+   "physicalCalls": 0,
+   "builds": 2,
+   "submissionCount": 1,
+   "trace": [
+    [
+     "built",
+     "299c523662d2"
+    ],
+    [
+     "performance-rejected",
+     "Semantic quality gate: Unsupported performance quantity 42 %: supply independently verified evidence."
+    ],
+    [
+     "built",
+     "299c523662d2"
+    ],
+    [
+     "review",
+     "92b52adf4937"
+    ],
+    [
+     "reviewed",
+     "92b52adf4937"
+    ]
+   ],
+   "ledger": {},
+   "scenario": "INC-00-auto",
+   "passed": true,
+   "wallSeconds": 6.39,
+   "evidenceClass": "reconstructed integration"
+  },
+  {
+   "case": "INC-00-rejected-resume",
+   "steps": {
+    "3": "job interrupted at rejection; the rejected plan stayed private in the checkpoint",
+    "6": "explicit Resume healed the saved plan without rebuilding"
+   },
+   "seconds": 7.67,
+   "submissions": [
+    {
+     "status": 499,
+     "code": ""
+    },
+    {
+     "status": 200,
+     "code": ""
+    }
+   ],
+   "exports": {
+    "pdfPages": 9,
+    "docxTables": 6,
+    "docxImages": 4,
+    "otherUserDenied": true
+   },
+   "logicalCalls": 19,
+   "adapterCalls": 19,
+   "physicalCalls": 0,
+   "builds": 1,
+   "submissionCount": 2,
+   "trace": [
+    [
+     "built",
+     "299c523662d2"
+    ],
+    [
+     "performance-rejected",
+     "Semantic quality gate: Unsupported performance quantity 37 %: supply independently verified evidence."
+    ],
+    [
+     "interrupted",
+     "2dc75d699b02"
+    ],
+    [
+     "performance-rejected",
+     "Semantic quality gate: Unsupported performance quantity 37 %: supply independently verified evidence."
+    ],
+    [
+     "review",
+     "783b787cba2b"
+    ],
+    [
+     "reviewed",
+     "783b787cba2b"
+    ]
+   ],
+   "ledger": {},
+   "scenario": "INC-00-rejected-resume",
+   "passed": true,
+   "wallSeconds": 7.94,
+   "evidenceClass": "reconstructed integration"
+  },
+  {
+   "case": "INC-00-exhaust",
+   "steps": {
+    "8": "PERFORMANCE_EVIDENCE_REQUIRED after 2 builds",
+    "3": "nothing published; repeated resubmission ends in RECOVERY_EXHAUSTED"
+   },
+   "seconds": 1.62,
+   "submissions": [
+    {
+     "status": 422,
+     "code": "PERFORMANCE_EVIDENCE_REQUIRED"
+    },
+    {
+     "status": 422,
+     "code": "PERFORMANCE_EVIDENCE_REQUIRED"
+    },
+    {
+     "status": 422,
+     "code": "RECOVERY_EXHAUSTED"
+    }
+   ],
+   "logicalCalls": 15,
+   "adapterCalls": 15,
+   "physicalCalls": 0,
+   "builds": 2,
+   "submissionCount": 3,
+   "trace": [
+    [
+     "built",
+     "299c523662d2"
+    ],
+    [
+     "performance-rejected",
+     "Semantic quality gate: Unsupported performance quantity 42 %: supply independently verified evidence."
+    ],
+    [
+     "built",
+     "299c523662d2"
+    ],
+    [
+     "performance-rejected",
+     "Semantic quality gate: Unsupported performance quantity 42 %: supply independently verified evidence."
+    ],
+    [
+     "performance-rejected",
+     "Semantic quality gate: Unsupported performance quantity 42 %: supply independently verified evidence."
+    ],
+    [
+     "performance-rejected",
+     "Semantic quality gate: Unsupported performance quantity 42 %: supply independently verified evidence."
+    ]
+   ],
+   "scenario": "INC-00-exhaust",
+   "passed": true,
+   "wallSeconds": 1.84,
+   "evidenceClass": "reconstructed integration"
+  },
+  {
+   "case": "live9b",
+   "steps": {
+    "2": "Semantic quality gate: Unsupported performance quantity 0.7 s: supply independently verified evidence. at ['(6, 4, 2, None)']",
+    "5": "claim withdrawn; verified assumptions kept verbatim",
+    "6": "3 figure identities kept and shown to every review batch"
+   },
+   "seconds": 7.14,
+   "figuresBefore": {
+    "Figure 1": {
+     "block": "2.3",
+     "caption": "Position of the circuit breaker between caller and dependency."
+    },
+    "Figure 2": {
+     "block": "4.1",
+     "caption": "Order of the steps followed in this case study."
+    },
+    "Figure 3": {
+     "block": "6.5",
+     "caption": "Comparison of calls without and with a circuit breaker."
+    }
+   },
+   "submissions": [
+    {
+     "status": 200,
+     "code": ""
+    }
+   ],
+   "exports": {
+    "pdfPages": 9,
+    "docxTables": 6,
+    "docxImages": 4,
+    "otherUserDenied": true
+   },
+   "logicalCalls": 19,
+   "adapterCalls": 19,
+   "physicalCalls": 0,
+   "builds": 1,
+   "submissionCount": 1,
+   "trace": [
+    [
+     "built",
+     "4f887f2bde41"
+    ],
+    [
+     "performance-rejected",
+     "Semantic quality gate: Unsupported performance quantity 0.7 s: supply independently verified evidence."
+    ],
+    [
+     "review",
+     "794e3257ddce"
+    ],
+    [
+     "reviewed",
+     "794e3257ddce"
+    ]
+   ],
+   "ledger": {},
+   "scenario": "live9b",
+   "passed": true,
+   "wallSeconds": 7.33,
+   "evidenceClass": "reconstructed integration"
+  },
+  {
+   "case": "live9b-missing-figure",
+   "steps": {
+    "2": "Figure 2 had no reference and was detected"
+   },
+   "seconds": 5.56,
+   "submissions": [
+    {
+     "status": 200,
+     "code": ""
+    }
+   ],
+   "exports": {
+    "pdfPages": 9,
+    "docxTables": 6,
+    "docxImages": 4,
+    "otherUserDenied": true
+   },
+   "logicalCalls": 19,
+   "adapterCalls": 19,
+   "physicalCalls": 0,
+   "builds": 1,
+   "submissionCount": 1,
+   "trace": [
+    [
+     "built",
+     "4f887f2bde41"
+    ],
+    [
+     "review",
+     "6e3a7b014ea8"
+    ],
+    [
+     "reviewed",
+     "6e3a7b014ea8"
+    ]
+   ],
+   "ledger": {},
+   "scenario": "live9b-missing-figure",
+   "passed": true,
+   "wallSeconds": 5.77,
+   "evidenceClass": "reconstructed integration"
+  },
+  {
+   "case": "live9b-ghost-figure",
+   "steps": {
+    "2": "cross-reference at 1.0: The text points to Figure 7, but the report has 3. Name an existing figure or remove the pointer.",
+    "5": "the sentence was withdrawn deterministically before review; its neighbour stayed",
+    "7": "neither PDF nor DOCX holds Figure 7"
+   },
+   "seconds": 7.39,
+   "submissions": [
+    {
+     "status": 200,
+     "code": ""
+    }
+   ],
+   "exports": {
+    "pdfPages": 9,
+    "docxTables": 6,
+    "docxImages": 4,
+    "otherUserDenied": true
+   },
+   "logicalCalls": 19,
+   "adapterCalls": 19,
+   "physicalCalls": 0,
+   "builds": 1,
+   "submissionCount": 1,
+   "trace": [
+    [
+     "built",
+     "4f887f2bde41"
+    ],
+    [
+     "review",
+     "432c2a61d696"
+    ],
+    [
+     "reviewed",
+     "cfce8e70d7bd"
+    ]
+   ],
+   "ledger": {},
+   "scenario": "live9b-ghost-figure",
+   "passed": true,
+   "wallSeconds": 7.59,
+   "evidenceClass": "reconstructed integration"
+  },
+  {
+   "case": "live9b-lone-figure",
+   "steps": {
+    "4": "a reworded pointer to the same missing figure was refused: The text points to Figure 7, but the report has 3. Name an existing figure or remove the pointer. Sentence: Figure 7 shows how a fallback path answers callers w",
+    "2": "cross-reference at 1.3: The text points to Figure 7, but the report has 3. Name an existing figure or remove the pointer.",
+    "5": "the paragraph was rewritten in the same submission",
+    "6": "re-reviewed ['s1.0']; s4.0 reused from the first round"
+   },
+   "seconds": 9.03,
+   "submissions": [
+    {
+     "status": 200,
+     "code": ""
+    }
+   ],
+   "reviewRounds": [
+    [
+     "s1.0",
+     "s2.0",
+     "s3.0",
+     "s4.0",
+     "s4.2",
+     "s5.0",
+     "s6.0",
+     "s6.2",
+     "s7.0",
+     "s7.3"
+    ],
+    [
+     "s1.0"
+    ]
+   ],
+   "exports": {
+    "pdfPages": 9,
+    "docxTables": 6,
+    "docxImages": 4,
+    "otherUserDenied": true
+   },
+   "logicalCalls": 25,
+   "adapterCalls": 25,
+   "physicalCalls": 0,
+   "builds": 1,
+   "submissionCount": 1,
+   "trace": [
+    [
+     "built",
+     "4f887f2bde41"
+    ],
+    [
+     "review",
+     "086529062eea"
+    ],
+    [
+     "reviewed",
+     "dcde02efdee0"
+    ]
+   ],
+   "ledger": {},
+   "scenario": "live9b-lone-figure",
+   "passed": true,
+   "wallSeconds": 9.28,
+   "evidenceClass": "reconstructed integration"
+  },
+  {
+   "case": "live9b-ghost-exhaust",
+   "steps": {
+    "4": "a reworded pointer to the same missing figure was refused: The text points to Figure 7, but the report has 3. Name an existing figure or remove the pointer. Sentence: Figure 7 shows how a fallback path answers callers w",
+    "3": "nothing published",
+    "8": "ACADEMIC_VERIFICATION_INCOMPLETE after 34 calls"
+   },
+   "seconds": 12.09,
+   "submissions": [
+    {
+     "status": 503,
+     "code": "ACADEMIC_VERIFICATION_INCOMPLETE"
+    }
+   ],
+   "logicalCalls": 34,
+   "adapterCalls": 34,
+   "physicalCalls": 0,
+   "builds": 1,
+   "submissionCount": 1,
+   "trace": [
+    [
+     "built",
+     "4f887f2bde41"
+    ],
+    [
+     "review",
+     "086529062eea"
+    ],
+    [
+     "review-failed",
+     "The report did not pass independent academic review. Your work is saved for recovery. Page 2, 1. Introduction: The text points to Figure 7, but the report has 3"
+    ],
+    [
+     "review",
+     "9dbc82641473"
+    ],
+    [
+     "review-failed",
+     "The report did not pass independent academic review. Your work is saved for recovery. Page 2, 1. Introduction: The text points to Figure 7, but the report has 3"
+    ]
+   ],
+   "scenario": "live9b-ghost-exhaust",
+   "passed": true,
+   "wallSeconds": 12.28,
+   "evidenceClass": "reconstructed integration"
+  },
+  {
+   "case": "live9c",
+   "steps": {
+    "2": "The half-open state admits limited trial traffic, so forwarding every call is wrong. at 2.1",
+    "4": "a cosmetic edit was refused although the reviewer had turned lenient",
+    "5": "the statement was corrected in the same submission",
+    "6": "re-reviewed ['s2.0']; s4.0 reused from the first round"
+   },
+   "seconds": 9.11,
+   "submissions": [
+    {
+     "status": 200,
+     "code": ""
+    }
+   ],
+   "reviewRounds": [
+    [
+     "s1.0",
+     "s2.0",
+     "s3.0",
+     "s4.0",
+     "s4.2",
+     "s5.0",
+     "s6.0",
+     "s6.2",
+     "s7.0",
+     "s7.3"
+    ],
+    [
+     "s2.0"
+    ]
+   ],
+   "exports": {
+    "pdfPages": 9,
+    "docxTables": 6,
+    "docxImages": 4,
+    "otherUserDenied": true
+   },
+   "logicalCalls": 26,
+   "adapterCalls": 26,
+   "physicalCalls": 0,
+   "builds": 1,
+   "submissionCount": 1,
+   "trace": [
+    [
+     "built",
+     "2246de49ea56"
+    ],
+    [
+     "review",
+     "ae2c1eb279b3"
+    ],
+    [
+     "reviewed",
+     "66717dd03eb8"
+    ]
+   ],
+   "ledger": {
+    "content changed": 1
+   },
+   "scenario": "live9c",
+   "passed": true,
+   "wallSeconds": 9.36,
+   "evidenceClass": "reconstructed integration"
+  },
+  {
+   "case": "live9c-withdrawn",
+   "steps": {
+    "4": "repeated cosmetic repairs led to withdrawal of the disputed sentence"
+   },
+   "seconds": 9.38,
+   "submissions": [
+    {
+     "status": 200,
+     "code": ""
+    }
+   ],
+   "exports": {
+    "pdfPages": 9,
+    "docxTables": 6,
+    "docxImages": 4,
+    "otherUserDenied": true
+   },
+   "logicalCalls": 27,
+   "adapterCalls": 27,
+   "physicalCalls": 0,
+   "builds": 1,
+   "submissionCount": 1,
+   "trace": [
+    [
+     "built",
+     "2246de49ea56"
+    ],
+    [
+     "review",
+     "ae2c1eb279b3"
+    ],
+    [
+     "reviewed",
+     "93ab85c590e8"
+    ]
+   ],
+   "ledger": {
+    "content changed": 1
+   },
+   "scenario": "live9c-withdrawn",
+   "passed": true,
+   "wallSeconds": 9.7,
+   "evidenceClass": "reconstructed integration"
+  },
+  {
+   "case": "live9c-exhaust",
+   "steps": {
+    "3": "nothing published",
+    "8": "ACADEMIC_VERIFICATION_INCOMPLETE after 27 calls"
+   },
+   "seconds": 9.42,
+   "submissions": [
+    {
+     "status": 503,
+     "code": "ACADEMIC_VERIFICATION_INCOMPLETE"
+    }
+   ],
+   "logicalCalls": 27,
+   "adapterCalls": 27,
+   "physicalCalls": 0,
+   "builds": 1,
+   "submissionCount": 1,
+   "trace": [
+    [
+     "built",
+     "e7ad3d1e36e4"
+    ],
+    [
+     "review",
+     "303e30f4e6f3"
+    ],
+    [
+     "review-failed",
+     "The report did not pass independent academic review. Your work is saved for recovery. Page 5, 5. Scope: The section omits the limits on traffic shape that its h"
+    ],
+    [
+     "review",
+     "303e30f4e6f3"
+    ],
+    [
+     "review-failed",
+     "The report did not pass independent academic review. Your work is saved for recovery. Page 5, 5. Scope: The section omits the limits on traffic shape that its h"
+    ]
+   ],
+   "scenario": "live9c-exhaust",
+   "passed": true,
+   "wallSeconds": 9.5,
+   "evidenceClass": "reconstructed integration"
+  },
+  {
+   "case": "live9c-conflict",
+   "steps": {
+    "5": "contradictory verdict settled by one targeted retry"
+   },
+   "seconds": 5.92,
+   "submissions": [
+    {
+     "status": 200,
+     "code": ""
+    }
+   ],
+   "exports": {
+    "pdfPages": 9,
+    "docxTables": 6,
+    "docxImages": 4,
+    "otherUserDenied": true
+   },
+   "logicalCalls": 20,
+   "adapterCalls": 20,
+   "physicalCalls": 0,
+   "builds": 1,
+   "submissionCount": 1,
+   "trace": [
+    [
+     "built",
+     "e7ad3d1e36e4"
+    ],
+    [
+     "review",
+     "303e30f4e6f3"
+    ],
+    [
+     "reviewed",
+     "303e30f4e6f3"
+    ]
+   ],
+   "ledger": {},
+   "scenario": "live9c-conflict",
+   "passed": true,
+   "wallSeconds": 6.16,
+   "evidenceClass": "reconstructed integration"
+  },
+  {
+   "case": "live9c-conflict-exhaust",
+   "steps": {
+    "8": "unsettled contradictory verdict ended in ACADEMIC_VERIFICATION_INCOMPLETE"
+   },
+   "seconds": 7.34,
+   "submissions": [
+    {
+     "status": 503,
+     "code": "ACADEMIC_VERIFICATION_INCOMPLETE"
+    }
+   ],
+   "logicalCalls": 23,
+   "adapterCalls": 23,
+   "physicalCalls": 0,
+   "builds": 1,
+   "submissionCount": 1,
+   "trace": [
+    [
+     "built",
+     "e7ad3d1e36e4"
+    ],
+    [
+     "review",
+     "303e30f4e6f3"
+    ],
+    [
+     "review-failed",
+     "Independent academic review is incomplete. Your work is saved; retry to continue. s4.0: failed review has no critical or major finding"
+    ],
+    [
+     "review",
+     "303e30f4e6f3"
+    ],
+    [
+     "review-failed",
+     "Independent academic review is incomplete. Your work is saved; retry to continue. s4.0: failed review has no critical or major finding"
+    ],
+    [
+     "review",
+     "303e30f4e6f3"
+    ],
+    [
+     "review-failed",
+     "Independent academic review is incomplete. Your work is saved; retry to continue. s4.0: failed review has no critical or major finding"
+    ]
+   ],
+   "scenario": "live9c-conflict-exhaust",
+   "passed": true,
+   "wallSeconds": 7.45,
+   "evidenceClass": "reconstructed integration"
+  },
+  {
+   "case": "live9d",
+   "steps": {
+    "2": "duplicate source merged; hollow results, overstatement and lost finding rejected",
+    "5": "all four defect classes corrected in one submission",
+    "6": "re-reviewed ['s4.2', 's6.0']; s2.0 reused from the first round"
+   },
+   "seconds": 13.88,
+   "submissions": [
+    {
+     "status": 200,
+     "code": ""
+    }
+   ],
+   "rejections": [
+    [
+     "unsupported claim",
+     "4.3",
+     "Source [3] does not establish this statement. The claim presents as established practice ('engineers widely use') what the cited source only proposes, evaluates or calls possible."
+    ],
+    [
+     "dangling reference",
+     "6.1",
+     "The section opens with \"However\", which refers to something the section has not introduced. Name the subject directly."
+    ],
+    [
+     "incomplete section",
+     "6.1",
+     "This section holds only 6 words and does not develop its heading. Explain the point with a specific mechanism, condition or consequence in connected sentences."
+    ],
+    [
+     "misleading evidence",
+     "6.1",
+     "The sentence equates the closed-time fraction with the success rate."
+    ]
+   ],
+   "reviewRounds": [
+    [
+     "s1.0",
+     "s2.0",
+     "s3.0",
+     "s4.0",
+     "s4.2",
+     "s5.0",
+     "s6.0",
+     "s6.2",
+     "s7.0",
+     "s7.3"
+    ],
+    [
+     "s4.2",
+     "s6.0"
+    ],
+    [
+     "s6.0"
+    ]
+   ],
+   "exports": {
+    "pdfPages": 9,
+    "docxTables": 6,
+    "docxImages": 4,
+    "otherUserDenied": true
+   },
+   "logicalCalls": 32,
+   "adapterCalls": 32,
+   "physicalCalls": 0,
+   "builds": 1,
+   "submissionCount": 1,
+   "trace": [
+    [
+     "built",
+     "ac2d3dbf49c9"
+    ],
+    [
+     "review",
+     "799544755c86"
+    ],
+    [
+     "reviewed",
+     "e8fc2615c75e"
+    ]
+   ],
+   "ledger": {
+    "content changed": 2
+   },
+   "scenario": "live9d",
+   "passed": true,
+   "wallSeconds": 14.19,
+   "evidenceClass": "reconstructed integration"
+  },
+  {
+   "case": "live9d-exhaust",
+   "steps": {
+    "8": "ACADEMIC_VERIFICATION_INCOMPLETE after 37 calls"
+   },
+   "seconds": 12.55,
+   "submissions": [
+    {
+     "status": 503,
+     "code": "ACADEMIC_VERIFICATION_INCOMPLETE"
+    }
+   ],
+   "logicalCalls": 37,
+   "adapterCalls": 37,
+   "physicalCalls": 0,
+   "builds": 1,
+   "submissionCount": 1,
+   "trace": [
+    [
+     "built",
+     "ac2d3dbf49c9"
+    ],
+    [
+     "review",
+     "799544755c86"
+    ],
+    [
+     "review-failed",
+     "The report did not pass independent academic review. Your work is saved for recovery. Page 7, 7.1 Results: The section opens with \"However\", which refers to som"
+    ],
+    [
+     "review",
+     "2bb11174f488"
+    ],
+    [
+     "review-failed",
+     "The report did not pass independent academic review. Your work is saved for recovery. Page 7, 7.1 Results: The section opens with \"However\", which refers to som"
+    ]
+   ],
+   "scenario": "live9d-exhaust",
+   "passed": true,
+   "wallSeconds": 12.66,
+   "evidenceClass": "reconstructed integration"
+  },
+  {
+   "case": "live9e-CODE-00",
+   "steps": {
+    "4": "an off-by-one repair was refused: error: When executed, `breaker` trips after 9 adverse events, but the verified analysis uses Failure threshold to open circuit nFailMax = 10 for the same mechan",
+    "2": "error: Analysis step availEff is labelled 'Effective system availability', but it computes the share of time or traffic in the operating state and still counts the work that fails there (Service failure probability when closed failRate = 0.5). Either multiply that share by (1 - failRate) or label the step as the fraction of time or traffic in that state. When executed, `circuit_breaker` trips after 3 adverse events, but the verified analysis uses Failure threshold to open circuit nFailMax = 10 for the same mechanism. Align them: make the code trip after exactly 10 events with the same counting rule (repeat calls in a comprehension to stay short), or correct the analysis input if it was chosen freely. Keep every assertion.",
+    "5": "aligned analysis and code accepted in the same submission",
+    "6": "formula, realism and validity checks ran on the corrected analysis; no stale availEff remains",
+    "7": "listing and label intact in PDF and DOCX"
+   },
+   "seconds": 6.2,
+   "submissions": [
+    {
+     "status": 200,
+     "code": ""
+    }
+   ],
+   "rejections": [
+    "error: Analysis step availEff is labelled 'Effective system availability', but it computes the share of time or traffic in the operating state and still counts the work that fails there (Service failure probability when closed failRate = 0.5). Either multiply that share by (1 - failRate) or label the step as the fraction of time or traffic in that state. When executed, `circuit_breaker` trips after 3 adverse events, but the verified analysis uses Failure threshold to open circuit nFailMax = 10 for the same mechanism. Align them: make the code trip after exactly 10 events with the same counting rule (repeat calls in a comprehension to stay short), or correct the analysis input if it was chosen freely. Keep every assertion.",
+    "error: When executed, `breaker` trips after 9 adverse events, but the verified analysis uses Failure threshold to open circuit nFailMax = 10 for the same mechanism. Align them: make the code trip after exactly 10 events with the same counting rule (repeat calls in a comprehension to stay short), or correct the analysis input if it was chosen freely. Keep every assertion. Keep any values the student's notes supply."
+   ],
+   "exports": {
+    "pdfPages": 9,
+    "docxTables": 6,
+    "docxImages": 4,
+    "otherUserDenied": true
+   },
+   "logicalCalls": 21,
+   "adapterCalls": 21,
+   "physicalCalls": 0,
+   "builds": 1,
+   "submissionCount": 1,
+   "trace": [
+    [
+     "built",
+     "e7ad3d1e36e4"
+    ],
+    [
+     "review",
+     "303e30f4e6f3"
+    ],
+    [
+     "reviewed",
+     "303e30f4e6f3"
+    ]
+   ],
+   "ledger": {},
+   "scenario": "live9e",
+   "passed": true,
+   "wallSeconds": 6.56,
+   "evidenceClass": "reconstructed integration"
+  },
+  {
+   "case": "live9e-exhaust",
+   "steps": {
+    "3": "nothing published",
+    "8": "ACADEMIC_VERIFICATION_INCOMPLETE after 9 calls"
+   },
+   "seconds": 0.91,
+   "submissions": [
+    {
+     "status": 503,
+     "code": "ACADEMIC_VERIFICATION_INCOMPLETE"
+    }
+   ],
+   "logicalCalls": 9,
+   "adapterCalls": 9,
+   "physicalCalls": 0,
+   "builds": 0,
+   "submissionCount": 1,
+   "trace": [],
+   "scenario": "live9e-exhaust",
+   "passed": true,
+   "wallSeconds": 0.99,
+   "evidenceClass": "reconstructed integration"
+  },
+  {
+   "case": "live9e-CODE-00-code",
+   "steps": {
+    "2": "problem: Shorten the code example to at most 18 lines of fewer than 76 characters. Even after the server compacted it, the example needs 19 lines; remove at least 1 by simplifying the implementation (fewer branches, one state container, no temporary variables) while keeping every assertion as its own statement. Boundary check failed: `circuit_breaker` needs 3 events to leave state 'CLOSED' at first, but only 1 after recovering to it, because the earlier failure count or history is kept. Clear that count or history when the state returns to 'CLOSED'. No extra assertion is needed; the server re-runs this check. When executed, `circuit_breaker` trips after 3 adverse events, but the verified analysis uses Failure threshold to open circuit nFailMax = 10 for the same mechanism. Align them: make the code trip after exactly 10 events with the same counting rule (repeat calls in a comprehension to stay short), or correct the analysis input if it was chosen freely. Keep every assertion.",
+    "5": "aligned analysis and code accepted in the same submission",
+    "6": "formula, realism and validity checks ran on the corrected analysis; no stale availEff remains",
+    "7": "listing and label intact in PDF and DOCX"
+   },
+   "seconds": 6.09,
+   "submissions": [
+    {
+     "status": 200,
+     "code": ""
+    }
+   ],
+   "rejections": [
+    "problem: Shorten the code example to at most 18 lines of fewer than 76 characters. Even after the server compacted it, the example needs 19 lines; remove at least 1 by simplifying the implementation (fewer branches, one state container, no temporary variables) while keeping every assertion as its own statement. Boundary check failed: `circuit_breaker` needs 3 events to leave state 'CLOSED' at first, but only 1 after recovering to it, because the earlier failure count or history is kept. Clear that count or history when the state returns to 'CLOSED'. No extra assertion is needed; the server re-runs this check. When executed, `circuit_breaker` trips after 3 adverse events, but the verified analysis uses Failure threshold to open circuit nFailMax = 10 for the same mechanism. Align them: make the code trip after exactly 10 events with the same counting rule (repeat calls in a comprehension to stay short), or correct the analysis input if it was chosen freely. Keep every assertion."
+   ],
+   "exports": {
+    "pdfPages": 9,
+    "docxTables": 6,
+    "docxImages": 4,
+    "otherUserDenied": true
+   },
+   "logicalCalls": 20,
+   "adapterCalls": 20,
+   "physicalCalls": 0,
+   "builds": 1,
+   "submissionCount": 1,
+   "trace": [
+    [
+     "built",
+     "e7ad3d1e36e4"
+    ],
+    [
+     "review",
+     "303e30f4e6f3"
+    ],
+    [
+     "reviewed",
+     "303e30f4e6f3"
+    ]
+   ],
+   "ledger": {},
+   "scenario": "live9e-CODE-00",
+   "passed": true,
+   "wallSeconds": 6.39,
+   "evidenceClass": "reconstructed integration"
+  },
+  {
+   "case": "live9e-CODE-01-code",
+   "steps": {
+    "2": "error: When executed, `breaker` trips after 3 adverse events, but the verified analysis uses Failure threshold to open circuit nFailMax = 10 for the same mechanism. Align them: make the code trip after exactly 10 events with the same counting rule (repeat calls in a comprehension to stay short), or correct the analysis input if it was chosen freely. Keep every assertion. Keep any values the student's notes supply.",
+    "5": "aligned analysis and code accepted in the same submission",
+    "6": "formula, realism and validity checks ran on the corrected analysis; no stale availEff remains",
+    "7": "listing and label intact in PDF and DOCX"
+   },
+   "seconds": 8.44,
+   "submissions": [
+    {
+     "status": 200,
+     "code": ""
+    }
+   ],
+   "rejections": [
+    "error: When executed, `breaker` trips after 3 adverse events, but the verified analysis uses Failure threshold to open circuit nFailMax = 10 for the same mechanism. Align them: make the code trip after exactly 10 events with the same counting rule (repeat calls in a comprehension to stay short), or correct the analysis input if it was chosen freely. Keep every assertion. Keep any values the student's notes supply."
+   ],
+   "exports": {
+    "pdfPages": 9,
+    "docxTables": 6,
+    "docxImages": 4,
+    "otherUserDenied": true
+   },
+   "logicalCalls": 20,
+   "adapterCalls": 20,
+   "physicalCalls": 0,
+   "builds": 1,
+   "submissionCount": 1,
+   "trace": [
+    [
+     "built",
+     "e7ad3d1e36e4"
+    ],
+    [
+     "review",
+     "303e30f4e6f3"
+    ],
+    [
+     "reviewed",
+     "303e30f4e6f3"
+    ]
+   ],
+   "ledger": {},
+   "scenario": "live9e-CODE-01",
+   "passed": true,
+   "wallSeconds": 8.74,
+   "evidenceClass": "reconstructed integration"
+  },
+  {
+   "case": "live9e-CODE-02-code",
+   "steps": {
+    "2": "error: When executed, `breaker` trips after 3 adverse events, but the verified analysis uses Failure threshold to open circuit nFailMax = 10 for the same mechanism. Align them: make the code trip after exactly 10 events with the same counting rule (repeat calls in a comprehension to stay short), or correct the analysis input if it was chosen freely. Keep every assertion. Keep any values the student's notes supply.",
+    "5": "aligned analysis and code accepted in the same submission",
+    "6": "formula, realism and validity checks ran on the corrected analysis; no stale availEff remains",
+    "7": "listing and label intact in PDF and DOCX"
+   },
+   "seconds": 6.28,
+   "submissions": [
+    {
+     "status": 200,
+     "code": ""
+    }
+   ],
+   "rejections": [
+    "error: When executed, `breaker` trips after 3 adverse events, but the verified analysis uses Failure threshold to open circuit nFailMax = 10 for the same mechanism. Align them: make the code trip after exactly 10 events with the same counting rule (repeat calls in a comprehension to stay short), or correct the analysis input if it was chosen freely. Keep every assertion. Keep any values the student's notes supply."
+   ],
+   "exports": {
+    "pdfPages": 9,
+    "docxTables": 6,
+    "docxImages": 4,
+    "otherUserDenied": true
+   },
+   "logicalCalls": 20,
+   "adapterCalls": 20,
+   "physicalCalls": 0,
+   "builds": 1,
+   "submissionCount": 1,
+   "trace": [
+    [
+     "built",
+     "e7ad3d1e36e4"
+    ],
+    [
+     "review",
+     "303e30f4e6f3"
+    ],
+    [
+     "reviewed",
+     "303e30f4e6f3"
+    ]
+   ],
+   "ledger": {},
+   "scenario": "live9e-CODE-02",
+   "passed": true,
+   "wallSeconds": 6.56,
+   "evidenceClass": "reconstructed integration"
+  },
+  {
+   "case": "live9e-CODE-03-code",
+   "steps": {
+    "2": "error: When executed, `breaker` trips after 3 adverse events, but the verified analysis uses Failure threshold to open circuit nFailMax = 10 for the same mechanism. Align them: make the code trip after exactly 10 events with the same counting rule (repeat calls in a comprehension to stay short), or correct the analysis input if it was chosen freely. Keep every assertion. Keep any values the student's notes supply.",
+    "5": "aligned analysis and code accepted in the same submission",
+    "6": "formula, realism and validity checks ran on the corrected analysis; no stale availEff remains",
+    "7": "listing and label intact in PDF and DOCX"
+   },
+   "seconds": 6.22,
+   "submissions": [
+    {
+     "status": 200,
+     "code": ""
+    }
+   ],
+   "rejections": [
+    "error: When executed, `breaker` trips after 3 adverse events, but the verified analysis uses Failure threshold to open circuit nFailMax = 10 for the same mechanism. Align them: make the code trip after exactly 10 events with the same counting rule (repeat calls in a comprehension to stay short), or correct the analysis input if it was chosen freely. Keep every assertion. Keep any values the student's notes supply."
+   ],
+   "exports": {
+    "pdfPages": 9,
+    "docxTables": 6,
+    "docxImages": 4,
+    "otherUserDenied": true
+   },
+   "logicalCalls": 20,
+   "adapterCalls": 20,
+   "physicalCalls": 0,
+   "builds": 1,
+   "submissionCount": 1,
+   "trace": [
+    [
+     "built",
+     "e7ad3d1e36e4"
+    ],
+    [
+     "review",
+     "303e30f4e6f3"
+    ],
+    [
+     "reviewed",
+     "303e30f4e6f3"
+    ]
+   ],
+   "ledger": {},
+   "scenario": "live9e-CODE-03",
+   "passed": true,
+   "wallSeconds": 6.5,
+   "evidenceClass": "reconstructed integration"
+  },
+  {
+   "case": "live9e-CODE-04-code",
+   "steps": {
+    "2": "error: When executed, `run` trips after 3 adverse events, but the verified analysis uses Failure threshold to open circuit nFailMax = 10 for the same mechanism. Align them: make the code trip after exactly 10 events with the same counting rule (repeat calls in a comprehension to stay short), or correct the analysis input if it was chosen freely. Keep every assertion. Keep any values the student's notes supply.",
+    "5": "aligned analysis and code accepted in the same submission",
+    "6": "formula, realism and validity checks ran on the corrected analysis; no stale availEff remains",
+    "7": "listing and label intact in PDF and DOCX"
+   },
+   "seconds": 5.97,
+   "submissions": [
+    {
+     "status": 200,
+     "code": ""
+    }
+   ],
+   "rejections": [
+    "error: When executed, `run` trips after 3 adverse events, but the verified analysis uses Failure threshold to open circuit nFailMax = 10 for the same mechanism. Align them: make the code trip after exactly 10 events with the same counting rule (repeat calls in a comprehension to stay short), or correct the analysis input if it was chosen freely. Keep every assertion. Keep any values the student's notes supply."
+   ],
+   "exports": {
+    "pdfPages": 9,
+    "docxTables": 6,
+    "docxImages": 4,
+    "otherUserDenied": true
+   },
+   "logicalCalls": 20,
+   "adapterCalls": 20,
+   "physicalCalls": 0,
+   "builds": 1,
+   "submissionCount": 1,
+   "trace": [
+    [
+     "built",
+     "e7ad3d1e36e4"
+    ],
+    [
+     "review",
+     "303e30f4e6f3"
+    ],
+    [
+     "reviewed",
+     "303e30f4e6f3"
+    ]
+   ],
+   "ledger": {},
+   "scenario": "live9e-CODE-04",
+   "passed": true,
+   "wallSeconds": 6.3,
+   "evidenceClass": "reconstructed integration"
+  },
+  {
+   "case": "live9e-CODE-05-code",
+   "steps": {
+    "2": "error: When executed, `call` trips after 3 adverse events, but the verified analysis uses Failure threshold to open circuit nFailMax = 10 for the same mechanism. Align them: make the code trip after exactly 10 events with the same counting rule (repeat calls in a comprehension to stay short), or correct the analysis input if it was chosen freely. Keep every assertion. Keep any values the student's notes supply.",
+    "5": "aligned analysis and code accepted in the same submission",
+    "6": "formula, realism and validity checks ran on the corrected analysis; no stale availEff remains",
+    "7": "listing and label intact in PDF and DOCX"
+   },
+   "seconds": 6.38,
+   "submissions": [
+    {
+     "status": 200,
+     "code": ""
+    }
+   ],
+   "rejections": [
+    "error: When executed, `call` trips after 3 adverse events, but the verified analysis uses Failure threshold to open circuit nFailMax = 10 for the same mechanism. Align them: make the code trip after exactly 10 events with the same counting rule (repeat calls in a comprehension to stay short), or correct the analysis input if it was chosen freely. Keep every assertion. Keep any values the student's notes supply."
+   ],
+   "exports": {
+    "pdfPages": 9,
+    "docxTables": 6,
+    "docxImages": 4,
+    "otherUserDenied": true
+   },
+   "logicalCalls": 20,
+   "adapterCalls": 20,
+   "physicalCalls": 0,
+   "builds": 1,
+   "submissionCount": 1,
+   "trace": [
+    [
+     "built",
+     "e7ad3d1e36e4"
+    ],
+    [
+     "review",
+     "303e30f4e6f3"
+    ],
+    [
+     "reviewed",
+     "303e30f4e6f3"
+    ]
+   ],
+   "ledger": {},
+   "scenario": "live9e-CODE-05",
+   "passed": true,
+   "wallSeconds": 6.67,
+   "evidenceClass": "reconstructed integration"
+  },
+  {
+   "case": "live9e-CODE-06-code",
+   "steps": {
+    "2": "error: When executed, `call` trips after 3 adverse events, but the verified analysis uses Failure threshold to open circuit nFailMax = 10 for the same mechanism. Align them: make the code trip after exactly 10 events with the same counting rule (repeat calls in a comprehension to stay short), or correct the analysis input if it was chosen freely. Keep every assertion. Keep any values the student's notes supply.",
+    "5": "aligned analysis and code accepted in the same submission",
+    "6": "formula, realism and validity checks ran on the corrected analysis; no stale availEff remains",
+    "7": "listing and label intact in PDF and DOCX"
+   },
+   "seconds": 6.36,
+   "submissions": [
+    {
+     "status": 200,
+     "code": ""
+    }
+   ],
+   "rejections": [
+    "error: When executed, `call` trips after 3 adverse events, but the verified analysis uses Failure threshold to open circuit nFailMax = 10 for the same mechanism. Align them: make the code trip after exactly 10 events with the same counting rule (repeat calls in a comprehension to stay short), or correct the analysis input if it was chosen freely. Keep every assertion. Keep any values the student's notes supply."
+   ],
+   "exports": {
+    "pdfPages": 9,
+    "docxTables": 6,
+    "docxImages": 4,
+    "otherUserDenied": true
+   },
+   "logicalCalls": 20,
+   "adapterCalls": 20,
+   "physicalCalls": 0,
+   "builds": 1,
+   "submissionCount": 1,
+   "trace": [
+    [
+     "built",
+     "e7ad3d1e36e4"
+    ],
+    [
+     "review",
+     "303e30f4e6f3"
+    ],
+    [
+     "reviewed",
+     "303e30f4e6f3"
+    ]
+   ],
+   "ledger": {},
+   "scenario": "live9e-CODE-06",
+   "passed": true,
+   "wallSeconds": 6.69,
+   "evidenceClass": "reconstructed integration"
+  },
+  {
+   "case": "live9e-CODE-07-code",
+   "steps": {
+    "2": "error: When executed, `run` trips after 3 adverse events, but the verified analysis uses Failure threshold to open circuit nFailMax = 10 for the same mechanism. Align them: make the code trip after exactly 10 events with the same counting rule (repeat calls in a comprehension to stay short), or correct the analysis input if it was chosen freely. Keep every assertion. Keep any values the student's notes supply.",
+    "5": "aligned analysis and code accepted in the same submission",
+    "6": "formula, realism and validity checks ran on the corrected analysis; no stale availEff remains",
+    "7": "listing and label intact in PDF and DOCX"
+   },
+   "seconds": 6.17,
+   "submissions": [
+    {
+     "status": 200,
+     "code": ""
+    }
+   ],
+   "rejections": [
+    "error: When executed, `run` trips after 3 adverse events, but the verified analysis uses Failure threshold to open circuit nFailMax = 10 for the same mechanism. Align them: make the code trip after exactly 10 events with the same counting rule (repeat calls in a comprehension to stay short), or correct the analysis input if it was chosen freely. Keep every assertion. Keep any values the student's notes supply."
+   ],
+   "exports": {
+    "pdfPages": 9,
+    "docxTables": 6,
+    "docxImages": 4,
+    "otherUserDenied": true
+   },
+   "logicalCalls": 20,
+   "adapterCalls": 20,
+   "physicalCalls": 0,
+   "builds": 1,
+   "submissionCount": 1,
+   "trace": [
+    [
+     "built",
+     "e7ad3d1e36e4"
+    ],
+    [
+     "review",
+     "303e30f4e6f3"
+    ],
+    [
+     "reviewed",
+     "303e30f4e6f3"
+    ]
+   ],
+   "ledger": {},
+   "scenario": "live9e-CODE-07",
+   "passed": true,
+   "wallSeconds": 6.47,
+   "evidenceClass": "reconstructed integration"
+  },
+  {
+   "case": "live9e-CODE-08-code",
+   "steps": {
+    "2": "error: When executed, `tick` trips after 3 adverse events, but the verified analysis uses Failure threshold to open circuit nFailMax = 10 for the same mechanism. Align them: make the code trip after exactly 10 events with the same counting rule (repeat calls in a comprehension to stay short), or correct the analysis input if it was chosen freely. Keep every assertion. Keep any values the student's notes supply.",
+    "5": "aligned analysis and code accepted in the same submission",
+    "6": "formula, realism and validity checks ran on the corrected analysis; no stale availEff remains",
+    "7": "listing and label intact in PDF and DOCX"
+   },
+   "seconds": 6.03,
+   "submissions": [
+    {
+     "status": 200,
+     "code": ""
+    }
+   ],
+   "rejections": [
+    "error: When executed, `tick` trips after 3 adverse events, but the verified analysis uses Failure threshold to open circuit nFailMax = 10 for the same mechanism. Align them: make the code trip after exactly 10 events with the same counting rule (repeat calls in a comprehension to stay short), or correct the analysis input if it was chosen freely. Keep every assertion. Keep any values the student's notes supply."
+   ],
+   "exports": {
+    "pdfPages": 9,
+    "docxTables": 6,
+    "docxImages": 4,
+    "otherUserDenied": true
+   },
+   "logicalCalls": 20,
+   "adapterCalls": 20,
+   "physicalCalls": 0,
+   "builds": 1,
+   "submissionCount": 1,
+   "trace": [
+    [
+     "built",
+     "e7ad3d1e36e4"
+    ],
+    [
+     "review",
+     "303e30f4e6f3"
+    ],
+    [
+     "reviewed",
+     "303e30f4e6f3"
+    ]
+   ],
+   "ledger": {},
+   "scenario": "live9e-CODE-08",
+   "passed": true,
+   "wallSeconds": 6.31,
+   "evidenceClass": "reconstructed integration"
+  },
+  {
+   "case": "live9c",
+   "evidenceClass": "recorded full-flow attempt",
+   "recordedCalls": 77,
+   "unrecognizedRecorded": 0,
+   "served": 2,
+   "status": 500,
+   "servedStages": [
+    "plan",
+    "plan"
+   ],
+   "divergence": [
+    "wrong-scope: formula['aInlet', 'aThroat', 'mFlow', 'qActual', 'vTheo']: no response is bound to these content ids"
+   ],
+   "changedRequestFields": [
+    "assumptions",
+    "inputs",
+    "steps"
+   ],
+   "outcome": "diverged",
+   "scenario": "recorded-live9c"
+  },
+  {
+   "case": "live9d",
+   "evidenceClass": "recorded full-flow attempt",
+   "recordedCalls": 96,
+   "unrecognizedRecorded": 0,
+   "served": 1,
+   "status": 500,
+   "servedStages": [
+    "classify"
+   ],
+   "divergence": [
+    "stale: plan['0.0', '1.0', '2.0', '3.0', '3.1', '4.0']: recorded responses cover another candidate revision"
+   ],
+   "changedRequestFields": [
+    "guidance"
+   ],
+   "outcome": "diverged",
+   "scenario": "recorded-live9d",
+   "exportAudit": {
+    "live9d-classic.docx": [
+     "duplicate reference: [5] repeats [2]",
+     "hollow results: 16 words"
+    ],
+    "live9d-classic.pdf": [
+     "duplicate reference: [5] repeats [2]",
+     "hollow results: 16 words"
+    ],
+    "live9d-modern.docx": [
+     "duplicate reference: [5] repeats [2]",
+     "hollow results: 16 words"
+    ],
+    "live9d-modern.pdf": [
+     "duplicate reference: [5] repeats [2]",
+     "hollow results: 16 words"
+    ],
+    "live9d-original.docx": [
+     "duplicate reference: [5] repeats [2]",
+     "hollow results: 16 words"
+    ],
+    "live9d-original.pdf": [
+     "duplicate reference: [5] repeats [2]",
+     "hollow results: 16 words"
+    ]
+   }
+  },
+  {
+   "case": "live9e",
+   "evidenceClass": "recorded full-flow attempt",
+   "recordedCalls": 12,
+   "unrecognizedRecorded": 0,
+   "served": 0,
+   "status": 500,
+   "servedStages": [],
+   "divergence": [
+    "stale: plan['0.0', '1.0', '2.0', '3.0', '3.1', '4.0']: recorded responses cover another candidate revision"
+   ],
+   "changedRequestFields": [
+    "guidance"
+   ],
+   "outcome": "diverged",
+   "scenario": "recorded-live9e"
+  }
+ ]
+}

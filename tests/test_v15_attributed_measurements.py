@@ -70,7 +70,7 @@ def test_illustrative_value_reported_as_observed_still_fails():
     assert "documented method, dataset and results" in str(error.value)
 
 
-def test_recovery_rewrites_the_unsourced_measurement():
+def test_recovery_rewrites_the_unsourced_measurement(offline_research):
     draft = plan(UNSOURCED)
     rewrite = (
         "Comparative studies describe the resolution of borehole sensors qualitatively, "

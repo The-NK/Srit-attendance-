@@ -6,10 +6,14 @@ import json
 import logging
 import re
 
+from portal import stage_budget
 from portal.claim_checks import (
     _FILLER, claim_issues, concept_tokens, duplicate_label, sentences, similarity,
 )
-from . import analysis_chain, checkpoints, entailment, evidence, paragraph_repair
+from . import (
+    analysis_chain, bibliography, checkpoints, claim_tracker, entailment, evidence, finding_ledger, paragraph_repair,
+    recurrence, reliability, review_speed, section_integrity, verified_analysis,
+)
 from .academic_plan import RecoverableAcademicError, quotation_text
 
 logger = logging.getLogger(__name__)
@@ -48,7 +52,7 @@ Foundational knowledge may be accepted without a citation when it is standard an
 Clearly labeled illustrative calculations and proposed procedures are acceptable; invented experiments,
 measurements, surveys, approvals or safety claims are not. Do not require mathematics in qualitative subjects.
 
-Return {"reviews":{"SECTION_ID":{
+Return {"snapshot":"copy the supplied snapshot value","reviews":{"SECTION_ID":{
  "verdict":"pass or fail",
  "assessment":"specific assessment of this section",
  "claims":[{"block":"BLOCK_ID","claim":"exact excerpt from that block",
@@ -66,6 +70,8 @@ Every claim must be copied verbatim as one contiguous excerpt from its block, in
 The claim field describes the REPORT; never put source text in claim. Put source text only in quote.
 Each section provides statementIndex, a numbered list of exact report statements. You may return
 "statement":"STATEMENT_ID" instead of copying claim text; the server will use that exact report statement.
+Copy the whole key, including the part after @. Never invent or alter an ID. Each table row has its own ID.
+A code listing has one ID marked kind code; the server executes code, so report only real defects in it as findings.
 Assess whether the cited passage supports every part of that report statement. Shared subject matter or
 support for only one part is insufficient. If the source does not establish the whole statement, record
 a major finding. Do not classify a cited claim as foundational to avoid checking its source.
@@ -90,6 +96,8 @@ that do not answer the stated objectives.
 Compare the report with plannedObjectives when supplied. Flag missing central analysis or conclusions that do
 not answer the research question. For probabilistic algorithms, require an explicit probability or error
 formula and an explanation of the trade-offs; approximate membership must not be described as retrieving stored items.
+figureIndex, when supplied, lists every figure in the whole report by its printed number. A figure listed
+there exists, even when its block is outside the sections you review; do not report it as missing.
 Use verdict fail if there is any critical or major finding. Keep assessments and messages under 35 words.
 """
 
@@ -424,12 +432,13 @@ def quote_supports_claim(claim, quote, source=None, topic=""):
     A recorded meaning-based verdict for the claim decides instead of shared terms.
     """
     passage = (source or {}).get("passage") or quote
+    judged = entailment.verdict(claim, source) if source else None
+    basis = (judged or {}).get("quote") or ""
     if source and (
-        entailment.unsupported_addition(claim, passage)
-        or entailment.unsupported_attachment(claim, passage)
+        entailment.unsupported_addition(claim, passage, basis)
+        or entailment.unsupported_attachment(claim, passage, basis)
     ):
         return False
-    judged = entailment.verdict(claim, source) if source else None
     if judged is not None:
         if not judged.get("ok"):
             return False
@@ -479,9 +488,10 @@ def supporting_passage_quote(claim, source, topic=""):
         exact = paragraph_repair.official_quote(claim, source)
         if exact:
             return exact
-    if entailment.unsupported_addition(claim, passage) or entailment.unsupported_attachment(claim, passage):
-        return ""
     judged = entailment.verdict(claim, source)
+    basis = (judged or {}).get("quote") or ""
+    if entailment.unsupported_addition(claim, passage, basis) or entailment.unsupported_attachment(claim, passage, basis):
+        return ""
     if judged is not None:
         if not judged.get("ok"):
             return ""
@@ -660,6 +670,20 @@ def sections(plan, kind):
             if block[0] == "code":
                 current.setdefault("codeBlocks", []).append(key)
     return {k: v for k, v in result.items() if v["blocks"]}
+
+
+def figure_index(plan):
+    """Printed figure numbers for the reviewer, who otherwise sees unnumbered blocks in one batch."""
+    index = {}
+    for group, _, blocks in evidence.blocks(plan):
+        if not group:
+            continue
+        for j, block in enumerate(blocks):
+            if block and block[0] == "fig":
+                index[f"Figure {len(index) + 1}"] = dict(
+                    block=f"{group}.{j}", caption=str(block[2]) if len(block) > 2 else "",
+                )
+    return index
 
 
 def _locate(plan, key):
@@ -1184,7 +1208,12 @@ def _claim_scope_issue(sentence, sources, interpretive, analysis, topic):
         source = sources.get(n) or {}
         if not source.get("passage") or source.get("metadataStatus") == "mismatch":
             continue
-        if _SELF_DESCRIPTION.search(sentence) or len(sentence.split()) < 6:
+        if _SELF_DESCRIPTION.search(sentence):
+            continue
+        if len(sentence.split()) < 6:
+            judged = (entailment.verdict(sentence, source) or {}) if reliability.active() else {}
+            if judged and not judged.get("ok"):
+                return "unsupported claim", f"Source [{n}] does not establish this statement. {judged.get('reason', '')}".strip()
             continue
         if not supporting_passage_quote(sentence, source, topic):
             judged = entailment.verdict(sentence, source) or {}
@@ -1305,6 +1334,61 @@ def _method_and_reference_findings(plan, d, inventory, sources, analysis, protec
     return findings
 
 
+_DUPLICATE = "The bibliography lists one work twice: reference"
+_DIAGRAMS = ("flow", "architecture", "compare", "er", "state")
+
+
+def _diagram_context(plan, group, subject):
+    academic = plan.get("academicPlan") if isinstance(plan.get("academicPlan"), dict) else {}
+    prose = " ".join(str(b[1]) for b in group if b and b[0] == "p")
+    return str(subject or plan.get("title") or ""), str(academic.get("method") or ""), prose
+
+
+def _diagram_blocks(plan, protected):
+    for g, _, group in evidence.blocks(plan):
+        for j, block in enumerate(group):
+            key = f"{g}.{j}"
+            if block and block[0] == "fig" and len(block) > 3 and block[1] in _DIAGRAMS and key not in protected:
+                yield key, group, j, block
+
+
+def _artifact_findings(plan, d, inventory, protected):
+    """Executed code boundary failures and inaccurate diagram semantics."""
+    from . import diagram_semantics
+    from .code_boundaries import boundary_issue
+
+    owner = {k: s for s in inventory.values() for k in s["blocks"]}
+    out = []
+    for section in inventory.values():
+        for key in section.get("codeBlocks", []):
+            issue = boundary_issue(section["blocks"][key])
+            if issue:
+                out.append(_finding(section, key, "code boundary", "major", issue, section["blocks"][key][:300]))
+    for key, group, _, block in _diagram_blocks(plan, protected):
+        issue = diagram_semantics.diagram_issue(block[1], block[3], block[2],
+                                                *_diagram_context(plan, group, d.get("input")))
+        if issue and key in owner:
+            out.append(_finding(owner[key], key, "diagram semantics", "major", issue, _text(block)[:600]))
+    return out
+
+
+def settle_diagrams(plan, d, protected):
+    """Apply the safe corrections to every diagram. Returns the changed block keys."""
+    from . import diagram_semantics
+
+    changed = []
+    for key, group, j, block in list(_diagram_blocks(plan, protected)):
+        fixed = diagram_semantics.enforce_diagram(block, *_diagram_context(plan, group, d.get("input")), strict=False)
+        if fixed is block or list(fixed) == list(block):
+            continue
+        try:
+            group[j] = _replace(block, {"caption": fixed[2], "data": fixed[3]}, d["kind"])
+        except (ValueError, TypeError, KeyError):
+            continue
+        changed.append(key)
+    return changed
+
+
 def deterministic(plan, d, sources, analysis):
     from .quality_gate import check_inline_arithmetic
     from .code_evidence import check_code
@@ -1329,6 +1413,8 @@ def deterministic(plan, d, sources, analysis):
             pass
 
     previous = []
+    fixed = protected_blocks(plan, analysis, kind)
+    owners = {key: section for section in inventory.values() for key in section["blocks"]}
     for section in inventory.values():
         summary = bool(re.search(
             r"abstract|summary|conclusion|synthesis",
@@ -1378,9 +1464,16 @@ def deterministic(plan, d, sources, analysis):
                 continue
             from .quality_gate import mask_program_lists
 
-            for citation in re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", mask_program_lists(text)):
+            from .citation_ranges import expand_citations
+
+            # A range that bypassed ingestion is checked for missing sources only.
+            plain = {n for g in re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", mask_program_lists(text))
+                     for n in re.findall(r"\d+", g)}
+            for citation in re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", mask_program_lists(expand_citations(text))):
                 for n in re.findall(r"\d+", citation):
                     source = sources.get(n)
+                    if source is not None and n not in plain:
+                        continue
                     if source is None:
                         findings.append(_finding(
                             section, key, "citation", "critical",
@@ -1432,6 +1525,16 @@ def deterministic(plan, d, sources, analysis):
                         if re.findall(r"\d+(?:\.\d+)?", sentence) != re.findall(r"\d+(?:\.\d+)?", old_sentence):
                             similar = False
                         if exact or similar:
+                            if key in fixed:
+                                # Verified analysis stays; the earlier copy is the one to repair.
+                                if old_key in fixed:
+                                    continue
+                                findings.append(_finding(
+                                    owners[old_key], old_key, "repetition", "major",
+                                    f"This sentence repeats content from {section['section']} ({key}).",
+                                    old_sentence,
+                                ))
+                                break
                             findings.append(_finding(
                                 section, key, "repetition", "major",
                                 f"This sentence repeats content from {old_section} ({old_key}).",
@@ -1501,7 +1604,7 @@ def deterministic(plan, d, sources, analysis):
                     ))
 
     # Detect paragraphs that restate an earlier paragraph across several sentences.
-    protected = protected_blocks(plan, analysis)
+    protected = fixed
     if analysis:
         published = "\n".join(
             [str(d.get("notes") or "")] + [str(s.get("passage") or "") for s in sources.values()]
@@ -1569,25 +1672,17 @@ def deterministic(plan, d, sources, analysis):
             b[1] for _, _, blocks in evidence.blocks(plan)
             for b in blocks if b[0] == "table"
         ]
-        from .planner import clean_soft
-
-        missing = any(clean_soft(p, "", kind=kind) not in present and p not in present
-                      for p in analysis["paragraphs"])
-        # Display normalization may change exponent notation; compare normalized notation.
-        from .display_consistency import display_notation
-
-        def canonical(value):
-            return " ".join(display_notation(str(value)).split())
-
+        # Every gate recognises the same spellings of a verified paragraph.
+        canonical = verified_analysis.canonical
         normalized_present = {canonical(p) for p in present}
         missing = any(
-            canonical(clean_soft(p, p, kind=kind)) not in normalized_present
-            for p in analysis["paragraphs"]
+            not verified_analysis.forms(str(p), kind) & normalized_present for p in analysis["paragraphs"]
         )
         table_missing = not any(
             analysis_chain.matches_verified_table(table, analysis["table"]["rows"], kind) for table in tables
         )
         if (missing or table_missing) and inventory:
+            surviving = verified_analysis.protected_forms(analysis, kind)
             section = next(iter(inventory.values()))
             target_key = next(iter(section["blocks"]))
             for candidate_section in inventory.values():
@@ -1597,7 +1692,11 @@ def deterministic(plan, d, sources, analysis):
                     block = group[index]
                     if (
                         (block[0] == "table" and len(block) > 3 and block[3] == analysis["table"]["title"])
-                        or (block[0] == "p" and str(block[1]).startswith("Illustrative assumptions only."))
+                        or (block[0] == "p" and (
+                            str(block[1]).startswith("Illustrative assumptions only.")
+                            # The opening paragraph may be the one that is missing.
+                            or canonical(block[1]) in surviving
+                        ))
                     ):
                         section, target_key, found = candidate_section, candidate_key, True
                         break
@@ -1605,7 +1704,7 @@ def deterministic(plan, d, sources, analysis):
                     break
             findings.append(_finding(
                 section, target_key, "missing analysis", "major",
-                "The verified multi-step analysis or its results table is missing or altered.",
+                verified_analysis.MISSING,
                 analysis["table"]["title"],
             ))
 
@@ -1692,7 +1791,6 @@ def deterministic(plan, d, sources, analysis):
 
     # Repeating several complete calculations adds no new analysis.
     if analysis and analysis.get("type") == "chain":
-        protected = protected_blocks(plan, analysis)
         steps = analysis.get("steps") or []
         for section in inventory.values():
             if re.search(
@@ -1746,7 +1844,7 @@ def deterministic(plan, d, sources, analysis):
                 r"avoid\w*|prevent\w*|facilitat\w*|efficien\w*|limit\w*)\b",
                 prose, re.I,
             ):
-                key = next(iter(section["blocks"]))
+                key = _open_block(plan, section, protected)
                 if key not in protected:
                     findings.append(_finding(
                         section, key, "missing analysis", "major",
@@ -1757,7 +1855,6 @@ def deterministic(plan, d, sources, analysis):
 
     # A second table that reproduces the verified results adds no new information.
     if analysis and analysis.get("type") == "chain":
-        protected = protected_blocks(plan, analysis)
         expected = [str(analysis_chain.fmt(step["value"])) for step in analysis.get("steps") or []]
         for section in inventory.values():
             for key in section["blocks"]:
@@ -1787,6 +1884,18 @@ def deterministic(plan, d, sources, analysis):
         findings.extend(_method_and_reference_findings(plan, d, inventory, sources, analysis, protected))
     if paragraph_repair.active(evidence.trusted(plan.get("evidenceContract"))):
         findings.extend(paragraph_repair.findings(plan, d, inventory, sources, analysis, protected))
+    if reliability.for_plan(plan) and inventory:
+        known = {(f["block"], f["category"]) for f in findings}
+        findings.extend(f for f in section_integrity.findings(plan, inventory, fixed, kind)
+                        if (f["block"], f["category"]) not in known)
+        findings.extend(_artifact_findings(plan, d, inventory, fixed))
+        from . import consistency_guards
+        findings.extend(consistency_guards.findings(plan, d, inventory, analysis, fixed, all_evidence))
+        for twin, first in bibliography.printed(evidence.references(plan), sources).items():
+            section = list(inventory.values())[-1]
+            findings.append(_finding(section, next(iter(section["blocks"])), "duplicate reference", "major",
+                                     f"{_DUPLICATE} [{twin}] repeats reference [{first}].",
+                                     str((sources.get(str(twin)) or {}).get("title") or twin)))
 
     # In interpretive reports, a named historical example should not be retold in several sections.
     if (academic.get("disciplines") or [])[:1] == ["interpretive"]:
@@ -1890,7 +1999,8 @@ def deterministic(plan, d, sources, analysis):
     academic = contract.get("academicVersion") == 15 or isinstance(plan.get("academicPlan"), dict)
     figure_gap = missing_figure_references(plan) if academic else []
     if figure_gap and inventory:
-        section = next(
+        owner = (figure_index(plan).get(f"Figure {figure_gap[0]}") or {}).get("block")
+        section = owners.get(owner) or next(
             (
                 item for item in inventory.values()
                 if any(isinstance(value, dict) and "caption" in value for value in item["blocks"].values())
@@ -1898,7 +2008,7 @@ def deterministic(plan, d, sources, analysis):
             list(inventory.values())[0],
         )
         findings.append(_finding(
-            section, next(iter(section["blocks"])), "figure reference", "major",
+            section, _open_block(plan, section, protected), "figure reference", "major",
             "The prose must refer to each figure by number, for example Figure 1.",
             "Figure " + ", ".join(str(n) for n in figure_gap),
         ))
@@ -1927,11 +2037,26 @@ def deterministic(plan, d, sources, analysis):
     return findings
 
 
+def _open_block(plan, section, protected):
+    """The first block of a section that a repair may change."""
+    first = next(iter(section["blocks"]))
+    if first not in protected:
+        return first
+    return next((k for k in section["blocks"] if k not in protected and _locate(plan, k)[0][_locate(plan, k)[1]][0] == "p"),
+                first)
+
+
 def _statement_index(section):
-    """Index exact report statements so a reviewer need not reproduce long excerpts."""
+    """Index exact report statements so a reviewer need not reproduce long excerpts.
+
+    Prose has one entry per sentence, a table one per row (the header is row 1) and a code
+    listing a single entry for the whole listing.
+    """
     index = {}
     for block, content in section["blocks"].items():
         if block in section.get("codeBlocks", []):
+            if str(content).strip():
+                index[f"{block}#1"] = dict(block=block, text=content, kind="code")
             continue
         if isinstance(content, str):
             parts = [p.strip() for p in sentences(content) if p and p.strip()]
@@ -1940,6 +2065,8 @@ def _statement_index(section):
                 parts = [content]
         elif isinstance(content, dict) and "rows" in content:
             parts = [" | ".join(map(str, row)) for row in content["rows"]]
+            if not parts and str(content.get("title") or "").strip():
+                parts = [str(content["title"])]
         else:
             caption = str(content.get("caption") or "") if isinstance(content, dict) else ""
             parts = [caption] if caption else [json.dumps(content, ensure_ascii=False)]
@@ -1948,7 +2075,98 @@ def _statement_index(section):
     return index
 
 
+def _canonical_statement(value, index):
+    """The index key a wrapped or quoted identifier names, or the value unchanged."""
+    if not isinstance(value, str) or value in index:
+        return value
+    match = re.fullmatch(
+        r"[\s\"'`\[(]*(?:(?:statement(?:Index)?|id)\s*[:=]?\s*)?[\"'`\[(]*s?(\d+\.\d+)\s*#\s*(\d+)[\s\"'`\])]*",
+        value, flags=re.I,
+    )
+    if match and f"{match[1]}#{match[2]}" in index:
+        return f"{match[1]}#{match[2]}"
+    return value
+
+
+def _words(text):
+    return " ".join(re.findall(r"\w+", str(text or "").casefold()))
+
+
+def _resolve_statement(section, claim, block, text, sources):
+    """Map an unambiguous reviewer reference to exact report content, or return None."""
+    value = str(claim.get("statement")).strip()
+    index = _statement_index(section)
+    code = section.get("codeBlocks", [])
+    blocks = section["blocks"]
+
+    def in_block(target):
+        entries = [e for e in index.values() if e["block"] == target]
+        citation = str(claim.get("citation") or "").strip("[] ")
+        if citation and len(entries) > 1:
+            entries = [e for e in entries if citation in citation_numbers(e["text"], sources)]
+        return entries[0] if len(entries) == 1 else None
+
+    named = re.fullmatch(r"\[?(\d+\.\d+)(?:#\d+)?\]?", value)
+    if named:
+        target = named[1]
+        if target not in blocks or (block and block != target):
+            return None
+        if target in code:
+            # A listing is one unit, so any line number inside it means that listing.
+            return index.get(f"{target}#1")
+        if "#" in value:
+            return None
+        return in_block(target)
+    labelled = re.fullmatch(r"\[?(\d+\.\d+#\d+)\]?\s*[:\-–—]\s*(.+)", value, re.S)
+    if labelled:
+        entry = index.get(labelled[1])
+        if entry and _norm(labelled[2].strip("\"' ")) == _norm(entry["text"]) and block in ("", entry["block"]):
+            return entry
+        return None
+    invented = re.fullmatch(
+        r"(?:statement(?:Index)?\s*[:=]?\s*)?s?(\d+\.\d+)[._\-:](?:statement|stmt|st|s)?_?\d+", value, re.I,
+    )
+    if invented:
+        # The invented ordinal is ignored; only the block it names, and the citation, count.
+        target = invented[1]
+        if target not in blocks or (block and block != target):
+            return None
+        return in_block(target)
+    for excerpt in (value, text):
+        if not isinstance(excerpt, str) or len(excerpt.split()) < 4:
+            continue
+        needle = _norm(excerpt)
+        exact = [e for e in index.values() if _norm(e["text"]) == needle]
+        if len(exact) > 1 and block:
+            exact = [e for e in exact if e["block"] == block]
+        if len(exact) == 1:
+            return exact[0]
+        if exact:
+            return None
+        content = blocks.get(block)
+        if isinstance(content, str):
+            if _norm(content).count(needle) == 1:
+                return dict(block=block, text=excerpt)
+            continue
+        if isinstance(content, dict):
+            wanted = _words(excerpt)
+            title = str(content.get("title") or "")
+            if title and _words(title) == wanted:
+                return dict(block=block, text=title)
+            rows = [e for e in index.values() if e["block"] == block
+                    and f" {wanted} " in f" {_words(e['text'])} "]
+            if len(rows) == 1:
+                return rows[0]
+            continue
+        if not block:
+            inside = [e for e in index.values() if needle in _norm(e["text"])]
+            if len(inside) == 1:
+                return inside[0]
+    return None
+
+
 _NO_CLAIM = "no claim was reviewed"
+_UNKNOWN_STATEMENT = "claim refers to an unknown report statement"
 _UNESTABLISHED = "The cited source passage does not establish this published claim."
 
 
@@ -1982,7 +2200,7 @@ def _scope_citations(section, block, missing, claims, sources=None):
 
 def review_cache_key(prefix, **parts):
     """Saved reviews are valid only under the review criteria that produced them."""
-    return f"{prefix}:" + checkpoints.digest(dict(parts, criteria=REVIEW_PROMPT))
+    return f"{prefix}:" + checkpoints.digest(dict(parts, criteria=REVIEW_PROMPT, policy=review_speed.policy()))
 
 
 def _review_quote_mismatch(review, sources):
@@ -2014,6 +2232,25 @@ def review_retry_prompt(error=""):
         "\nA citation quote must be a contiguous sentence copied from that source's passage. "
         "Do not copy the report sentence."
     )
+    if _UNKNOWN_STATEMENT in error:
+        prompt += (
+            "\nCopy each statement ID exactly as a key of that same section's statementIndex, in the form "
+            "block#number followed by @ and the snapshot. A bare block ID, an ID from another section or an "
+            "invented ID is invalid."
+        )
+    from . import review_integrity
+
+    if review_integrity.STALE in error or review_integrity.UNBOUND in error:
+        prompt += ("\nCopy the supplied snapshot value into the top-level snapshot field and copy each "
+                   "statement ID in full from this request's statementIndex.")
+    if review_integrity.CONFLICT in error:
+        prompt += (
+            "\nretry.conflictingVerdict holds your earlier failed verdict for this section, which named no "
+            "critical or major finding. Settle it with an explicit verdict, assessment and findings list. "
+            "If the section has a substantive defect, return verdict fail and a major finding that states it. "
+            "If only minor issues remain, return verdict pass; the minor findings stay recorded. "
+            "Repeating fail with only minor findings treats those findings as major."
+        )
     if _NO_CLAIM in error:
         prompt += (
             "\nAn empty claims list is not a review. For every section named above, return at least one "
@@ -2042,6 +2279,63 @@ def _with_partial_claims(answer, partial):
     return answer
 
 
+_PARTIAL_RETRY = (
+    "\nA section with a retry field was partly reviewed. Its keptClaims and keptFindings are saved; do not "
+    "repeat them. Return one corrected item for each entry in retry.unresolvedItems, adding "
+    '"resolves":"ITEM_ID" to it, plus one claim for each citation still in requiredCitations. '
+    "An unresolved item that is left out keeps the review incomplete."
+)
+
+
+def _partial_review(sid, section, sources, d, analysis, interpretive):
+    from . import review_integrity
+
+    def probe(claims=(), findings=()):
+        row = dict(verdict="pass", assessment="Item probe.", claims=list(claims), findings=list(findings))
+        accepted, errors = _validate_reviews(
+            {"reviews": {sid: row}}, {sid: section}, sources, d, analysis, interpretive, probe=True,
+        )
+        return accepted.get(sid), (errors[0].partition(": ")[2] if errors else "")
+
+    def probe_claim(claim):
+        review, reason = probe(claims=[claim])
+        if reason:
+            return None, None, reason
+        records = review["claims"]
+        key = json.dumps([[r["block"], _norm(r["claim"]), r.get("reviewerBasis") or r["basis"],
+                           r.get("citation"), r.get("supported")] for r in records], ensure_ascii=False)
+        return key, records[0], ""
+
+    def probe_finding(finding):
+        review, reason = probe(findings=[finding])
+        return (None, reason) if reason else (review["findings"][0], "")
+
+    return review_integrity.PartialReview(
+        probe_claim, probe_finding,
+        lambda record: _review_quote_mismatch({"claims": [record]}, sources),
+        lambda reason: "concludes that the statement is correct" in reason,
+    )
+
+
+def _coverage_gaps(review, section, sources):
+    """Required citations of a passing review that no evaluated claim covers."""
+    if not isinstance(review, dict):
+        return ["no review"]
+    if review.get("verdict") != "pass":
+        return []
+    claims = [c for c in review.get("claims") or [] if isinstance(c, dict)]
+    if not claims and not review.get("findings"):
+        return [_NO_CLAIM]
+    covered = {(str(c.get("block")), str(c.get("citation"))) for c in claims
+               if c.get("citation") and c.get("basis") in ("published", "foundational")}
+    return [
+        f"{block}: {number}" for block, content in section["blocks"].items()
+        if isinstance(content, str) and block not in section.get("codeBlocks", [])
+        for number in dict.fromkeys(citation_numbers(content, sources))
+        if (str(block), str(number)) not in covered
+    ]
+
+
 def _recover_omitted_citations(answer, remaining, sources, d, analysis, interpretive=False):
     """After retries, judge an omitted citation from the cited passage instead of stalling."""
     if not isinstance(answer, dict) or not isinstance(answer.get("reviews"), dict):
@@ -2051,7 +2345,11 @@ def _recover_omitted_citations(answer, remaining, sources, d, analysis, interpre
         row = answer["reviews"].get(sid)
         if not isinstance(row, dict):
             return {}
-        claims = [dict(claim) for claim in row.get("claims") or [] if isinstance(claim, dict)]
+        if not isinstance(row.get("claims") or [], list) or not all(
+            isinstance(claim, dict) for claim in row.get("claims") or []
+        ):
+            return {}
+        claims = [dict(claim) for claim in row.get("claims") or []]
         reviewed = {
             (str(claim.get("block")), str(claim.get("citation")))
             for claim in claims if claim.get("citation")
@@ -2080,7 +2378,7 @@ def _recover_omitted_citations(answer, remaining, sources, d, analysis, interpre
     return accepted if not errors else {}
 
 
-def _validate_reviews(answer, requested, sources, d, analysis, interpretive=False):
+def _validate_reviews(answer, requested, sources, d, analysis, interpretive=False, probe=False):
     reviews = answer.get("reviews") if isinstance(answer, dict) else None
     if not isinstance(reviews, dict):
         raise ValueError("The independent reviewer returned no section reviews.")
@@ -2091,6 +2389,7 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
         try:
             if not isinstance(row, dict):
                 raise ValueError("missing review")
+            index = _statement_index(section)
             verdict = row.get("verdict")
             if verdict not in ("pass", "fail"):
                 raise ValueError("missing verdict")
@@ -2121,9 +2420,13 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
                     raise ValueError("finding has no evidence")
                 if re.fullmatch(r"\s*\[?\d+\.\d+#\d+\]?\s*", proof):
                     # A statement identifier given as evidence names that statement.
-                    named = _statement_index(section).get(proof.strip(" []"))
+                    named = index.get(proof.strip(" []"))
+                    if named and not f.get("block"):
+                        block = named["block"]
                     if named and named["block"] == block:
                         proof = named["text"]
+                    elif not named and proof.strip(" []").split("#")[0] in section["blocks"]:
+                        raise ValueError(f"finding evidence names an unknown statement in block {block}")
                 if _retracted(message):
                     raise ValueError(
                         f"the finding for {block} concludes that the statement is correct; "
@@ -2190,15 +2493,7 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
                     basis = "published"
                 # Accept a prefixed identifier only when its exact identifier exists in this section.
                 def statement_id(value):
-                    if not isinstance(value, str):
-                        return value
-                    match = re.fullmatch(
-                        r"\s*(?:statement(?:Index)?\s*[:=]\s*)?\[?s?(\d+\.\d+#\d+)\]?\s*",
-                        value, flags=re.I,
-                    )
-                    if match and match[1] in _statement_index(section):
-                        return match[1]
-                    return value
+                    return _canonical_statement(value, index)
 
                 text = statement_id(text)
                 if claim.get("statement") not in (None, ""):
@@ -2208,17 +2503,19 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
                 if (
                     claim.get("statement") in (None, "")
                     and isinstance(text, str)
-                    and text.strip() in _statement_index(section)
+                    and text.strip() in index
                 ):
                     selected_id = text.strip()
-                    selected = _statement_index(section)[selected_id]
+                    selected = index[selected_id]
                     if block and block != selected["block"]:
                         raise ValueError("claim statement refers to a different report block")
                     claim = dict(claim, statement=selected_id)
                 if claim.get("statement") not in (None, ""):
-                    selected = _statement_index(section).get(str(claim["statement"]))
+                    selected = index.get(str(claim["statement"]))
                     if selected is None:
-                        raise ValueError("claim refers to an unknown report statement")
+                        selected = _resolve_statement(section, claim, block, text, sources)
+                    if selected is None:
+                        raise ValueError(_UNKNOWN_STATEMENT)
                     block, text = selected["block"], selected["text"]
                 if block not in section["blocks"] or not isinstance(text, str) or not text.strip():
                     raise ValueError("claim does not identify its content")
@@ -2272,9 +2569,19 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
                     content_text = content if isinstance(content, str) else json.dumps(content, ensure_ascii=False)
                     if isinstance(content, dict) and "rows" in content:
                         content_text += "\n" + "\n".join(" | ".join(map(str, r)) for r in content["rows"])
+                if block in section.get("codeBlocks", []) and (basis in BASES or basis in (None, "")):
+                    # A listing is the report's own procedure. Execution checks and the reviewer's
+                    # findings judge it; prose evidence rules do not apply to program text.
+                    record = dict(block=block, claim=text, basis="scope", supported=True)
+                    if basis not in (None, "", "scope"):
+                        record["reviewerBasis"] = basis
+                    if record not in checked_claims:
+                        checked_claims.append(record)
+                    continue
                 if basis not in BASES:
                     raise ValueError("invalid claim basis")
                 record = dict(block=block, claim=text, basis=basis, supported=True)
+                raised = len(findings)
                 cited_foundation = (
                     basis == "foundational"
                     and claim.get("citation") not in (None, "")
@@ -2293,6 +2600,14 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
                     if judged and judged.get("ok") and citation in citation_numbers(carrier, sources):
                         # Support rests on the judged sentences of the passage, not on the reviewer's copy.
                         quote = judged["quote"]
+                    elif reliability.active() and source and source.get("passage") and isinstance(quote, str) \
+                            and quote.strip() and not _quote_matches(quote, source["passage"]):
+                        # The reviewer's copy proves nothing either way. The passage itself decides,
+                        # so asking for another copy would only repeat the review.
+                        if judged is not None and judged.get("ok") and _quote_matches(judged.get("quote") or "", source["passage"]):
+                            quote = judged["quote"]
+                        else:
+                            quote = ""
                     valid = bool(
                         source and source.get("passage")
                         and source.get("metadataStatus") != "mismatch"
@@ -2354,8 +2669,23 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
                     message = _reconcile_student_basis(record, analysis, section, interpretive)
                     if message:
                         findings.append(_finding(section, block, "unsupported claim", "major", message, text))
+                elif basis == "user-supplied":
+                    from . import consistency_guards
+                    message = consistency_guards.invented_student_figure(
+                        text, d.get("notes"), f"{d.get('input') or ''} "
+                        + (json.dumps(analysis, default=str) if analysis else ""))
+                    if message:
+                        record["supported"] = False
+                        findings.append(_finding(section, block, "unsupported claim", "major", message, text))
+                if record in checked_claims:
+                    # An identical evaluation adds nothing. A conflicting one is kept, so its finding stands.
+                    del findings[raised:]
+                    continue
                 checked_claims.append(record)
 
+            if probe:
+                accepted[sid] = dict(claims=checked_claims, findings=findings)
+                continue
             # Every cited paragraph must have a corresponding reviewed citation.
             for block, content in section["blocks"].items():
                 if not isinstance(content, str) or block in section.get("codeBlocks", []):
@@ -2409,7 +2739,9 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
             )
             if verdict == "fail" and not blocking and not downgraded_summary_rep and not (entailment.active() and any(
                     _REPEATED_CITATION.search(f["message"]) for f in findings)):
-                raise ValueError("failed review has no critical or major finding")
+                from .review_integrity import CONFLICT
+
+                raise ValueError(CONFLICT)
             accepted[sid] = dict(
                 verdict="fail" if blocking else "pass",
                 assessment=assessment[:700],
@@ -2422,12 +2754,24 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
 
 
 async def review_sections(plan, d, call, selected=None):
+    from . import review_integrity
+
+    def incomplete(message):
+        return RecoverableAcademicError(
+            "Independent academic review is incomplete. Your work is saved; retry to continue. " + message[:700]
+        )
+
     contract, sources, analysis = source_evidence(plan, d)
     inventory = sections(plan, d["kind"])
     if not inventory:
         raise RecoverableAcademicError("There is no academic content to review.")
     if entailment.active():
-        await entailment.judge_plan(plan, sources, call, d.get("input", ""), protected_blocks(plan, analysis))
+        try:
+            await entailment.judge_plan(plan, sources, call, d.get("input", ""), protected_blocks(plan, analysis))
+        except Exception as exc:
+            if not review_integrity.is_outage(exc):
+                raise
+            raise review_integrity.carry_outage(incomplete(str(exc)), exc) from exc
     interpretive = "interpretive" in list(contract.get("disciplines") or []) and not analysis
     selected_ids = list(inventory) if selected is None else [s for s in inventory if s in set(selected)]
     code_results = {}
@@ -2463,7 +2807,25 @@ async def review_sections(plan, d, call, selected=None):
         if academic.get("retiredObjectives") or (effective_planned and effective_objs != academic.get("objectives"))
         else {}
     )
-    for batch in batches:
+    # Every other input the reviewer sees binds a saved review.
+    scope = dict(scope, basis=checkpoints.digest(dict(
+        title=plan.get("title"), topic=d.get("input", ""), kind=d["kind"], notes=str(d.get("notes") or ""),
+        disciplines=contract.get("disciplines", []), planned=effective_planned, code=code_results,
+        analysis=[analysis["type"], analysis["paragraphs"], analysis["table"]] if analysis else None,
+        meaning=entailment.active(),
+    )))
+
+    snapshot = review_integrity.snapshot_id(inventory=inventory, sources=sources, **scope)
+    # The meaning-based path always supplies tagged IDs, so an untagged one needs a matching snapshot.
+    strict = entailment.active()
+    summaries = _summary_ids(inventory) if reliability.active() else set()
+    figures_seen = figure_index(plan) if reliability.active() else {}
+    if reliability.active():
+        # A section reread because related content changed must not be answered from its old review.
+        summaries = summaries | finding_ledger.awaiting_reread(checkpoints.current.get(), inventory)
+        summaries = summaries | claim_tracker.forced()
+
+    async def review_batch(batch):
         requested = {sid: inventory[sid] for sid in batch}
 
         async def run(requested=requested):
@@ -2473,6 +2835,13 @@ async def review_sections(plan, d, call, selected=None):
             job = checkpoints.current.get()
 
             def section_key(sid):
+                if reliability.active():
+                    # A review is bound to its own section and every other reviewer input.
+                    # Summaries are also bound to the report they summarise.
+                    return review_cache_key(
+                        "independent-review-section-v16", section=inventory[sid], sources=sources,
+                        whole=inventory if sid in summaries else None, figures=figures_seen, **scope,
+                    )
                 return review_cache_key(
                     "independent-review-section-v15", sid=sid, inventory=inventory, sources=sources, **scope,
                 )
@@ -2480,14 +2849,17 @@ async def review_sections(plan, d, call, selected=None):
             if job is not None:
                 for sid in list(remaining):
                     saved = job.get(section_key(sid))
+                    if saved is None and reliability.active():
+                        saved = claim_tracker.reused(sid, inventory)
                     if isinstance(saved, dict) and not _review_quote_mismatch(saved, sources):
                         accepted[sid] = saved
                         remaining.pop(sid)
                 if not remaining:
                     return accepted
-            # Claims from an attempt whose only problem was a missing citation review are valid
-            # and are carried forward, so a retry need only add the missing citations.
+            # Valid items of an incomplete attempt are carried forward within this snapshot,
+            # so a retry need only correct the unresolved items and add missing citations.
             partial = {}
+            merged = {}
             for attempt in range(3):
                 review_input = {}
                 for sid, section in remaining.items():
@@ -2499,10 +2871,20 @@ async def review_sections(plan, d, call, selected=None):
                             cited = citation_numbers(content, sources)
                             if cited:
                                 required[block] = cited
+                    state = partial.get(sid)
+                    if state is not None:
+                        done = state.reviewed()
+                        required = {b: [n for n in ns if (str(b), str(n)) not in done] for b, ns in required.items()}
+                        required = {b: ns for b, ns in required.items() if ns}
                     review_input[sid] = dict(section, requiredCitations=required)
                     if error or entailment.active():
-                        review_input[sid]["statementIndex"] = _statement_index(section)
+                        review_input[sid]["statementIndex"] = review_integrity.bind_index(
+                            _statement_index(section), snapshot,
+                        )
+                    if state is not None:
+                        review_input[sid]["retry"] = state.request()
                 payload = dict(
+                    snapshot=snapshot,
                     title=plan["title"],
                     topic=d.get("input", ""),
                     reportType=d["kind"],
@@ -2524,14 +2906,45 @@ async def review_sections(plan, d, call, selected=None):
                     ),
                     codeExecution=code_results,
                 )
+                if figures := figure_index(plan):
+                    payload["figureIndex"] = figures
                 prompt = review_retry_prompt(error)
                 if not error and entailment.active():
                     prompt += ("\nFor each claim, select the corresponding statement ID from statementIndex "
                                "and return it in the statement field instead of copying the claim text.")
+                if any(sid in partial for sid in remaining):
+                    prompt += _PARTIAL_RETRY
+                grew = False
                 try:
-                    answer = _with_partial_claims(await call(prompt, payload), partial)
-                    valid, errors = _validate_reviews(answer, remaining, sources, d, analysis, interpretive)
+                    try:
+                        raw = await call(prompt, payload)
+                    except Exception as exc:
+                        if review_integrity.is_outage(exc):
+                            raise review_integrity.carry_outage(incomplete(str(exc)), exc) from exc
+                        raise
+                    answer, refused = review_integrity.unbind(raw, snapshot, strict)
+                    if not isinstance(answer, dict) or not isinstance(answer.get("reviews"), dict):
+                        raise ValueError("The independent reviewer returned no section reviews.")
+                    answer = {"reviews": dict(answer["reviews"])}
+                    held = {sid: f"{sid}: {why}" for sid, why in refused.items() if sid in remaining}
+                    for sid in remaining:
+                        state = partial.get(sid)
+                        row = answer["reviews"].get(sid)
+                        if state is None or sid in held or not isinstance(row, dict):
+                            continue
+                        before = (len(state.claims), len(state.pending))
+                        answer["reviews"][sid] = merged[sid] = state.absorb(row, attempt < 2)
+                        grew = grew or len(state.claims) > before[0] or len(state.pending) < before[1]
+                        if state.error():
+                            held[sid] = f"{sid}: {state.error()}"
+                    valid, errors = _validate_reviews(
+                        answer, {sid: s for sid, s in remaining.items() if sid not in held},
+                        sources, d, analysis, interpretive,
+                    )
+                    errors += list(held.values())
                 except (ValueError, asyncio.TimeoutError) as exc:
+                    if review_integrity.is_outage(exc):
+                        raise
                     answer, valid, errors = None, {}, [str(exc) or type(exc).__name__]
                 if valid and attempt < 2:
                     for sid, review in list(valid.items()):
@@ -2541,18 +2954,25 @@ async def review_sections(plan, d, call, selected=None):
                                 f"{sid}: quote is not an exact excerpt from the cited passage; "
                                 "copy the supporting sentence exactly, without a paraphrased ellipsis"
                             )
-                grew = False
                 for message in errors:
                     sid, _, reason = message.partition(": ")
                     review = ((answer or {}).get("reviews") or {}).get(sid) if isinstance(answer, dict) else None
-                    if reason.startswith("citation review missing") and isinstance(review, dict):
-                        claims = list(review.get("claims") or [])
-                        grew = grew or len(claims) > len(partial.get(sid, []))
-                        partial[sid] = claims
+                    conflict = reason == review_integrity.CONFLICT
+                    if conflict and sid in partial:
+                        grew = grew or partial[sid].conflict is None
+                        partial[sid].ask_verdict()
+                    if sid in partial or sid not in remaining or not review_integrity.PartialReview.usable(review):
+                        continue
+                    state = _partial_review(sid, remaining[sid], sources, d, analysis, interpretive)
+                    row = state.absorb(review, attempt < 2)
+                    if conflict:
+                        state.ask_verdict()
+                    if state.claims or state.findings or state.requote or state.pending or conflict:
+                        grew = grew or conflict or bool(state.claims and reason.startswith("citation review missing"))
+                        partial[sid], merged[sid] = state, row
                 accepted.update(valid)
                 if job is not None:
-                    for sid, reviewed in valid.items():
-                        job.put(section_key(sid), reviewed)
+                    review_speed.save_many(job, {section_key(sid): reviewed for sid, reviewed in valid.items()})
                 remaining = {sid: s for sid, s in remaining.items() if sid not in accepted}
                 if not remaining:
                     return accepted
@@ -2560,6 +2980,15 @@ async def review_sections(plan, d, call, selected=None):
                 logger.info("Independent review retry: %s", error[:1200])
                 if attempt >= 1 and not valid and not grew:
                     break
+            if partial:
+                rows = dict(answer["reviews"]) if isinstance(answer, dict) else {}
+                for sid, state in partial.items():
+                    if sid in remaining:
+                        if state.error():
+                            rows.pop(sid, None)
+                        else:
+                            rows[sid] = merged[sid]
+                answer = {"reviews": rows}
             recovered = _recover_omitted_citations(answer, remaining, sources, d, analysis, interpretive)
             if recovered:
                 accepted.update(recovered)
@@ -2569,10 +2998,7 @@ async def review_sections(plan, d, call, selected=None):
                 remaining = {sid: s for sid, s in remaining.items() if sid not in accepted}
                 if not remaining:
                     return accepted
-            raise RecoverableAcademicError(
-                "Independent academic review is incomplete. Your work is saved; retry to continue. "
-                + error[:700]
-            )
+            raise incomplete(error)
 
         key = review_cache_key(
             "independent-review-v15", requested=requested, inventory=inventory, sources=sources, **scope,
@@ -2593,7 +3019,9 @@ async def review_sections(plan, d, call, selected=None):
                 async def again(stale=stale, result=result):
                     try:
                         fresh = await run(stale)
-                    except RecoverableAcademicError:
+                    except RecoverableAcademicError as exc:
+                        if review_integrity.is_outage(exc):
+                            raise
                         fresh = {}
                     merged = {}
                     for sid in stale:
@@ -2612,11 +3040,24 @@ async def review_sections(plan, d, call, selected=None):
                     return merged
 
                 result = dict(result, **await checkpoints.stage("independent-review-requote-v15:" + key, again))
+        return result
+
+    if entailment.active():
+        reviewed_batches = await review_speed.together([lambda b=b: review_batch(b) for b in batches])
+    else:
+        reviewed_batches = [await review_batch(b) for b in batches]
+    for result in reviewed_batches:
         completed.update(result)
-    return {
+    result = {
         sid: refresh_saved_review(review, d, analysis, inventory.get(sid), interpretive, sources)
         for sid, review in completed.items()
     }
+    for sid in selected_ids:
+        gaps = _coverage_gaps(result.get(sid), inventory[sid], sources)
+        if gaps:
+            raise incomplete(f"{sid}: evidence coverage is incomplete ({', '.join(gaps)})")
+        result[sid] = review_integrity.identify(result[sid], _statement_index(inventory[sid]))
+    return result
 
 
 async def technical_findings(plan, d, call, protected=frozenset(), analysis=None):
@@ -2634,12 +3075,32 @@ async def technical_findings(plan, d, call, protected=frozenset(), analysis=None
 
     def saved_key(block):
         return "technical-check-v15:" + checkpoints.digest(dict(
-            title=plan.get("title"), text=statements[block], results=verified, criteria=TECHNICAL_PROMPT,
+            title=plan.get("title"), topic=d.get("input", ""), text=statements[block], results=verified,
+            criteria=TECHNICAL_PROMPT, policy=review_speed.policy(),
         ))
 
     extra = dict(verifiedResults=verified) if verified else {}
-    verdicts = await _batched_verdicts(
-        TECHNICAL_PROMPT, statements, call, saved_key, job, extra=dict(title=plan.get("title"), topic=d.get("input", ""), **extra),
+    contract = evidence.trusted(plan.get("evidenceContract"))
+
+    def technical():
+        return _batched_verdicts(
+            TECHNICAL_PROMPT, statements, call, saved_key, job,
+            extra=dict(title=plan.get("title"), topic=d.get("input", ""), **extra),
+        )
+
+    async def coherent_check():
+        if paragraph_repair.active(contract):
+            return await paragraph_repair.model_findings(plan, d, call, protected, analysis)
+        return []
+
+    # Each check reads only the unchanged plan and covers a distinct failure mode.
+    checks = [
+        technical, coherent_check,
+        lambda: absolute_claim_findings(plan, d, call, statements, owner, job),
+        lambda: statistic_findings(plan, call, statements, owner, job),
+    ]
+    verdicts, coherent, absolute, statistics = await review_speed.together(
+        checks, None if entailment.active() else 1,
     )
     findings = []
     for block, verdict in verdicts.items():
@@ -2656,16 +3117,7 @@ async def technical_findings(plan, d, call, protected=frozenset(), analysis=None
         finding for finding in findings
         if not cited_passage_supports_technical_excerpt(plan, finding, d.get("input", ""))
     ]
-    contract = evidence.trusted(plan.get("evidenceContract"))
-    coherent = []
-    if paragraph_repair.active(contract):
-        coherent = await paragraph_repair.model_findings(plan, d, call, protected, analysis)
-    return (
-        findings
-        + await absolute_claim_findings(plan, d, call, statements, owner, job)
-        + await statistic_findings(plan, call, statements, owner, job)
-        + coherent
-    )
+    return findings + absolute + statistics + coherent
 
 
 def cited_passage_supports_technical_excerpt(plan, finding, topic=""):
@@ -2714,15 +3166,23 @@ async def absolute_claim_findings(plan, d, call, statements, owner, job):
     if not candidates:
         return []
     flagged = {}
-    for attempt in range(ABSOLUTE_PASSES):
-        def saved_key(item, attempt=attempt):
+
+    def one_pass(attempt):
+        def saved_key(item):
             return "absolute-check-v15:" + checkpoints.digest(dict(
                 title=plan.get("title"), text=candidates[item], attempt=attempt, criteria=ABSOLUTE_PROMPT,
+                policy=review_speed.policy(),
             ))
 
-        verdicts = await _batched_verdicts(
+        return _batched_verdicts(
             ABSOLUTE_PROMPT, candidates, call, saved_key, job, extra=dict(title=plan.get("title")),
         )
+
+    # Every pass is still a separate request.
+    passes = await review_speed.together(
+        [lambda a=a: one_pass(a) for a in range(ABSOLUTE_PASSES)], None if entailment.active() else 1,
+    )
+    for verdicts in passes:
         for item, verdict in verdicts.items():
             if verdict.get("correct") is False and not _retracted(str(verdict.get("reason") or "")):
                 flagged.setdefault(item, verdict)
@@ -3398,6 +3858,7 @@ async def statistic_findings(plan, call, statements, owner, job):
     def saved_key(item):
         return "statistic-check-v16:" + checkpoints.digest(dict(
             title=plan.get("title"), text=candidates[item], criteria=STATISTIC_PROMPT,
+            tolerance=STATISTIC_TOLERANCE, policy=review_speed.policy(),
         ))
 
     async def judged(prompt, payload):
@@ -3430,66 +3891,153 @@ async def statistic_findings(plan, call, statements, owner, job):
     return findings
 
 
-async def _batched_verdicts(prompt, items, call, saved_key, job, extra=None, batch=None):
-    """Judge texts in small batches, reusing saved verdicts; fail closed when any verdict stays missing."""
-    verdicts, pending = {}, []
-    for item in items:
-        saved = job.get(saved_key(item)) if job is not None else None
-        if isinstance(saved, dict):
-            verdicts[item] = saved
-        else:
-            pending.append(item)
-    batches, current, size = [], [], 0
-    most, chars = batch or ((12, 6500) if entailment.active() else (TECHNICAL_BATCH_STATEMENTS, TECHNICAL_BATCH_CHARS))
-    for item in pending:
-        if current and (
-            len(current) >= most or size + len(items[item]) > chars
-        ):
+def _saved_verdict(saved):
+    return isinstance(saved, dict) and isinstance(saved.get("correct"), bool)
+
+
+def _read_verdicts(answer, asked):
+    """One usable row per requested id. Conflicting rows for one id leave that id unresolved."""
+    rows = answer.get("results") if isinstance(answer, dict) else None
+    found, conflicted = {}, set()
+    for row in rows if isinstance(rows, list) else []:
+        if not isinstance(row, dict) or str(row.get("id")) not in asked:
+            continue
+        item, verdict = str(row["id"]), _technical_verdict(row)
+        if verdict is None:
+            continue
+        if item in found and _technical_verdict(found[item]) != verdict:
+            conflicted.add(item)
+        found[item] = row
+    return {item: row for item, row in found.items() if item not in conflicted}
+
+
+def _verdict_record(row):
+    record = dict(
+        correct=_technical_verdict(row),
+        evidence=str(row.get("evidence") or "")[:700],
+        reason=str(row.get("reason") or "")[:400],
+    )
+    if row.get("rejectedFigures"):
+        record["rejectedFigures"] = row["rejectedFigures"]
+    return record
+
+
+def verdict_batches(pending, items, most, chars, slack=False):
+    """Split independent items into requests. With ``slack`` a short tail joins the other requests."""
+    def split(most, chars):
+        batches, current, size = [], [], 0
+        for item in pending:
+            if current and (len(current) >= most or size + len(items[item]) > chars):
+                batches.append(current)
+                current, size = [], 0
+            current.append(item)
+            size += len(items[item])
+        if current:
             batches.append(current)
-            current, size = [], 0
-        current.append(item)
-        size += len(items[item])
-    if current:
-        batches.append(current)
+        return batches
+
+    batches = split(most, chars)
+    if slack and len(batches) > 1:
+        tail = batches[-1]
+        if len(tail) <= most // 3 and sum(len(items[i]) for i in tail) <= chars // 3:
+            total = sum(len(items[i]) for i in pending)
+            count = len(batches) - 1
+            # Spread the items evenly; no request grows by more than a fifth.
+            for room in (1.05, 1.1, 1.15, 1.2):
+                even = split(min(int(most * 1.2), -(-len(pending) // count) + 1),
+                             min(int(chars * 1.2), max(int(total / count * room), chars // 2)))
+                if len(even) == count:
+                    return even
+            even = split(int(most * 1.2), int(chars * 1.2))
+            if len(even) == count:
+                return even
+    return batches
+
+
+async def _batched_verdicts(prompt, items, call, saved_key, job, extra=None, batch=None):
+    """Judge texts in small batches, reusing saved verdicts; fail closed when any verdict stays missing.
+
+    Identical texts are judged once and every id receives that verdict. A retry asks only for
+    unresolved ids. Verdicts resolved before a failure are kept for the next attempt.
+    """
+    verdicts, pending, twins, first = {}, [], {}, {}
+    held = review_speed.memo() if job is None else None
+    keys = {item: saved_key(item) for item in items} if job is not None or held is not None else {}
+
+    def lookup(item):
+        if job is not None:
+            return job.get(keys[item])
+        return copy.deepcopy(held.get(keys[item])) if held is not None else None
+
+    def keep(records):
+        entries = {keys[item]: record for item, record in records.items()} if keys else {}
+        if job is not None:
+            review_speed.save_many(job, entries)
+        elif held is not None:
+            held.update(copy.deepcopy(entries))
+
+    for item in items:
+        saved = lookup(item)
+        if _saved_verdict(saved):
+            verdicts[item] = saved
+            continue
+        # Share a verdict only when both the text and its cache identity match.
+        identity = (items[item], keys.get(item))
+        if identity in first:
+            twins[item] = first[identity]
+        else:
+            first[identity] = item
+            pending.append(item)
+    most, chars = batch or ((12, 6500) if entailment.active() else (TECHNICAL_BATCH_STATEMENTS, TECHNICAL_BATCH_CHARS))
+    batches = verdict_batches(pending, items, most, chars, slack=entailment.active())
+
+    down = []  # The provider outage that stopped this check.
+
+    async def ask(asked):
+        if down:
+            return {}, down[0]
+        payload = dict(extra or {}, statements=[dict(id=item, text=items[item]) for item in asked])
+        try:
+            answer = await call(prompt, payload)
+        except (ValueError, asyncio.TimeoutError) as exc:
+            if review_speed.outage(exc):
+                down.append(exc)
+                return {}, exc
+            logger.info("Technical correctness check retry: %s", exc)
+            return {}, exc if getattr(exc, "provider_failure", False) else None
+        return _read_verdicts(answer, set(asked)), None
 
     async def one(batch):
-        payload = dict(extra or {}, statements=[dict(id=item, text=items[item]) for item in batch])
-        results = {}
+        results, outage = {}, None
         for _ in range(2):
-            try:
-                answer = await call(prompt, payload)
-            except (ValueError, asyncio.TimeoutError) as exc:
-                logger.info("Technical correctness check retry: %s", exc)
-                continue
-            rows = answer.get("results") if isinstance(answer, dict) else None
-            for row in rows if isinstance(rows, list) else []:
-                if isinstance(row, dict) and str(row.get("id")) in batch and _technical_verdict(row) is not None:
-                    results[str(row["id"])] = row
-            if set(results) == set(batch):
+            got, outage = await ask([item for item in batch if item not in results])
+            results.update(got)
+            if len(results) == len(batch) or down:
                 break
-        if set(results) != set(batch):
-            raise RecoverableAcademicError(
+        left = [item for item in batch if item not in results]
+        if results and len(left) > 1 and outage is None:
+            # Split what two attempts left unresolved into at most two smaller requests.
+            half = (len(left) + 1) // 2
+            for part in (left[:half], left[half:]):
+                got, outage = await ask(part)
+                results.update(got)
+                if outage is not None:
+                    break
+        records = {item: _verdict_record(results[item]) for item in batch if item in results}
+        verdicts.update(records)
+        keep(records)
+        if len(results) != len(batch):
+            raise review_speed.tagged(RecoverableAcademicError(
                 "The technical correctness check is incomplete. Your work is saved; retry to continue."
-            )
-        for item in batch:
-            row = results[item]
-            verdicts[item] = dict(
-                correct=_technical_verdict(row),
-                evidence=str(row.get("evidence") or "")[:700],
-                reason=str(row.get("reason") or "")[:400],
-            )
-            if row.get("rejectedFigures"):
-                verdicts[item]["rejectedFigures"] = row["rejectedFigures"]
-            if job is not None:
-                job.put(saved_key(item), verdicts[item])
+            ), down[0] if down else None)
 
     if entailment.active():
-        for result in await asyncio.gather(*(one(b) for b in batches), return_exceptions=True):
-            if isinstance(result, BaseException):
-                raise result
+        review_speed.first_failure(await asyncio.gather(*(one(b) for b in batches), return_exceptions=True))
     else:
         for b in batches:
             await one(b)
+    for item, original in twins.items():
+        verdicts[item] = copy.deepcopy(verdicts[original])
     return verdicts
 
 
@@ -3503,30 +4051,20 @@ def _summary_ids(inventory):
     }
 
 
-def protected_blocks(plan, analysis):
+def protected_blocks(plan, analysis, kind=None):
     protected = set()
     if not analysis:
         return protected
-    from .display_consistency import display_notation as notation
-    from .planner import clean_soft
-
-    def display_notation(value):
-        return " ".join(notation(str(value)).split())
-
-    paragraphs = {
-        display_notation(clean_soft(p, p)) for p in analysis["paragraphs"]
-    } | {display_notation(p) for p in analysis["paragraphs"]}
-    if entailment.active() or entailment.enabled_for(evidence.trusted(plan.get("evidenceContract")) or {}):
-        # The chart depends on this exact sentence, so rewriting it can only fail.
-        series = analysis_chain.chart_series(analysis)
-        if series:
-            own = analysis_chain.chart_sentence(series)
-            paragraphs |= {display_notation(own), display_notation(clean_soft(own, own))}
+    contract = evidence.trusted(plan.get("evidenceContract")) or {}
+    kind = kind or contract.get("kind")
+    # The chart depends on its exact sentence, so rewriting it can only fail.
+    chart = entailment.active() or entailment.enabled_for(contract)
+    paragraphs = verified_analysis.protected_forms(analysis, kind, chart)
     for group, _, blocks in evidence.blocks(plan):
         for j, b in enumerate(blocks):
-            if b[0] == "p" and display_notation(str(b[1])) in paragraphs:
+            if b[0] == "p" and verified_analysis.canonical(b[1]) in paragraphs:
                 protected.add(f"{group}.{j}")
-            elif b[0] == "table" and analysis_chain.matches_verified_table(b[1], analysis["table"]["rows"]):
+            elif b[0] == "table" and analysis_chain.matches_verified_table(b[1], analysis["table"]["rows"], kind):
                 protected.add(f"{group}.{j}")
             elif b[0] == "fig" and b[1] == "truss":
                 protected.add(f"{group}.{j}")
@@ -3558,6 +4096,10 @@ def _replace(block, value, kind, abstract=False):
         from .code_evidence import demonstration_issue
 
         issue = demonstration_issue(result[1])
+        if not issue and reliability.active():
+            from .code_boundaries import boundary_issue
+
+            issue = boundary_issue(result[1])
         if issue:
             raise ValueError("Repaired code could not be executed. " + issue)
         return result
@@ -3658,6 +4200,38 @@ def review_input(plan, job):
         draft = previous["plan"]
     analysis_chain.align_unit_rows(draft, (draft.get("academicPlan") or {}).get("analysis"))
     return draft
+
+
+def restore_saved_analysis(plan, d, job=None):
+    """Restore verified analysis that an older engine altered in a saved draft.
+
+    Only the analysis recomputed from the signed contract is used. Raises
+    ``verified_analysis.Unrecoverable`` when the draft cannot be made whole.
+    """
+    contract = evidence.trusted(plan.get("evidenceContract"))
+    if not contract or not contract.get("analysisSpec"):
+        return 0
+    if contract.get("topic") != d.get("input") or contract.get("kind") != d.get("kind"):
+        return 0  # Evidence signed for another report restores nothing here.
+    before = content_digest(plan)
+    candidate = copy.deepcopy(plan)
+    restored = verified_analysis.restore(candidate, contract, d.get("kind"))
+    if not restored:
+        return 0
+    analysis = verified_analysis.from_contract(contract)
+    fixed = protected_blocks(candidate, analysis, d.get("kind"))
+    _, sources, _ = source_evidence(candidate, d)
+    stuck = [f for f in _blocking(deterministic(candidate, d, sources, analysis))
+             if f["block"] in fixed and f["category"] not in ("heading mismatch", "figure reference", "SDG alignment")]
+    if stuck:
+        raise verified_analysis.Unrecoverable("The saved analysis cannot pass the current checks. " + stuck[0]["message"])
+    plan.clear()
+    plan.update(candidate)
+    saved = job.get(PENDING_REVIEW) if job is not None else None
+    if isinstance(saved, dict) and isinstance(saved.get("plan"), dict) and content_digest(saved["plan"]) == before:
+        # The earlier failures came from the altered analysis, so they do not count against this draft.
+        job.put(PENDING_REVIEW, dict(saved, plan=plan, findings=[], history=[], failedRuns=0, layoutPending=True))
+    return restored
 
 
 PASSED_REVIEW = "independent-review-passed-v15"
@@ -3945,6 +4519,12 @@ def _effective_planned_objectives(academic, analysis):
                 "No parametric or percentage sensitivity sweep was computed in calculatedAnalysis; "
                 "do not require sensitivity percentages or sensitivity results."
             )
+    code = academic.get("code")
+    if isinstance(code, dict):
+        if code.get("review"):
+            planned["codeReview"] = list(code["review"])
+        if code.get("note"):
+            planned["codeNote"] = code["note"]
     return planned
 
 
@@ -4091,10 +4671,11 @@ def repair_local_defects(plan, findings, protected, kind):
             continue
         if defect != "presentation" or not current or current[0] != "p":
             continue
-        if "repeat" not in str(finding.get("category") or "").casefold() and "repeat" not in str(finding.get("message") or "").casefold():
+        if "repetition" != str(finding.get("category") or "").casefold() and "repeat" not in str(finding.get("category") or "").casefold() and "repeat" not in str(finding.get("message") or "").casefold():
             continue
         sentence = _flagged_sentence(str(current[1]), finding)
-        if not sentence or not _sentence_seen_earlier(plan, block, sentence):
+        if not sentence or not (_sentence_seen_earlier(plan, block, sentence) or any(
+                _norm(sentence) in _norm(text) for other, text in _prose(plan).items() if other in protected)):
             continue
         kept = [part for part in paragraph_repair.sentences(str(current[1])) if part != sentence]
         remaining = " ".join(kept).strip()
@@ -4109,7 +4690,7 @@ def _removable(finding):
     """Whether deleting the flagged sentence resolves the finding."""
     category = str(finding.get("category") or "").casefold()
     message = str(finding.get("message") or "")
-    if "experimental protocol" in message:
+    if "experimental protocol" in message or category in ("incomplete section", "duplicate reference", "code boundary"):
         return False
     if category in _REMOVABLE:
         return True
@@ -4123,12 +4704,12 @@ def _removable(finding):
     if category in ("academic content", "content", "coherence", "consistency"):
         return bool(_UNSUPPORTED_REVIEW.search(message) or re.search(
             r"\brepeat|\brepetit|\bredundan|\brestat|\birrelevant|\bunrelated|\bnot support", message, re.I))
-    return bool(re.search(r"citation|unsupported|incorrect|inaccura|overstat|overgenerali|repeat|repetit|redundan|"
+    return bool(re.search(r"citation|unsupported|incorrect|inaccura|misleading|overclaim|overstat|overgenerali|repeat|repetit|redundan|"
                           r"factual|misattribut|misrepresent|filler|irrelevant|unrelated", category)) and not re.search(
         r"missing", category)
 
 
-_DANGLING = re.compile(r"dangling:\s*'([^']+)'\s+refers", re.I)
+_DANGLING = re.compile(r"dangling:\s*'([^']+)'\s+(?:refers|has no)", re.I)
 
 
 def _section_heading(plan, block):
@@ -4218,6 +4799,7 @@ def _replacement_for_heading(plan, heading, sources):
     terms = _heading_terms(heading)
     if not terms or not sources:
         return ""
+    coherent = paragraph_repair.active(evidence.trusted(plan.get("evidenceContract")))
     present = " ".join(_prose(plan).values()).casefold()
     chosen = []
     for row in source_material(plan, sources, limit=80, unused_only=False):
@@ -4228,6 +4810,9 @@ def _replacement_for_heading(plan, heading, sources):
             r"^(?:this|the)\s+(?:study|research|review|paper|article)\b", statement, re.I
         ):
             continue
+        if coherent and (paragraph_repair.sentence_issue(statement, sources, None) or paragraph_repair.dangling_reference([statement], 0)
+                         or not paragraph_repair.suits(heading, statement)):
+            continue  # The coherence checks would reject this replacement at once.
         overlap = terms & set(concept_tokens(statement))
         if overlap:
             chosen.append((len(overlap), len(statement.split()), statement, str(row.get("citation") or "")))
@@ -4247,6 +4832,31 @@ def _replacement_for_heading(plan, heading, sources):
     return text if len(text.split()) >= 12 else ""
 
 
+def withdraw_rows(table, findings):
+    """Remove the body rows of a table that findings reject. Returns (table, removed rows) or (None, []).
+
+    Every finding must name exactly one row, and at least two body rows must remain.
+    """
+    rows = table.get("rows") if isinstance(table, dict) else None
+    if not isinstance(rows, list) or not findings:
+        return None, []
+    texts = [" | ".join(map(str, r)) for r in rows]
+    drop = set()
+    for finding in findings:
+        proof = _norm(finding.get("evidence")).strip(" .|")
+        if not _removable(finding) or len(proof) < 8:
+            return None, []
+        hits = [i for i, t in enumerate(texts) if i and (_norm(t) == proof or proof in _norm(t))]
+        exact = [i for i in hits if _norm(texts[i]) == proof]
+        hits = exact or hits
+        if len(hits) != 1:
+            return None, []
+        drop.add(hits[0])
+    if len(rows) - 1 - len(drop) < 2:
+        return None, []
+    return dict(table, rows=[r for i, r in enumerate(rows) if i not in drop]), [texts[i] for i in sorted(drop)]
+
+
 def clear_removable_defects(plan, findings, sources, protected):
     """Withdraw sentences the reviewer already rejected, and drop a paragraph that is only that defect."""
     by_block = {}
@@ -4262,6 +4872,15 @@ def clear_removable_defects(plan, findings, sources, protected):
         except ValueError:
             continue
         current = group[index]
+        if current and current[0] == "table" and paragraph_repair.active(
+                evidence.trusted(plan.get("evidenceContract"))):
+            others = [f for f in findings if str(f.get("block") or "") == block]
+            trimmed, gone = withdraw_rows(_content(current), others)
+            if trimmed:
+                group[index] = ("table", trimmed["rows"], *current[2:])
+                withdrawn.extend(gone)
+                changed = True
+            continue
         if not current or current[0] != "p":
             continue
         text = str(current[1])
@@ -4274,6 +4893,17 @@ def clear_removable_defects(plan, findings, sources, protected):
                 changed = True
                 current = group[index]
         left, gone = withdraw_unrepaired(text, by_block[block], sources)
+        coherent = paragraph_repair.active(evidence.trusted(plan.get("evidenceContract")))
+        if gone and coherent:
+            # Followers of a withdrawn sentence go with it, even when too little remains to stand alone.
+            left, orphans = paragraph_repair.mend(text, left, floor=0)
+            gone = gone + orphans
+        if gone and len(left.split()) >= 12 and reliability.for_plan(plan) \
+                and not section_integrity.keeps_enough(plan, block, left):
+            replacement = _replacement_for_heading(plan, _section_heading(plan, block), sources)
+            updated = " ".join(part for part in (left, replacement) if part).strip()
+            if replacement and replacement not in left and not any(_flagged_sentences(updated, f) for f in by_block[block]):
+                left = updated
         if gone and len(left.split()) >= 12:
             group[index] = ("p", left, *current[2:])
             withdrawn.extend(gone)
@@ -4284,6 +4914,14 @@ def clear_removable_defects(plan, findings, sources, protected):
         covered = still or any(_norm(finding.get("evidence")) == flagged for finding in by_block[block])
         if not covered and gone and len(left.split()) < 12:
             covered = True
+            if coherent and not _section_keeps_prose(plan, block):
+                replacement = _replacement_for_heading(plan, _section_heading(plan, block), sources)
+                updated = " ".join(part for part in (left, replacement) if part).strip()
+                if replacement and not any(_flagged_sentences(updated, f) for f in by_block[block]):
+                    group[index] = ("p", updated, *current[2:])
+                    withdrawn.extend(gone)
+                    changed = True
+                continue
         if covered and _section_keeps_prose(plan, block):
             del group[index]
             withdrawn.append(text)
@@ -4408,6 +5046,8 @@ def screen_repair(original, text, sources, topic, removed, elsewhere=(), analysi
     Returns the screened text and the dropped sentences. Nothing is dropped when too little
     of the paragraph would remain; the review then judges it.
     """
+    from . import guard_repair
+
     before = {_norm(s) for s in sentences(original)}
     kept, dropped = [], []
     for sentence in sentences(text):
@@ -4418,7 +5058,8 @@ def screen_repair(original, text, sources, topic, removed, elsewhere=(), analysi
         weak = bool(_claim_scope_issue(sentence, sources, False, analysis, topic)) or any(
             (sources.get(n) or {}).get("passage") and not supporting_passage_quote(sentence, sources[n], topic)
             for n in cited
-        ) or any(similarity(sentence, old) >= 0.75 for old in removed) or (
+        ) or any(similarity(sentence, old) >= 0.75 and not guard_repair.correction(sentence, old, sources)
+                 for old in removed) or (
             coherent and bool(paragraph_repair.sentence_issue(sentence, sources, analysis))
         ) or (
             len(concept_tokens(sentence)) >= 8 and any(similarity(sentence, old) >= 0.6 for old in elsewhere)
@@ -4490,6 +5131,14 @@ def _addition_issue(addition, sources, topic, removed):
     return ""
 
 
+def _appended(text, added):
+    """Add sentences to a paragraph, ahead of a closing pointer to its figure."""
+    pointer = re.search(r"\s*(Figure \d+ shows the structure named in its caption\.)\s*$", text)
+    if pointer and pointer.start():
+        return " ".join([text[:pointer.start()], *added, pointer[1]])
+    return f"{text} {' '.join(added)}"
+
+
 async def balance_pages(plan, d, call, needs, sources, analysis, protected=frozenset(), removed=(), prefer=(), reasoning=False):
     """Append source-grounded sentences to pages that need ``needs[group]`` more words."""
     inventory = sections(plan, d["kind"])
@@ -4555,6 +5204,7 @@ async def balance_pages(plan, d, call, needs, sources, analysis, protected=froze
     result = copy.deepcopy(plan)
     pending, problem = dict(request), ""
     spent = set()
+    refused = set()  # (block, addition) already rejected for this request.
 
     def without_spent(row):
         left = [m for m in row["sourceMaterial"] if m["statement"] not in spent]
@@ -4592,23 +5242,33 @@ async def balance_pages(plan, d, call, needs, sources, analysis, protected=froze
                                     ", in the vocabulary of this subject and only where it belongs")
             answer = await call(base + rules, payload)
         except (ValueError, asyncio.TimeoutError) as exc:
+            review_speed.raise_outage(exc)
             problem = str(exc) or "The request timed out."
             continue
         additions = answer.get("additions") if isinstance(answer, dict) else None
         additions = additions if isinstance(additions, dict) else {}
         problems = []
+        before = None
         if entailment.active():
-            await entailment.judge([a for a in additions.values() if isinstance(a, str)], sources, call,
-                                   d.get("input", ""))
+            await entailment.judge([a for k, a in additions.items() if k in pending and isinstance(a, str)
+                                    and (k, " ".join(a.split())) not in refused], sources, call, d.get("input", ""))
         for key, row in list(pending.items()):
             addition = additions.get(key)
             if not isinstance(addition, str) or not addition.strip():
                 problems.append(f"{key}: no sentences were returned.")
                 continue
+            mark = (key, " ".join(addition.split()))
+            if mark in refused:
+                problems.append(f"{key}: the same rejected sentences were returned again.")
+                continue
+            refused.add(mark)
             # Keep each acceptable sentence; one weak sentence need not discard the rest.
-            good, count = [], 0
+            good, count, lost = [], 0, False
             for sentence in _whole_sentences(addition):
                 issue = _addition_issue(sentence, sources, d.get("input", ""), removed)
+                if not issue and lost and coherent and paragraph_repair.orphaned(
+                        f"An earlier sentence. {sentence}", sentence):
+                    issue = "This sentence depends on a rejected one: " + sentence[:160]
                 if not issue and (len(sentence.split()) < 7 or not re.match(r"[A-Z]", sentence)):
                     issue = "Write complete sentences."
                 if not issue and coherent and (extra := paragraph_repair.sentence_issue(sentence, sources, analysis)):
@@ -4629,6 +5289,7 @@ async def balance_pages(plan, d, call, needs, sources, analysis, protected=froze
                 if coherent and row["sourceMaterial"] and citation_numbers(sentence, sources):
                     # A statement already used, or one the writer could not restate, is not offered again.
                     spent.add(max(row["sourceMaterial"], key=lambda m: _overlap(sentence, m["statement"]))["statement"])
+                lost = bool(issue)
                 if issue:
                     problems.append(f"{key}: {issue}")
                     continue
@@ -4641,9 +5302,10 @@ async def balance_pages(plan, d, call, needs, sources, analysis, protected=froze
                 continue
             trial = copy.deepcopy(result)
             group, index = _locate(trial, key)
-            before = {(f["block"], f["category"], f["evidence"]) for f in _blocking(deterministic(result, d, sources, analysis))}
+            if before is None:
+                before = {(f["block"], f["category"], f["evidence"]) for f in _blocking(deterministic(result, d, sources, analysis))}
             try:
-                group[index] = _replace(group[index], f"{group[index][1]} {' '.join(good)}", d["kind"])
+                group[index] = _replace(group[index], _appended(str(group[index][1]), good), d["kind"])
                 trial = validate_content(trial, d)
             except ValueError as exc:
                 problems.append(f"{key}: {exc}")
@@ -4655,7 +5317,8 @@ async def balance_pages(plan, d, call, needs, sources, analysis, protected=froze
             if new:
                 problems.append(f"{key}: {new[0]['message']}")
                 continue
-            result = trial
+            result, before = trial, None
+            refused.discard(mark)
             left = row["addWords"] - count
             if left > 20:
                 pending[key] = dict(row, paragraph=_prose(result)[key], addWords=left)
@@ -4669,11 +5332,22 @@ async def balance_pages(plan, d, call, needs, sources, analysis, protected=froze
     return result
 
 
+def _changes(answer, asked):
+    """The corrections of a repair answer, also when they came without the enclosing field."""
+    if not isinstance(answer, dict):
+        return None
+    changes = answer.get("changes")
+    if changes is None and answer and set(answer) <= set(asked):
+        return dict(answer)
+    return changes
+
+
 async def _chunked_repair(call, payload, size=4):
     """Repair many blocks in smaller requests so that each stays within the provider time limit."""
     keys = list(payload["blocks"])
     changes, failure = {}, None
-    for start in range(0, len(keys), size):
+
+    async def one(start):
         chunk = set(keys[start:start + size])
         rows = [f for f in payload["findings"] if f["block"] in chunk or f["category"] == "heading mismatch"]
         ids = {f["sectionId"] for f in rows}
@@ -4687,11 +5361,16 @@ async def _chunked_repair(call, payload, size=4):
         try:
             answer = await call(REPAIR_PROMPT, part)
         except (ValueError, asyncio.TimeoutError) as exc:
-            failure = exc
-            continue
-        got = answer.get("changes") if isinstance(answer, dict) else None
-        if isinstance(got, dict):
-            changes.update({k: v for k, v in got.items() if k in chunk})
+            return {}, exc
+        got = _changes(answer, chunk)
+        return ({k: v for k, v in got.items() if k in chunk} if isinstance(got, dict) else {}), None
+
+    # Chunks own disjoint blocks and each sees the same original context.
+    for got, error in await review_speed.together([lambda s=s: one(s) for s in range(0, len(keys), size)]):
+        changes.update(got)
+        if error is not None:
+            review_speed.raise_outage(error)  # A chunk the provider never answered was not attempted.
+        failure = error if error is not None else failure
     if not changes and failure is not None:
         raise failure
     return {"changes": changes}
@@ -4717,23 +5396,88 @@ def _without_invalid(working, candidate, changed, d, rejected):
 
 def _leaves_gap(original, text):
     parts = sentences(text)
-    return bool(paragraph_repair.mend(original, text)[1]) or any(
+    return paragraph_repair.orphaned(original, text) or any(
         paragraph_repair.dangling_reference(parts, i) for i in range(len(parts))
     )
+
+
+# Defects that lie in the wording of one paragraph, whatever the rest of the report says.
+_INTRINSIC = re.compile(r"unsupported|incorrect|inaccura|misleading|overclaim|overstat|overgenerali|factual|"
+                        r"technical|misattribut|misrepresent|fabricat", re.I)
+_RELATIVE = re.compile(r"inconsisten|contradict|conflict|mismatch|repeat|repetit|redundan|missing|omit|"
+                       r"elsewhere|earlier section|previous section|another section|other section|"
+                       r"section \d|\b\d\.\d\b", re.I)
+
+
+def standing_findings(before, after, old, new):
+    """Keep a reviewer's open defect on a paragraph that did not change between two reviews.
+
+    Asking again about identical text must not clear a defect that nothing corrected.
+    """
+    out = dict(new)
+    for sid, earlier in old.items():
+        fresh = out.get(sid)
+        if not isinstance(fresh, dict) or fresh is earlier or sid not in before or sid not in after:
+            continue
+        held = {f.get("block") for f in _blocking(fresh.get("findings") or [])}
+        kept = []
+        for f in _blocking(earlier.get("findings") or []):
+            key, category, message = f.get("block"), str(f.get("category") or ""), str(f.get("message") or "")
+            text = before[sid]["blocks"].get(key)
+            if (key in held or not isinstance(text, str) or after[sid]["blocks"].get(key) != text
+                    or key in after[sid].get("codeBlocks", [])):
+                continue
+            if message in (_UNESTABLISHED, _STUDENT_DATA_MESSAGE, _UNSUPPORTED_RESULT_MESSAGE,
+                           _CALCULATED_RESULT_MESSAGE) or not _INTRINSIC.search(category):
+                continue
+            if _RELATIVE.search(f"{category} {message}"):
+                continue
+            kept.append(f)
+        if kept:
+            out[sid] = dict(fresh, findings=_combine(fresh.get("findings") or [], kept), verdict="fail")
+    return out
 
 
 OPEN_SUBSTANCE = "substance-open-v1"
 EXAMINED_SUBSTANCE = "substance-examined-v1"
 
 
+CARRIED_REVIEWS = "independent-review-carried-v15"
+OPEN_REVIEW = "independent-review-open-v15"
+
+
+def _carried_key(plan, d, contract, sources, analysis):
+    """Binds reviews kept across an interruption to one exact draft and every other reviewer input."""
+    return review_cache_key(
+        "carried", draft=content_digest(plan), units=plan.get("units"), contract=contract, sources=sources,
+        analysis=analysis, academic=plan.get("academicPlan"), request=d, meaning=entailment.active(),
+    )
+
+
 async def enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=False):
     contract = evidence.trusted(plan.get("evidenceContract")) if grounded else None
-    with entailment.scope(contract) as judged:
-        out, result = await _enforce(plan, d, call, max_repairs=max_repairs, rerender=rerender, grounded=grounded)
+    with entailment.scope(contract) as judged, reliability.scope(contract), review_speed.scope(call) as limited, \
+            claim_tracker.scope():
+        try:
+            out, result = await _enforce(plan, d, limited, max_repairs=max_repairs, rerender=rerender, grounded=grounded)
+        except RecoverableAcademicError as exc:
+            down = review_speed.seen_outage()
+            if down is not None and not review_speed.outage(exc) and str(exc).startswith((
+                    "Independent academic review is incomplete.", "The report did not pass independent academic review.",
+                    "The corrected report could not be fitted")):
+                # A run that the provider partly refused says nothing about the content.
+                review_speed.tagged(exc, down)
+                job = checkpoints.current.get()
+                held = job.get(PENDING_REVIEW) if grounded and job is not None else None
+                if isinstance(held, dict) and not held.get("interrupted"):
+                    job.put(PENDING_REVIEW, dict(held, interrupted=True))
+            raise
         if judged and isinstance(result, dict):
             record = entailment.sealed(out, source_evidence(out, d)[1])
             if record:
                 result = dict(result, citationVerdicts=record)
+            if (tracker := claim_tracker._active.get()) is not None:
+                result = tracker.approve(out, result)
         return out, result
 
 
@@ -4750,14 +5494,22 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
     history = []
     removed, earlier_error, earlier_failures, layout_pending = [], "", 0, False
     baseline = _page_words(working)
+    resumed = False
+    past_findings = []
     if grounded:
         job = checkpoints.current.get()
         saved = job.get(PENDING_REVIEW) if job is not None else None
         if isinstance(saved, dict) and isinstance(saved.get("plan"), dict) and content_digest(saved["plan"]) == content_digest(working):
+            resumed = True
             past = [h for h in saved.get("history") or [] if isinstance(h, dict)]
-            earlier_failures = int(saved.get("failedRuns") or 0) + (1 if past else 0)
+            # A run that a provider outage interrupted did not fail review.
+            owed = bool(past) and not saved.get("interrupted")
+            earlier_failures = int(saved.get("failedRuns") or 0) + (1 if owed else 0)
             earlier_error = next((h["repairError"] for h in reversed(past) if h.get("repairError")), "")
             removed = list(saved.get("removed") or [])
+            if owed:
+                past_findings = [f for h in past for f in _blocking(
+                    [f for f in h.get("findings") or [] if isinstance(f, dict) and f.get("severity")])]
             layout_pending = bool(saved.get("layoutPending"))
             if isinstance(saved.get("baseline"), dict):
                 baseline = {int(k): v for k, v in saved["baseline"].items()}
@@ -4776,16 +5528,54 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                 ]
                 academic["objectives"] = kept
 
+    if grounded and analysis and verified_analysis.missing(working, analysis, d["kind"]):
+        # No rewrite may supply verified analysis; only the signed specification can.
+        try:
+            if verified_analysis.restore(working, contract, d["kind"]):
+                layout_pending = layout_pending or rerender is not None
+        except verified_analysis.Unrecoverable:
+            pass  # The deterministic finding below still withholds the report.
     retire_objectives(working)
+    from . import guard_repair
+    guarded = coherent and reliability.active()
+    if guarded and guard_repair.reorder(working):
+        baseline = _page_words(working)
+        layout_pending = layout_pending or rerender is not None
 
-    def save_draft(findings, pending_layout=False):
+    paused = []
+
+    def interrupted_by(exc):
+        return review_speed.outage(exc) or (
+            review_speed.seen_outage() is not None
+            and str(exc).startswith("Independent academic review is incomplete."))
+
+    def pause(exc):
+        """An outage leaves the draft without counting this run as a failed one."""
+        job = checkpoints.current.get()
+        if grounded and job is not None and not paused and interrupted_by(exc) \
+                and (resumed or isinstance(job.get(PENDING_REVIEW), dict)):
+            save_draft([], layout_pending, interrupted=True)
+
+    async def pausing(work):
+        try:
+            return await work
+        except (ValueError, asyncio.TimeoutError) as exc:
+            pause(exc)
+            raise
+
+    def save_draft(findings, pending_layout=False, interrupted=False):
         job = checkpoints.current.get()
         if grounded and job is not None:
-            job.put(PENDING_REVIEW, dict(
+            if interrupted:
+                paused.append(True)
+            record = dict(
                 plan=working, findings=findings, history=history, removed=removed[-40:],
                 failedRuns=earlier_failures, layoutPending=pending_layout,
                 baseline={str(k): v for k, v in baseline.items()},
-            ))
+            )
+            if interrupted:
+                record["interrupted"] = True
+            job.put(PENDING_REVIEW, record)
 
     async def fit(candidate, prefer=(), last=False):
         from .subject_review import restore_example
@@ -4821,7 +5611,8 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                     raise
                 except SparseLayout:
                     pass
-                except ValueError:
+                except ValueError as exc:
+                    review_speed.raise_outage(exc)
                     candidate = unfitted  # The optional addition did not fit; the corrected text stands.
         if rerender is None:
             return candidate
@@ -4867,25 +5658,232 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                     except SparseLayout:
                         break
                     except ValueError as again:
+                        review_speed.raise_outage(again)
                         error = again
                 else:
                     raise error
 
     protected = protected_blocks(working, analysis)
+    if guarded and guard_repair.settle(working, d, sources, analysis, protected):
+        protected = protected_blocks(working, analysis)
+        layout_pending = layout_pending or rerender is not None
+        save_draft([], layout_pending)
+
     def settle_citations(candidate):
         done = entailment.narrow_groups(candidate, sources, protected)
+        if reliability.active():
+            done = done + settle_diagrams(candidate, d, protected)
+        if guarded:
+            done = done + guard_repair.settle(candidate, d, sources, analysis, protected, shift=False)
         return done + (entailment.detach_standard(candidate, sources, protected) if analysis else [])
 
+    if coherent and reliability.active():
+        for twin, first in bibliography.printed(evidence.references(working), sources).items():
+            # Renumbering a written report is outside review, so no model call is spent on it.
+            error = RecoverableAcademicError(
+                f"The report did not pass independent academic review. {_DUPLICATE} [{twin}] repeats reference [{first}].")
+            error.defects, error.unrepairable = ["duplicate-reference"], True
+            raise error
     if entailment.active():
-        await entailment.judge_plan(working, sources, call, d.get("input", ""), protected)
+        await pausing(entailment.judge_plan(working, sources, call, d.get("input", ""), protected))
         if settle_citations(working):
             save_draft([])
-    reviews = await review_sections(working, d, call)
     substance = []
     ledger_job = checkpoints.current.get() if entailment.active() else None
     carried = (ledger_job.get(OPEN_SUBSTANCE) if ledger_job is not None else None) or []
     saved_examined = ledger_job.get(EXAMINED_SUBSTANCE) if ledger_job is not None else None
     examined = dict(saved_examined) if isinstance(saved_examined, dict) and saved_examined else None
+
+    ahead = {}
+    strict_policy = coherent and reliability.active()
+    ledger = finding_ledger.Ledger(
+        finding_ledger.basis(d, sources, analysis, [REVIEW_PROMPT, TECHNICAL_PROMPT, contract.get("disciplines")]),
+        sources, ledger_job, d.get("input", ""),
+    ) if strict_policy else None
+    tracker = claim_tracker.start(working, d, contract, sources, analysis, ledger, ledger_job) if ledger else None
+    if tracker:
+        tracker.begin(working)
+    read_now = [None]  # Sections a reviewer read since the ledger was last reconciled.
+    pages = len(working.get("body") or []) + (int(working.get("bodyStart", 9)) if d["kind"] == "mini" else 2)
+
+    def reconcile(candidate, reviews_, checks):
+        if ledger is None:
+            return reviews_, checks
+        out = ledger.apply(sections(candidate, d["kind"]), reviews_, checks, protected, read_now[0])
+        read_now[0] = set()
+        return out
+
+    def closing(result):
+        if ledger is not None:
+            result["findingLedger"] = ledger.summary()
+        return result
+
+    def digests(candidate):
+        return {k: checkpoints.digest(v) for s in sections(candidate, d["kind"]).values() for k, v in s["blocks"].items()}
+
+    def unexamined(now_digests):
+        if examined is None:
+            return None
+        moved = relocated(now_digests)
+        only = {k for k, dig in now_digests.items() if examined.get(k) != dig and k not in moved}
+        return tracker.stale(only) if tracker else only
+
+    def relocated(now_digests):
+        """Examined blocks that only shifted within their page: new position -> old position."""
+        if not examined:
+            return {}
+        left = {}
+        for k, dig in examined.items():
+            if now_digests.get(k) != dig:
+                left.setdefault((k.split(".")[0], dig), []).append(k)
+        out = {}
+        for k, dig in now_digests.items():
+            old = left.get((k.split(".")[0], dig))
+            if old and examined.get(k) != dig:
+                out[k] = old.pop(0)
+        return out
+
+    def kept_findings(candidate, rows, now_digests):
+        """Open findings on unchanged blocks, following blocks that shifted."""
+        if examined is None:
+            return []
+        moved = {old: new for new, old in relocated(now_digests).items()}
+        owner = {k: s for s in sections(candidate, d["kind"]).values() for k in s["blocks"]} if moved else {}
+        out = []
+        for f in rows:
+            k = f["block"]
+            if k in now_digests and examined.get(k) == now_digests[k]:
+                out.append(f)
+            elif k in moved:
+                out.append(_finding(owner[moved[k]], moved[k], f["category"], f["severity"], f["message"], f["evidence"]))
+        return out
+
+    def ahead_key(candidate, only=None):
+        return (content_digest(candidate), frozenset(protected), None if only is None else frozenset(only))
+
+    async def review_ahead(candidate, selected=None, whole=None):
+        """Review sections while the independent checks of the same text run alongside.
+
+        ``whole`` is "changed" or "all" when a whole-report check follows this review.
+        """
+        args = () if selected is None else (selected,)
+        review_speed.forget_outage()
+        if selected is None:
+            read_now[0] = None
+        elif read_now[0] is not None:
+            read_now[0] = read_now[0] | set(selected)
+
+        async def read():
+            if ledger is not None and selected is not None and not selected:
+                return {}
+            return await review_sections(candidate, d, call, *args)
+
+        if not (entailment.active() and review_speed.parallel()):
+            return await read()
+        await entailment.judge_plan(candidate, sources, call, d.get("input", ""), protected_blocks(candidate, analysis))
+        ahead.clear()
+        mark = ahead_key(candidate)
+        thunks = [read,
+                  lambda: technical_findings(candidate, d, call, protected, analysis)]
+        only = unexamined(digests(candidate)) if whole == "changed" else None
+        if whole:
+            thunks.append(lambda: paragraph_repair.substance_findings(candidate, d, call, protected, analysis, only))
+        out = await review_speed.together(thunks)
+        ahead["technical"] = (mark, out[1])
+        if whole:
+            ahead["substance"] = (ahead_key(candidate, only), out[2])
+        return out[0]
+
+    async def technical_now(candidate):
+        mark, found = ahead.pop("technical", (None, None))
+        if mark == ahead_key(candidate):
+            return found
+        return await technical_findings(candidate, d, call, protected, analysis)
+
+    async def substance_now(candidate, only=None):
+        mark, found = ahead.pop("substance", (None, None))
+        if mark == ahead_key(candidate, only):
+            return found
+        return await paragraph_repair.substance_findings(candidate, d, call, protected, analysis, only)
+
+    def carry(candidate, kept, recheck):
+        """Remember the reviews this run would keep, so that a resumed run reviews the same sections."""
+        if ledger_job is not None:
+            ledger_job.put(CARRIED_REVIEWS, dict(
+                key=_carried_key(candidate, d, contract, sources, analysis), recheck=sorted(recheck),
+                reviews={sid: r for sid, r in kept.items() if sid not in recheck},
+            ))
+
+    def carried_reviews():
+        saved = ledger_job.get(CARRIED_REVIEWS) if resumed and ledger_job is not None else None
+        if not isinstance(saved, dict) or saved.get("key") != _carried_key(working, d, contract, sources, analysis):
+            return None
+        kept, recheck = saved.get("reviews"), set(saved.get("recheck") or [])
+        now = sections(working, d["kind"])
+        if not isinstance(kept, dict) or not kept or not recheck or set(kept) | recheck != set(now) \
+                or set(kept) & recheck or (ledger is None and _summary_ids(now) - recheck):
+            return None
+        interpretive = "interpretive" in list(contract.get("disciplines") or []) and not analysis
+        out = {}
+        for sid, r in kept.items():
+            if not isinstance(r, dict) or not isinstance(r.get("findings"), list) or _review_quote_mismatch(r, sources):
+                return None
+            out[sid] = refresh_saved_review(r, d, analysis, now[sid], interpretive, sources)
+            if out[sid].get("verdict") != "pass" or _blocking(out[sid]["findings"]):
+                return None
+        return out, recheck
+
+    async def recheck_sections(candidate, kept, recheck):
+        carry(candidate, kept, recheck)
+        updated = await pausing(review_ahead(candidate, recheck, whole="changed"))
+        return {**kept, **updated}
+
+    def impossible(rows):
+        """Findings that no repair of this draft can resolve."""
+        return [f for f in rows if f.get("message") == verified_analysis.MISSING
+                or f.get("category") == "duplicate reference"]
+
+    def reread(before, after, kept):
+        """Changed sections, summaries that rest on what changed, and open sections a reading can settle."""
+        changed = {sid for sid in after if before[sid] != after[sid]}
+        again = changed | finding_ledger.dependents(before, after, _summary_ids(after) - changed)
+        again |= tracker.reread(upcoming[0], after) - changed
+        for sid, r in kept.items():
+            if sid in again or sid not in after:
+                continue
+            if (r.get("verdict") != "pass" or _blocking(r["findings"])) and ledger.needs_review(after, sid):
+                again.add(sid)
+        return again
+
+    upcoming = [None]
+
+    def dependencies_of(before, after, kept, candidate=None):
+        upcoming[0] = candidate
+        """Sections to review again after a cleanup: changed ones, open ones and dependent summaries."""
+        if set(before) != set(after):
+            return None
+        if ledger is not None:
+            return reread(before, after, kept) or {next(iter(after))}
+        again = {sid for sid in after if before[sid] != after[sid]} | _summary_ids(after)
+        again |= {sid for sid, r in kept.items() if r.get("verdict") != "pass" or _blocking(r["findings"])}
+        return again or None
+
+    if coherent and analysis and impossible(deterministic(working, d, sources, analysis)):
+        # No review or rewrite can supply verified analysis, so no model call is spent on this draft.
+        error = RecoverableAcademicError(
+            "The report did not pass independent academic review. " + verified_analysis.MISSING)
+        error.defects, error.unrepairable = ["verified-analysis"], True
+        raise error
+    held = carried_reviews()
+    if held:
+        reviews = await recheck_sections(working, *held)
+    else:
+        reviews = await pausing(review_ahead(working, whole="changed"))
+    left_open = ledger_job.get(OPEN_REVIEW) if resumed and ledger_job is not None and ledger is None else None
+    if isinstance(left_open, dict) and left_open.get("key") == _carried_key(working, d, contract, sources, analysis):
+        same = sections(working, d["kind"])
+        reviews = standing_findings(same, same, left_open.get("reviews") or {}, reviews)
+    failed_drafts = {content_digest(working)}
 
     for attempt in range(max_repairs + 1):
         local = deterministic(working, d, sources, analysis)
@@ -4901,16 +5899,15 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                 if finding["severity"] == "minor" and _UNSUPPORTED_REVIEW.search(finding["message"]):
                     finding["severity"] = "major"
                     reviewed["verdict"] = "fail"
-        technical = await technical_findings(working, d, call, protected, analysis)
+        technical = await pausing(technical_now(working))
         if entailment.active():
             # Later rounds and resumes judge only changed blocks. A defect left untouched stays open.
             now = {k: v for s in sections(working, d["kind"]).values() for k, v in s["blocks"].items()}
             now_digests = {k: checkpoints.digest(v) for k, v in now.items()}
             first_pass = attempt == 0
-            only = None if examined is None else {k for k, dig in now_digests.items() if examined.get(k) != dig}
-            substance = [f for f in substance if only is not None and f["block"] in now and f["block"] not in only]
-            substance = substance + await paragraph_repair.substance_findings(
-                working, d, call, protected, analysis, only)
+            only = unexamined(now_digests)
+            substance = kept_findings(working, substance, now_digests)
+            substance = substance + await pausing(substance_now(working, only))
             if first_pass and carried:
                 # Resuming must not clear a defect by asking a more lenient reader about unchanged text.
                 owner = {k: s for s in sections(working, d["kind"]).values() for k in s["blocks"]}
@@ -4918,6 +5915,8 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                 for row in carried:
                     f = row["finding"]
                     k = f["block"]
+                    if now_digests.get(k) != row["content"]:
+                        k = next((new for new, old in relocated(now_digests).items() if old == k), k)
                     if k in now and k not in held and k not in protected and row["content"] == now_digests[k]:
                         substance.append(_finding(owner[k], k, f["category"], f["severity"], f["message"], f["evidence"]))
             if ledger_job is not None:
@@ -4927,9 +5926,12 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                 ledger_job.put(EXAMINED_SUBSTANCE, now_digests)
             technical = technical + substance
             examined = now_digests
+        reviews, technical = reconcile(working, reviews, technical)
         findings = _combine(local, technical, *(r["findings"] for r in reviews.values()))
         blocking = _blocking(findings)
         inventory = sections(working, d["kind"])
+        if tracker:
+            tracker.record(working, reviews, local, technical, protected)
         if set(reviews) != set(inventory):
             raise RecoverableAcademicError(
                 "Independent academic review did not cover every section. Retry to continue."
@@ -4942,6 +5944,12 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
             except RecoverableAcademicError:
                 raise
             except (ValueError, asyncio.TimeoutError) as exc:
+                if review_speed.outage(exc):
+                    save_draft([], True, interrupted=True)
+                    raise review_speed.tagged(RecoverableAcademicError(
+                        "The corrected report could not be fitted to its pages. Your work is saved; retry to continue. "
+                        + str(exc)[:300]
+                    ), exc) from exc
                 history.append(dict(attempt=attempt, findings=[], repairError=str(exc)[:700]))
                 save_draft([], True)
                 raise RecoverableAcademicError(
@@ -4949,14 +5957,28 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                     + str(exc)[:300]
                 ) from exc
             if content_digest(fitted) != content_digest(working):
+                recheck = dependencies_of(inventory, sections(fitted, d["kind"]), reviews, fitted) \
+                    if coherent and entailment.active() else None
                 working = fitted
                 save_draft([])
-                reviews = await review_sections(working, d, call)
+                if recheck is None:
+                    reviews = await pausing(review_ahead(working))
+                else:
+                    protected = protected_blocks(working, analysis)
+                    reviews = await recheck_sections(working, reviews, recheck)
                 local = deterministic(working, d, sources, analysis)
-                technical = await technical_findings(working, d, call, protected, analysis)
+                technical = await pausing(technical_now(working))
+                if recheck is not None:
+                    # Text added while fitting is judged like any other changed paragraph.
+                    substance = substance + await pausing(substance_now(working, unexamined(digests(working))))
+                    technical = technical + substance
+                    examined = digests(working)
+                reviews, technical = reconcile(working, reviews, technical)
                 findings = _combine(local, technical, *(r["findings"] for r in reviews.values()))
                 blocking = _blocking(findings)
                 inventory = sections(working, d["kind"])
+                if tracker:
+                    tracker.record(working, reviews, local, technical, protected)
         if not blocking:
             result = dict(
                 status="passed",
@@ -4972,6 +5994,7 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                 flagged=len(findings),
                 scope="Independent automated review of content and retrieved evidence; human academic review remains advisable.",
             )
+            closing(result)
             working["independentReview"] = copy.deepcopy(result)
             return working, result
         history.append(dict(
@@ -4979,8 +6002,21 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
             findings=copy.deepcopy(findings),
             defectClasses=sorted({classify_finding(f) for f in blocking}),
         ))
-        if attempt == max_repairs:
+        earlier = past_findings + [f for h in history[:-1] for f in _blocking(h.get("findings") or [])]
+        again = recurrence.recurring(blocking, earlier) if coherent else []
+        if again:
+            history[-1]["recurring"] = recurrence.keys(again)
+        if coherent and impossible(blocking):
+            break  # Repairing other paragraphs cannot make this draft acceptable.
+        spent = ledger is not None and 0 < attempt < max_repairs and stage_budget.review_exhausted(pages)
+        if spent:
+            history[-1]["budgetSpent"] = True
+        if attempt == max_repairs or spent:
             for _cleanup in range(2):
+                judged_draft = content_digest(working)
+                judged_sections = sections(working, d["kind"])
+                judged_digests = digests(working)
+                open_before = list(substance)
                 cleared, gone = clear_removable_defects(working, blocking, sources, protected)
                 if not cleared:
                     break
@@ -4989,18 +6025,51 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                 working = validate_content(working, d)
                 protected = protected_blocks(working, analysis)
                 if grounded:
-                    working = await fit(working, last=True)
-                reviews = await review_sections(working, d, call)
-                local = deterministic(working, d, sources, analysis)
-                technical = await technical_findings(working, d, call, protected, analysis)
-                if entailment.active():
-                    substance = await paragraph_repair.substance_findings(
-                        working, d, call, protected, analysis,
-                    )
+                    try:
+                        working = await fit(working, last=True)
+                    except (ValueError, asyncio.TimeoutError) as exc:
+                        if review_speed.outage(exc):
+                            save_draft([], True, interrupted=True)
+                        raise
+                if content_digest(working) == judged_draft:
+                    break  # This exact text already failed review; its verdicts stand.
+                now_sections = sections(working, d["kind"])
+                recheck = dependencies_of(judged_sections, now_sections, reviews, working) \
+                    if coherent and entailment.active() else None
+                judged_reviews = reviews
+                if recheck is None:
+                    reviews = await pausing(review_ahead(working, whole="all"))
+                    local = deterministic(working, d, sources, analysis)
+                    technical = await pausing(technical_now(working))
+                    if entailment.active():
+                        substance = await pausing(substance_now(working))
+                        technical = technical + substance
+                else:
+                    # The same rule as every repair round: settled sections keep their passing verdicts.
+                    examined = judged_digests
+                    now_digests = digests(working)
+                    only = unexamined(now_digests)
+                    if ledger is not None:
+                        reviews = await recheck_sections(working, reviews, recheck)
+                    else:
+                        reviews = standing_findings(judged_sections, now_sections, judged_reviews,
+                                                    await recheck_sections(working, reviews, recheck))
+                    local = deterministic(working, d, sources, analysis)
+                    technical = await pausing(technical_now(working))
+                    substance = kept_findings(working, open_before, now_digests)
+                    substance = substance + await pausing(substance_now(working, only))
                     technical = technical + substance
+                    examined = now_digests
+                    if ledger_job is not None:
+                        carried = [dict(content=now_digests[f["block"]], finding=f) for f in substance]
+                        ledger_job.put(OPEN_SUBSTANCE, carried)
+                        ledger_job.put(EXAMINED_SUBSTANCE, now_digests)
+                reviews, technical = reconcile(working, reviews, technical)
                 findings = _combine(local, technical, *(r["findings"] for r in reviews.values()))
                 blocking = _blocking(findings)
                 inventory = sections(working, d["kind"])
+                if tracker:
+                    tracker.record(working, reviews, local, technical, protected)
                 if not blocking and set(reviews) == set(inventory):
                     result = dict(
                         status="passed",
@@ -5016,11 +6085,21 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                         flagged=len(findings),
                         scope="Independent automated review of content and retrieved evidence; human academic review remains advisable.",
                     )
+                    closing(result)
                     working["independentReview"] = copy.deepcopy(result)
                     return working, result
                 history[-1]["findings"] = copy.deepcopy(findings)
+                if recheck is not None and set(reviews) == set(inventory):
+                    # The next pass reviews what this cleanup changed and what is still open.
+                    carry(working, reviews, set(recheck) | {f["sectionId"] for f in blocking if f["sectionId"] in inventory})
+                    if ledger_job is not None:
+                        # The next pass must still see defects that this cleanup could not remove.
+                        ledger_job.put(OPEN_REVIEW, dict(key=_carried_key(working, d, contract, sources, analysis),
+                                                         reviews={s: r for s, r in reviews.items()
+                                                                  if _blocking(r["findings"])}))
             break
 
+        failed_drafts.add(content_digest(working))
         local_candidate = copy.deepcopy(working)
         if repair_local_defects(local_candidate, blocking, protected, d["kind"]):
             history[-1]["localRepair"] = True
@@ -5083,6 +6162,8 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
             protectedBlocks=sorted(protected),
             attempt=attempt + 1,
         )
+        if tracker:
+            tracker.repair(targets, protected, allowed, repair_payload, history[-1])
         must_revise_caption = {
             key: str(val.get("caption"))
             for key, val in repair_payload["blocks"].items()
@@ -5115,6 +6196,17 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                 ])
             }
         settled = {}
+        # A defect that survived an earlier correction gets a different remedy.
+        recurring = {f["block"] for f in again if f["block"] in targets}
+        if coherent:
+            for key, rows in targets.items():
+                table = repair_payload["blocks"][key]
+                if isinstance(table, dict) and "rows" in table and (key in recurring or attempt == max_repairs - 1):
+                    trimmed, gone = withdraw_rows(table, rows)
+                    if trimmed:
+                        settled[key] = trimmed
+                        history[-1].setdefault("withdrawnRows", []).extend(gone)
+                        removed.extend(gone)
         if grounded:
             # The last attempt withdraws flagged sentences instead of writing new claims that
             # would have no further chance of correction.
@@ -5127,11 +6219,15 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                 elif attempt == max_repairs - 1 and all("promises a sensitivity study" in f["message"] for f in rows):
                     number = re.match(r"^(?:\d+(?:\.\d+)*\.?\s+)?", text)[0]
                     settled[key] = number + "Scope of the Analysis"
-                elif attempt == max_repairs - 1 and all(_removable(f) for f in rows) and not (coherent and entailment.active() and any(f["category"] == "repetition" for f in rows)):
+                elif (attempt == max_repairs - 1 or key in recurring) and all(_removable(f) for f in rows) and not (
+                        coherent and entailment.active() and key not in recurring
+                        and any(f["category"] == "repetition" for f in rows)):
                     left, gone = withdraw_unrepaired(text, rows, sources)
                     if len(gone) >= len({_flagged_sentence(text, f) for f in rows}):
                         if coherent and _leaves_gap(text, left):
                             continue  # Deleting alone would break this paragraph; rewrite it whole.
+                        if ledger is not None and gone and not section_integrity.keeps_enough(working, key, left):
+                            continue  # Deleting alone would hollow out this section.
                         settled[key] = left
         rewritten = {}
         if coherent:
@@ -5143,10 +6239,11 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                 for pg in re.findall(r"Content on page (\d+) is too long", prev_err)
                 if 1 <= int(pg) - base_page + 1 <= body_len
             }
-            rewritten = await paragraph_repair.rewrite(
+            rewritten = await pausing(paragraph_repair.rewrite(
                 working, d, call, {k: v for k, v in targets.items() if k not in settled},
                 sources, analysis, protected, removed, inventory, tight_groups=tight_groups,
-            )
+                **({"recurring": recurring} if recurring else {}),
+            ))
             if rewritten:
                 history[-1]["rewrittenParagraphs"] = sorted(rewritten)
                 repair_payload["blocks"] = {k: v for k, v in repair_payload["blocks"].items() if k not in rewritten}
@@ -5162,11 +6259,12 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                     answer = await _chunked_repair(call, repair_payload)
                 else:
                     answer = await call(REPAIR_PROMPT, repair_payload)
-            except (ValueError, asyncio.TimeoutError):
+            except (ValueError, asyncio.TimeoutError) as exc:
+                review_speed.raise_outage(exc)
                 if not final and not rewritten:
                     raise
                 answer = {}
-            changes = answer.get("changes") if isinstance(answer, dict) else None
+            changes = _changes(answer, allowed)
             if rewritten:
                 changes = {**(changes if isinstance(changes, dict) else {}), **rewritten}
             if settled:
@@ -5238,6 +6336,15 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                 if list(replacement) != list(group[index]):
                     group[index] = replacement
                     changed.add(key)
+            if coherent:
+                from .content_recovery import ensure_figure_references, missing_figure_references
+
+                if missing_figure_references(candidate) and not missing_figure_references(working):
+                    # Keep a dropped figure reference in place, so block positions stay valid.
+                    trial = copy.deepcopy(candidate)
+                    ensure_figure_references(trial)
+                    if [len(b) for _, _, b in evidence.blocks(trial)] == [len(b) for _, _, b in evidence.blocks(candidate)]:
+                        candidate = trial
             if entailment.active():
                 await entailment.judge_plan(candidate, sources, call, d.get("input", ""), protected)
                 changed.update(settle_citations(candidate))
@@ -5254,6 +6361,8 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                     text, gone = withdraw_unrepaired(
                         text, [f for f in rows if f["message"] != _CITED_AIM] if final else [], sources,
                     )
+                    if gone and ledger is not None and not section_integrity.keeps_enough(candidate, key, text):
+                        text, gone = str(group[index][1]), []
                     old_group, old_index = _locate(working, key)
                     if old_group[old_index][0] == "p" and key in changed and key not in settled:
                         summary = bool(_SUMMARY_SECTION.search(" ".join(f["section"] for f in rows)))
@@ -5316,6 +6425,12 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                         "The corrected report could not be fitted to its pages. Your work is saved; retry to continue. "
                         + str(exc)[:300]
                     ) from exc
+                except (ValueError, asyncio.TimeoutError) as exc:
+                    if review_speed.outage(exc):
+                        # The correction stands; the next run fits and reviews it.
+                        working = corrected
+                        save_draft(_blocking(deterministic(working, d, sources, analysis)), True, interrupted=True)
+                    raise
                 layout_pending = False
             elif rerender is not None:
                 candidate = await rerender(candidate)
@@ -5330,9 +6445,14 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                     "The repair restored a national or official figure that no official source passage states. "
                     "Remove the figure. Do not copy a figure from a secondary passage or from the finding."
                 )
+            if content_digest(candidate) in failed_drafts:
+                raise ValueError("The repair returned text that already failed review. Make a different correction.")
         except RecoverableAcademicError:
             raise
         except (ValueError, asyncio.TimeoutError) as exc:
+            if review_speed.outage(exc):
+                pause(exc)
+                raise
             logger.info("Targeted academic repair rejected: %s", exc)
             history[-1]["repairError"] = str(exc)[:700]
             continue
@@ -5344,18 +6464,21 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
             save_draft([])
         if set(before) != set(after):
             # Layout repair should preserve structure; otherwise review the whole document again.
-            reviews = await review_sections(candidate, d, call)
+            reviews = await pausing(review_ahead(candidate, whole="changed"))
         else:
             changed_sections = {
                 sid for sid in after if before[sid] != after[sid]
             }
-            recheck = changed_sections | affected | _summary_ids(after)
-            # Include sections that still have unresolved findings.
-            recheck |= {
-                f["sectionId"] for f in blocking if f["sectionId"] in after
-            }
-            updated = await review_sections(candidate, d, call, selected=recheck)
-            reviews = {**reviews, **updated}
+            if ledger is not None:
+                upcoming[0] = candidate
+                recheck = reread(before, after, reviews)
+            else:
+                recheck = changed_sections | affected | _summary_ids(after)
+                # Include sections that still have unresolved findings.
+                recheck |= {
+                    f["sectionId"] for f in blocking if f["sectionId"] in after
+                }
+            reviews = await recheck_sections(candidate, reviews, recheck)
         working = candidate
         job = checkpoints.current.get()
         if job is not None:
@@ -5365,7 +6488,10 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
             ))
 
     local = deterministic(working, d, sources, analysis)
-    technical = await technical_findings(working, d, call, protected, analysis)
+    technical = await pausing(technical_findings(working, d, call, protected, analysis))
+    if ledger is not None:
+        reviews, technical = reconcile(working, reviews, _combine(technical, substance))
+        substance = []
     unresolved = _blocking(_combine(local, technical, substance, *(r["findings"] for r in reviews.values())))
     job = checkpoints.current.get()
     if grounded:
@@ -5377,7 +6503,15 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
     details = "; ".join(
         f'Page {f["page"]}, {f["section"]}: {f["message"]}' for f in unresolved[:3]
     )
-    raise RecoverableAcademicError(
+    error = RecoverableAcademicError(
         "The report did not pass independent academic review. Your work is saved for recovery. "
         + details
     )
+    if coherent:
+        error.defects = recurrence.keys(unresolved)
+        # Nothing in this draft can be repaired: a deterministic defect sits in fixed content.
+        error.unrepairable = bool(impossible(unresolved)) or (bool(unresolved) and all(
+            f["block"] in protected and f["category"] != "heading mismatch" for f in unresolved)
+            and bool(_blocking(local)))
+    raise error
+

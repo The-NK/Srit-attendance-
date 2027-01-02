@@ -351,7 +351,9 @@ def synthesized_example(analysis):
     checked = check_code(source)
     if checked.get("status") != "executed":
         return ""
-    return source
+    from .code_boundaries import boundary_issue
+
+    return "" if boundary_issue(source) else source
 
 
 def _exact_literal(value):
@@ -454,6 +456,16 @@ def repair_guard(before, after, analysis):
                     "Independently verify the algorithm and the expected result, then correct the actual fault."
                 )
     return ""
+
+
+def dropped_reason(before, after):
+    """Why a replacement in a combined repair was set aside."""
+    try:
+        ast.parse(str(after or ""))
+    except SyntaxError as exc:
+        return f"The replacement code was not used: syntax error on line {exc.lineno}."
+    return "The replacement code was not used. " + (repair_guard(before, after, None)
+                                                    or "Keep every assertion.")
 
 
 def replace_dependents(value, replacements):

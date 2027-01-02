@@ -21,7 +21,11 @@ import httpx
 
 from . import background_sources as background
 from . import research_ledger as ledger
-from .research import _centuries, _stem, canonical_topic, clean_text, fallback_phrases, terms
+from portal.host_limits import gather
+from portal import job_metrics, model_health, stage_budget
+
+from .research import (_centuries, _stem, canonical_topic, clean_text, fallback_phrases, grounding_blocked,
+                       terms)
 
 logger = logging.getLogger(__name__)
 
@@ -500,6 +504,22 @@ async def _books(client, query):
     return [c for c in rows if c and len(wanted & _stems(c["title"])) >= max(1, (len(wanted) + 1) // 2)]
 
 
+async def _reports(client, query):
+    """Institutional reports, standards and dissertations, sought when web grounding is unavailable."""
+    r = await client.get("https://api.crossref.org/works", params={
+        "query.bibliographic": query, "rows": 15,
+        "filter": "has-abstract:true,type:report,type:standard,type:dissertation",
+        "select": "title,DOI,abstract,is-referenced-by-count,container-title,publisher,issued,type",
+    })
+    r.raise_for_status()
+    rows = [_make(x.get("DOI"), (x.get("title") or [""])[0], x.get("abstract"), year=ledger._year(x),
+                  cited=int(x.get("is-referenced-by-count") or 0), type=str(x.get("type") or "report"),
+                  venue=clean_text((x.get("container-title") or [x.get("publisher") or ""])[0]))
+            for x in r.json()["message"]["items"]]
+    wanted = {_stem(w) for w in terms(query)}
+    return [c for c in rows if c and len(wanted & _stems(c["title"])) >= max(1, (len(wanted) + 1) // 2)]
+
+
 async def _crossref(client, query):
     r = await client.get("https://api.crossref.org/works", params={
         "query.bibliographic": query, "rows": 20, "filter": "has-abstract:true,type:journal-article",
@@ -612,6 +632,9 @@ async def gather_candidates(client, queries, topic, cited=()):
     # OpenAlex meters searches, so one request covers the core subject and the other services the facets.
     jobs = [(_openalex, queries[0])] + [(_crossref, q) for q in queries[:3]] + [(_europepmc, q) for q in queries[:2]]
     jobs.append((_books, queries[0]))
+    if grounding_blocked():
+        job_metrics.event("academic_fallback")
+        jobs.append((_reports, queries[0]))
     if cited:
         async def foundational(c, _):
             return await _foundational(c, list(cited))
@@ -859,6 +882,69 @@ async def _ask(call, prompt, payload, valid):
     return None
 
 
+def _screen_window():
+    return model_health.Window(model_health.scaled(stage_budget.SCREEN_TOTAL))
+
+
+async def _screen(call, payload, valid, window=None):
+    """Ask for screening verdicts inside a shared time window. Running out of time is a provider outage."""
+    window = window or _screen_window()
+    expired = "Source screening timed out. Your saved work is kept; retry to continue."
+    if window.remaining() < model_health.least_useful():
+        raise model_health.outage(expired)
+
+    async def bounded(prompt, body):
+        try:
+            return await call(prompt, body)
+        except (TimeoutError, asyncio.TimeoutError):
+            raise model_health.outage(expired) from None
+
+    # A short grace lets the provider report its own timeout first.
+    grace = model_health.scaled(1.0)
+    with window.running():
+        try:
+            return await model_health.bounded(_ask(bounded, SCREEN_PROMPT, payload, valid),
+                                              window.remaining() + grace)
+        except (TimeoutError, asyncio.TimeoutError):
+            from . import recovery_engine
+
+            observed = recovery_engine.current.get()
+            if observed is not None:
+                observed.failed("AI_TIMEOUT", "source-screen")
+            raise model_health.outage(expired) from None
+
+
+def _identity(work):
+    """Keys under which two records name the same work: its DOI or address and its title."""
+    keys = set()
+    url = str(work.get("url") or "").strip().casefold().rstrip("/")
+    doi = str(work.get("doi") or "").strip().casefold()
+    found = re.match(r"https?://(?:dx\.)?doi\.org/(.+)", url)
+    if found:
+        doi = doi or found[1]
+    elif url:
+        keys.add("url:" + url)
+    if doi:
+        keys.add("doi:" + re.sub(r"^https?://(?:dx\.)?doi\.org/", "", doi))
+    title = re.sub(r"\W+", "", str(work.get("title") or "").casefold())
+    if title:
+        keys.add("title:" + title)
+    return keys
+
+
+def distinct(works, known=()):
+    """The works in order, each once, leaving out any that ``known`` already holds."""
+    seen = set().union(*map(_identity, known)) if known else set()
+    out = []
+    for work in works:
+        keys = _identity(work)
+        if keys & seen:
+            continue
+        seen |= keys
+        out.append(work)
+    return out
+
+
 def diversify(entries):
     """Move a second work by the same lead author behind independent works of the same fit."""
     first, again, seen = [], [], set()
@@ -884,10 +970,22 @@ def graded_fit(row, candidate, central, need):
     return fit
 
 
+# The original ledger is returned with one of these statuses, so none of its sources passed the screen.
+FALLBACK_STATUSES = frozenset({"fixed", "unscreened", "unavailable", "insufficient"})
+
+
 def _fallback(original, need, status):
+    # The version stays: later validity, coherence and entailment checks depend on it.
     return dict(original, expansion=VERSION, evidenceBudget=dict(need, status=status))
 
 
+def unscreened(record):
+    """Whether expansion fell back to the original ledger without screening it."""
+    held = record.get("evidenceBudget")
+    return isinstance(held, dict) and held.get("status") in FALLBACK_STATUSES
+
+
+@job_metrics.timed("research-expansion")
 async def expand(d, record, disciplines, call, client=None, rejected=()):
     """Return a screened and deepened research record, or the original, marked, when nothing better exists."""
     topic = str(d.get("input") or "")
@@ -929,9 +1027,13 @@ async def expand(d, record, disciplines, call, client=None, rejected=()):
             return default
 
     try:
-        books, (overview, cited) = await asyncio.gather(
+        named = plan.get("overview")
+        guessed = "" if named or not grounding_blocked() else background.fallback_overview(queries[0])
+        books, (overview, cited) = await gather(
             quietly(background.textbook(client, plan.get("textbook"), focus), []),
-            quietly(background.overview(client, plan.get("overview"), focus), (None, [])))
+            quietly(background.overview(client, guessed or named, focus), (None, [])))
+        if guessed:
+            overview = None  # A guessed article only leads to the works it cites.
         pool = await (gather_candidates(client, queries, topic, cited) if cited
                       else gather_candidates(client, queries, topic))
         if not pool:
@@ -943,8 +1045,8 @@ async def expand(d, record, disciplines, call, client=None, rejected=()):
                         recovered.extend(await asyncio.wait_for(lookup(client, query), 14))
                     except _ERRORS:
                         continue
-            pool = recovered
-        pool = await _hydrate_thin(client, pool, topic)
+            pool = distinct(recovered)
+        pool = distinct(await _hydrate_thin(client, pool, topic))
         if not pool:
             return _fallback(original, need, "unavailable")
         # Sources already judged peripheral for this topic stay out.
@@ -973,14 +1075,16 @@ async def expand(d, record, disciplines, call, client=None, rejected=()):
                                  year=e.get("year"), venue=e["registry"], cited=0, type=e["type"], entry=e))
 
         central = ""
+        window = _screen_window()
 
         async def screen(pool=pool):
             ids = {c["id"] for c in pool}
-            return await _ask(call, SCREEN_PROMPT, dict(topic=topic, course=str(d.get("course") or ""), candidates=[
+            return await _screen(call, dict(topic=topic, course=str(d.get("course") or ""), candidates=[
                 dict(id=c["id"], title=c["title"], venue=c["venue"], year=c["year"], text=_cut(c["abstract"], 900))
                 for c in pool], **({"central": central} if central else {})),
                 lambda a: isinstance(a.get("results"), list) and len(
-                    ids & {str(r.get("id")) for r in a["results"] if isinstance(r, dict)}) >= len(ids) * 0.8)
+                    ids & {str(r.get("id")) for r in a["results"] if isinstance(r, dict)}) >= len(ids) * 0.8,
+                window)
 
         async def statistics():
             if not need["qualitative"]:
@@ -993,7 +1097,7 @@ async def expand(d, record, disciplines, call, client=None, rejected=()):
                 logger.info("Official statistics unavailable: %s", type(exc).__name__)
                 return None
 
-        verdicts, official = await asyncio.gather(screen(), statistics())
+        verdicts, official = await gather(screen(), statistics())
         if verdicts is None:
             return _fallback(original, need, "unscreened")
         rows = {str(r.get("id")): r for r in verdicts["results"] if isinstance(r, dict)}
@@ -1046,9 +1150,9 @@ async def expand(d, record, disciplines, call, client=None, rejected=()):
                         recovered.extend(await asyncio.wait_for(lookup(client, query), 14))
                     except _ERRORS:
                         continue
-            known_dois = {c.get("doi") for c in pool}
-            fresh = await _hydrate_thin(
-                client, [c for c in recovered if c["doi"] not in known_dois and c["url"] not in rejected], topic)
+            # Several services and queries return the same work; it is hydrated and screened once.
+            fresh = await _hydrate_thin(client, distinct(
+                [c for c in recovered if c["url"] not in rejected], pool + accepted), topic)
             fresh = [dict(c, id=f"r{i}") for i, c in enumerate(fresh)][:10]
             more = await screen(fresh) if fresh else None
             if more:
@@ -1063,6 +1167,7 @@ async def expand(d, record, disciplines, call, client=None, rejected=()):
 
         grounding = [c for c in accepted if c["type"] in background.TYPES and c["fit"] == "core"]
         accepted = [c for c in accepted if c["type"] not in background.TYPES]
+        accepted = distinct(sorted(accepted, key=lambda c: c["fit"] != "core"))
         primer = next((dict(c["entry"], fit="core") for c in grounding if c["type"] == background.TEXTBOOK_TYPE), None)
         survey = next((dict(c["entry"], fit="core") for c in grounding if c["type"] == background.OVERVIEW_TYPE), None)
         accepted.sort(key=lambda c: (c["fit"] != "core", -rank(c, focus, central=central)))
@@ -1119,17 +1224,17 @@ async def expand(d, record, disciplines, call, client=None, rejected=()):
                 entry["limitation"] += " " + ledger._PREPRINT_LIMIT
             return entry
 
-        deepened = [e for e in await asyncio.gather(*(deepen(c) for c in shortlist)) if e]
+        deepened = [e for e in await gather(*(deepen(c) for c in shortlist)) if e]
         if len(deepened) < slots:
             spare = [c for c in accepted if not any(c is s for s in shortlist)][:slots - len(deepened) + 1]
-            deepened += [e for e in await asyncio.gather(*(deepen(c) for c in spare)) if e]
+            deepened += [e for e in await gather(*(deepen(c) for c in spare)) if e]
     finally:
         if own:
             await client.aclose()
 
     # Among sources of equal fit, those with fuller evidence carry a longer report.
     deepened.sort(key=lambda e: (e["fit"] != "core", "full-text" not in e["evidenceScope"]))
-    deepened = diversify(deepened)
+    deepened = diversify(distinct(deepened, fixed))
     picked = deepened[:slots]
     if survey and not primer and len(picked) >= 2:
         held = sum(len(e["passage"].split()) for e in picked)
@@ -1190,7 +1295,7 @@ async def adoption_issue(plan, contract, d, call):
             if e.get("passage") and e.get("doi") and not _is_user(e, d.get("userRefs"))]
     if rows:
         ids = {str(e["citation"]) for e in rows}
-        answer = await _ask(call, SCREEN_PROMPT, dict(topic=topic, course=str(d.get("course") or ""), candidates=[
+        answer = await _screen(call, dict(topic=topic, course=str(d.get("course") or ""), candidates=[
             dict(id=str(e["citation"]), title=e.get("title"), venue=e.get("venue") or "", year=e.get("year"),
                  text=_cut(e["passage"], 650)) for e in rows]),
             lambda a: isinstance(a.get("results"), list) and ids <= {

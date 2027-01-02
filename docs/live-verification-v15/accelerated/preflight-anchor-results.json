@@ -1,0 +1,72 @@
+{
+ "INC-00": {
+  "reconstructed_integration": "PASS",
+  "recorded_full_flow": "BLOCKED",
+  "fresh_live": "NOT_RUN",
+  "note": "Original draft unavailable. Reconstructed claim in paragraph, table, chart and conclusion. Evidence: preflight-replay-results.json."
+ },
+ "live9b": {
+  "reconstructed_integration": "PASS",
+  "recorded_full_flow": "BLOCKED",
+  "fresh_live": "NOT_RUN",
+  "note": "No capture available. Reconstructed performance repair with assumptions and figures; deterministic and model-repaired dangling figure pointers. Evidence: preflight-replay-results.json."
+ },
+ "live9c": {
+  "reconstructed_integration": "PASS",
+  "recorded_full_flow": "BLOCKED",
+  "fresh_live": "NOT_RUN",
+  "note": "Strict replay diverged after 2 of 77 recorded calls. Reconstructed lenient later review and contradictory verdict. Evidence: preflight-replay-results.json."
+ },
+ "live9d": {
+  "reconstructed_integration": "PASS",
+  "recorded_full_flow": "BLOCKED",
+  "fresh_live": "NOT_RUN",
+  "note": "Strict replay diverged after 1 of 96 recorded calls. Four defect classes combined in one reconstructed run. Evidence: preflight-replay-results.json."
+ },
+ "live9e": {
+  "reconstructed_integration": "PASS",
+  "recorded_full_flow": "BLOCKED",
+  "fresh_live": "NOT_RUN",
+  "note": "Strict replay diverged after 0 of 12 recorded calls. Recorded plan input with a reconstructed repair reply. Evidence: preflight-replay-results.json."
+ },
+ "fixture:tests/fixtures/live9e_code_recovery.json#answer.analysis": {
+  "reconstructed_integration": "PASS",
+  "note": "Scenario live9e."
+ },
+ "fixture:tests/fixtures/live9e_code_recovery.json#answer.code.source": {
+  "reconstructed_integration": "PASS",
+  "note": "Scenario live9e-CODE-00: rejected, then repaired with live9e_aligned.json."
+ },
+ "fixture:tests/fixtures/live9e_code_recovery.json#repairs[0]": {
+  "reconstructed_integration": "PASS",
+  "note": "Scenario live9e-CODE-01: rejected, then repaired with live9e_aligned.json."
+ },
+ "fixture:tests/fixtures/live9e_code_recovery.json#repairs[1]": {
+  "reconstructed_integration": "PASS",
+  "note": "Scenario live9e-CODE-02: rejected, then repaired with live9e_aligned.json."
+ },
+ "fixture:tests/fixtures/live9e_code_recovery.json#repairs[2]": {
+  "reconstructed_integration": "PASS",
+  "note": "Scenario live9e-CODE-03: rejected, then repaired with live9e_aligned.json."
+ },
+ "fixture:tests/fixtures/live9e_code_recovery.json#repairs[3]": {
+  "reconstructed_integration": "PASS",
+  "note": "Scenario live9e-CODE-04: rejected, then repaired with live9e_aligned.json."
+ },
+ "fixture:tests/fixtures/live9e_code_recovery.json#repairs[4]": {
+  "reconstructed_integration": "PASS",
+  "note": "Scenario live9e-CODE-05: rejected, then repaired with live9e_aligned.json."
+ },
+ "fixture:tests/fixtures/live9e_code_recovery.json#repairs[5]": {
+  "reconstructed_integration": "PASS",
+  "note": "Scenario live9e-CODE-06: rejected, then repaired with live9e_aligned.json."
+ },
+ "fixture:tests/fixtures/live9e_code_recovery.json#repairs[6]": {
+  "reconstructed_integration": "PASS",
+  "note": "Scenario live9e-CODE-07: rejected, then repaired with live9e_aligned.json."
+ },
+ "fixture:tests/fixtures/live9e_code_recovery.json#repairs[7]": {
+  "reconstructed_integration": "PASS",
+  "note": "Scenario live9e-CODE-08: rejected, then repaired with live9e_aligned.json."
+ }
+}

@@ -8,7 +8,7 @@ from unittest.mock import AsyncMock, patch
 import pytest
 
 from portal import routes_assignments as routes
-from portal.pdf_engine import cache, foundational_equations, planner, provenance, semantic_v9
+from portal.pdf_engine import cache, evidence, foundational_equations, planner, provenance, semantic_v9
 from portal.pdf_engine.claim_recovery import verify_generated
 from portal.pdf_engine.performance_recovery import recover_generated_performance, repair_performance
 from portal.reliability import ReliabilityError
@@ -56,10 +56,45 @@ def test_cited_generated_row_is_not_rewritten_without_local_support():
         ["Platform", "Latency (s)"],
         ["Study", "0.5 [1]"],
     ], [0.5, 0.5], "Cited comparison")
-    before = copy.deepcopy(plan)
-    with pytest.raises(semantic_v9.PerformanceEvidenceError):
-        recover_generated_performance(plan, "")
-    assert plan == before
+    assert recover_generated_performance(plan, "")
+    assert plan["body"][0][2][0][1][1][1] == "Test required"
+    assert "0.5" not in plan["body"][0][2][0][1][1][1]
+    semantic_v9.validate_semantics(plan)
+
+
+def test_cited_equation_and_dependent_chart_are_withdrawn_together():
+    plan = report("The study reports a query latency of 0.5 s [1]. Therefore this result is faster.")
+    plan["body"][0][2].append(("fig", "bar", "Bar chart of query latency in s.", {
+        "title": "Query latency (s)",
+        "unit": "s",
+        "basis": "illustrative",
+        "dataExplanation": "Illustrative latency values used only for the withdrawn comparison.",
+        "bars": [["A", 0.5], ["B", 0.8], ["C", 1.1]],
+        "highlight": 0,
+    }))
+    plan["body"][0][2].append(("p", "The response time equation is t = 0.5 s."))
+    assert recover_generated_performance(plan, "")
+    text = " ".join(block[1] if block[0] == "p" else block[2] for block in plan["body"][0][2])
+    assert "0.5 s" not in text
+    assert "Therefore this result is faster" not in text
+    assert plan["body"][0][2][1][1] == "flow"
+    semantic_v9.validate_semantics(plan)
+    provenance.verify_claims(plan, "")
+
+
+def test_supported_cited_performance_claim_is_preserved():
+    plan = report("The study reports a latency of 0.5 s [1].")
+    token = evidence.active.set({"researchLedger": [{
+        "citation": 1, "url": "https://doi.org/10.1234/latency", "metadataStatus": "verified",
+        "passage": "The study reports a latency of 0.5 s.",
+    }]})
+    try:
+        before = copy.deepcopy(plan)
+        assert not semantic_v9.performance_claim_issues(plan)
+        assert not recover_generated_performance(plan, "")
+        assert plan == before
+    finally:
+        evidence.active.reset(token)
 
 
 def test_verify_generated_recovers_mixed_and_dependent_claims():

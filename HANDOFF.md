@@ -1,3 +1,168 @@
+# SRIT V15.1 — Safe transfer checkpoint: live9f on HOLD (2027-01-02)
+
+**HOLD live9f. Development is paused.** Do not dispatch, make live calls, create a timer, merge or deploy. GitHub notifications do not authorize work. Resume only on an explicit instruction from the owner (the user).
+
+- Code checkpoint: `5aa1e4eb451d8805916f6a34cbfa5d3a3c34bcee`. The commit that adds this entry changes only `HANDOFF.md` and three inert records. All worker branches were merged into it and no uncommitted work remains.
+- Previous verified candidate: `33496940908a222144961528f4dbd22381151f60`.
+- Preserved: the V15.1 master (`main` at `b7f5892e1afc4c3e4e83b6e31fcb54da88a6c715`, also the rollback reference), recovery and speed work, free-provider safeguards and Pocket Universe. Since `566aa8d` no file was deleted, no existing test was altered, and `render.yaml`, `requirements.txt`, workflows, frontend files, `scripts/live_dispatch_guard.py` and `portal/attempt_ledger.py` are unchanged.
+- Records in `docs/live-verification-v15/accelerated/`: `preflight-transfer-notes.md` (worker reports), `preflight-transfer-evidence.json` (proposed rows and evidence), `preflight-directive.txt` (the governing directive). `preflight-summary.md`, `preflight-matrix.csv`, `preflight-evidence.json`, `preflight-report-matrix.json`, `preflight-flagged-pages.csv` and `preflight-replay-results.json` still describe `3349694`.
+
+## Scheduled live9f
+
+- Timer owner: session `bc-aada8aed-76ca-4523-93e2-8f1bf70798a1`. Only that session may run live9f.
+- Single timer: `sub_dc49899d-142f-474b-98f7-44bdb70fb266`, due about 2027-01-03 08:09:51 UTC. Its prompt still names `00f5142` and defers to the owner's checkpoint. It was left untouched.
+- Latest pin (`scheduled-live-pin.json`, unchanged): revision `33496940908a222144961528f4dbd22381151f60`, supersedes `00f51429acde1e5ac390e9a0532b5f2a19115b66`, `dispatch.state` HOLD, scheduled 2027-01-03 08:10:00 UTC, one submission, 100 attempts, digest `484db31aa1f813b69f219e4978fb0afed40fb1b3f4b30d016419136df7e9a333`.
+- Owner acknowledgement: `live9f-owner-ack.json` (commit `566aa8d21eb211cebea5e0a55b59a3cfa3c23ae4`) covers that pin and runner `23c9909c00a69c147e0df331ddcb89c64cef6327d01f8d0e5fcf22396c6f435d`.
+- Allowance consumed: 0 of 100. No live calls in this round.
+- Coordinate any change through the timer owner. If 08:10 UTC has passed, the owner must reconcile the run; never start late on your own.
+
+## Completed work since 566aa8d
+
+- **Replay:** all 1007 open corpus occurrences have a per-occurrence result (`scripts/replay_open_occurrences.py`, `preflight-open-replay.json`). 184/185 recorded calls replay per stage. `preflight-replay-equivalence.json` maps 5 anchors and 66 gaps to reconstructed or component coverage.
+- **Evidence checks:** `relation_guards` and `edit_guards` refuse reversed causality, population, comparator, uncertainty, direction, negation and date swaps. On a fresh held-out set, 102/120 conflicts were refused with 1/120 false positives. The judge prompt asks for six per-dimension checks. `GUARDS` is `claim-guards-v6`.
+- **Dependency map:** `claim_tracker` checkpoints and signs the claim map, repair and re-review use it, and `claim_export` stamps IDs into PDF and DOCX.
+- **Mutations:** 17/17 required classes and 21/21 extra variants refused (`citation_ranges`, `spelled_units`, `consistency_guards`, `code_recovery`, `code_boundaries`, `cache`).
+- **Code exports:** lost or altered code listings and labels are refused in production.
+- **Report sizes:** strict reconstructed replays for mini 12/17/24 and case study 6/18 (`scripts/replay_sizes.py`), covering the 15 inconclusive AI DOC rows.
+- **Exports:** 16 worked paragraphs bring all 258 Trigonometry sample body pages to at least 85%. `docx_fit` makes 417/417 LibreOffice renders match PDF pagination.
+- **Host:** 4 concurrent generations, a queue of 12, image limits, sibling cancellation, a 1 GiB render disk budget and 35 memory-pressure tests. Highest measured peak about 348 MiB under a 512 MiB cap.
+- **Storage:** Render Free ephemeral storage is accepted by the owner and documented in `preflight-recovery-storage.md`. No paid storage.
+- **Research:** the planner is told when expansion fell back to unscreened sources.
+- **Runner review:** `preflight-runner-review.md` holds a tested patch for the owner's runner.
+
+## Preflight gates
+
+No new gate decision was recorded. The recorded statuses remain those of `3349694`. Worker proposals, pending full regression:
+
+| Gate | Recorded | Proposed | Basis |
+|---|---|---|---|
+| G01, G03, G05, G06 | VERIFIED_OFFLINE | VERIFIED_OFFLINE | 0 unmapped codes; code export check in production; disk loss fails safe |
+| G02 | INCONCLUSIVE | VERIFIED_OFFLINE | Equivalent reconstructed coverage. REPLAY-RECORDED stays BLOCKED_EXTERNAL |
+| **G04** | INCONCLUSIVE | **INCONCLUSIVE** | EVID-MODEL, REVIEW2-05, TOPIC-DETERMINISTIC need a live measurement or explicit owner acceptance |
+| G07 | INCONCLUSIVE | VERIFIED_OFFLINE | 15/15 rows pass strict replay |
+| G08 | FAILED | VERIFIED_OFFLINE | Sample fill fixed; remaining exceptions are fixture pages |
+| G09 | INCONCLUSIVE | VERIFIED_OFFLINE | Enforced host profile and memory-pressure tests |
+| G10 | INCONCLUSIVE | VERIFIED_OFFLINE | REVIEW3-10 (strict table totals) left INCONCLUSIVE as a deliberate rule |
+| G11 | VERIFIED_OFFLINE | needs remeasure | Benchmark not rerun |
+| G12 | VERIFIED_OFFLINE | pending | Full regression and CI on the new code |
+| **G13** | BLOCKED_EXTERNAL | **BLOCKED_EXTERNAL** | Owner must apply the runner patch and record the new hash |
+
+## Test results and CI
+
+- On `5aa1e4e` (Windows, Python 3.12, no credentials): focused groups 52, 49, 255, 164 passed; unittest 179; Node 40; `node --check` clean; first 16 of 35 replays passed; full pytest stopped at 6% with no failures. `git diff --check` reports trailing whitespace only in the embedded diff of `preflight-runner-review.md`.
+- Earlier partial merges: 4086 passed at `9f9e9d6`; a worker reported 4416 passed on its branch at `1af7a1f`.
+- Last completed CI: https://github.com/The-NK/Srit-attendance-/actions/runs/53312607514 passed on `566aa8d`. CI for this checkpoint starts when it is pushed; read it on PR #7.
+
+## Known defects and limits
+
+- Owner runner: a copy in another folder can claim twice; a hold pushed during the wait is ignored; weak CI check; failed runs exit 0; comma-separated keys are not redacted. In-repo live scripts are unguarded.
+- Paraphrased reversals mostly depend on the model judge (7/60 in an earlier held-out set). A judge batch with no checklists is accepted. Live behaviour of the checklist is unknown.
+- No deterministic topic check after research. An "insufficient" expansion fallback still returns rejected sources, now flagged.
+- One known false refusal when two clauses are reordered. Rounded integer currency totals and subset totals are refused.
+- No recorded run replays end to end. Raw captures of live9c-e existed only on the previous VM and were not committed because they hold raw provider payloads.
+- Host limits were enforced on Windows only. No 24-page AI memory run. The disk budget is soft.
+- Microsoft Word was not tested. The 60-120 s target for 17 pages is unverified.
+- Stale notes: BENCH-BASE is fixed in `853beae`, and the 13-page DOCX overflow in the sizes notes is fixed in `1c781a9`.
+
+## Resume instructions
+
+1. Get the owner's explicit go-ahead. Fetch `cursor/srit-recovery-speed-universe-98a1` and confirm `5aa1e4e` is an ancestor.
+2. Read `preflight-directive.txt` and the worker notes. Remove provider credentials from the environment.
+3. In a clean detached worktree of the candidate, run `python -m pytest -q --tb=short tests/`, `python -m unittest discover -s tests -t .`, `node --test tests/*.test.js`, `python scripts/verify_assignment_pdfs.py --cases all OUT`, `python scripts/verify_student_tools.py OUT`.
+4. Run `python scripts/replay_anchors.py --sizes --out replay.json`, `python scripts/preflight_report_matrix.py OUT`, `python scripts/preflight_report_matrix.py OUT2 --recount REPORTS`, `python scripts/check_sample_fill.py`, and `--bench` against `3f0d5c1`. Rerun pip-audit and bandit. After any code change rerun `python scripts/build_failure_inventory.py`.
+5. Confirm CI on the exact candidate tree.
+6. Fold `preflight-transfer-evidence.json` into the matrix, summary and evidence files. Decide G04 with the owner. Do not mark EVID-MODEL verified without live evidence or explicit acceptance.
+7. Ask the timer owner to apply `preflight-runner-review.md` and record the new hash.
+8. Only then update the pin with `compare_and_swap` in `scripts/live_dispatch_guard.py`, keeping guard version 1, in a handoff-only commit. Keep HOLD unless G01-G13 pass.
+
+---
+
+# SRIT V15.1 — Preflight result: live9f on HOLD (2027-01-02)
+
+**HOLD live9f. Do not dispatch and make no live calls.** The preflight of candidate `33496940908a222144961528f4dbd22381151f60` did not pass: G02, G04, G07, G08, G09, G10 and G13 are unmet. `scheduled-live-pin.json` now names this candidate, supersedes `00f5142` and keeps `dispatch.state` at HOLD. Keep the reservation unspent and create no replacement timer.
+
+Offline: pytest 3903 passed, Node 40, reports 14/14, 30/30 reconstructed replays. Hosted CI run 53308280470 passed. No live calls were made. Details: `docs/live-verification-v15/accelerated/preflight-summary.md`. Rollback reference: `b7f5892e1afc4c3e4e83b6e31fcb54da88a6c715`.
+
+---
+
+# SRIT V15.1 — Preflight in progress: live9f on HOLD (2027-01-02)
+
+**HOLD live9f.** The owner directed at 13:07 UTC on 2027-01-02, in agent `bc-49f3f482-fb99-49e1-b2e3-517825e1a7b6`, that the single scheduled test may run only after all preflight gates G01-G13 pass. This supersedes the earlier instruction to run `00f5142`. Keep the existing reservation, owner `bc-aada8aed-76ca-4523-93e2-8f1bf70798a1`, run ID and timer. Do not dispatch, and do not create another timer, unless a later entry here and `dispatch` in `scheduled-live-pin.json` both record that the preflight passed.
+
+---
+
+# SRIT V15.1 — Code recovery and stage deadlines (2027-01-02)
+
+**Verdict: NOT READY.** Do not merge or deploy without owner approval. Application revision `00f51429acde1e5ac390e9a0532b5f2a19115b66` on `cursor/srit-recovery-speed-universe-98a1`, draft PR #7.
+
+Generated code is compacted or equivalently rewritten inside the existing limits and fully re-verified. Guards must reset after recovery, availability ratios must exclude failed requests, and every stage has enforced deadlines with health-aware model selection. Offline: pytest 2427 passed, Node 35, reports 14/14. Hosted CI run 53294465813 passed. No live run was made. The owner asked to update the existing scheduled test: run `live9f` once at about 2027-01-03 08:10 UTC on this revision (`scheduled-live-pin.json`), which supersedes `ef4d12b`. Only agent `bc-aada8aed-76ca-4523-93e2-8f1bf70798a1` runs it. Details: `docs/live-verification-v15/accelerated/code-recovery.md`. Rollback reference: `b7f5892e1afc4c3e4e83b6e31fcb54da88a6c715`.
+
+---
+
+# SRIT V15.1 — Systemic reliability correction (2027-01-02)
+
+**Verdict: NOT READY.** Do not merge or deploy without owner approval. Application revision `ef4d12bc7c6b23c47fd2ef946bb63ad7c903dc32` on `cursor/srit-recovery-speed-universe-98a1`, draft PR #7.
+
+Findings now persist on unchanged content. Bibliography uniqueness, direct claim support, complete sections, executed code boundary tests and diagram semantics are enforced, and Vertex requires explicit opt-in. Offline: pytest 2355 passed, Node 35, reports 14/14. Hosted CI passed on this revision. The one live 9-page run stopped after 114 s and 19 calls because code repair never met the existing 18-line limit, so live correctness and speed are unmeasured. Run the scheduled check after 2027-01-03 08:00 UTC once, pinned to this revision (`scheduled-live-pin.json`). Details: `docs/live-verification-v15/accelerated/systemic-reliability.md`. Rollback reference: `b7f5892e1afc4c3e4e83b6e31fcb54da88a6c715`.
+
+---
+
+# SRIT V15.1 — Final free-provider and production readiness (2027-01-02)
+
+**Verdict: NOT READY.** Do not merge or deploy without owner approval. Application revision `eb000650d763ec002ed4210ac1110c8bd4c5e682` on `cursor/srit-recovery-speed-universe-98a1`, draft PR #7.
+
+19 unique Gemini keys and 15 OpenRouter keys sharing one 50/day account. The live 9-page run at `4029cd0` failed after 365 s on a stuck review verdict. At `2644ddb` a fresh run completed in 421 s with 106 calls and passed export checks in all three styles, but independent checking found a duplicate reference, an emptied results section and a lost review finding. `eb00065` corrects those and has offline evidence only: pytest 2027 passed, Node 35, reports 14/14. The 17-page and 24-page live gates were not run. Keep the scheduled check after 2027-01-03 08:00 UTC and run it once on the CI-green head. Details: `docs/live-verification-v15/accelerated/final-readiness.md`. Rollback reference: `b7f5892e1afc4c3e4e83b6e31fcb54da88a6c715`.
+
+---
+
+# SRIT V15.1 — Reliability and speed closure (2027-01-02)
+
+**Verdict: NOT READY.** Do not merge or deploy without owner approval. Application revision `c54ca4006f4699c1d65f0c01bc1a70919fb8e577` on `cursor/srit-recovery-speed-universe-98a1`, draft PR #7.
+
+Free-only OpenRouter fallback added in `c54ca40`. It is inactive until `OPENROUTER_API_KEY` is set. pytest 2000 passed. Details: `docs/live-verification-v15/accelerated/openrouter-free.md`.
+
+Unified verified-analysis rules, repaired damaged checkpoints, stopped recurring failures and cut repeated review calls. The captured failed report completes in an offline replay. pytest 1931 passed, Node 35. One 9-page live check is scheduled after the quota reset. Details: `docs/live-verification-v15/accelerated/reliability-closure.md`. Rollback reference: `b7f5892e1afc4c3e4e83b6e31fcb54da88a6c715`.
+
+---
+
+# SRIT V15.1 — Scheduled live gate (2027-01-02)
+
+**Verdict: NOT READY.** Do not merge or deploy without owner approval. Application revision `e773b9c96eaf728d0b522db82afa9452f0748ed4` on `cursor/srit-recovery-speed-universe-98a1`, draft PR #7.
+
+The live 9-page check at `233ec03` failed after 615.84 s and 134 calls because performance recovery rewrote the verified assumptions. `e773b9c` corrects that and gives the reviewer numbered figures. It has offline evidence only: pytest 1889 passed, Node 34, reports 14/14. Another live run needs owner approval. Details: `docs/live-verification-v15/accelerated/live-gate.md`. Rollback reference: `b7f5892e1afc4c3e4e83b6e31fcb54da88a6c715`.
+
+---
+
+# SRIT V15.1 — Pre-reset offline completion (2027-01-01)
+
+**Verdict: NOT READY.** Do not merge or deploy without owner approval. Application revision `67c5c9f55d096ef40769c960f0f7f33be212e305` on `cursor/srit-recovery-speed-universe-98a1`, draft PR #7.
+
+Completed Pocket Universe interactions and automated checks in three browser engines, added private incident diagnostics, fixed figure reference numbering and a diagram fill threshold, and included checkpoints in backups. pytest 1879 passed, Node 34 passed, reports 14/14. No durable storage exists on Render Free. The live 9-page check waits for the quota reset. Details: `docs/live-verification-v15/accelerated/release-decision.md`. Rollback reference: `b7f5892e1afc4c3e4e83b6e31fcb54da88a6c715`.
+
+---
+
+# SRIT V15.1 — Reliability and quota intelligence (2027-01-01)
+
+**Verdict: NOT READY.** Do not merge or deploy without owner approval. Application revision `6a4361e1a38e04ef432dacf6e8eebc1a1201dbde` on `cursor/srit-recovery-speed-universe-98a1`, draft PR #7.
+
+Added capability-aware search routing, snapshot-bound review IDs, separate handling of provider outages, fenced checkpoints, shared repair judgments and per-job metrics. pytest 1841 passed at `85216e2`; 676 related tests passed after the planning fix. Call reductions are synthetic. No live run on this revision because daily free-tier quota was exhausted. Checkpoints remain on ephemeral disk under Render Free. Details: `docs/live-verification-v15/accelerated/release-decision.md`. Rollback reference: `b7f5892e1afc4c3e4e83b6e31fcb54da88a6c715`.
+
+---
+
+# SRIT V15.1 — Accelerated recovery, speed and Pocket Universe (2027-01-01)
+
+**Verdict: NOT READY.** Do not merge or deploy without owner approval. Branch `cursor/srit-recovery-speed-universe-98a1`, draft PR #7. Application revision `3ef692aaa237f43f30044b976393252f76c496a5`. Full record: `docs/live-verification-v15/accelerated/release-decision.md`.
+
+- `48776c2` ties performance-claim withdrawal to matching metrics and units. The incident was reconstructed; the original draft was unavailable.
+- `98a3aa0`, `05623ae` persist a recovery budget and re-review content repaired after review.
+- `e122925` overlaps review checks. Gains are synthetic only.
+- `70c2d85` adds the optional Pocket Universe to the preparing screen.
+- `fa289ef`, `3ef692a` handle unknown reviewer statement IDs. Not yet confirmed live.
+
+Offline: pytest 1679 passed. Live at `70c2d85`: 9-page and 17-page submissions both failed under degraded free-tier capacity; 24-page was not run. Next: one 9-page live check after quota resets. Rollback reference: `b7f5892e1afc4c3e4e83b6e31fcb54da88a6c715`.
+
+---
+
 # SRIT V15.1 — Academic reliability certification (2027-01-01)
 
 **Recommendation: do not merge or deploy.** Owner approval is still required. Merging may trigger Render auto-deploy. This certification did not merge, deploy, change Render settings, regenerate the report, use paid inference, or restart the 48-case live benchmark.

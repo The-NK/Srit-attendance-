@@ -4,8 +4,14 @@ from unittest.mock import AsyncMock
 from pptx import Presentation
 
 
-def test_ai_key_missing_mocked_privacy_and_edit_rerender(client, monkeypatch):
+def test_ai_key_missing_mocked_privacy_and_edit_rerender(client, monkeypatch, offline_research):
     import portal.pdf_engine.planner as planner_mod
+
+    offline_research.extend({"title": [f"Microgrid Fault Isolation {aspect}"], "DOI": f"10.1234/microgrid{i}",
+        "abstract": "Microgrid fault isolation separates a faulted feeder from the healthy network. "
+                    "Protection relays detect the fault current and open breakers so that the microgrid "
+                    "keeps supplying its remaining loads during fault isolation."}
+        for i, aspect in enumerate(("Methods", "Schemes", "Strategies")))
 
     did = client.post("/api/tools/assignments/drafts", json={"reportType": "caseStudy"}).json()["id"]
     client.put(
@@ -395,6 +401,7 @@ def test_gemini_aq_key_dual_gateway_fallback(monkeypatch):
     import portal.ai_provider as ai_mod
 
     monkeypatch.setenv("GEMINI_API_KEY", "AQ.SyntheticTestKeyForGatewayFallback12345")
+    monkeypatch.setenv("SRIT_ALLOW_PAID_PROVIDERS", "1")
     monkeypatch.delenv("GEMINI_BASE_URL", raising=False)
     monkeypatch.delenv("GEMINI_MODEL", raising=False)
     monkeypatch.setattr(ai_mod, "router", ai_mod.Router())
@@ -432,6 +439,7 @@ def test_gemini_404_model_fallback_and_thought_part_filtering(monkeypatch):
     import portal.ai_provider as ai_mod
 
     monkeypatch.setenv("GEMINI_API_KEY", "AQ.SyntheticModelFallbackKey67890")
+    monkeypatch.setenv("SRIT_ALLOW_PAID_PROVIDERS", "1")
     monkeypatch.setenv("GEMINI_MODEL", "gemini-2.5-flash")
     monkeypatch.delenv("GEMINI_BASE_URL", raising=False)
     monkeypatch.setattr(ai_mod, "router", ai_mod.Router())

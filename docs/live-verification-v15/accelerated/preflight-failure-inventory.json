@@ -1,0 +1,5557 @@
+{
+ "limits": {
+  "MAX_RECOVERIES": 2,
+  "MAX_SHARED_BACKOFF": 480.0,
+  "REVIEW_DEADLINE": 900.0,
+  "JOB_DEADLINE": 1800.0,
+  "JOB_DEADLINE_24_PAGES": 4800.0,
+  "MAX_UNCHANGED": 4,
+  "MAX_SAME_SIGNATURE": 6,
+  "MAX_TOTAL": 9
+ },
+ "summary": {
+  "codes": 43,
+  "producerSites": 89,
+  "exceptionClasses": 27,
+  "httpSites": 143,
+  "raiseSites": 881,
+  "retryLoops": 21,
+  "unmapped": 0,
+  "codesWithoutNamedTest": []
+ },
+ "unmapped": [],
+ "codes": [
+  {
+   "code": "ACADEMIC_REVIEW_TIMEOUT",
+   "publicCode": "ACADEMIC_REVIEW_TIMEOUT",
+   "httpStatus": "503",
+   "publicMessage": "Independent academic review did not finish in this stage. Completed review sections are saved.",
+   "nextAction": "The same generation job continues from those saved sections.",
+   "category": "recoverable",
+   "studentRetryable": true,
+   "retryClass": "academic",
+   "cause": "local_budget",
+   "defectOwner": "service",
+   "inJobRetry": true,
+   "budgeted": false,
+   "recoveryScope": "review",
+   "deadlineSeconds": 1800.0,
+   "retryCost": "up to 2 further passes",
+   "durableOutcome": "review sections kept",
+   "producers": [
+    "portal/routes_assignments.py:2838 _render_impl"
+   ],
+   "consumers": [
+    "portal/ai_provider.py",
+    "portal/pdf_engine/recovery_engine.py",
+    "portal/routes_assignments.py"
+   ],
+   "note": "",
+   "regressions": [
+    "tests/test_report_reliability.py::test_review_timeout_recovers_inside_the_same_job"
+   ],
+   "regressionCount": 1
+  },
+  {
+   "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+   "publicCode": "ACADEMIC_VERIFICATION_INCOMPLETE",
+   "httpStatus": "503",
+   "publicMessage": "{e}",
+   "nextAction": "Retry to continue from your saved work.",
+   "category": "recoverable",
+   "studentRetryable": true,
+   "retryClass": "academic",
+   "cause": "invalid_generation",
+   "defectOwner": "generator",
+   "inJobRetry": true,
+   "budgeted": true,
+   "recoveryScope": "pipeline pass",
+   "deadlineSeconds": 1800.0,
+   "retryCost": "up to 2 further passes",
+   "durableOutcome": "checkpoint kept or assembled content discarded",
+   "producers": [
+    "portal/routes_assignments.py:2639 _render_impl",
+    "portal/routes_assignments.py:2651 _render_impl",
+    "portal/routes_assignments.py:2679 _render_impl",
+    "portal/routes_assignments.py:2865 _render_impl"
+   ],
+   "consumers": [
+    "portal/ai_provider.py",
+    "portal/pdf_engine/recovery_engine.py",
+    "portal/routes_assignments.py"
+   ],
+   "note": "",
+   "regressions": [
+    "tests/test_report_reliability.py::test_generator_stage_failure_recovers_inside_the_same_job",
+    "tests/test_report_reliability.py::test_exhausted_generator_recovery_stops_without_a_third_retry",
+    "tests/test_v15_corpus_index.py::test_capture_indexing_is_deterministic_and_drops_fingerprints"
+   ],
+   "regressionCount": 11
+  },
+  {
+   "code": "AI_BAD_REQUEST",
+   "publicCode": "PROVIDER_UNAVAILABLE",
+   "httpStatus": "503",
+   "publicMessage": "The generation service is unavailable.",
+   "nextAction": "Your progress is saved. Resume when the service is available.",
+   "category": "retryable",
+   "studentRetryable": true,
+   "retryClass": "transport",
+   "cause": "transport",
+   "defectOwner": "generator",
+   "inJobRetry": false,
+   "budgeted": false,
+   "recoveryScope": "none",
+   "deadlineSeconds": null,
+   "retryCost": "none in job",
+   "durableOutcome": "checkpoint kept",
+   "producers": [
+    "portal/ai_provider.py:1209 _generate_json"
+   ],
+   "consumers": [
+    "portal/ai_provider.py",
+    "portal/reliability.py"
+   ],
+   "note": "",
+   "regressions": [
+    "tests/test_v15_preflight_codes.py::test_ai_bad_request"
+   ],
+   "regressionCount": 1
+  },
+  {
+   "code": "AI_BUDGET_EXCEEDED",
+   "publicCode": "PROVIDER_LIMIT",
+   "httpStatus": "429",
+   "publicMessage": "The generation service reached its usage limit.",
+   "nextAction": "Your progress is saved. Resume when the service is available.",
+   "category": "retryable",
+   "studentRetryable": true,
+   "retryClass": "quota",
+   "cause": "local_budget",
+   "defectOwner": "operator",
+   "inJobRetry": false,
+   "budgeted": false,
+   "recoveryScope": "none",
+   "deadlineSeconds": null,
+   "retryCost": "none in job",
+   "durableOutcome": "checkpoint kept",
+   "producers": [
+    "portal/providers.py:500 ProviderBudget.check_before_call",
+    "portal/providers.py:507 ProviderBudget.check_before_call"
+   ],
+   "consumers": [
+    "portal/ai_provider.py",
+    "portal/pdf_engine/recovery_engine.py",
+    "portal/routes_assignments.py"
+   ],
+   "note": "",
+   "regressions": [
+    "tests/test_multi_provider_adapters.py::test_budget_cap_blocks_upstream_call",
+    "tests/test_v15_attempt_cap.py::test_threads_at_99_cannot_reach_101",
+    "tests/test_v15_attempt_cap.py::test_unusable_configuration_fails_closed"
+   ],
+   "regressionCount": 16
+  },
+  {
+   "code": "AI_CIRCUIT_OPEN",
+   "publicCode": "PROVIDER_UNAVAILABLE",
+   "httpStatus": "503",
+   "publicMessage": "The generation service is unavailable.",
+   "nextAction": "Your progress is saved. Resume when the service is available.",
+   "category": "retryable",
+   "studentRetryable": true,
+   "retryClass": "transport",
+   "cause": "transport",
+   "defectOwner": "provider",
+   "inJobRetry": false,
+   "budgeted": false,
+   "recoveryScope": "provider call",
+   "deadlineSeconds": null,
+   "retryCost": "none in job",
+   "durableOutcome": "checkpoint kept",
+   "producers": [
+    "portal/ai_provider.py:618 _call_openai_resilient"
+   ],
+   "consumers": [
+    "portal/ai_provider.py"
+   ],
+   "note": "",
+   "regressions": [
+    "tests/test_v15_preflight_codes.py::test_ai_circuit_open"
+   ],
+   "regressionCount": 1
+  },
+  {
+   "code": "AI_EMPTY",
+   "publicCode": "PROVIDER_RESPONSE_INVALID",
+   "httpStatus": "502",
+   "publicMessage": "The service returned incomplete content.",
+   "nextAction": "Your progress is saved. Resume when the service is available.",
+   "category": "retryable",
+   "studentRetryable": true,
+   "retryClass": "invalid_response",
+   "cause": "malformed_output",
+   "defectOwner": "provider",
+   "inJobRetry": false,
+   "budgeted": true,
+   "recoveryScope": "provider call",
+   "deadlineSeconds": null,
+   "retryCost": "none in job",
+   "durableOutcome": "checkpoint kept, budget charged",
+   "producers": [],
+   "consumers": [
+    "portal/ai_provider.py",
+    "portal/pdf_engine/recovery_engine.py",
+    "portal/routes_assignments.py"
+   ],
+   "note": "Defensive alias; no adapter in this tree emits it. Mapped like AI_INVALID_SCHEMA.",
+   "regressions": [
+    "tests/test_v15_preflight_codes.py::test_ai_empty_is_budgeted_malformed_output"
+   ],
+   "regressionCount": 1
+  },
+  {
+   "code": "AI_ERROR",
+   "publicCode": "PROVIDER_UNAVAILABLE",
+   "httpStatus": "503",
+   "publicMessage": "The generation service is unavailable.",
+   "nextAction": "Your progress is saved. Resume when the service is available.",
+   "category": "retryable",
+   "studentRetryable": true,
+   "retryClass": "transport",
+   "cause": "transport",
+   "defectOwner": "provider",
+   "inJobRetry": false,
+   "budgeted": false,
+   "recoveryScope": "provider call",
+   "deadlineSeconds": null,
+   "retryCost": "none in job",
+   "durableOutcome": "checkpoint kept",
+   "producers": [],
+   "consumers": [
+    "portal/ai_provider.py",
+    "portal/reliability.py"
+   ],
+   "note": "Default code of AIProviderError; every current call site passes an explicit code.",
+   "regressions": [
+    "tests/test_v15_preflight_codes.py::test_ai_error_default"
+   ],
+   "regressionCount": 1
+  },
+  {
+   "code": "AI_HIGH_DEMAND",
+   "publicCode": "PROVIDER_UNAVAILABLE",
+   "httpStatus": "503",
+   "publicMessage": "The generation service is unavailable.",
+   "nextAction": "Your progress is saved. Resume when the service is available.",
+   "category": "retryable",
+   "studentRetryable": true,
+   "retryClass": "transport",
+   "cause": "transport",
+   "defectOwner": "provider",
+   "inJobRetry": false,
+   "budgeted": false,
+   "recoveryScope": "provider call",
+   "deadlineSeconds": null,
+   "retryCost": "none in job",
+   "durableOutcome": "checkpoint kept",
+   "producers": [
+    "portal/ai_provider.py:1188 _generate_json",
+    "portal/ai_provider.py:1237 _generate_json",
+    "portal/ai_provider.py:1253 _generate_json",
+    "portal/ai_provider.py:1308 _generate_json",
+    "portal/ai_provider.py:1325 _generate_json",
+    "portal/openrouter_free.py:89 <module>"
+   ],
+   "consumers": [
+    "portal/ai_provider.py",
+    "portal/pdf_engine/planner.py",
+    "portal/pdf_engine/recovery_engine.py"
+   ],
+   "note": "",
+   "regressions": [
+    "tests/test_v15_claim_hotfix.py::test_provider_block_keeps_research_and_private_details",
+    "tests/test_v15_openrouter_free.py::test_substantive_stages_never_use_light_models",
+    "tests/test_v15_pilot_recovery.py::test_strict_mode_outlasts_overload_within_bounds"
+   ],
+   "regressionCount": 5
+  },
+  {
+   "code": "AI_INVALID_SCHEMA",
+   "publicCode": "PROVIDER_RESPONSE_INVALID",
+   "httpStatus": "502",
+   "publicMessage": "The service returned incomplete content.",
+   "nextAction": "Your progress is saved. Resume when the service is available.",
+   "category": "retryable",
+   "studentRetryable": true,
+   "retryClass": "invalid_response",
+   "cause": "malformed_output",
+   "defectOwner": "provider",
+   "inJobRetry": false,
+   "budgeted": true,
+   "recoveryScope": "provider call",
+   "deadlineSeconds": null,
+   "retryCost": "none in job",
+   "durableOutcome": "checkpoint kept, budget charged",
+   "producers": [
+    "portal/ai_provider.py:1177 _generate_json",
+    "portal/ai_provider.py:1230 _generate_json",
+    "portal/ai_provider.py:1294 _generate_json",
+    "portal/ai_provider.py:1302 _generate_json",
+    "portal/ai_provider.py:1343 _generate_json",
+    "portal/ai_provider.py:1557 validate_academic_sections_output",
+    "portal/ai_provider.py:1561 validate_academic_sections_output",
+    "portal/ai_provider.py:1565 validate_academic_sections_output",
+    "portal/ai_provider.py:1574 validate_academic_sections_output",
+    "portal/ai_provider.py:1932 answer_academic_question",
+    "portal/ai_provider.py:1947 answer_academic_question",
+    "portal/openrouter_free.py:92 <module>"
+   ],
+   "consumers": [
+    "portal/ai_provider.py",
+    "portal/pdf_engine/planner.py",
+    "portal/pdf_engine/recovery_engine.py",
+    "portal/pdf_engine/review_integrity.py",
+    "portal/pdf_engine/review_speed.py",
+    "portal/routes_assignments.py"
+   ],
+   "note": "",
+   "regressions": [
+    "tests/test_json_recovery.py::test_exhaustion_no_raw_error",
+    "tests/test_v15_adapter_faults.py::test_content_fault",
+    "tests/test_v15_claim_hotfix.py::test_provider_block_keeps_research_and_private_details"
+   ],
+   "regressionCount": 13
+  },
+  {
+   "code": "AI_KEY_MISSING",
+   "publicCode": "PROVIDER_UNAVAILABLE",
+   "httpStatus": "503",
+   "publicMessage": "The generation service is unavailable.",
+   "nextAction": "Your progress is saved. Resume when the service is available.",
+   "category": "retryable",
+   "studentRetryable": true,
+   "retryClass": "transport",
+   "cause": "transport",
+   "defectOwner": "operator",
+   "inJobRetry": false,
+   "budgeted": false,
+   "recoveryScope": "none",
+   "deadlineSeconds": null,
+   "retryCost": "none in job",
+   "durableOutcome": "checkpoint kept",
+   "producers": [
+    "portal/routes_assignments.py:2795 _render_impl",
+    "portal/ai_provider.py:1102 _generate_json",
+    "portal/ai_provider.py:1377 _grounded",
+    "portal/ai_provider.py:1750 answer_academic_question"
+   ],
+   "consumers": [
+    "portal/ai_provider.py",
+    "portal/reliability.py"
+   ],
+   "note": "",
+   "regressions": [
+    "tests/test_v15_openrouter_free.py::test_missing_credentials",
+    "tests/test_v15_quota_routing.py::test_failure_class",
+    "tests/test_v15_reliability_closure.py::test_outage_never_discards_or_budgets_marked_work"
+   ],
+   "regressionCount": 3
+  },
+  {
+   "code": "AI_NETWORK",
+   "publicCode": "PROVIDER_UNAVAILABLE",
+   "httpStatus": "503",
+   "publicMessage": "The generation service is unavailable.",
+   "nextAction": "Your progress is saved. Resume when the service is available.",
+   "category": "retryable",
+   "studentRetryable": true,
+   "retryClass": "transport",
+   "cause": "transport",
+   "defectOwner": "provider",
+   "inJobRetry": false,
+   "budgeted": false,
+   "recoveryScope": "provider call",
+   "deadlineSeconds": null,
+   "retryCost": "none in job",
+   "durableOutcome": "checkpoint kept",
+   "producers": [
+    "portal/ai_provider.py:1350 _generate_json",
+    "portal/openrouter_free.py:91 <module>"
+   ],
+   "consumers": [
+    "portal/ai_provider.py",
+    "portal/pdf_engine/planner.py",
+    "portal/pdf_engine/recovery_engine.py"
+   ],
+   "note": "",
+   "regressions": [
+    "tests/test_v15_adapter_faults.py::test_transport_fault",
+    "tests/test_v15_preflight_recovery.py::test_true_cause_survives_nesting",
+    "tests/test_v15_preflight_recovery.py::test_fine_grained_causes"
+   ],
+   "regressionCount": 4
+  },
+  {
+   "code": "AI_PERMISSION",
+   "publicCode": "PROVIDER_UNAVAILABLE",
+   "httpStatus": "503",
+   "publicMessage": "The generation service is unavailable.",
+   "nextAction": "Your progress is saved. Resume when the service is available.",
+   "category": "retryable",
+   "studentRetryable": true,
+   "retryClass": "transport",
+   "cause": "transport",
+   "defectOwner": "operator",
+   "inJobRetry": false,
+   "budgeted": false,
+   "recoveryScope": "none",
+   "deadlineSeconds": null,
+   "retryCost": "none in job",
+   "durableOutcome": "checkpoint kept",
+   "producers": [
+    "portal/ai_provider.py:1098 _generate_json",
+    "portal/ai_provider.py:1206 _generate_json",
+    "portal/providers.py:396 require_authorized",
+    "portal/openrouter_free.py:93 <module>"
+   ],
+   "consumers": [
+    "portal/ai_provider.py",
+    "portal/reliability.py"
+   ],
+   "note": "",
+   "regressions": [
+    "tests/test_assistant_reliability.py::test_permanent_provider_error_is_not_retried",
+    "tests/test_v15_openrouter_free.py::test_explicit_paid_provider_rejected",
+    "tests/test_v15_openrouter_free.py::test_explicit_paid_model_rejected"
+   ],
+   "regressionCount": 4
+  },
+  {
+   "code": "AI_QUEUE_BUSY",
+   "publicCode": "PROVIDER_UNAVAILABLE",
+   "httpStatus": "503",
+   "publicMessage": "The generation service is unavailable.",
+   "nextAction": "Your progress is saved. Resume when the service is available.",
+   "category": "retryable",
+   "studentRetryable": true,
+   "retryClass": "transport",
+   "cause": "transport",
+   "defectOwner": "provider",
+   "inJobRetry": false,
+   "budgeted": false,
+   "recoveryScope": "provider call",
+   "deadlineSeconds": null,
+   "retryCost": "none in job",
+   "durableOutcome": "checkpoint kept",
+   "producers": [
+    "portal/ai_provider.py:1118 _generate_json"
+   ],
+   "consumers": [
+    "portal/ai_provider.py"
+   ],
+   "note": "",
+   "regressions": [
+    "tests/test_v15_preflight_codes.py::test_ai_queue_busy_after_ai_queue_timeout"
+   ],
+   "regressionCount": 1
+  },
+  {
+   "code": "AI_QUEUE_TIMEOUT",
+   "publicCode": "PROVIDER_UNAVAILABLE",
+   "httpStatus": "503",
+   "publicMessage": "The generation service is unavailable.",
+   "nextAction": "Your progress is saved. Resume when the service is available.",
+   "category": "retryable",
+   "studentRetryable": true,
+   "retryClass": "transport",
+   "cause": "transport",
+   "defectOwner": "provider",
+   "inJobRetry": false,
+   "budgeted": false,
+   "recoveryScope": "provider call",
+   "deadlineSeconds": null,
+   "retryCost": "none in job",
+   "durableOutcome": "checkpoint kept",
+   "producers": [],
+   "consumers": [
+    "portal/ai_provider.py"
+   ],
+   "note": "Environment setting for the queue wait, also listed for incident logging; expiry produces AI_QUEUE_BUSY.",
+   "regressions": [
+    "tests/test_v15_preflight_codes.py::test_ai_queue_busy_after_ai_queue_timeout"
+   ],
+   "regressionCount": 1
+  },
+  {
+   "code": "AI_RATE_LIMIT",
+   "publicCode": "PROVIDER_LIMIT",
+   "httpStatus": "429",
+   "publicMessage": "The generation service is rate limited.",
+   "nextAction": "Your progress is saved. Resume when the service is available.",
+   "category": "retryable",
+   "studentRetryable": true,
+   "retryClass": "quota",
+   "cause": "provider_quota",
+   "defectOwner": "provider",
+   "inJobRetry": false,
+   "budgeted": false,
+   "recoveryScope": "provider call",
+   "deadlineSeconds": null,
+   "retryCost": "none in job",
+   "durableOutcome": "checkpoint kept",
+   "producers": [
+    "portal/ai_provider.py:1147 _generate_json",
+    "portal/ai_provider.py:1188 _generate_json",
+    "portal/ai_provider.py:1203 _generate_json",
+    "portal/ai_provider.py:1246 _generate_json",
+    "portal/ai_provider.py:1319 _generate_json",
+    "portal/openrouter_free.py:88 <module>"
+   ],
+   "consumers": [
+    "portal/ai_provider.py",
+    "portal/pdf_engine/planner.py",
+    "portal/pdf_engine/recovery_engine.py",
+    "portal/routes_assignments.py"
+   ],
+   "note": "",
+   "regressions": [
+    "tests/test_router_capacity.py::test_shared_provider_call_reports_exhausted_capacity_without_more_calls",
+    "tests/test_v15_adapter_faults.py::test_quota_fault",
+    "tests/test_v15_claim_hotfix.py::test_provider_block_keeps_research_and_private_details"
+   ],
+   "regressionCount": 29
+  },
+  {
+   "code": "AI_TIMEOUT",
+   "publicCode": "PROVIDER_TIMEOUT",
+   "httpStatus": "504",
+   "publicMessage": "The generation service timed out.",
+   "nextAction": "Your progress is saved. Resume when the service is available.",
+   "category": "retryable",
+   "studentRetryable": true,
+   "retryClass": "transport",
+   "cause": "transport",
+   "defectOwner": "provider",
+   "inJobRetry": false,
+   "budgeted": false,
+   "recoveryScope": "provider call",
+   "deadlineSeconds": null,
+   "retryCost": "none in job",
+   "durableOutcome": "checkpoint kept",
+   "producers": [
+    "portal/ai_provider.py:1074 _call_llm_json",
+    "portal/ai_provider.py:1084 _call_llm_json",
+    "portal/ai_provider.py:1165 _generate_json",
+    "portal/ai_provider.py:1183 _generate_json",
+    "portal/ai_provider.py:1347 _generate_json",
+    "portal/ai_provider.py:1952 answer_academic_question",
+    "portal/ai_provider.py:1985 answer_academic_question",
+    "portal/model_health.py:72 outage",
+    "portal/openrouter_free.py:90 <module>",
+    "portal/pdf_engine/academic_plan.py:1169 create"
+   ],
+   "consumers": [
+    "portal/ai_provider.py",
+    "portal/pdf_engine/planner.py",
+    "portal/pdf_engine/recovery_engine.py",
+    "portal/pdf_engine/research_expansion.py",
+    "portal/routes_assignments.py"
+   ],
+   "note": "",
+   "regressions": [
+    "tests/test_resume_router.py::test_deadline",
+    "tests/test_v15_claim_hotfix.py::test_provider_block_keeps_research_and_private_details",
+    "tests/test_v15_deadline_edges.py::test_sole_model_uses_only_the_remainder"
+   ],
+   "regressionCount": 16
+  },
+  {
+   "code": "AI_UNAVAILABLE",
+   "publicCode": "PROVIDER_UNAVAILABLE",
+   "httpStatus": "503",
+   "publicMessage": "The generation service is unavailable.",
+   "nextAction": "Your progress is saved. Resume when the service is available.",
+   "category": "retryable",
+   "studentRetryable": true,
+   "retryClass": "transport",
+   "cause": "transport",
+   "defectOwner": "provider",
+   "inJobRetry": false,
+   "budgeted": false,
+   "recoveryScope": "provider call",
+   "deadlineSeconds": null,
+   "retryCost": "none in job",
+   "durableOutcome": "checkpoint kept",
+   "producers": [
+    "portal/ai_provider.py:1212 _generate_json",
+    "portal/ai_provider.py:1957 answer_academic_question",
+    "portal/openrouter_free.py:94 <module>"
+   ],
+   "consumers": [
+    "portal/ai_provider.py",
+    "portal/pdf_engine/planner.py",
+    "portal/pdf_engine/recovery_engine.py"
+   ],
+   "note": "",
+   "regressions": [
+    "tests/test_assistant_reliability.py::test_malformed_and_transient_failures_are_repaired",
+    "tests/test_assistant_reliability.py::test_official_notice_fallback_and_admin_permissions",
+    "tests/test_ppt_reliability.py::test_regeneration_failure_preserves_original"
+   ],
+   "regressionCount": 15
+  },
+  {
+   "code": "AI_UPSTREAM_ERROR",
+   "publicCode": "PROVIDER_UNAVAILABLE",
+   "httpStatus": "503",
+   "publicMessage": "The generation service is unavailable.",
+   "nextAction": "Your progress is saved. Resume when the service is available.",
+   "category": "retryable",
+   "studentRetryable": true,
+   "retryClass": "transport",
+   "cause": "transport",
+   "defectOwner": "provider",
+   "inJobRetry": false,
+   "budgeted": false,
+   "recoveryScope": "provider call",
+   "deadlineSeconds": null,
+   "retryCost": "none in job",
+   "durableOutcome": "checkpoint kept",
+   "producers": [
+    "portal/ai_provider.py:1259 _generate_json",
+    "portal/ai_provider.py:1330 _generate_json"
+   ],
+   "consumers": [
+    "portal/ai_provider.py"
+   ],
+   "note": "",
+   "regressions": [
+    "tests/test_v15_adapter_faults.py::test_unavailable_model",
+    "tests/test_v15_preflight_codes.py::test_ai_upstream_error",
+    "tests/test_v15_provider_policy.py::test_adapter_and_network_logs_are_redacted"
+   ],
+   "regressionCount": 3
+  },
+  {
+   "code": "AUTH_RATE_LIMIT",
+   "publicCode": "AUTH_RATE_LIMIT",
+   "httpStatus": "429",
+   "publicMessage": "Too many account attempts.",
+   "nextAction": "Wait {} minute(s) and try again.",
+   "category": "retryable",
+   "studentRetryable": true,
+   "retryClass": "other",
+   "cause": "unknown",
+   "defectOwner": "student",
+   "inJobRetry": false,
+   "budgeted": false,
+   "recoveryScope": "none",
+   "deadlineSeconds": null,
+   "retryCost": "none in job",
+   "durableOutcome": "unchanged",
+   "producers": [
+    "portal/account_security.py:42 check_limit"
+   ],
+   "consumers": [],
+   "note": "",
+   "regressions": [
+    "tests/test_v15_preflight_codes.py::test_auth_rate_limit"
+   ],
+   "regressionCount": 1
+  },
+  {
+   "code": "CONNECTION_FAILED",
+   "publicCode": "CONNECTION_FAILED",
+   "httpStatus": "503",
+   "publicMessage": "The connection was interrupted.",
+   "nextAction": "Check your connection and retry.",
+   "category": "retryable",
+   "studentRetryable": true,
+   "retryClass": "other",
+   "cause": "transport",
+   "defectOwner": "service",
+   "inJobRetry": false,
+   "budgeted": false,
+   "recoveryScope": "request",
+   "deadlineSeconds": null,
+   "retryCost": "none in job",
+   "durableOutcome": "checkpoint kept",
+   "producers": [
+    "portal/reliability.py:143 classify"
+   ],
+   "consumers": [
+    "portal/pdf_engine/recovery_engine.py"
+   ],
+   "note": "",
+   "regressions": [
+    "tests/test_v15_preflight_codes.py::test_infrastructure_codes"
+   ],
+   "regressionCount": 1
+  },
+  {
+   "code": "DATABASE_UNAVAILABLE",
+   "publicCode": "DATABASE_UNAVAILABLE",
+   "httpStatus": "503",
+   "publicMessage": "The portal database is temporarily unavailable.",
+   "nextAction": "Wait a moment and retry.",
+   "category": "retryable",
+   "studentRetryable": true,
+   "retryClass": "other",
+   "cause": "storage",
+   "defectOwner": "storage",
+   "inJobRetry": false,
+   "budgeted": false,
+   "recoveryScope": "request",
+   "deadlineSeconds": null,
+   "retryCost": "none in job",
+   "durableOutcome": "unchanged",
+   "producers": [
+    "portal/reliability.py:132 classify"
+   ],
+   "consumers": [
+    "portal/pdf_engine/recovery_engine.py"
+   ],
+   "note": "",
+   "regressions": [
+    "tests/test_v15_preflight_codes.py::test_infrastructure_codes"
+   ],
+   "regressionCount": 1
+  },
+  {
+   "code": "DATA_CONFLICT",
+   "publicCode": "DATA_CONFLICT",
+   "httpStatus": "409",
+   "publicMessage": "This operation conflicts with existing saved data.",
+   "nextAction": "Reload the saved item and try again.",
+   "category": "recoverable",
+   "studentRetryable": true,
+   "retryClass": "other",
+   "cause": "storage",
+   "defectOwner": "storage",
+   "inJobRetry": false,
+   "budgeted": false,
+   "recoveryScope": "request",
+   "deadlineSeconds": null,
+   "retryCost": "none in job",
+   "durableOutcome": "unchanged",
+   "producers": [
+    "portal/reliability.py:128 classify"
+   ],
+   "consumers": [
+    "portal/pdf_engine/recovery_engine.py"
+   ],
+   "note": "",
+   "regressions": [
+    "tests/test_v15_preflight_codes.py::test_infrastructure_codes"
+   ],
+   "regressionCount": 1
+  },
+  {
+   "code": "FILE_UNAVAILABLE",
+   "publicCode": "FILE_UNAVAILABLE",
+   "httpStatus": "404",
+   "publicMessage": "The requested file is no longer available.",
+   "nextAction": "Regenerate the export or upload the original file again.",
+   "category": "recoverable",
+   "studentRetryable": true,
+   "retryClass": "other",
+   "cause": "storage",
+   "defectOwner": "storage",
+   "inJobRetry": false,
+   "budgeted": false,
+   "recoveryScope": "request",
+   "deadlineSeconds": null,
+   "retryCost": "none in job",
+   "durableOutcome": "unchanged",
+   "producers": [
+    "portal/reliability.py:136 classify"
+   ],
+   "consumers": [
+    "portal/pdf_engine/recovery_engine.py"
+   ],
+   "note": "",
+   "regressions": [
+    "tests/test_v15_preflight_codes.py::test_infrastructure_codes"
+   ],
+   "regressionCount": 1
+  },
+  {
+   "code": "GENERATED_CODE_REPAIR_INCOMPLETE",
+   "publicCode": "GENERATED_CODE_REPAIR_INCOMPLETE",
+   "httpStatus": "503",
+   "publicMessage": "{e}",
+   "nextAction": "Resume to request a shorter example.",
+   "category": "recoverable",
+   "studentRetryable": true,
+   "retryClass": "academic",
+   "cause": "code_defect",
+   "defectOwner": "generator",
+   "inJobRetry": true,
+   "budgeted": true,
+   "recoveryScope": "code example",
+   "deadlineSeconds": 1800.0,
+   "retryCost": "up to 2 further passes",
+   "durableOutcome": "checkpoint kept",
+   "producers": [
+    "portal/routes_assignments.py:2602 _render_impl"
+   ],
+   "consumers": [
+    "portal/ai_provider.py",
+    "portal/pdf_engine/recovery_engine.py",
+    "portal/routes_assignments.py",
+    "static/tools/assignments.js"
+   ],
+   "note": "",
+   "regressions": [
+    "tests/test_v15_generation_recovery.py::test_edited_or_unresolved_claims_get_safe_job_response",
+    "tests/test_v15_preflight_recovery.py::test_fine_grained_causes"
+   ],
+   "regressionCount": 2
+  },
+  {
+   "code": "INTERNAL_ERROR",
+   "publicCode": "INTERNAL_ERROR",
+   "httpStatus": "500",
+   "publicMessage": "The portal could not complete this operation.",
+   "nextAction": "Retry from your saved work. If this continues, give the administrator the reference shown.",
+   "category": "recoverable",
+   "studentRetryable": true,
+   "retryClass": "other",
+   "cause": "unknown",
+   "defectOwner": "unresolved",
+   "inJobRetry": false,
+   "budgeted": false,
+   "recoveryScope": "request",
+   "deadlineSeconds": null,
+   "retryCost": "none in job",
+   "durableOutcome": "checkpoint kept",
+   "producers": [
+    "portal/reliability.py:159 classify"
+   ],
+   "consumers": [],
+   "note": "",
+   "regressions": [
+    "tests/test_v15_incidents.py::test_job_and_direct_errors_match"
+   ],
+   "regressionCount": 1
+  },
+  {
+   "code": "INVALID_DATA",
+   "publicCode": "INVALID_DATA",
+   "httpStatus": "422",
+   "publicMessage": "The portal received incomplete or unreadable data.",
+   "nextAction": "Retry the operation or upload a valid file.",
+   "category": "recoverable",
+   "studentRetryable": true,
+   "retryClass": "other",
+   "cause": "malformed_output",
+   "defectOwner": "service",
+   "inJobRetry": false,
+   "budgeted": false,
+   "recoveryScope": "request",
+   "deadlineSeconds": null,
+   "retryCost": "none in job",
+   "durableOutcome": "checkpoint kept",
+   "producers": [
+    "portal/reliability.py:156 classify"
+   ],
+   "consumers": [],
+   "note": "",
+   "regressions": [
+    "tests/test_v15_preflight_codes.py::test_infrastructure_codes"
+   ],
+   "regressionCount": 1
+  },
+  {
+   "code": "INVALID_INPUT",
+   "publicCode": "INVALID_INPUT",
+   "httpStatus": "422",
+   "publicMessage": "Some submitted fields are invalid.",
+   "nextAction": "Check the highlighted fields and submit again.",
+   "category": "invalid_input",
+   "studentRetryable": false,
+   "retryClass": "other",
+   "cause": "invalid_input",
+   "defectOwner": "student",
+   "inJobRetry": false,
+   "budgeted": false,
+   "recoveryScope": "none",
+   "deadlineSeconds": null,
+   "retryCost": "none in job",
+   "durableOutcome": "none",
+   "producers": [
+    "portal/reliability.py:96 classify"
+   ],
+   "consumers": [
+    "portal/pdf_engine/recovery_engine.py"
+   ],
+   "note": "",
+   "regressions": [
+    "tests/test_v15_recovery_budget.py::test_claim_regeneration_heals_in_one_submission"
+   ],
+   "regressionCount": 1
+  },
+  {
+   "code": "MEASUREMENT_EVIDENCE_REQUIRED",
+   "publicCode": "MEASUREMENT_EVIDENCE_REQUIRED",
+   "httpStatus": "422",
+   "publicMessage": "The report still contains an unverified measurement. Your draft is saved.",
+   "nextAction": "The generated claim was withheld. Your form needs no changes.",
+   "category": "invalid_input",
+   "studentRetryable": false,
+   "retryClass": "academic",
+   "cause": "missing_evidence",
+   "defectOwner": "generator",
+   "inJobRetry": true,
+   "budgeted": true,
+   "recoveryScope": "assembled content",
+   "deadlineSeconds": 1800.0,
+   "retryCost": "one regeneration",
+   "durableOutcome": "assembled content regenerated once",
+   "producers": [
+    "portal/routes_assignments.py:2623 _render_impl",
+    "portal/routes_assignments.py:2859 _render_impl"
+   ],
+   "consumers": [
+    "portal/pdf_engine/recovery_engine.py",
+    "portal/routes_assignments.py"
+   ],
+   "note": "",
+   "regressions": [
+    "tests/test_v15_preflight_codes.py::test_measurement_evidence_required_regenerates_once"
+   ],
+   "regressionCount": 1
+  },
+  {
+   "code": "OPERATION_IN_PROGRESS",
+   "publicCode": "OPERATION_IN_PROGRESS",
+   "httpStatus": "409",
+   "publicMessage": "This item is already being processed.",
+   "nextAction": "Wait for the current operation to finish.",
+   "category": "retryable",
+   "studentRetryable": true,
+   "retryClass": "other",
+   "cause": "unknown",
+   "defectOwner": "service",
+   "inJobRetry": false,
+   "budgeted": false,
+   "recoveryScope": "request",
+   "deadlineSeconds": null,
+   "retryCost": "none in job",
+   "durableOutcome": "unchanged",
+   "producers": [
+    "portal/reliability.py:420 AsyncGuard.hold"
+   ],
+   "consumers": [
+    "static/tools/shell.js"
+   ],
+   "note": "",
+   "regressions": [
+    "tests/test_v15_preflight_codes.py::test_operation_in_progress"
+   ],
+   "regressionCount": 1
+  },
+  {
+   "code": "PDF_EXPORT_INCOMPLETE",
+   "publicCode": "PDF_EXPORT_INCOMPLETE",
+   "httpStatus": "503",
+   "publicMessage": "The PDF renderer did not produce a complete file.",
+   "nextAction": "Your work is saved. Resume to rebuild the affected file.",
+   "category": "retryable",
+   "studentRetryable": true,
+   "retryClass": "rendering",
+   "cause": "renderer_crash",
+   "defectOwner": "renderer",
+   "inJobRetry": true,
+   "budgeted": false,
+   "recoveryScope": "one file",
+   "deadlineSeconds": 1800.0,
+   "retryCost": "up to 2 further passes",
+   "durableOutcome": "plan kept",
+   "producers": [
+    "portal/routes_assignments.py:2594 _render_impl"
+   ],
+   "consumers": [
+    "portal/pdf_engine/recovery_engine.py",
+    "portal/routes_assignments.py"
+   ],
+   "note": "",
+   "regressions": [
+    "tests/test_v15_incidents.py::test_cancel_and_recovered_runs_are_kept",
+    "tests/test_v15_incidents.py::test_diagnostics_failure_never_breaks_generation",
+    "tests/test_v15_preflight_closure.py::test_job_deadline_scales_with_report_length"
+   ],
+   "regressionCount": 7
+  },
+  {
+   "code": "PDF_PREVIEW_FAILED",
+   "publicCode": "PDF_PREVIEW_FAILED",
+   "httpStatus": "",
+   "publicMessage": "",
+   "nextAction": "",
+   "category": "",
+   "studentRetryable": null,
+   "retryClass": "other",
+   "cause": "renderer_crash",
+   "defectOwner": "renderer",
+   "inJobRetry": false,
+   "budgeted": false,
+   "recoveryScope": "none",
+   "deadlineSeconds": null,
+   "retryCost": "none in job",
+   "durableOutcome": "none",
+   "producers": [],
+   "consumers": [],
+   "note": "Produced by the notes tool, outside the assignment path.",
+   "regressions": [
+    "tests/test_v15_preflight_codes.py::test_pdf_preview_failed"
+   ],
+   "regressionCount": 1
+  },
+  {
+   "code": "PERFORMANCE_EVIDENCE_REQUIRED",
+   "publicCode": "PERFORMANCE_EVIDENCE_REQUIRED",
+   "httpStatus": "422",
+   "publicMessage": "The report still contains an unverified performance claim. Your draft is saved.",
+   "nextAction": "Check the edited claim and cite its source, or describe how you would test it. | The generated claim was withheld. Your form needs no changes.",
+   "category": "invalid_input",
+   "studentRetryable": false,
+   "retryClass": "academic",
+   "cause": "missing_evidence",
+   "defectOwner": "generator",
+   "inJobRetry": true,
+   "budgeted": true,
+   "recoveryScope": "assembled content",
+   "deadlineSeconds": 1800.0,
+   "retryCost": "one regeneration",
+   "durableOutcome": "assembled content regenerated once",
+   "producers": [
+    "portal/routes_assignments.py:2610 _render_impl",
+    "portal/routes_assignments.py:2852 _render_impl"
+   ],
+   "consumers": [
+    "portal/pdf_engine/recovery_engine.py",
+    "portal/routes_assignments.py"
+   ],
+   "note": "",
+   "regressions": [
+    "tests/test_v15_generation_recovery.py::test_edited_or_unresolved_claims_get_safe_job_response",
+    "tests/test_v15_preflight_recovery.py::test_fine_grained_causes",
+    "tests/test_v15_preflight_recovery.py::test_expired_deadline_keeps_the_regeneration"
+   ],
+   "regressionCount": 6
+  },
+  {
+   "code": "PROVIDER_LIMIT",
+   "publicCode": "PROVIDER_LIMIT",
+   "httpStatus": "429",
+   "publicMessage": "The generation service is rate limited.",
+   "nextAction": "Your progress is saved. Resume when the service is available.",
+   "category": "retryable",
+   "studentRetryable": true,
+   "retryClass": "quota",
+   "cause": "provider_quota",
+   "defectOwner": "provider",
+   "inJobRetry": false,
+   "budgeted": false,
+   "recoveryScope": "none in job",
+   "deadlineSeconds": null,
+   "retryCost": "none in job",
+   "durableOutcome": "checkpoint kept",
+   "producers": [
+    "portal/routes_assignments.py:2130 _service_error",
+    "portal/routes_assignments.py:2131 _service_error"
+   ],
+   "consumers": [
+    "portal/ai_provider.py",
+    "portal/pdf_engine/recovery_engine.py"
+   ],
+   "note": "",
+   "regressions": [
+    "tests/test_v15_claim_hotfix.py::test_provider_block_keeps_research_and_private_details",
+    "tests/test_v15_planning_outage.py::test_route_reports_planning_outage_without_charging_budget",
+    "tests/test_v15_preflight_recovery.py::test_grouped_outage_reaches_the_route_without_spending_budget"
+   ],
+   "regressionCount": 6
+  },
+  {
+   "code": "PROVIDER_RESPONSE_INVALID",
+   "publicCode": "PROVIDER_RESPONSE_INVALID",
+   "httpStatus": "502",
+   "publicMessage": "The service returned incomplete content.",
+   "nextAction": "Your progress is saved. Resume when the service is available.",
+   "category": "retryable",
+   "studentRetryable": true,
+   "retryClass": "invalid_response",
+   "cause": "malformed_output",
+   "defectOwner": "provider",
+   "inJobRetry": false,
+   "budgeted": true,
+   "recoveryScope": "provider call",
+   "deadlineSeconds": null,
+   "retryCost": "none in job",
+   "durableOutcome": "checkpoint kept, budget charged",
+   "producers": [
+    "portal/routes_assignments.py:2133 _service_error",
+    "portal/routes_assignments.py:2134 _service_error"
+   ],
+   "consumers": [
+    "portal/ai_provider.py",
+    "portal/pdf_engine/recovery_engine.py",
+    "portal/routes_assignments.py"
+   ],
+   "note": "",
+   "regressions": [
+    "tests/test_v15_claim_hotfix.py::test_provider_block_keeps_research_and_private_details",
+    "tests/test_v15_preflight_codes.py::test_ai_empty_is_budgeted_malformed_output",
+    "tests/test_v15_preflight_recovery.py::test_malformed_reply_at_the_route_is_budgeted"
+   ],
+   "regressionCount": 3
+  },
+  {
+   "code": "PROVIDER_TIMEOUT",
+   "publicCode": "PROVIDER_TIMEOUT",
+   "httpStatus": "504",
+   "publicMessage": "The generation service timed out.",
+   "nextAction": "Your progress is saved. Resume when the service is available.",
+   "category": "retryable",
+   "studentRetryable": true,
+   "retryClass": "transport",
+   "cause": "transport",
+   "defectOwner": "provider",
+   "inJobRetry": false,
+   "budgeted": false,
+   "recoveryScope": "provider call",
+   "deadlineSeconds": null,
+   "retryCost": "none in job",
+   "durableOutcome": "checkpoint kept",
+   "producers": [
+    "portal/routes_assignments.py:2132 _service_error"
+   ],
+   "consumers": [
+    "portal/ai_provider.py",
+    "portal/pdf_engine/recovery_engine.py"
+   ],
+   "note": "",
+   "regressions": [
+    "tests/test_v15_claim_hotfix.py::test_provider_block_keeps_research_and_private_details",
+    "tests/test_v15_planning_outage.py::test_route_reports_planning_outage_without_charging_budget"
+   ],
+   "regressionCount": 2
+  },
+  {
+   "code": "PROVIDER_UNAVAILABLE",
+   "publicCode": "PROVIDER_UNAVAILABLE",
+   "httpStatus": "503",
+   "publicMessage": "The generation service is unavailable.",
+   "nextAction": "Your progress is saved. Resume when the service is available.",
+   "category": "retryable",
+   "studentRetryable": true,
+   "retryClass": "transport",
+   "cause": "transport",
+   "defectOwner": "provider",
+   "inJobRetry": false,
+   "budgeted": false,
+   "recoveryScope": "provider call",
+   "deadlineSeconds": null,
+   "retryCost": "none in job",
+   "durableOutcome": "checkpoint kept",
+   "producers": [
+    "portal/routes_assignments.py:2135 _service_error"
+   ],
+   "consumers": [
+    "portal/ai_provider.py",
+    "portal/pdf_engine/recovery_engine.py"
+   ],
+   "note": "",
+   "regressions": [
+    "tests/test_v15_claim_hotfix.py::test_provider_block_keeps_research_and_private_details",
+    "tests/test_v15_incidents.py::test_timeline_records_stages_calls_retries_and_revision",
+    "tests/test_v15_planning_outage.py::test_route_reports_planning_outage_without_charging_budget"
+   ],
+   "regressionCount": 10
+  },
+  {
+   "code": "RECOVERY_EXHAUSTED",
+   "publicCode": "RECOVERY_EXHAUSTED",
+   "httpStatus": "422",
+   "publicMessage": "The saved progress for this report can’t be repaired. Your form is kept.",
+   "nextAction": "Start fresh to generate the report again from the beginning. Reference: {}.",
+   "category": "blocked",
+   "studentRetryable": false,
+   "retryClass": "other",
+   "cause": "local_budget",
+   "defectOwner": "generator",
+   "inJobRetry": false,
+   "budgeted": false,
+   "recoveryScope": "none or one fresh start",
+   "deadlineSeconds": null,
+   "retryCost": "none in job",
+   "durableOutcome": "ledger blocks resubmission",
+   "producers": [
+    "portal/routes_assignments.py:1912 _exhausted_error",
+    "portal/routes_assignments.py:1919 _exhausted_error"
+   ],
+   "consumers": [
+    "portal/ai_provider.py",
+    "portal/incidents.py",
+    "portal/pdf_engine/recovery_engine.py",
+    "portal/routes_assignments.py",
+    "static/tools/assignments.js"
+   ],
+   "note": "",
+   "regressions": [
+    "tests/test_v15_incidents.py::test_timeline_records_stages_calls_retries_and_revision",
+    "tests/test_v15_incidents.py::test_exhausted_reference_matches_everywhere",
+    "tests/test_v15_planning_outage.py::test_route_still_charges_invalid_planning"
+   ],
+   "regressionCount": 9
+  },
+  {
+   "code": "SESSION_EXPIRED",
+   "publicCode": "SESSION_EXPIRED",
+   "httpStatus": "401",
+   "publicMessage": "Your student session has ended.",
+   "nextAction": "Sign in again to continue with your saved work.",
+   "category": "unauthorized",
+   "studentRetryable": false,
+   "retryClass": "other",
+   "cause": "unknown",
+   "defectOwner": "student",
+   "inJobRetry": false,
+   "budgeted": false,
+   "recoveryScope": "none",
+   "deadlineSeconds": null,
+   "retryCost": "none in job",
+   "durableOutcome": "unchanged",
+   "producers": [
+    "portal/auth.py:162 _expired_session"
+   ],
+   "consumers": [
+    "static/tools/shell.js"
+   ],
+   "note": "",
+   "regressions": [
+    "tests/test_unified_reliability.py::test_logout_revokes_copied_session"
+   ],
+   "regressionCount": 1
+  },
+  {
+   "code": "STORAGE_UNAVAILABLE",
+   "publicCode": "STORAGE_UNAVAILABLE",
+   "httpStatus": "503",
+   "publicMessage": "The portal could not read or write the file.",
+   "nextAction": "Retry shortly. If this continues, contact the portal administrator.",
+   "category": "retryable",
+   "studentRetryable": true,
+   "retryClass": "other",
+   "cause": "storage",
+   "defectOwner": "storage",
+   "inJobRetry": false,
+   "budgeted": false,
+   "recoveryScope": "request",
+   "deadlineSeconds": null,
+   "retryCost": "none in job",
+   "durableOutcome": "previous checkpoint kept",
+   "producers": [
+    "portal/reliability.py:146 classify"
+   ],
+   "consumers": [
+    "portal/pdf_engine/recovery_engine.py"
+   ],
+   "note": "",
+   "regressions": [
+    "tests/test_v15_incidents.py::test_job_and_direct_errors_match"
+   ],
+   "regressionCount": 1
+  },
+  {
+   "code": "TEMPLATE_FIELD_OVERFLOW",
+   "publicCode": "TEMPLATE_FIELD_OVERFLOW",
+   "httpStatus": "422",
+   "publicMessage": "{e}",
+   "nextAction": "Shorten that field to fit the institutional template.",
+   "category": "invalid_input",
+   "studentRetryable": false,
+   "retryClass": "other",
+   "cause": "invalid_input",
+   "defectOwner": "student",
+   "inJobRetry": false,
+   "budgeted": false,
+   "recoveryScope": "none",
+   "deadlineSeconds": null,
+   "retryCost": "none in job",
+   "durableOutcome": "none",
+   "producers": [
+    "portal/routes_assignments.py:2632 _render_impl"
+   ],
+   "consumers": [
+    "portal/pdf_engine/recovery_engine.py"
+   ],
+   "note": "",
+   "regressions": [
+    "tests/test_v15_preflight_recovery.py::test_fine_grained_causes",
+    "tests/test_v15_recovery_engine.py::test_failure_classes"
+   ],
+   "regressionCount": 2
+  },
+  {
+   "code": "TIMEOUT",
+   "publicCode": "TIMEOUT",
+   "httpStatus": "504",
+   "publicMessage": "The operation took too long.",
+   "nextAction": "Retry to continue from your saved work.",
+   "category": "retryable",
+   "studentRetryable": true,
+   "retryClass": "other",
+   "cause": "transport",
+   "defectOwner": "service",
+   "inJobRetry": false,
+   "budgeted": false,
+   "recoveryScope": "request",
+   "deadlineSeconds": null,
+   "retryCost": "none in job",
+   "durableOutcome": "checkpoint kept",
+   "producers": [
+    "portal/reliability.py:140 classify"
+   ],
+   "consumers": [
+    "portal/pdf_engine/recovery_engine.py"
+   ],
+   "note": "",
+   "regressions": [
+    "tests/test_v15_incidents.py::test_retention_and_size_bounds"
+   ],
+   "regressionCount": 1
+  },
+  {
+   "code": "UNSAFE_FILE_PATH",
+   "publicCode": "UNSAFE_FILE_PATH",
+   "httpStatus": "403",
+   "publicMessage": "This file cannot be accessed.",
+   "nextAction": "Contact the portal administrator.",
+   "category": "unauthorized",
+   "studentRetryable": false,
+   "retryClass": "other",
+   "cause": "unknown",
+   "defectOwner": "service",
+   "inJobRetry": false,
+   "budgeted": false,
+   "recoveryScope": "none",
+   "deadlineSeconds": null,
+   "retryCost": "none in job",
+   "durableOutcome": "unchanged",
+   "producers": [
+    "portal/reliability.py:200 contained_path"
+   ],
+   "consumers": [],
+   "note": "",
+   "regressions": [
+    "tests/test_v15_preflight_codes.py::test_unsafe_file_path"
+   ],
+   "regressionCount": 1
+  },
+  {
+   "code": "WORD_EXPORT_FAILED",
+   "publicCode": "WORD_EXPORT_FAILED",
+   "httpStatus": "503",
+   "publicMessage": "The Word document could not be completed. Your verified PDF is saved.",
+   "nextAction": "Retry the download.",
+   "category": "retryable",
+   "studentRetryable": true,
+   "retryClass": "rendering",
+   "cause": "renderer_crash",
+   "defectOwner": "renderer",
+   "inJobRetry": false,
+   "budgeted": false,
+   "recoveryScope": "one file",
+   "deadlineSeconds": null,
+   "retryCost": "none in job",
+   "durableOutcome": "nothing published before release; PDF kept on later rebuild",
+   "producers": [
+    "portal/routes_assignments.py:2929 _render_impl",
+    "portal/routes_assignments.py:3620 _export_docx"
+   ],
+   "consumers": [
+    "portal/pdf_engine/recovery_engine.py"
+   ],
+   "note": "",
+   "regressions": [
+    "tests/test_v15_code_export_gate.py::test_clipped_listing_is_not_published",
+    "tests/test_v15_paired_export.py::test_word_failure_publishes_nothing_and_keeps_the_previous_pair",
+    "tests/test_v15_preflight_codes.py::test_word_export_failed_keeps_the_pdf"
+   ],
+   "regressionCount": 3
+  }
+ ],
+ "exceptionClasses": {
+  "_QualityAuditError": {
+   "file": "portal/routes_assignments.py",
+   "bases": [
+    "ValueError"
+   ],
+   "line": 1556,
+   "publicCode": "ACADEMIC_VERIFICATION_INCOMPLETE",
+   "note": "",
+   "regressions": [
+    "tests/test_v15_layout_recovery.py::test_generate_path_repairs_a_duplicated_sentence_without_resubmitting",
+    "tests/test_v15_layout_recovery.py::test_quality_audit_error_keeps_the_lowest_band_coverage",
+    "tests/test_v15_preflight_closure.py::test_layout_repair_of_the_base_plan_keeps_the_review_draft"
+   ]
+  },
+  "ReliabilityError": {
+   "file": "portal/reliability.py",
+   "bases": [
+    "HTTPException"
+   ],
+   "line": 61,
+   "publicCode": "typed",
+   "note": "",
+   "regressions": [
+    "tests/test_notes_reliability.py::test_bounded_reads_and_interrupted_transfers",
+    "tests/test_report_reliability.py::test_generator_stage_failure_recovers_inside_the_same_job",
+    "tests/test_report_reliability.py::test_exhausted_generator_recovery_stops_without_a_third_retry"
+   ]
+  },
+  "_BodyTooLarge": {
+   "file": "portal/reliability_http.py",
+   "bases": [
+    "Exception"
+   ],
+   "line": 25,
+   "publicCode": "HTTP_413",
+   "note": "",
+   "regressions": []
+  },
+  "AIProviderError": {
+   "file": "portal/ai_provider.py",
+   "bases": [
+    "Exception"
+   ],
+   "line": 37,
+   "publicCode": "PROVIDER_UNAVAILABLE",
+   "note": "",
+   "regressions": [
+    "tests/test_assistant_reliability.py::test_malformed_and_transient_failures_are_repaired",
+    "tests/test_assistant_reliability.py::test_permanent_provider_error_is_not_retried",
+    "tests/test_assistant_reliability.py::test_official_notice_fallback_and_admin_permissions"
+   ]
+  },
+  "_Ambiguous": {
+   "file": "portal/ai_provider.py",
+   "bases": [
+    "ValueError"
+   ],
+   "line": 1031,
+   "publicCode": "PROVIDER_RESPONSE_INVALID",
+   "note": "ValueError for conflicting or non-finite JSON in a provider reply; handled as malformed output.",
+   "regressions": []
+  },
+  "RecoverableAcademicError": {
+   "file": "portal/pdf_engine/academic_plan.py",
+   "bases": [
+    "ValueError"
+   ],
+   "line": 219,
+   "publicCode": "ACADEMIC_VERIFICATION_INCOMPLETE",
+   "note": "",
+   "regressions": [
+    "tests/test_analysis_formula_check.py::test_incomplete_answer_is_retried_once_then_recoverable",
+    "tests/test_analysis_formula_check.py::test_create_passes_the_formula_correction_to_the_first_planning_request",
+    "tests/test_source_credibility.py::test_incomplete_answer_is_retried_once_then_recoverable"
+   ]
+  },
+  "CodeIssue": {
+   "file": "portal/pdf_engine/academic_plan.py",
+   "bases": [
+    "ValueError"
+   ],
+   "line": 223,
+   "publicCode": "GENERATED_CODE_REPAIR_INCOMPLETE",
+   "note": "",
+   "regressions": [
+    "tests/test_v15_code_alignment.py::test_oversized_example_also_reports_misalignment",
+    "tests/test_v15_code_boundaries.py::test_validate_routes_defects_to_code_repair",
+    "tests/test_v15_generation_recovery.py::test_no_truncation_or_skipping_execution"
+   ]
+  },
+  "CodeRepairIncomplete": {
+   "file": "portal/pdf_engine/academic_plan.py",
+   "bases": [
+    "RecoverableAcademicError"
+   ],
+   "line": 227,
+   "publicCode": "GENERATED_CODE_REPAIR_INCOMPLETE",
+   "note": "",
+   "regressions": [
+    "tests/test_v15_generation_recovery.py::test_resume_revalidates_pending_outline_without_regenerating_it",
+    "tests/test_v15_generation_recovery.py::test_edited_or_unresolved_claims_get_safe_job_response"
+   ]
+  },
+  "InvalidRender": {
+   "file": "portal/pdf_engine/checkpoints.py",
+   "bases": [
+    "ValueError"
+   ],
+   "line": 332,
+   "publicCode": "PDF_EXPORT_INCOMPLETE",
+   "note": "",
+   "regressions": []
+  },
+  "_Endless": {
+   "file": "portal/pdf_engine/code_boundaries.py",
+   "bases": [
+    "Exception"
+   ],
+   "line": 41,
+   "publicCode": "",
+   "note": "Control flow caught inside its own module.",
+   "regressions": []
+  },
+  "_Exhausted": {
+   "file": "portal/pdf_engine/code_boundaries.py",
+   "bases": [
+    "Exception"
+   ],
+   "line": 47,
+   "publicCode": "",
+   "note": "Control flow caught inside its own module.",
+   "regressions": []
+  },
+  "UnsupportedCode": {
+   "file": "portal/pdf_engine/code_evidence.py",
+   "bases": [
+    "ValueError"
+   ],
+   "line": 23,
+   "publicCode": "GENERATED_CODE_REPAIR_INCOMPLETE",
+   "note": "",
+   "regressions": []
+  },
+  "_Return": {
+   "file": "portal/pdf_engine/code_evidence.py",
+   "bases": [
+    "Exception"
+   ],
+   "line": 27,
+   "publicCode": "",
+   "note": "Control flow caught inside its own module.",
+   "regressions": []
+  },
+  "_Break": {
+   "file": "portal/pdf_engine/code_evidence.py",
+   "bases": [
+    "Exception"
+   ],
+   "line": 32,
+   "publicCode": "",
+   "note": "Control flow caught inside its own module.",
+   "regressions": []
+  },
+  "_Continue": {
+   "file": "portal/pdf_engine/code_evidence.py",
+   "bases": [
+    "Exception"
+   ],
+   "line": 36,
+   "publicCode": "",
+   "note": "Control flow caught inside its own module.",
+   "regressions": []
+  },
+  "Invalid": {
+   "file": "portal/pdf_engine/equation_check.py",
+   "bases": [
+    "ValueError"
+   ],
+   "line": 17,
+   "publicCode": "ACADEMIC_VERIFICATION_INCOMPLETE",
+   "note": "",
+   "regressions": [
+    "tests/test_branches_and_templates.py::test_branch_validation_locked_fields_and_template_tampering_rejected",
+    "tests/test_router_capacity.py::test_failures_are_classified_by_cause",
+    "tests/test_v10_upgrades.py::test_variable_entity_er_diagrams_2_3_5_6_with_attributes_and_labels"
+   ]
+  },
+  "RequiredFormulaError": {
+   "file": "portal/pdf_engine/formula_recovery.py",
+   "bases": [
+    "ValueError"
+   ],
+   "line": 10,
+   "publicCode": "ACADEMIC_VERIFICATION_INCOMPLETE",
+   "note": "",
+   "regressions": [
+    "tests/test_formula_recovery.py::test_invalid_formula_optional_only",
+    "tests/test_formula_recovery.py::test_same_job_retries_with_fresh_formula"
+   ]
+  },
+  "SparseLayout": {
+   "file": "portal/pdf_engine/independent_review.py",
+   "bases": [
+    "ValueError"
+   ],
+   "line": 4267,
+   "publicCode": "ACADEMIC_VERIFICATION_INCOMPLETE",
+   "note": "",
+   "regressions": [
+    "tests/test_v15_critical_path.py::test_quota_while_fitting_keeps_the_corrected_draft",
+    "tests/test_v15_grounded_repair.py::test_unrepaired_sentence_is_withdrawn_and_length_restored_from_sources",
+    "tests/test_v15_grounded_repair.py::test_corrected_draft_survives_a_layout_failure"
+   ]
+  },
+  "UnsupportedQuantity": {
+   "file": "portal/pdf_engine/provenance.py",
+   "bases": [
+    "ValueError"
+   ],
+   "line": 192,
+   "publicCode": "ACADEMIC_VERIFICATION_INCOMPLETE",
+   "note": "",
+   "regressions": [
+    "tests/test_claim_recovery.py::test_fail_closed",
+    "tests/test_live_report_quality.py::test_pressure_and_force_require_evidence",
+    "tests/test_live_report_quality.py::test_exact_unit_conversions_are_accepted"
+   ]
+  },
+  "UnsupportedMeasurement": {
+   "file": "portal/pdf_engine/provenance.py",
+   "bases": [
+    "ValueError"
+   ],
+   "line": 200,
+   "publicCode": "MEASUREMENT_EVIDENCE_REQUIRED",
+   "note": "",
+   "regressions": [
+    "tests/test_v15_claim_hotfix.py::test_neighbouring_or_identical_number_cannot_authorize_measurements",
+    "tests/test_v15_claim_hotfix.py::test_only_actual_supplied_evidence_counts",
+    "tests/test_v15_claim_hotfix.py::test_row_local_units_and_attribution"
+   ]
+  },
+  "ModelMeasurement": {
+   "file": "portal/pdf_engine/provenance.py",
+   "bases": [
+    "ValueError"
+   ],
+   "line": 208,
+   "publicCode": "MEASUREMENT_EVIDENCE_REQUIRED",
+   "note": "",
+   "regressions": [
+    "tests/test_v15_claim_hotfix.py::test_single_sentence_rebuild_does_not_keep_fake_evidence",
+    "tests/test_v15_preflight_codes.py::test_measurement_evidence_required_regenerates_once",
+    "tests/test_v15_preflight_mutations.py::test_user_observation_stays_attributed_and_invented_one_fails"
+   ]
+  },
+  "Withdrawn": {
+   "file": "portal/pdf_engine/publication.py",
+   "bases": [
+    "Exception"
+   ],
+   "line": 17,
+   "publicCode": "HTTP_409",
+   "note": "",
+   "regressions": [
+    "tests/test_v15_disk_loss.py::test_lost_checkpoints_leave_no_verdicts_and_fence_the_old_writer"
+   ]
+  },
+  "_Skip": {
+   "file": "portal/pdf_engine/quality_gate.py",
+   "bases": [
+    "Exception"
+   ],
+   "line": 411,
+   "publicCode": "",
+   "note": "Control flow caught inside its own module.",
+   "regressions": []
+  },
+  "FieldOverflow": {
+   "file": "portal/pdf_engine/report.py",
+   "bases": [
+    "ValueError"
+   ],
+   "line": 174,
+   "publicCode": "TEMPLATE_FIELD_OVERFLOW",
+   "note": "",
+   "regressions": [
+    "tests/test_field_wrap.py::test_diagnostics"
+   ]
+  },
+  "PageOverflow": {
+   "file": "portal/pdf_engine/report.py",
+   "bases": [
+    "ValueError"
+   ],
+   "line": 244,
+   "publicCode": "ACADEMIC_VERIFICATION_INCOMPLETE",
+   "note": "",
+   "regressions": [
+    "tests/test_page_fit.py::test_impossible_layout_reports_measured_reduction",
+    "tests/test_v15_analysis_page_capacity.py::test_overlong_analysis_page_recovers_in_one_offline_repair"
+   ]
+  },
+  "PerformanceEvidenceError": {
+   "file": "portal/pdf_engine/semantic_v9.py",
+   "bases": [
+    "ValueError"
+   ],
+   "line": 312,
+   "publicCode": "PERFORMANCE_EVIDENCE_REQUIRED",
+   "note": "",
+   "regressions": [
+    "tests/test_v15_generation_recovery.py::test_later_check_catches_time_even_after_provenance_passes",
+    "tests/test_v15_generation_recovery.py::test_citation_in_the_next_sentence_does_not_support_a_timing_claim",
+    "tests/test_v15_generation_recovery.py::test_mixed_or_user_supplied_content_is_not_overwritten"
+   ]
+  },
+  "Unrecoverable": {
+   "file": "portal/pdf_engine/verified_analysis.py",
+   "bases": [
+    "ValueError"
+   ],
+   "line": 18,
+   "publicCode": "RECOVERY_EXHAUSTED",
+   "note": "",
+   "regressions": [
+    "tests/test_v15_reliability_closure.py::test_unrecoverable_checkpoint_spends_no_model_call"
+   ]
+  }
+ },
+ "dynamicCodes": [
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "_safe_job_error",
+   "line": 1798,
+   "expression": "HTTP_{}"
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "_service_error",
+   "line": 2136,
+   "expression": "category"
+  },
+  {
+   "file": "portal/reliability.py",
+   "symbol": "ReliabilityError.__init__",
+   "line": 65,
+   "expression": "code"
+  },
+  {
+   "file": "portal/reliability.py",
+   "symbol": "classify",
+   "line": 115,
+   "expression": "HTTP_{}"
+  },
+  {
+   "file": "portal/reliability.py",
+   "symbol": "classify",
+   "line": 118,
+   "expression": "HTTP_{}"
+  },
+  {
+   "file": "portal/reliability.py",
+   "symbol": "classify",
+   "line": 126,
+   "expression": "code"
+  },
+  {
+   "file": "portal/ai_provider.py",
+   "symbol": "answer_academic_question",
+   "line": 1989,
+   "expression": "error.code"
+  },
+  {
+   "file": "portal/openrouter_free.py",
+   "symbol": "Outcome.error",
+   "line": 377,
+   "expression": "code"
+  }
+ ],
+ "raisesByFile": {
+  "portal/account_security.py": {
+   "HTTPException": 12
+  },
+  "portal/ai_provider.py": {
+   "AIProviderError": 18,
+   "ValueError": 10,
+   "JSONDecodeError": 1,
+   "_Ambiguous": 2
+  },
+  "portal/auth.py": {
+   "HTTPException": 6,
+   "ReliabilityError": 1
+  },
+  "portal/db.py": {
+   "RuntimeError": 1,
+   "ValueError": 1,
+   "FileExistsError": 1,
+   "DatabaseError": 1
+  },
+  "portal/diagram_renderer.py": {
+   "ValueError": 4
+  },
+  "portal/gemini_router.py": {
+   "TimeoutError": 2
+  },
+  "portal/layout_engine.py": {
+   "RuntimeError": 1
+  },
+  "portal/model_health.py": {
+   "TimeoutError": 2
+  },
+  "portal/models.py": {
+   "HTTPException": 14
+  },
+  "portal/openrouter_free.py": {
+   "ValueError": 7
+  },
+  "portal/pdf_engine/academic.py": {
+   "ValueError": 40
+  },
+  "portal/pdf_engine/academic_plan.py": {
+   "ValueError": 19,
+   "CodeIssue": 8,
+   "RecoverableAcademicError": 4,
+   "": 1,
+   "_code_failure": 2
+  },
+  "portal/pdf_engine/analysis_chain.py": {
+   "ValueError": 56
+  },
+  "portal/pdf_engine/analysis_validity.py": {
+   "RecoverableAcademicError": 1
+  },
+  "portal/pdf_engine/cache.py": {
+   "ValueError": 10,
+   "FileNotFoundError": 4,
+   "PermissionError": 1,
+   "IndexError": 1
+  },
+  "portal/pdf_engine/calculations.py": {
+   "ValueError": 23
+  },
+  "portal/pdf_engine/checkpoints.py": {
+   "ValueError": 3,
+   "CancelledError": 1,
+   "InvalidRender": 1
+  },
+  "portal/pdf_engine/circular_checks.py": {
+   "ValueError": 2
+  },
+  "portal/pdf_engine/claim_export_check.py": {
+   "ValueError": 6
+  },
+  "portal/pdf_engine/claim_recovery.py": {
+   "ValueError": 3
+  },
+  "portal/pdf_engine/claim_tracker.py": {
+   "_failed": 3
+  },
+  "portal/pdf_engine/classic.py": {
+   "ValueError": 2
+  },
+  "portal/pdf_engine/code_boundaries.py": {
+   "_Exhausted": 2,
+   "_Endless": 2
+  },
+  "portal/pdf_engine/code_evidence.py": {
+   "UnsupportedCode": 71,
+   "_Return": 1,
+   "_Break": 1,
+   "_Continue": 1,
+   "AssertionError": 1
+  },
+  "portal/pdf_engine/database_demo.py": {
+   "ValueError": 6
+  },
+  "portal/pdf_engine/diagram_semantics.py": {
+   "ValueError": 1
+  },
+  "portal/pdf_engine/entailment.py": {
+   "RecoverableAcademicError": 1
+  },
+  "portal/pdf_engine/equation_check.py": {
+   "Invalid": 24
+  },
+  "portal/pdf_engine/formula_recovery.py": {
+   "ValueError": 1,
+   "RequiredFormulaError": 1
+  },
+  "portal/pdf_engine/foundational_equations.py": {
+   "ValueError": 1
+  },
+  "portal/pdf_engine/graphics.py": {
+   "ValueError": 20
+  },
+  "portal/pdf_engine/independent_review.py": {
+   "ValueError": 41,
+   "RecoverableAcademicError": 5,
+   "carry_outage": 2,
+   "incomplete": 2,
+   "tagged": 2,
+   "Unrecoverable": 1
+  },
+  "portal/pdf_engine/library_content.py": {
+   "ValueError": 2
+  },
+  "portal/pdf_engine/original.py": {
+   "ValueError": 1
+  },
+  "portal/pdf_engine/paired_export.py": {
+   "BadZipFile": 2,
+   "ValueError": 1
+  },
+  "portal/pdf_engine/paragraph_repair.py": {
+   "RecoverableAcademicError": 1
+  },
+  "portal/pdf_engine/planner.py": {
+   "ValueError": 89,
+   "RecoverableAcademicError": 2
+  },
+  "portal/pdf_engine/provenance.py": {
+   "ValueError": 19,
+   "ModelMeasurement": 1,
+   "UnsupportedMeasurement": 1,
+   "UnsupportedQuantity": 1
+  },
+  "portal/pdf_engine/publication.py": {
+   "Withdrawn": 1
+  },
+  "portal/pdf_engine/quality_gate.py": {
+   "ValueError": 16,
+   "_Skip": 3
+  },
+  "portal/pdf_engine/recovery_engine.py": {
+   "CancelledError": 1
+  },
+  "portal/pdf_engine/report.py": {
+   "FieldOverflow": 5,
+   "ValueError": 16,
+   "PageOverflow": 1,
+   "IndexError": 1
+  },
+  "portal/pdf_engine/research_expansion.py": {
+   "outage": 3,
+   "RecoverableAcademicError": 1
+  },
+  "portal/pdf_engine/research_ledger.py": {
+   "RecoverableAcademicError": 1
+  },
+  "portal/pdf_engine/resume.py": {
+   "ValueError": 2
+  },
+  "portal/pdf_engine/review_speed.py": {
+   "next": 1
+  },
+  "portal/pdf_engine/semantic_v9.py": {
+   "ValueError": 21,
+   "PerformanceEvidenceError": 1
+  },
+  "portal/pdf_engine/subject_review.py": {
+   "ValueError": 24
+  },
+  "portal/pdf_engine/verified_analysis.py": {
+   "Unrecoverable": 6
+  },
+  "portal/providers.py": {
+   "AIProviderError": 3,
+   "ValueError": 6
+  },
+  "portal/reliability.py": {
+   "ReliabilityError": 2,
+   "ValueError": 7,
+   "RuntimeError": 1,
+   "TimeoutError": 1
+  },
+  "portal/reliability_http.py": {
+   "_BodyTooLarge": 1
+  },
+  "portal/report_docx.py": {
+   "ValueError": 3
+  },
+  "portal/report_runtime.py": {
+   "HTTPException": 2
+  },
+  "portal/router.py": {
+   "HTTPException": 11
+  },
+  "portal/routes_assignments.py": {
+   "HTTPException": 74,
+   "ValueError": 46,
+   "InvalidRender": 1,
+   "_QualityAuditError": 1,
+   "_exhausted_error": 3,
+   "_service_error": 1,
+   "ReliabilityError": 13,
+   "_internal_render_error": 1,
+   "SparseLayout": 1,
+   "CancelledError": 1
+  },
+  "portal/templates_repo.py": {
+   "HTTPException": 16
+  }
+ },
+ "httpErrors": [
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "_load_owned_draft",
+   "line": 270,
+   "status": "404",
+   "message": "Draft not found."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "save_student_profile",
+   "line": 471,
+   "status": "400",
+   "message": "Explicit consent is required to save and reuse your optional profile."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "get_branch_preview",
+   "line": 554,
+   "status": "404",
+   "message": "No institutional template is available for this custom branch."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "admin_upload_template_asset",
+   "line": 633,
+   "status": "400",
+   "message": "Asset kind must be 'logo' or 'letterhead'."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "admin_upload_template_asset",
+   "line": 636,
+   "status": "400",
+   "message": "Asset image must be between 1 byte and 5 MB."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "admin_upload_template_asset",
+   "line": 641,
+   "status": "400",
+   "message": "{e}"
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "create_assignment_draft",
+   "line": 695,
+   "status": "400",
+   "message": "Cannot duplicate across different report types."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "update_assignment_draft",
+   "line": 754,
+   "status": "400",
+   "message": "Draft payload must be a JSON object."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "update_assignment_draft",
+   "line": 828,
+   "status": "422",
+   "message": "Choose 'topic' or 'title' input mode."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "update_assignment_draft",
+   "line": 830,
+   "status": "422",
+   "message": "Choose 'ai' or 'sample' content source."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "update_assignment_draft",
+   "line": 836,
+   "status": "422",
+   "message": "Choose a whole number of pages."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "update_assignment_draft",
+   "line": 840,
+   "status": "422",
+   "message": "Choose a whole number of pages."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "update_assignment_draft",
+   "line": 842,
+   "status": "422",
+   "message": "Choose a whole number of pages."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "update_assignment_draft",
+   "line": 844,
+   "status": "422",
+   "message": "Mini Project total PDF pages must be between 12 and 24."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "update_assignment_draft",
+   "line": 846,
+   "status": "422",
+   "message": "Case Study total PDF pages must be between 6 and 18."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "update_assignment_draft",
+   "line": 931,
+   "status": "404",
+   "message": "Draft not found."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "upload_assignment_photo",
+   "line": 1025,
+   "status": "400",
+   "message": "Invalid file kind."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "upload_assignment_photo",
+   "line": 1027,
+   "status": "400",
+   "message": "Use up to {} photos per report."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "upload_assignment_photo",
+   "line": 1031,
+   "status": "400",
+   "message": "Image must be between 1 byte and 8 MB."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "upload_assignment_photo",
+   "line": 1039,
+   "status": "413",
+   "message": "Use smaller images, up to 11 MB combined."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "upload_assignment_photo",
+   "line": 1046,
+   "status": "400",
+   "message": "{e}"
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "get_assignment_file",
+   "line": 1097,
+   "status": "404",
+   "message": "File not found."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "update_assignment_file",
+   "line": 1111,
+   "status": "404",
+   "message": "File not found."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "reorder_assignment_files",
+   "line": 1134,
+   "status": "400",
+   "message": "fileIds must be a list."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "delete_assignment_file",
+   "line": 1156,
+   "status": "404",
+   "message": "File not found."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "_admit_render",
+   "line": 1536,
+   "status": "503",
+   "message": "Several reports are being generated. Please retry shortly."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "_await_turn",
+   "line": 1552,
+   "status": "503",
+   "message": "Several reports are being generated. Please retry shortly."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "_internal_render_error",
+   "line": 1761,
+   "status": "{status}",
+   "message": "{} Retry to continue from your saved work. Reference: {}."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "_run_render_pipeline",
+   "line": 1857,
+   "status": "422",
+   "message": "{exc}"
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "_render_with_stage_recovery",
+   "line": 1969,
+   "status": "409",
+   "message": "A newer generation replaced this one."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "_execute_direct_render",
+   "line": 2065,
+   "status": "409",
+   "message": "Another report is being generated for this draft. Wait for it to finish or cancel it."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "_execute_direct_render",
+   "line": 2077,
+   "status": "{job.get('statusCode') or 409}",
+   "message": "{job.get('detail') or 'Generation was can}"
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "_execute_direct_render",
+   "line": 2079,
+   "status": "409",
+   "message": "Another report is being generated for this draft. Wait for it to finish or cancel it."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "_render_impl",
+   "line": 2240,
+   "status": "422",
+   "message": "{e}"
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "_render_impl",
+   "line": 2242,
+   "status": "422",
+   "message": "{e.detail}"
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "_render_impl",
+   "line": 2657,
+   "status": "422",
+   "message": "{e}"
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "_render_impl",
+   "line": 2971,
+   "status": "409",
+   "message": "A newer generation replaced this one."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "_render_impl",
+   "line": 2982,
+   "status": "404",
+   "message": "Draft not found."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "_render_impl",
+   "line": 3048,
+   "status": "409",
+   "message": "The draft was edited during generation. Your newer edits were preserved. Update or generate the PDF again to preview the current draft."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "_render_impl",
+   "line": 3061,
+   "status": "409",
+   "message": "The draft changed before export. Your newer edits are saved."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "_render_impl",
+   "line": 3078,
+   "status": "409",
+   "message": "A newer generation replaced this one."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "_render_impl",
+   "line": 3080,
+   "status": "422",
+   "message": "{e}"
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "_render_impl",
+   "line": 3085,
+   "status": "422",
+   "message": "Expected {} pages, rendered {}."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "_render_impl",
+   "line": 3123,
+   "status": "409",
+   "message": "The draft was edited during generation. Your newer edits were preserved. Update or generate the PDF again to preview the current draft."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "_render_impl",
+   "line": 3129,
+   "status": "409",
+   "message": "A newer generation replaced this one."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "start_assignment_pdf_job",
+   "line": 3209,
+   "status": "422",
+   "message": "{e}"
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "start_assignment_pdf_job",
+   "line": 3211,
+   "status": "422",
+   "message": "{e.detail}"
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "start_assignment_pdf_job",
+   "line": 3237,
+   "status": "409",
+   "message": "Unavailable job ID"
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "start_assignment_pdf_job",
+   "line": 3240,
+   "status": "409",
+   "message": "Another report is being generated for this draft. Wait for it to finish or cancel it."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "start_assignment_pdf_job",
+   "line": 3257,
+   "status": "409",
+   "message": "Another report is being generated for this draft. Wait for it to finish or cancel it."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "start_assignment_pdf_job",
+   "line": 3264,
+   "status": "409",
+   "message": "Another report is being generated for this draft. Wait for it to finish or cancel it."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "start_assignment_pdf_job",
+   "line": 3281,
+   "status": "409",
+   "message": "The previous report is stopping. Please retry shortly."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "start_assignment_pdf_job",
+   "line": 3284,
+   "status": "409",
+   "message": "The previous report is stopping. Please retry shortly."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "poll_assignment_pdf_job",
+   "line": 3412,
+   "status": "404",
+   "message": "Render job not found or expired."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "serve_rendered_pdf",
+   "line": 3488,
+   "status": "403",
+   "message": "Access denied."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "serve_rendered_pdf",
+   "line": 3490,
+   "status": "404",
+   "message": "{e}"
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "serve_rendered_pdf",
+   "line": 3492,
+   "status": "409",
+   "message": "{e}"
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "serve_rendered_pdf_page_png",
+   "line": 3531,
+   "status": "403",
+   "message": "Access denied."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "serve_rendered_pdf_page_png",
+   "line": 3533,
+   "status": "404",
+   "message": "{e}"
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "serve_rendered_pdf_page_png",
+   "line": 3535,
+   "status": "409",
+   "message": "{e}"
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "_latest_render_id",
+   "line": 3560,
+   "status": "409",
+   "message": "Generate or update the PDF before downloading the Word document."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "_export_docx",
+   "line": 3573,
+   "status": "404",
+   "message": "Draft not found."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "_export_docx",
+   "line": 3578,
+   "status": "404",
+   "message": "Rendered report not found or expired."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "_export_docx.load",
+   "line": 3589,
+   "status": "409",
+   "message": "Update the PDF to prepare an editable Word document."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "_export_docx.load",
+   "line": 3592,
+   "status": "409",
+   "message": "The saved report could not be verified. Update the PDF and retry."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "_export_docx.load",
+   "line": 3594,
+   "status": "409",
+   "message": "The saved report could not be verified. Update the PDF and retry."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "_export_docx.load",
+   "line": 3598,
+   "status": "403",
+   "message": "Access denied."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "_export_docx.load",
+   "line": 3600,
+   "status": "404",
+   "message": "Rendered report not found or expired. Update the PDF and retry."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "_export_docx.load",
+   "line": 3602,
+   "status": "409",
+   "message": "{exc}"
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "_export_docx",
+   "line": 3618,
+   "status": "503",
+   "message": ""
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "_export_docx",
+   "line": 3623,
+   "status": "503",
+   "message": "The Word document could not be completed. Your verified PDF is saved. Retry the download. Reference: {}."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "_export_docx",
+   "line": 3634,
+   "status": "409",
+   "message": "Draft changed during export. Update the PDF and retry."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "export_assignment_docx",
+   "line": 3664,
+   "status": "413",
+   "message": "Export request is too large."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "export_assignment_docx",
+   "line": 3668,
+   "status": "400",
+   "message": "Invalid export request."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "export_assignment_docx",
+   "line": 3670,
+   "status": "400",
+   "message": "Export accepts only a render reference and a style."
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "export_assignment_docx",
+   "line": 3673,
+   "status": "400",
+   "message": "Invalid export request."
+  },
+  {
+   "file": "portal/reliability.py",
+   "symbol": "classify",
+   "line": 151,
+   "status": "{status}",
+   "message": "{{'message': str(getattr(exc, 'message', }"
+  },
+  {
+   "file": "portal/reliability_http.py",
+   "symbol": "StudentToolsReliabilityMiddleware.__call__.wrapped_send",
+   "line": 144,
+   "status": "{status}",
+   "message": "{detail}"
+  },
+  {
+   "file": "portal/reliability_http.py",
+   "symbol": "StudentToolsReliabilityMiddleware.__call__",
+   "line": 175,
+   "status": "403",
+   "message": "Cross-site requests are not allowed."
+  },
+  {
+   "file": "portal/reliability_http.py",
+   "symbol": "StudentToolsReliabilityMiddleware.__call__",
+   "line": 182,
+   "status": "413",
+   "message": "The upload is too large."
+  },
+  {
+   "file": "portal/reliability_http.py",
+   "symbol": "StudentToolsReliabilityMiddleware.__call__",
+   "line": 195,
+   "status": "413",
+   "message": "The upload is too large."
+  },
+  {
+   "file": "portal/reliability_http.py",
+   "symbol": "StudentToolsReliabilityMiddleware.__call__",
+   "line": 199,
+   "status": "{exc.status_code}",
+   "message": "{exc.detail}"
+  },
+  {
+   "file": "portal/report_runtime.py",
+   "symbol": "run_render",
+   "line": 39,
+   "status": "503",
+   "message": "Several reports are being rendered. Please retry shortly."
+  },
+  {
+   "file": "portal/report_runtime.py",
+   "symbol": "run_render",
+   "line": 53,
+   "status": "503",
+   "message": "Report rendering is busy. Your saved work can be resumed; please retry."
+  },
+  {
+   "file": "portal/auth.py",
+   "symbol": "require_author",
+   "line": 127,
+   "status": "401",
+   "message": "Author authentication required."
+  },
+  {
+   "file": "portal/auth.py",
+   "symbol": "register_user",
+   "line": 292,
+   "status": "400",
+   "message": "Please enter a valid email address."
+  },
+  {
+   "file": "portal/auth.py",
+   "symbol": "register_user",
+   "line": 294,
+   "status": "400",
+   "message": "Password must be at least 8 characters."
+  },
+  {
+   "file": "portal/auth.py",
+   "symbol": "register_user",
+   "line": 303,
+   "status": "409",
+   "message": "An account with this email already exists."
+  },
+  {
+   "file": "portal/auth.py",
+   "symbol": "register_user",
+   "line": 310,
+   "status": "409",
+   "message": "An account with this email already exists."
+  },
+  {
+   "file": "portal/auth.py",
+   "symbol": "authenticate_user",
+   "line": 327,
+   "status": "401",
+   "message": "Invalid email or password."
+  },
+  {
+   "file": "portal/account_security.py",
+   "symbol": "validate_credentials",
+   "line": 72,
+   "status": "400",
+   "message": "Email address is too long."
+  },
+  {
+   "file": "portal/account_security.py",
+   "symbol": "validate_credentials",
+   "line": 74,
+   "status": "400",
+   "message": "Password must be at most 1024 characters."
+  },
+  {
+   "file": "portal/account_security.py",
+   "symbol": "_signed_in",
+   "line": 109,
+   "status": "401",
+   "message": "Sign in to manage your account."
+  },
+  {
+   "file": "portal/account_security.py",
+   "symbol": "_check_current",
+   "line": 119,
+   "status": "401",
+   "message": "Current password is incorrect."
+  },
+  {
+   "file": "portal/account_security.py",
+   "symbol": "create_recovery_code",
+   "line": 133,
+   "status": "409",
+   "message": "Your account changed. Sign in again."
+  },
+  {
+   "file": "portal/account_security.py",
+   "symbol": "recover_account",
+   "line": 157,
+   "status": "401",
+   "message": "Email or recovery code is incorrect."
+  },
+  {
+   "file": "portal/account_security.py",
+   "symbol": "change_password",
+   "line": 185,
+   "status": "409",
+   "message": "Your account changed. Sign in again."
+  },
+  {
+   "file": "portal/account_security.py",
+   "symbol": "transfer_guest_work",
+   "line": 244,
+   "status": "404",
+   "message": "No guest work is available in this browser."
+  },
+  {
+   "file": "portal/account_security.py",
+   "symbol": "transfer_guest_work",
+   "line": 249,
+   "status": "409",
+   "message": "A guest report is still generating. Wait for it to finish before transferring your work."
+  },
+  {
+   "file": "portal/account_security.py",
+   "symbol": "transfer_guest_work",
+   "line": 251,
+   "status": "409",
+   "message": "A guest report is still generating. Wait for it to finish before transferring your work."
+  },
+  {
+   "file": "portal/account_security.py",
+   "symbol": "transfer_guest_work",
+   "line": 254,
+   "status": "409",
+   "message": "Guest work is still being processed. Wait for it to finish and try again."
+  },
+  {
+   "file": "portal/account_security.py",
+   "symbol": "transfer_guest_work",
+   "line": 265,
+   "status": "409",
+   "message": "A guest presentation is still being processed. Wait for it to finish before transferring your work."
+  },
+  {
+   "file": "portal/models.py",
+   "symbol": "validate_academic_year",
+   "line": 38,
+   "status": "400",
+   "message": "Please select an Academic Year (consecutive YYYY-YYYY, e.g. 2026-2027)."
+  },
+  {
+   "file": "portal/models.py",
+   "symbol": "validate_academic_year",
+   "line": 46,
+   "status": "400",
+   "message": "Academic Year must be in consecutive YYYY-YYYY format (e.g. 2026-2027)."
+  },
+  {
+   "file": "portal/models.py",
+   "symbol": "validate_academic_year",
+   "line": 52,
+   "status": "400",
+   "message": "Academic Year must use two consecutive years (e.g. 2026-2027)."
+  },
+  {
+   "file": "portal/models.py",
+   "symbol": "validate_roll_number_preserve_zeros",
+   "line": 63,
+   "status": "400",
+   "message": "Please enter a valid Roll Number."
+  },
+  {
+   "file": "portal/models.py",
+   "symbol": "validate_roll_number_preserve_zeros",
+   "line": 67,
+   "status": "400",
+   "message": "Invalid Roll Number format. Use letters, digits, '-' or '_' (3-32 chars)."
+  },
+  {
+   "file": "portal/models.py",
+   "symbol": "format_date_ddmmyyyy",
+   "line": 83,
+   "status": "400",
+   "message": "Invalid date value."
+  },
+  {
+   "file": "portal/models.py",
+   "symbol": "format_date_ddmmyyyy",
+   "line": 89,
+   "status": "400",
+   "message": "Invalid date value."
+  },
+  {
+   "file": "portal/models.py",
+   "symbol": "format_date_ddmmyyyy",
+   "line": 91,
+   "status": "400",
+   "message": "Date must be in DD-MM-YYYY or YYYY-MM-DD format."
+  },
+  {
+   "file": "portal/models.py",
+   "symbol": "reject_template_tampering",
+   "line": 98,
+   "status": "403",
+   "message": "Field '{}' is managed by the institution template and cannot be modified in a report submission."
+  },
+  {
+   "file": "portal/models.py",
+   "symbol": "reject_template_tampering",
+   "line": 106,
+   "status": "403",
+   "message": "Field '{}' is managed by the institution template and cannot be modified."
+  },
+  {
+   "file": "portal/models.py",
+   "symbol": "validate_branch_code",
+   "line": 120,
+   "status": "400",
+   "message": "Please select a Branch from the Branch dropdown before continuing."
+  },
+  {
+   "file": "portal/models.py",
+   "symbol": "validate_branch_code",
+   "line": 131,
+   "status": "400",
+   "message": "Unsupported branch code '{}'. Valid options: {}, CUSTOM."
+  },
+  {
+   "file": "portal/models.py",
+   "symbol": "validate_branch_code",
+   "line": 137,
+   "status": "400",
+   "message": "Branch record '{}' is incomplete in the template registry."
+  },
+  {
+   "file": "portal/models.py",
+   "symbol": "validate_pdf_style",
+   "line": 151,
+   "status": "422",
+   "message": "Choose Modern, SRIT Classic or SRIT Original."
+  },
+  {
+   "file": "portal/templates_repo.py",
+   "symbol": "get_latest_published_template",
+   "line": 65,
+   "status": "500",
+   "message": "Template registry is not initialized."
+  },
+  {
+   "file": "portal/templates_repo.py",
+   "symbol": "validate_template_structure",
+   "line": 132,
+   "status": "400",
+   "message": "Template missing required object '{}'."
+  },
+  {
+   "file": "portal/templates_repo.py",
+   "symbol": "validate_template_structure",
+   "line": 136,
+   "status": "400",
+   "message": "Institution name, vision, and mission (M1-M4) are required."
+  },
+  {
+   "file": "portal/templates_repo.py",
+   "symbol": "validate_template_structure",
+   "line": 139,
+   "status": "400",
+   "message": "Institution mission missing '{}'."
+  },
+  {
+   "file": "portal/templates_repo.py",
+   "symbol": "validate_template_structure",
+   "line": 144,
+   "status": "400",
+   "message": "mini.branchSelector.options must be a non-empty list of branch codes."
+  },
+  {
+   "file": "portal/templates_repo.py",
+   "symbol": "validate_template_structure",
+   "line": 146,
+   "status": "400",
+   "message": "mini.branchSelector.options contains duplicate branch codes."
+  },
+  {
+   "file": "portal/templates_repo.py",
+   "symbol": "validate_template_structure",
+   "line": 150,
+   "status": "400",
+   "message": "Branch '{}' listed in options is missing from branches."
+  },
+  {
+   "file": "portal/templates_repo.py",
+   "symbol": "validate_template_structure",
+   "line": 153,
+   "status": "400",
+   "message": "Branch '{}' must be an object."
+  },
+  {
+   "file": "portal/templates_repo.py",
+   "symbol": "validate_template_structure",
+   "line": 155,
+   "status": "400",
+   "message": "Branch '{}' must define branch, department, vision, and mission."
+  },
+  {
+   "file": "portal/templates_repo.py",
+   "symbol": "_validate_template_content",
+   "line": 163,
+   "status": "400",
+   "message": "Template must contain valid JSON data."
+  },
+  {
+   "file": "portal/templates_repo.py",
+   "symbol": "_validate_template_content",
+   "line": 165,
+   "status": "400",
+   "message": "Template exceeds the 1 MB limit."
+  },
+  {
+   "file": "portal/templates_repo.py",
+   "symbol": "_validate_template_content",
+   "line": 170,
+   "status": "400",
+   "message": "Template nesting is too deep."
+  },
+  {
+   "file": "portal/templates_repo.py",
+   "symbol": "_validate_template_content",
+   "line": 177,
+   "status": "400",
+   "message": "Template contains unsafe active content."
+  },
+  {
+   "file": "portal/templates_repo.py",
+   "symbol": "_begin_template_write",
+   "line": 187,
+   "status": "500",
+   "message": "Template registry is not initialized."
+  },
+  {
+   "file": "portal/templates_repo.py",
+   "symbol": "publish_template_draft",
+   "line": 217,
+   "status": "404",
+   "message": "No unpublished template draft exists."
+  },
+  {
+   "file": "portal/templates_repo.py",
+   "symbol": "rollback_template",
+   "line": 245,
+   "status": "404",
+   "message": "Template revision {} not found."
+  },
+  {
+   "file": "portal/router.py",
+   "symbol": "_require_tools_enabled",
+   "line": 51,
+   "status": "503",
+   "message": "Student Tools are currently paused by the Author. Attendance Tracker remains available."
+  },
+  {
+   "file": "portal/router.py",
+   "symbol": "_require_notes_enabled",
+   "line": 59,
+   "status": "404",
+   "message": "Notes Sharing is currently disabled."
+  },
+  {
+   "file": "portal/router.py",
+   "symbol": "_require_assistant_enabled",
+   "line": 68,
+   "status": "404",
+   "message": "AI Assistant is currently disabled."
+  },
+  {
+   "file": "portal/router.py",
+   "symbol": "build_portal_router.serve_tools_asset",
+   "line": 126,
+   "status": "404",
+   "message": "Not found."
+  },
+  {
+   "file": "portal/router.py",
+   "symbol": "build_portal_router.serve_tools_asset",
+   "line": 128,
+   "status": "404",
+   "message": "Not found."
+  },
+  {
+   "file": "portal/router.py",
+   "symbol": "build_portal_router.serve_tools_asset",
+   "line": 130,
+   "status": "404",
+   "message": "Not found."
+  },
+  {
+   "file": "portal/router.py",
+   "symbol": "build_portal_router.serve_tools_asset",
+   "line": 133,
+   "status": "404",
+   "message": "Not found."
+  },
+  {
+   "file": "portal/router.py",
+   "symbol": "build_portal_router.serve_tools_image_asset",
+   "line": 148,
+   "status": "404",
+   "message": "Not found."
+  },
+  {
+   "file": "portal/router.py",
+   "symbol": "build_portal_router.serve_tools_image_asset",
+   "line": 151,
+   "status": "404",
+   "message": "Not found."
+  },
+  {
+   "file": "portal/router.py",
+   "symbol": "build_portal_router.serve_tools_cover_thumbnail",
+   "line": 157,
+   "status": "404",
+   "message": "Unknown cover thumbnail."
+  },
+  {
+   "file": "portal/router.py",
+   "symbol": "build_portal_router.serve_tools_cover_thumbnail",
+   "line": 160,
+   "status": "404",
+   "message": "Cover thumbnail not found."
+  }
+ ],
+ "retryLoops": [
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "_render_impl",
+   "line": 2444,
+   "bound": "range(12)"
+  },
+  {
+   "file": "portal/routes_assignments.py",
+   "symbol": "_render_impl.rerender_reviewed",
+   "line": 2713,
+   "bound": "range(3)"
+  },
+  {
+   "file": "portal/reliability.py",
+   "symbol": "atomic_write",
+   "line": 180,
+   "bound": "range(4)"
+  },
+  {
+   "file": "portal/reliability.py",
+   "symbol": "retry_async",
+   "line": 293,
+   "bound": "range(attempts)"
+  },
+  {
+   "file": "portal/ai_provider.py",
+   "symbol": "_openai_attempts",
+   "line": 654,
+   "bound": "range(max(1, retry_rounds))"
+  },
+  {
+   "file": "portal/ai_provider.py",
+   "symbol": "answer_academic_question",
+   "line": 1875,
+   "bound": "range(max_attempts)"
+  },
+  {
+   "file": "portal/providers.py",
+   "symbol": "ProviderAdapter.complete_json",
+   "line": 634,
+   "bound": "range(max(1, retry_rounds))"
+  },
+  {
+   "file": "portal/pdf_engine/academic_plan.py",
+   "symbol": "create",
+   "line": 1004,
+   "bound": "range(3)"
+  },
+  {
+   "file": "portal/pdf_engine/academic_plan.py",
+   "symbol": "repair_saved_code",
+   "line": 1308,
+   "bound": "range(3)"
+  },
+  {
+   "file": "portal/pdf_engine/claim_recovery.py",
+   "symbol": "_repair_measurements",
+   "line": 153,
+   "bound": "range(2)"
+  },
+  {
+   "file": "portal/pdf_engine/entailment.py",
+   "symbol": "judge.run",
+   "line": 1038,
+   "bound": "range(2)"
+  },
+  {
+   "file": "portal/pdf_engine/formula_recovery.py",
+   "symbol": "resolve_formula",
+   "line": 82,
+   "bound": "range(2 if required else 1)"
+  },
+  {
+   "file": "portal/pdf_engine/independent_review.py",
+   "symbol": "review_sections.review_batch.run",
+   "line": 2863,
+   "bound": "range(3)"
+  },
+  {
+   "file": "portal/pdf_engine/independent_review.py",
+   "symbol": "_enforce.fit",
+   "line": 5619,
+   "bound": "range(5)"
+  },
+  {
+   "file": "portal/pdf_engine/independent_review.py",
+   "symbol": "_enforce",
+   "line": 5888,
+   "bound": "range(max_repairs + 1)"
+  },
+  {
+   "file": "portal/pdf_engine/independent_review.py",
+   "symbol": "_enforce",
+   "line": 6015,
+   "bound": "range(2)"
+  },
+  {
+   "file": "portal/pdf_engine/paired_export.py",
+   "symbol": "checked_word",
+   "line": 16,
+   "bound": "range(2)"
+  },
+  {
+   "file": "portal/pdf_engine/paragraph_repair.py",
+   "symbol": "rewrite",
+   "line": 1471,
+   "bound": "range(attempts)"
+  },
+  {
+   "file": "portal/pdf_engine/planner.py",
+   "symbol": "_checked_figure",
+   "line": 906,
+   "bound": "range(max_repairs + 1)"
+  },
+  {
+   "file": "portal/pdf_engine/planner.py",
+   "symbol": "_provider_call",
+   "line": 1307,
+   "bound": "range(10 if patient else 5)"
+  },
+  {
+   "file": "portal/pdf_engine/planner.py",
+   "symbol": "repair_density_async",
+   "line": 4369,
+   "bound": "range(2)"
+  }
+ ],
+ "handlers": {
+  "ValueError": 99,
+  "Exception": 95,
+  "(ValueError, asyncio.TimeoutError)": 23,
+  "(ValueError, TypeError, KeyError, ArithmeticError)": 19,
+  "(TypeError, ValueError)": 16,
+  "OSError": 13,
+  "asyncio.CancelledError": 12,
+  "(ValueError, RecursionError)": 11,
+  "SyntaxError": 11,
+  "(SyntaxError, ValueError, RecursionError)": 10,
+  "_ERRORS": 9,
+  "HTTPException": 8,
+  "_Endless": 8,
+  "RecoverableAcademicError": 8,
+  "asyncio.TimeoutError": 7,
+  "(httpx.HTTPError, ValueError, KeyError, TypeError, asyncio.TimeoutError)": 7,
+  "FileNotFoundError": 6,
+  "BaseException": 6,
+  "PermissionError": 5,
+  "json.JSONDecodeError": 5,
+  "AIProviderError": 5,
+  "InvalidOperation": 5,
+  "PerformanceEvidenceError": 4,
+  "(ValueError, TypeError, RecursionError)": 4,
+  "httpx.HTTPError": 4,
+  "(ValueError, TypeError, KeyError)": 4,
+  "SparseLayout": 4,
+  "(httpx.HTTPError, TimeoutError, asyncio.TimeoutError)": 3,
+  "(httpx.HTTPError, ValueError, asyncio.TimeoutError)": 3,
+  "_QualityAuditError": 2,
+  "(UnsupportedMeasurement, UnsupportedQuantity, ModelMeasurement, PerformanceEvidenceError)": 2,
+  "FieldOverflow": 2,
+  "claim_errors": 2,
+  "(ValueError, UnicodeError)": 2,
+  "(RuntimeError, TypeError)": 2,
+  "(httpx.HTTPError, asyncio.TimeoutError)": 2,
+  "(ValueError, KeyError, IndexError, TypeError, AttributeError, RecursionError)": 2,
+  "(ValueError, TypeError, AttributeError)": 2,
+  "sqlite3.IntegrityError": 2,
+  "(SyntaxError, ValueError)": 2
+ },
+ "readBackPaths": [
+  {
+   "id": "forged-approval",
+   "file": "portal/routes_assignments.py",
+   "path": "Client-supplied independentReview with a recomputed hash",
+   "status": "fixed",
+   "regression": "test_v15_preflight_lifecycle.py::test_forged_approval_is_not_read_back"
+  },
+  {
+   "id": "approval-without-contract",
+   "file": "portal/routes_assignments.py",
+   "path": "independentReview kept when the contract is absent",
+   "status": "fixed",
+   "regression": "test_v15_preflight_lifecycle.py::test_approval_without_its_contract_is_dropped"
+  },
+  {
+   "id": "verdict-content-mismatch",
+   "file": "portal/routes_assignments.py",
+   "path": "Review verdict bound to other content",
+   "status": "fixed",
+   "regression": "test_v15_preflight_lifecycle.py::test_verdict_for_other_content_is_not_published"
+  },
+  {
+   "id": "lost-findings",
+   "file": "portal/pdf_engine/checkpoints.py",
+   "path": "Corrupt findings record beside intact examined or passed verdicts",
+   "status": "fixed",
+   "regression": "test_v15_preflight_lifecycle.py::test_corrupt_open_findings_force_a_new_examination"
+  },
+  {
+   "id": "rejected-page-count",
+   "file": "portal/pdf_engine/cache.py",
+   "path": "Render with the wrong page count stayed downloadable",
+   "status": "fixed",
+   "regression": "test_v15_preflight_lifecycle.py::test_interrupted_publication_keeps_the_previous_render"
+  },
+  {
+   "id": "replaced-result",
+   "file": "portal/routes_assignments.py",
+   "path": "Poll reported a replaced or expired render as done",
+   "status": "fixed",
+   "regression": "test_v15_preflight_lifecycle.py::test_replaced_render_is_not_reported_ready"
+  },
+  {
+   "id": "cli-resume",
+   "file": "portal/pdf_engine/resume.py",
+   "path": "Operator CLI exported a V15 plan without review",
+   "status": "fixed",
+   "regression": "test_v15_preflight_lifecycle.py::test_cli_resume_exports_only_approved_content"
+  },
+  {
+   "id": "commit-repair-drops-pending",
+   "file": "portal/pdf_engine/checkpoints.py",
+   "path": "commit_repair dropped the pending review draft and its failed-run history",
+   "status": "fixed",
+   "regression": "test_v15_preflight_closure.py::test_repair_keeps_review_history_for_the_real_reviewer"
+  },
+  {
+   "id": "untrusted-contract-skips-review",
+   "file": "portal/routes_assignments.py",
+   "path": "A plan saved while V15 was off reached the legacy review, which publishes when incomplete",
+   "status": "fixed",
+   "regression": "test_v15_preflight_closure.py::test_plan_saved_before_v15_is_rebuilt"
+  },
+  {
+   "id": "cancel-after-storage",
+   "file": "portal/pdf_engine/publication.py",
+   "path": "Cancellation after storage left the render downloadable",
+   "status": "fixed",
+   "regression": "test_v15_preflight_closure.py::test_cancel_after_storage_withdraws_the_render"
+  },
+  {
+   "id": "failed-replacement-revokes",
+   "file": "portal/pdf_engine/publication.py",
+   "path": "A failure or cancellation after storage had already revoked the previous render",
+   "status": "fixed",
+   "regression": "test_v15_export_publication.py::test_failure_after_storage_keeps_the_previous_render"
+  },
+  {
+   "id": "rerender-without-review",
+   "file": "portal/routes_assignments.py",
+   "path": "Student-edited plans are published as unreviewed by design",
+   "status": "accepted",
+   "regression": ""
+  }
+ ],
+ "corpus": {
+  "failures": {
+   "raw": 326,
+   "deduplicated": 179,
+   "replayableAsClassification": 314,
+   "missingCode": 12,
+   "byCode": {
+    "HTTP_422": 6,
+    "ACADEMIC_VERIFICATION_INCOMPLETE": 302,
+    "HTTP_500": 2,
+    "HTTP_503": 4,
+    "(none)": 12
+   }
+  },
+  "findings": {
+   "raw": 550,
+   "deduplicated": 516,
+   "replayable": 550,
+   "missingContext": 0
+  },
+  "occurrences": [
+   {
+    "i": 0,
+    "origin": "run1",
+    "case": "truss",
+    "code": "HTTP_422",
+    "status": 422
+   },
+   {
+    "i": 1,
+    "origin": "run2",
+    "case": "truss",
+    "code": "HTTP_422",
+    "status": 422
+   },
+   {
+    "i": 2,
+    "origin": "run3",
+    "case": "truss",
+    "code": "HTTP_422",
+    "status": 422
+   },
+   {
+    "i": 3,
+    "origin": "run4",
+    "case": "truss",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 4,
+    "origin": "run5",
+    "case": "truss",
+    "code": "HTTP_422",
+    "status": 422
+   },
+   {
+    "i": 5,
+    "origin": "run6",
+    "case": "truss",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 6,
+    "origin": "run8",
+    "case": "bloom",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 7,
+    "origin": "run8",
+    "case": "lichen",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 8,
+    "origin": "run8",
+    "case": "tidal",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 9,
+    "origin": "run9",
+    "case": "bloom",
+    "code": "HTTP_422",
+    "status": 422
+   },
+   {
+    "i": 10,
+    "origin": "run9",
+    "case": "tidal",
+    "code": "HTTP_422",
+    "status": 422
+   },
+   {
+    "i": 11,
+    "origin": "run10",
+    "case": "bloom",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 12,
+    "origin": "run10",
+    "case": "tidal",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 13,
+    "origin": "run11",
+    "case": "bayes",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 14,
+    "origin": "run11",
+    "case": "bloom",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 15,
+    "origin": "run11",
+    "case": "dijkstra",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 16,
+    "origin": "run11",
+    "case": "tidal",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 17,
+    "origin": "run12",
+    "case": "bayes",
+    "code": "HTTP_500",
+    "status": 500
+   },
+   {
+    "i": 18,
+    "origin": "run12",
+    "case": "bloom",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 19,
+    "origin": "run12",
+    "case": "dijkstra",
+    "code": "HTTP_500",
+    "status": 500
+   },
+   {
+    "i": 20,
+    "origin": "run12",
+    "case": "tidal",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 21,
+    "origin": "run13",
+    "case": "bayes",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 22,
+    "origin": "run13",
+    "case": "bloom",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 23,
+    "origin": "run13",
+    "case": "dijkstra",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 24,
+    "origin": "run13",
+    "case": "enzyme",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 25,
+    "origin": "run13",
+    "case": "heat",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 26,
+    "origin": "run13",
+    "case": "salt",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 27,
+    "origin": "run13",
+    "case": "tidal",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 28,
+    "origin": "run14",
+    "case": "bloom",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 29,
+    "origin": "run14",
+    "case": "dijkstra",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 30,
+    "origin": "run14",
+    "case": "enzyme",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 31,
+    "origin": "run14",
+    "case": "heat",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 32,
+    "origin": "run14",
+    "case": "salt",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 33,
+    "origin": "run14",
+    "case": "tidal",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 34,
+    "origin": "run15",
+    "case": "dijkstra",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 35,
+    "origin": "run15",
+    "case": "heat",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 36,
+    "origin": "run15",
+    "case": "tidal",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 37,
+    "origin": "run16",
+    "case": "bloom",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 38,
+    "origin": "run16",
+    "case": "dijkstra",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 39,
+    "origin": "run16",
+    "case": "heat",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 40,
+    "origin": "run16",
+    "case": "salt",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 41,
+    "origin": "run16",
+    "case": "tidal",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 42,
+    "origin": "run17",
+    "case": "bloom",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 43,
+    "origin": "run17",
+    "case": "dijkstra",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 44,
+    "origin": "run17",
+    "case": "heat",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 45,
+    "origin": "run17",
+    "case": "tidal",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 46,
+    "origin": "run18",
+    "case": "bloom",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 47,
+    "origin": "run18",
+    "case": "dijkstra",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 48,
+    "origin": "run18",
+    "case": "heat",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 49,
+    "origin": "run21",
+    "case": "dijkstra",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 50,
+    "origin": "run21",
+    "case": "heat",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 51,
+    "origin": "run21",
+    "case": "tidal",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 52,
+    "origin": "run22",
+    "case": "dijkstra",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 53,
+    "origin": "run22",
+    "case": "tidal",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 54,
+    "origin": "run24",
+    "case": "dijkstra",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 55,
+    "origin": "run24",
+    "case": "tidal",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 56,
+    "origin": "run26",
+    "case": "dijkstra",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 57,
+    "origin": "run27",
+    "case": "dijkstra",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 58,
+    "origin": "run32",
+    "case": "enzyme",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 59,
+    "origin": "run32",
+    "case": "printing",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 60,
+    "origin": "run32",
+    "case": "truss",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 61,
+    "origin": "run33",
+    "case": "enzyme",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 62,
+    "origin": "run33",
+    "case": "truss",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 63,
+    "origin": "run34",
+    "case": "truss",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 64,
+    "origin": "run36",
+    "case": "dijkstra",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 65,
+    "origin": "run36",
+    "case": "enzyme",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 66,
+    "origin": "run36",
+    "case": "printing",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 67,
+    "origin": "run36",
+    "case": "salt",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 68,
+    "origin": "run36",
+    "case": "truss",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 69,
+    "origin": "run38",
+    "case": "dijkstra",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 70,
+    "origin": "run38",
+    "case": "printing",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 71,
+    "origin": "run39",
+    "case": "dijkstra",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 72,
+    "origin": "run39",
+    "case": "printing",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 73,
+    "origin": "run42",
+    "case": "b01-rainwater",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 74,
+    "origin": "run42",
+    "case": "b02-powerfactor",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 75,
+    "origin": "run42",
+    "case": "b04-inflation",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 76,
+    "origin": "run42",
+    "case": "b05-memory",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 77,
+    "origin": "run42",
+    "case": "b06-microplastics",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 78,
+    "origin": "run42",
+    "case": "b07-antibiotics",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 79,
+    "origin": "run42",
+    "case": "b08-spring",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 80,
+    "origin": "run42",
+    "case": "b10-photoelectric",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 81,
+    "origin": "run42",
+    "case": "b11-irrigation",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 82,
+    "origin": "run42",
+    "case": "b12-narayan",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 83,
+    "origin": "run42",
+    "case": "b13-tunnelling",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 84,
+    "origin": "run42",
+    "case": "b14-rooftop-solar",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 85,
+    "origin": "run42",
+    "case": "b15-webster",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 86,
+    "origin": "run42",
+    "case": "b18-rcfilter",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 87,
+    "origin": "run42",
+    "case": "b20-monsoon",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 88,
+    "origin": "run42",
+    "case": "b21-newton",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 89,
+    "origin": "run43",
+    "case": "b01-rainwater",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 90,
+    "origin": "run43",
+    "case": "b02-powerfactor",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 91,
+    "origin": "run43",
+    "case": "b04-inflation",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 92,
+    "origin": "run43",
+    "case": "b05-memory",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 93,
+    "origin": "run43",
+    "case": "b06-microplastics",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 94,
+    "origin": "run43",
+    "case": "b07-antibiotics",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 95,
+    "origin": "run43",
+    "case": "b08-spring",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 96,
+    "origin": "run43",
+    "case": "b10-photoelectric",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 97,
+    "origin": "run43",
+    "case": "b11-irrigation",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 98,
+    "origin": "run43",
+    "case": "b12-narayan",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 99,
+    "origin": "run43",
+    "case": "b13-tunnelling",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 100,
+    "origin": "run43",
+    "case": "b18-rcfilter",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 101,
+    "origin": "run43",
+    "case": "b20-monsoon",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 102,
+    "origin": "run43",
+    "case": "b21-newton",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 103,
+    "origin": "run44",
+    "case": "b01-rainwater",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 104,
+    "origin": "run44",
+    "case": "b04-inflation",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 105,
+    "origin": "run44",
+    "case": "b05-memory",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 106,
+    "origin": "run44",
+    "case": "b07-antibiotics",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 107,
+    "origin": "run44",
+    "case": "b10-photoelectric",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 108,
+    "origin": "run44",
+    "case": "b12-narayan",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 109,
+    "origin": "run44",
+    "case": "b13-tunnelling",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 110,
+    "origin": "run44",
+    "case": "b18-rcfilter",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 111,
+    "origin": "run45",
+    "case": "b07-antibiotics",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 112,
+    "origin": "run45",
+    "case": "b10-photoelectric",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 113,
+    "origin": "run46",
+    "case": "b01-rainwater",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 114,
+    "origin": "run46",
+    "case": "b07-antibiotics",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 115,
+    "origin": "run46",
+    "case": "b10-photoelectric",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 116,
+    "origin": "run46",
+    "case": "b13-tunnelling",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 117,
+    "origin": "run46",
+    "case": "b18-rcfilter",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 118,
+    "origin": "run47",
+    "case": "b01-rainwater",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 119,
+    "origin": "run47",
+    "case": "b07-antibiotics",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 120,
+    "origin": "run47",
+    "case": "b10-photoelectric",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 121,
+    "origin": "run47",
+    "case": "b13-tunnelling",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 122,
+    "origin": "run47",
+    "case": "b16-overfitting",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 123,
+    "origin": "run48",
+    "case": "b07-antibiotics",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 124,
+    "origin": "run48",
+    "case": "b10-photoelectric",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 125,
+    "origin": "run48",
+    "case": "b16-overfitting",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 126,
+    "origin": "run49",
+    "case": "b16-overfitting",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 127,
+    "origin": "run50",
+    "case": "m03-eoq-type",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 128,
+    "origin": "run50",
+    "case": "m04-eoq-pages",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 129,
+    "origin": "run50",
+    "case": "m05-eoq-paraphrase",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 130,
+    "origin": "run52",
+    "case": "m03-eoq-type",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 131,
+    "origin": "run54",
+    "case": "h01-base-isolation",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 132,
+    "origin": "run54",
+    "case": "h05-pendulum",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 133,
+    "origin": "run54",
+    "case": "h06-consensus",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 134,
+    "origin": "run54",
+    "case": "h07-rc-beam",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 135,
+    "origin": "run54",
+    "case": "h08-nudges",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 136,
+    "origin": "run55",
+    "case": "h01-base-isolation",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 137,
+    "origin": "run55",
+    "case": "h05-pendulum",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 138,
+    "origin": "run55",
+    "case": "h06-consensus",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 139,
+    "origin": "run56",
+    "case": "h01-base-isolation",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 140,
+    "origin": "run56",
+    "case": "h05-pendulum",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 141,
+    "origin": "run56",
+    "case": "h06-consensus",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 142,
+    "origin": "run57",
+    "case": "h01-base-isolation",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 143,
+    "origin": "run57",
+    "case": "h06-consensus",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 144,
+    "origin": "run58",
+    "case": "h07-rc-beam",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 145,
+    "origin": "run59",
+    "case": "h01-base-isolation",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 146,
+    "origin": "run62",
+    "case": "h02-huffman",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 147,
+    "origin": "run63",
+    "case": "h01-base-isolation",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 148,
+    "origin": "run63",
+    "case": "h02-huffman",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 149,
+    "origin": "run63",
+    "case": "h03-green-revolution",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 150,
+    "origin": "run63",
+    "case": "h07-rc-beam",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 151,
+    "origin": "run64",
+    "case": "h01-base-isolation",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 152,
+    "origin": "run64",
+    "case": "h03-green-revolution",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 153,
+    "origin": "run65",
+    "case": "h03-green-revolution",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 154,
+    "origin": "run111",
+    "case": "h03-green-revolution",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 155,
+    "origin": "run112",
+    "case": "h03-green-revolution",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 156,
+    "origin": "run113",
+    "case": "h07-rc-beam",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 157,
+    "origin": "run114",
+    "case": "h03-green-revolution",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 158,
+    "origin": "run115",
+    "case": "h01-base-isolation",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 159,
+    "origin": "run117",
+    "case": "h03-green-revolution",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 160,
+    "origin": "run118",
+    "case": "h07-rc-beam",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 161,
+    "origin": "run119",
+    "case": "h07-rc-beam",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 162,
+    "origin": "run121",
+    "case": "h03-green-revolution",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 163,
+    "origin": "run124",
+    "case": "h07-rc-beam",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 164,
+    "origin": "run125",
+    "case": "b15-webster",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 165,
+    "origin": "run126",
+    "case": "h03-green-revolution",
+    "code": "HTTP_503",
+    "status": 503
+   },
+   {
+    "i": 166,
+    "origin": "run127",
+    "case": "h07-rc-beam",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 167,
+    "origin": "run128",
+    "case": "b15-webster",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 168,
+    "origin": "run131",
+    "case": "h07-rc-beam",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 169,
+    "origin": "run132",
+    "case": "h03-green-revolution",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 170,
+    "origin": "run133",
+    "case": "h03-green-revolution",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 171,
+    "origin": "run134",
+    "case": "h07-rc-beam",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 172,
+    "origin": "run135",
+    "case": "h07-rc-beam",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 173,
+    "origin": "run136",
+    "case": "h03-green-revolution",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 174,
+    "origin": "run138",
+    "case": "b15-webster",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 175,
+    "origin": "run139",
+    "case": "b12-narayan",
+    "code": "HTTP_503",
+    "status": 503
+   },
+   {
+    "i": 176,
+    "origin": "run141",
+    "case": "b15-webster",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 177,
+    "origin": "run143",
+    "case": "b12-narayan",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 178,
+    "origin": "run144",
+    "case": "b15-webster",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 179,
+    "origin": "pause-2026-12-28/failures.json-h03-green-revolution",
+    "case": "h03-green-revolution",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 180,
+    "origin": "pause-2026-12-28-evening/failures-run94-h03.json",
+    "case": "h03-green-revolution",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 181,
+    "origin": "pause-2026-12-28-late/run109-failures.json",
+    "case": "h03-green-revolution",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 182,
+    "origin": "pause-2026-12-28-late/run110-failures.json",
+    "case": "h03-green-revolution",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 183,
+    "origin": "run111/h03-green-revolution/failures.json",
+    "case": "h03-green-revolution",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 184,
+    "origin": "run112/h03-green-revolution/failures.json",
+    "case": "h03-green-revolution",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 185,
+    "origin": "run113/h07-rc-beam/failures.json",
+    "case": "h07-rc-beam",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 186,
+    "origin": "run114/h03-green-revolution/failures.json",
+    "case": "h03-green-revolution",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 187,
+    "origin": "run115/h01-base-isolation/failures.json",
+    "case": "h01-base-isolation",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 188,
+    "origin": "run117/h03-green-revolution/failures.json",
+    "case": "h03-green-revolution",
+    "code": "",
+    "status": 503
+   },
+   {
+    "i": 189,
+    "origin": "run118/h07-rc-beam/failures.json",
+    "case": "h07-rc-beam",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 190,
+    "origin": "run119/h07-rc-beam/failures.json",
+    "case": "h07-rc-beam",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 191,
+    "origin": "run121/h03-green-revolution/failures.json",
+    "case": "h03-green-revolution",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 192,
+    "origin": "run124/h07-rc-beam/failures.json",
+    "case": "h07-rc-beam",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 193,
+    "origin": "run125/b15-webster/failures.json",
+    "case": "b15-webster",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 194,
+    "origin": "run126/h03-green-revolution/failures.json",
+    "case": "h03-green-revolution",
+    "code": "HTTP_503",
+    "status": 503
+   },
+   {
+    "i": 195,
+    "origin": "run127/h07-rc-beam/failures.json",
+    "case": "h07-rc-beam",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 196,
+    "origin": "run128/b15-webster/failures.json",
+    "case": "b15-webster",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 197,
+    "origin": "run131/h07-rc-beam/failures.json",
+    "case": "h07-rc-beam",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 198,
+    "origin": "run132/h03-green-revolution/failures.json",
+    "case": "h03-green-revolution",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 199,
+    "origin": "run133/h03-green-revolution/failures.json",
+    "case": "h03-green-revolution",
+    "code": "",
+    "status": 503
+   },
+   {
+    "i": 200,
+    "origin": "run134/h07-rc-beam/failures.json",
+    "case": "h07-rc-beam",
+    "code": "",
+    "status": 503
+   },
+   {
+    "i": 201,
+    "origin": "run135/h07-rc-beam/failures.json",
+    "case": "h07-rc-beam",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 202,
+    "origin": "run136/h03-green-revolution/failures.json",
+    "case": "h03-green-revolution",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 203,
+    "origin": "run138/b15-webster/failures.json",
+    "case": "b15-webster",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 204,
+    "origin": "run139/b12-narayan/failures.json",
+    "case": "b12-narayan",
+    "code": "HTTP_503",
+    "status": 503
+   },
+   {
+    "i": 205,
+    "origin": "run141/b15-webster/failures.json",
+    "case": "b15-webster",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 206,
+    "origin": "run143/b12-narayan/failures.json",
+    "case": "b12-narayan",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 207,
+    "origin": "run144/b15-webster/failures.json",
+    "case": "b15-webster",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 208,
+    "origin": "run16/bloom/failures.json",
+    "case": "bloom",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 209,
+    "origin": "run16/dijkstra/failures.json",
+    "case": "dijkstra",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 210,
+    "origin": "run16/heat/failures.json",
+    "case": "heat",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 211,
+    "origin": "run16/salt/failures.json",
+    "case": "salt",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 212,
+    "origin": "run16/tidal/failures.json",
+    "case": "tidal",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 213,
+    "origin": "run17/bloom/failures.json",
+    "case": "bloom",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 214,
+    "origin": "run17/dijkstra/failures.json",
+    "case": "dijkstra",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 215,
+    "origin": "run17/heat/failures.json",
+    "case": "heat",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 216,
+    "origin": "run17/tidal/failures.json",
+    "case": "tidal",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 217,
+    "origin": "run18/bloom/failures.json",
+    "case": "bloom",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 218,
+    "origin": "run18/dijkstra/failures.json",
+    "case": "dijkstra",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 219,
+    "origin": "run18/heat/failures.json",
+    "case": "heat",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 220,
+    "origin": "run21/dijkstra/failures.json",
+    "case": "dijkstra",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 221,
+    "origin": "run21/heat/failures.json",
+    "case": "heat",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 222,
+    "origin": "run21/tidal/failures.json",
+    "case": "tidal",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 223,
+    "origin": "run22/dijkstra/failures.json",
+    "case": "dijkstra",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 224,
+    "origin": "run22/tidal/failures.json",
+    "case": "tidal",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 225,
+    "origin": "run24/dijkstra/failures.json",
+    "case": "dijkstra",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 226,
+    "origin": "run24/tidal/failures.json",
+    "case": "tidal",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 227,
+    "origin": "run26/dijkstra/failures.json",
+    "case": "dijkstra",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 228,
+    "origin": "run27/dijkstra/failures.json",
+    "case": "dijkstra",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 229,
+    "origin": "run32/enzyme/failures.json",
+    "case": "enzyme",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 230,
+    "origin": "run32/printing/failures.json",
+    "case": "printing",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 231,
+    "origin": "run32/truss/failures.json",
+    "case": "truss",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 232,
+    "origin": "run33/enzyme/failures.json",
+    "case": "enzyme",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 233,
+    "origin": "run33/truss/failures.json",
+    "case": "truss",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 234,
+    "origin": "run34/truss/failures.json",
+    "case": "truss",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 235,
+    "origin": "run36/dijkstra/failures.json",
+    "case": "dijkstra",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 236,
+    "origin": "run36/enzyme/failures.json",
+    "case": "enzyme",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 237,
+    "origin": "run36/printing/failures.json",
+    "case": "printing",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 238,
+    "origin": "run36/salt/failures.json",
+    "case": "salt",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 239,
+    "origin": "run36/truss/failures.json",
+    "case": "truss",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 240,
+    "origin": "run38/dijkstra/failures.json",
+    "case": "dijkstra",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 241,
+    "origin": "run38/printing/failures.json",
+    "case": "printing",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 242,
+    "origin": "run39/dijkstra/failures.json",
+    "case": "dijkstra",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 243,
+    "origin": "run39/printing/failures.json",
+    "case": "printing",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 244,
+    "origin": "run42/b01-rainwater/failures.json",
+    "case": "b01-rainwater",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 245,
+    "origin": "run42/b02-powerfactor/failures.json",
+    "case": "b02-powerfactor",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 246,
+    "origin": "run42/b04-inflation/failures.json",
+    "case": "b04-inflation",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 247,
+    "origin": "run42/b05-memory/failures.json",
+    "case": "b05-memory",
+    "code": "",
+    "status": 503
+   },
+   {
+    "i": 248,
+    "origin": "run42/b06-microplastics/failures.json",
+    "case": "b06-microplastics",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 249,
+    "origin": "run42/b07-antibiotics/failures.json",
+    "case": "b07-antibiotics",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 250,
+    "origin": "run42/b08-spring/failures.json",
+    "case": "b08-spring",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 251,
+    "origin": "run42/b10-photoelectric/failures.json",
+    "case": "b10-photoelectric",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 252,
+    "origin": "run42/b11-irrigation/failures.json",
+    "case": "b11-irrigation",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 253,
+    "origin": "run42/b12-narayan/failures.json",
+    "case": "b12-narayan",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 254,
+    "origin": "run42/b13-tunnelling/failures.json",
+    "case": "b13-tunnelling",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 255,
+    "origin": "run42/b14-rooftop-solar/failures.json",
+    "case": "b14-rooftop-solar",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 256,
+    "origin": "run42/b15-webster/failures.json",
+    "case": "b15-webster",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 257,
+    "origin": "run42/b18-rcfilter/failures.json",
+    "case": "b18-rcfilter",
+    "code": "",
+    "status": 503
+   },
+   {
+    "i": 258,
+    "origin": "run42/b20-monsoon/failures.json",
+    "case": "b20-monsoon",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 259,
+    "origin": "run42/b21-newton/failures.json",
+    "case": "b21-newton",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 260,
+    "origin": "run43/b01-rainwater/failures.json",
+    "case": "b01-rainwater",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 261,
+    "origin": "run43/b02-powerfactor/failures.json",
+    "case": "b02-powerfactor",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 262,
+    "origin": "run43/b04-inflation/failures.json",
+    "case": "b04-inflation",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 263,
+    "origin": "run43/b05-memory/failures.json",
+    "case": "b05-memory",
+    "code": "",
+    "status": 503
+   },
+   {
+    "i": 264,
+    "origin": "run43/b06-microplastics/failures.json",
+    "case": "b06-microplastics",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 265,
+    "origin": "run43/b07-antibiotics/failures.json",
+    "case": "b07-antibiotics",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 266,
+    "origin": "run43/b08-spring/failures.json",
+    "case": "b08-spring",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 267,
+    "origin": "run43/b10-photoelectric/failures.json",
+    "case": "b10-photoelectric",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 268,
+    "origin": "run43/b11-irrigation/failures.json",
+    "case": "b11-irrigation",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 269,
+    "origin": "run43/b12-narayan/failures.json",
+    "case": "b12-narayan",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 270,
+    "origin": "run43/b13-tunnelling/failures.json",
+    "case": "b13-tunnelling",
+    "code": "",
+    "status": 503
+   },
+   {
+    "i": 271,
+    "origin": "run43/b18-rcfilter/failures.json",
+    "case": "b18-rcfilter",
+    "code": "",
+    "status": 503
+   },
+   {
+    "i": 272,
+    "origin": "run43/b20-monsoon/failures.json",
+    "case": "b20-monsoon",
+    "code": "",
+    "status": 503
+   },
+   {
+    "i": 273,
+    "origin": "run43/b21-newton/failures.json",
+    "case": "b21-newton",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 274,
+    "origin": "run44/b01-rainwater/failures.json",
+    "case": "b01-rainwater",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 275,
+    "origin": "run44/b04-inflation/failures.json",
+    "case": "b04-inflation",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 276,
+    "origin": "run44/b05-memory/failures.json",
+    "case": "b05-memory",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 277,
+    "origin": "run44/b07-antibiotics/failures.json",
+    "case": "b07-antibiotics",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 278,
+    "origin": "run44/b10-photoelectric/failures.json",
+    "case": "b10-photoelectric",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 279,
+    "origin": "run44/b12-narayan/failures.json",
+    "case": "b12-narayan",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 280,
+    "origin": "run44/b13-tunnelling/failures.json",
+    "case": "b13-tunnelling",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 281,
+    "origin": "run44/b18-rcfilter/failures.json",
+    "case": "b18-rcfilter",
+    "code": "",
+    "status": 503
+   },
+   {
+    "i": 282,
+    "origin": "run45/b07-antibiotics/failures.json",
+    "case": "b07-antibiotics",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 283,
+    "origin": "run45/b10-photoelectric/failures.json",
+    "case": "b10-photoelectric",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 284,
+    "origin": "run46/b01-rainwater/failures.json",
+    "case": "b01-rainwater",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 285,
+    "origin": "run46/b07-antibiotics/failures.json",
+    "case": "b07-antibiotics",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 286,
+    "origin": "run46/b10-photoelectric/failures.json",
+    "case": "b10-photoelectric",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 287,
+    "origin": "run46/b13-tunnelling/failures.json",
+    "case": "b13-tunnelling",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 288,
+    "origin": "run46/b18-rcfilter/failures.json",
+    "case": "b18-rcfilter",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 289,
+    "origin": "run47/b01-rainwater/failures.json",
+    "case": "b01-rainwater",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 290,
+    "origin": "run47/b07-antibiotics/failures.json",
+    "case": "b07-antibiotics",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 291,
+    "origin": "run47/b10-photoelectric/failures.json",
+    "case": "b10-photoelectric",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 292,
+    "origin": "run47/b13-tunnelling/failures.json",
+    "case": "b13-tunnelling",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 293,
+    "origin": "run47/b16-overfitting/failures.json",
+    "case": "b16-overfitting",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 294,
+    "origin": "run48/b07-antibiotics/failures.json",
+    "case": "b07-antibiotics",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 295,
+    "origin": "run48/b10-photoelectric/failures.json",
+    "case": "b10-photoelectric",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 296,
+    "origin": "run48/b16-overfitting/failures.json",
+    "case": "b16-overfitting",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 297,
+    "origin": "run49/b16-overfitting/failures.json",
+    "case": "b16-overfitting",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 298,
+    "origin": "run50/m03-eoq-type/failures.json",
+    "case": "m03-eoq-type",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 299,
+    "origin": "run50/m04-eoq-pages/failures.json",
+    "case": "m04-eoq-pages",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 300,
+    "origin": "run50/m05-eoq-paraphrase/failures.json",
+    "case": "m05-eoq-paraphrase",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 301,
+    "origin": "run52/m03-eoq-type/failures.json",
+    "case": "m03-eoq-type",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 302,
+    "origin": "run54/h01-base-isolation/failures.json",
+    "case": "h01-base-isolation",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 303,
+    "origin": "run54/h05-pendulum/failures.json",
+    "case": "h05-pendulum",
+    "code": "",
+    "status": 503
+   },
+   {
+    "i": 304,
+    "origin": "run54/h06-consensus/failures.json",
+    "case": "h06-consensus",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 305,
+    "origin": "run54/h07-rc-beam/failures.json",
+    "case": "h07-rc-beam",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 306,
+    "origin": "run54/h08-nudges/failures.json",
+    "case": "h08-nudges",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 307,
+    "origin": "run55/h01-base-isolation/failures.json",
+    "case": "h01-base-isolation",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 308,
+    "origin": "run55/h05-pendulum/failures.json",
+    "case": "h05-pendulum",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 309,
+    "origin": "run55/h06-consensus/failures.json",
+    "case": "h06-consensus",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 310,
+    "origin": "run56/h01-base-isolation/failures.json",
+    "case": "h01-base-isolation",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 311,
+    "origin": "run56/h05-pendulum/failures.json",
+    "case": "h05-pendulum",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 312,
+    "origin": "run56/h06-consensus/failures.json",
+    "case": "h06-consensus",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 313,
+    "origin": "run57/h01-base-isolation/failures.json",
+    "case": "h01-base-isolation",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 314,
+    "origin": "run57/h06-consensus/failures.json",
+    "case": "h06-consensus",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 315,
+    "origin": "run58/h07-rc-beam/failures.json",
+    "case": "h07-rc-beam",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 316,
+    "origin": "run59/h01-base-isolation/failures.json",
+    "case": "h01-base-isolation",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 317,
+    "origin": "run62/h02-huffman/failures.json",
+    "case": "h02-huffman",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 318,
+    "origin": "run63/h01-base-isolation/failures.json",
+    "case": "h01-base-isolation",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 319,
+    "origin": "run63/h02-huffman/failures.json",
+    "case": "h02-huffman",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 320,
+    "origin": "run63/h03-green-revolution/failures.json",
+    "case": "h03-green-revolution",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 321,
+    "origin": "run63/h07-rc-beam/failures.json",
+    "case": "h07-rc-beam",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 322,
+    "origin": "run64/h01-base-isolation/failures.json",
+    "case": "h01-base-isolation",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 323,
+    "origin": "run64/h03-green-revolution/failures.json",
+    "case": "h03-green-revolution",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   },
+   {
+    "i": 324,
+    "origin": "run65/h03-green-revolution/failures.json",
+    "case": "h03-green-revolution",
+    "code": "",
+    "status": 503
+   },
+   {
+    "i": 325,
+    "origin": "live9c",
+    "case": "live9c",
+    "code": "ACADEMIC_VERIFICATION_INCOMPLETE",
+    "status": 503
+   }
+  ]
+ }
+}

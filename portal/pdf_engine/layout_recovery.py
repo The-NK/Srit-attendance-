@@ -110,8 +110,17 @@ def drop_later_duplicate(
     blocks = locate_blocks(plan, kind, later_page, pages)
     if not blocks or not snippet_key:
         return False
+    from .verified_analysis import guard
+
+    fixed = guard(plan)
+    if any(fixed(b) and any(_matches_snippet(s, snippet_key) for s in _sentences(b[1])) for b in blocks):
+        # The later copy is verified analysis, so the earlier copy is the one that can go.
+        blocks = locate_blocks(plan, kind, earlier_page, pages)
+        if not blocks:
+            return False
+        first = None
     for index, block in enumerate(blocks):
-        if not block or block[0] != "p":
+        if not block or block[0] != "p" or fixed(block):
             continue
         kept: list[str] = []
         dropped = None

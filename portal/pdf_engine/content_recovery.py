@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 
-from . import paragraph_repair
+from . import paragraph_repair, verified_analysis
 
 _DEFINITION = re.compile(
     r"^(?:an?\s+|the\s+)?(.+?)\s+(?:is|are)\s+(?:defined|characterized|described)\s+as\b"
@@ -83,9 +83,18 @@ def _rewrite_paragraph(block, kept):
     return ("p", remaining, *block[2:]), True
 
 
+def _fixed_sentences(plan, fixed):
+    for page in plan.get("body") or []:
+        for block in page[2] if isinstance(page, (list, tuple)) and len(page) > 2 else []:
+            if fixed(block):
+                yield from paragraph_repair.sentences(str(block[1]))
+
+
 def drop_repeated_definitions(plan):
     """Drop a later sentence that defines a subject the report has already defined."""
-    seen = set()
+    fixed = verified_analysis.guard(plan)
+    # Verified analysis keeps its wording, so an earlier copy elsewhere is the one to drop.
+    seen = {_subject(s) for s in _fixed_sentences(plan, fixed)} - {""}
     changed = False
     for page in plan.get("body") or []:
         blocks = page[2] if isinstance(page, (list, tuple)) and len(page) > 2 else []
@@ -94,7 +103,7 @@ def drop_repeated_definitions(plan):
             if block and block[0] == "h":
                 heading = str(block[1])
                 continue
-            if not block or block[0] != "p" or _SUMMARY.search(heading + " " + str(page[0])):
+            if not block or block[0] != "p" or fixed(block) or _SUMMARY.search(heading + " " + str(page[0])):
                 continue
             kept = []
             local = False
@@ -116,7 +125,8 @@ def drop_repeated_definitions(plan):
 
 def drop_exact_repeats(plan):
     """Drop a later sentence that repeats an earlier sentence word for word."""
-    seen = set()
+    fixed = verified_analysis.guard(plan)
+    seen = {k for k in map(_norm_sentence, _fixed_sentences(plan, fixed)) if len(k.split()) >= 9}
     changed = False
     for page in plan.get("body") or []:
         blocks = page[2] if isinstance(page, (list, tuple)) and len(page) > 2 else []
@@ -125,7 +135,7 @@ def drop_exact_repeats(plan):
             if block and block[0] == "h":
                 heading = str(block[1])
                 continue
-            if not block or block[0] != "p" or _SUMMARY.search(heading + " " + str(page[0])):
+            if not block or block[0] != "p" or fixed(block) or _SUMMARY.search(heading + " " + str(page[0])):
                 continue
             kept = []
             local = False
@@ -165,16 +175,40 @@ def figure_numbers(plan):
     return numbers
 
 
+_FIGURE_LIST = re.compile(
+    r"\b(?:figures|figs\.|diagrams|charts)\s*(\d{1,2}(?:\s*(?:,|and|&|or|to|through|[-–])\s*(?:and\s+)?\d{1,2})*)\b",
+    re.I,
+)
+
+
+def listed_figures(text):
+    """Figure numbers named together, as in "Figures 2 and 3" or "Figures 1–3"."""
+    found = set()
+    for match in _FIGURE_LIST.finditer(str(text or "")):
+        numbers = [int(n) for n in re.findall(r"\d+", match[1])]
+        found.update(numbers)
+        for a, b in re.findall(r"(\d+)\s*(?:to|through|[-–])\s*(\d+)", match[1], re.I):
+            if 0 < int(b) - int(a) <= 20:
+                found.update(range(int(a), int(b) + 1))
+    return found
+
+
 def missing_figure_references(plan):
     """Figure numbers that the prose never names."""
     text = paragraph_text(plan)
+    listed = listed_figures(text)
     missing = []
     for number in figure_numbers(plan):
-        if not re.search(rf"\b(?:figure|fig\.|diagram|chart)\s*{number}\b", text, re.I):
+        if number not in listed and not re.search(rf"\b(?:figure|fig\.|diagram|chart)\s*{number}\b", text, re.I):
             missing.append(number)
-    if figure_numbers(plan) and not _FIGURE_REF.search(text):
+    if figure_numbers(plan) and not listed and not _FIGURE_REF.search(text):
         return figure_numbers(plan)
     return missing
+
+
+def _verified_analysis(plan, block):
+    """Verified analysis paragraphs must stay verbatim, so nothing may be appended to them."""
+    return verified_analysis.guard(plan)(block)
 
 
 def ensure_figure_references(plan):
@@ -186,7 +220,10 @@ def ensure_figure_references(plan):
     number = 0
     for page in plan.get("body") or []:
         blocks = page[2] if isinstance(page, (list, tuple)) and len(page) > 2 else []
-        for index, block in enumerate(blocks):
+        index = -1
+        while index + 1 < len(blocks):
+            index += 1
+            block = blocks[index]
             if not block or block[0] != "fig":
                 continue
             number += 1
@@ -194,13 +231,14 @@ def ensure_figure_references(plan):
                 continue
             sentence = f"Figure {number} shows the structure named in its caption."
             previous = blocks[index - 1] if index else None
-            if previous and previous[0] == "p":
+            if previous and previous[0] == "p" and not _verified_analysis(plan, previous):
                 text = str(previous[1]).rstrip()
                 if not text.endswith((".", "!", "?")):
                     text += "."
                 blocks[index - 1] = ("p", text + " " + sentence, *previous[2:])
             else:
                 blocks.insert(index, ("p", sentence))
+                index += 1  # Step past the figure so it is counted once.
             changed = True
     return changed
 
@@ -268,6 +306,7 @@ def ensure_sdg_alignment(plan, data=None):
     if not selected or not sdg_alignment_issue(plan, {"sdgs": selected}):
         return False
     topic = _topic(plan, data)
+    fixed = verified_analysis.guard(plan)
     changed = False
     for page in plan.get("body") or []:
         blocks = page[2] if isinstance(page, (list, tuple)) and len(page) > 2 else []
@@ -280,7 +319,7 @@ def ensure_sdg_alignment(plan, data=None):
                 heading = str(block[1])
                 paragraph = None
                 continue
-            if block and block[0] == "p" and heading and _SDG_HEADING.search(heading):
+            if block and block[0] == "p" and heading and _SDG_HEADING.search(heading) and not fixed(block):
                 paragraph = index
         if heading and _SDG_HEADING.search(heading) and paragraph is not None:
             changed = _name_missing_sdgs(blocks, paragraph, selected, topic) or changed
@@ -338,6 +377,7 @@ def drop_unverified_sensitivity(plan):
     if analysis_chain.has_sensitivity(analysis):
         return False
     changed = False
+    fixed = verified_analysis.guard(plan)
     for page in plan.get("body") or []:
         blocks = page[2] if isinstance(page, (list, tuple)) and len(page) > 2 else []
         if isinstance(page, list) and page and _SENSITIVITY_HEADING.search(str(page[0])) and not re.search(
@@ -353,7 +393,7 @@ def drop_unverified_sensitivity(plan):
                 blocks[index] = ("h", prefix + _sensitivity_heading(str(block[1])[len(prefix):]), *block[2:])
                 changed = True
                 continue
-            if not block or block[0] != "p":
+            if not block or block[0] != "p" or fixed(block):
                 continue
             kept = [
                 sentence for sentence in paragraph_repair.sentences(str(block[1]))
@@ -408,6 +448,7 @@ def drop_code_echoes(plan):
     if not listings:
         return False
     changed = False
+    fixed = verified_analysis.guard(plan)
     for page in plan.get("body") or []:
         blocks = page[2] if isinstance(page, (list, tuple)) and len(page) > 2 else None
         if not isinstance(blocks, list):
@@ -415,7 +456,7 @@ def drop_code_echoes(plan):
         index = 0
         while index < len(blocks):
             block = blocks[index]
-            if not block or block[0] != "p" or not _echoes_listing(block[1], listings):
+            if not block or block[0] != "p" or not _echoes_listing(block[1], listings) or fixed(block):
                 index += 1
                 continue
             matched = next(code for code in listings if _listing_key(code) in _listing_key(block[1]))

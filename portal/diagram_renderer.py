@@ -7,8 +7,40 @@ from typing import Any, Optional
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
+from portal import host_limits
+
 ALLOWED_IMAGE_FORMATS = {"JPEG", "PNG", "WEBP"}
 MAX_IMAGE_DIMENSION = 1800
+# Decoded pixels, whatever the file size. JPEG is decoded at reduced scale, so it may be larger.
+MAX_IMAGE_PIXELS = 20_000_000
+MAX_JPEG_PIXELS = 100_000_000
+# Above this, an image is flattened and reduced in strips so that only one full-size copy exists.
+STRIP_PIXELS = 4_000_000
+
+
+def _flatten(img):
+    if img.mode in ("RGBA", "LA") or (img.mode == "P" and "transparency" in img.info):
+        clean = Image.new("RGB", img.size, (255, 255, 255))
+        rgba = img if img.mode == "RGBA" else img.convert("RGBA")
+        clean.paste(rgba, mask=rgba.getchannel("A"))
+        return clean
+    return img.convert("RGB")
+
+
+def shrink_in_strips(img, size):
+    """A metadata-free RGB copy of `img` at `size`, built a few rows at a time."""
+    w, h = img.size
+    out = Image.new("RGB", size)
+    ratio = h / size[1]
+    margin = math.ceil(3 * ratio) + 1  # Lanczos support.
+    for top in range(0, size[1], 128):
+        bottom = min(size[1], top + 128)
+        y0, y1 = top * ratio, min(h, bottom * ratio)
+        a, b = max(0, int(y0) - margin), min(h, math.ceil(y1) + margin)
+        strip = _flatten(img.crop((0, a, w, b)))
+        out.paste(strip.resize((size[0], bottom - top), Image.Resampling.LANCZOS,
+                               box=(0, y0 - a, w, y1 - a)), (0, top))
+    return out
 
 
 def _find_ttf_font(bold: bool = False) -> Optional[str]:
@@ -49,6 +81,7 @@ def _load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageF
     return ImageFont.load_default()
 
 
+@host_limits.one_decode
 def sanitize_and_save_photo(
     raw_bytes: bytes,
     dest_path: Path,
@@ -56,36 +89,66 @@ def sanitize_and_save_photo(
 ) -> tuple[int, int, str]:
     """Validate an uploaded image, apply EXIF orientation, strip ALL EXIF/GPS metadata,
     apply optional rotation, constrain extreme resolution, and save cleanly."""
-    with Image.open(io.BytesIO(raw_bytes)) as img:
-        fmt = (img.format or "").upper()
-        if fmt not in ALLOWED_IMAGE_FORMATS:
-            raise ValueError("Unsupported image format. Please upload JPG, PNG, or WEBP.")
+    try:
+        with Image.open(io.BytesIO(raw_bytes)) as img:
+            fmt = (img.format or "").upper()
+            if fmt not in ALLOWED_IMAGE_FORMATS:
+                raise ValueError("Unsupported image format. Please upload JPG, PNG, or WEBP.")
 
-        # Apply camera orientation before stripping EXIF
-        transposed = ImageOps.exif_transpose(img)
+            w, h = img.size
+            most = MAX_JPEG_PIXELS if fmt == "JPEG" else MAX_IMAGE_PIXELS
+            if w * h > most:
+                raise ValueError("This image's resolution is too high. Please upload a smaller copy.")
+            # The stored size follows from the original dimensions.
+            if img.getexif().get(0x0112) in (5, 6, 7, 8):
+                w, h = h, w
+            if int(rotation) % 360 in (90, 270):
+                w, h = h, w
+            target = None
+            if max(w, h) > MAX_IMAGE_DIMENSION:
+                scale = MAX_IMAGE_DIMENSION / float(max(w, h))
+                target = (max(1, int(w * scale)), max(1, int(h * scale)))
+                # Shrink before any full-size copy is made.
+                if fmt == "JPEG":
+                    side = max(1, int(MAX_IMAGE_DIMENSION * min(img.size) / max(img.size)))
+                    img.draft("RGB", (side, side))
+                if img.size[0] * img.size[1] > STRIP_PIXELS:
+                    exif = img.getexif()
+                    turned = (exif.get(0x0112) in (5, 6, 7, 8)) != (int(rotation) % 360 in (90, 270))
+                    small = shrink_in_strips(img, target[::-1] if turned else target)
+                    img.close()
+                    img = small
+                    img.getexif().update(exif)
 
-        # Strip ALL metadata (EXIF, GPS, XMP, ICC comment) by copying raw pixels into a clean canvas
-        if transposed.mode in ("RGBA", "LA") or (transposed.mode == "P" and "transparency" in transposed.info):
-            clean = Image.new("RGB", transposed.size, (255, 255, 255))
-            rgba = transposed.convert("RGBA")
-            clean.paste(rgba, mask=rgba.split()[3])
-        else:
-            clean = transposed.convert("RGB")
+            # Apply camera orientation before stripping EXIF
+            if target:
+                ImageOps.exif_transpose(img, in_place=True)
+                transposed = img
+            else:
+                transposed = ImageOps.exif_transpose(img)
 
-        rot = int(rotation) % 360
-        if rot in (90, 180, 270):
-            # Pillow rotate is counter-clockwise; clockwise rotation uses -rot
-            clean = clean.rotate(-rot, expand=True)
+            # Strip ALL metadata (EXIF, GPS, XMP, ICC comment) by copying raw pixels into a clean canvas
+            if target and transposed.mode == "RGB":
+                clean = transposed
+                clean.info = {}
+            else:
+                clean = _flatten(transposed)
 
-        w, h = clean.size
-        if max(w, h) > MAX_IMAGE_DIMENSION:
-            scale = MAX_IMAGE_DIMENSION / float(max(w, h))
-            clean = clean.resize((max(1, int(w * scale)), max(1, int(h * scale))), Image.Resampling.LANCZOS)
+            rot = int(rotation) % 360
+            if rot in (90, 180, 270):
+                # Pillow rotate is counter-clockwise; clockwise rotation uses -rot
+                clean = clean.rotate(-rot, expand=True)
 
-        dest_path.parent.mkdir(parents=True, exist_ok=True)
-        # Save as clean JPEG without EXIF/GPS bytes
-        clean.save(dest_path, format="JPEG", quality=88, optimize=True)
-        return clean.size[0], clean.size[1], "image/jpeg"
+            if target and clean.size != target:
+                clean = clean.resize(target, Image.Resampling.LANCZOS)
+    except (OSError, SyntaxError, EOFError, Image.DecompressionBombError):
+        # Only decoding is guarded, so a failure to store the file stays a storage error.
+        raise ValueError("This file could not be read as an image. Please upload a valid JPG, PNG, or WEBP.") from None
+
+    dest_path.parent.mkdir(parents=True, exist_ok=True)
+    # Save as clean JPEG without EXIF/GPS bytes
+    clean.save(dest_path, format="JPEG", quality=88, optimize=True)
+    return clean.size[0], clean.size[1], "image/jpeg"
 
 
 def render_rotated_copy(src_path: Path, dest_path: Path, rotation: int) -> Path:

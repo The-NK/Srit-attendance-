@@ -1,0 +1,49 @@
+{
+  "check": "one fresh 9-page case study",
+  "runId": "live9f",
+  "notBefore": "2027-01-03T08:00:00Z",
+  "scheduledFor": "2027-01-03T08:10:00Z",
+  "revision": "33496940908a222144961528f4dbd22381151f60",
+  "ci": "https://github.com/The-NK/Srit-attendance-/actions/runs/53308280470",
+  "supersedes": "00f51429acde1e5ac390e9a0532b5f2a19115b66",
+  "checkout": "pinned detached worktree",
+  "submissions": 1,
+  "scheduler": {
+    "owner": "bc-aada8aed-76ca-4523-93e2-8f1bf70798a1",
+    "timers": 1,
+    "rule": "Only this owner runs live9f. Replace any timer for the superseded revision. No other session creates a timer or runs this test."
+  },
+  "environment": {
+    "SRIT_ALLOW_PAID_PROVIDERS": "0",
+    "SRIT_REQUIRE_CAPABLE_MODELS": "1"
+  },
+  "maxProviderCalls": 100,
+  "forbidden": [
+    "repeated full reports",
+    "benchmark restart",
+    "paid usage",
+    "merge",
+    "deployment"
+  ],
+  "dispatch": {
+    "state": "HOLD",
+    "reason": "Preflight did not pass. First unmet gate G02; also G04, G07, G08, G09, G10, G13.",
+    "candidate": "33496940908a222144961528f4dbd22381151f60",
+    "guardVersion": 1,
+    "gates": {
+      "G01": "VERIFIED_OFFLINE",
+      "G02": "INCONCLUSIVE",
+      "G03": "VERIFIED_OFFLINE",
+      "G04": "INCONCLUSIVE",
+      "G05": "VERIFIED_OFFLINE",
+      "G06": "VERIFIED_OFFLINE",
+      "G07": "INCONCLUSIVE",
+      "G08": "FAILED",
+      "G09": "INCONCLUSIVE",
+      "G10": "INCONCLUSIVE",
+      "G11": "VERIFIED_OFFLINE",
+      "G12": "VERIFIED_OFFLINE",
+      "G13": "BLOCKED_EXTERNAL"
+    }
+  }
+}

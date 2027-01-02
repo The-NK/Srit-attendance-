@@ -11,7 +11,7 @@ import re
 from functools import lru_cache
 
 from portal.claim_checks import concept_tokens, sentences as _split_sentences, similarity
-from . import analysis_chain, checkpoints, entailment
+from . import analysis_chain, checkpoints, entailment, review_speed
 
 VERSION = 1
 
@@ -455,13 +455,22 @@ def cite_restated_figures(plan, contract, notes=""):
     sources = {str(e["citation"]): e for e in (contract or {}).get("researchLedger") or [] if e.get("citation")}
     if not active(contract) or not sources:
         return
+    from . import verified_analysis
+
     own = quantities(notes)
+    try:
+        analysis = verified_analysis.from_contract(contract)
+    except ValueError:
+        analysis = None
+    fixed = verified_analysis.protected_forms(analysis, contract.get("kind"), chart=True)
+    if analysis:
+        own = own | quantities(analysis_chain.evidence_text(analysis))
     for name, _, blocks in plan.get("body") or []:
         skip = bool(_SUMMARY_SECTION.search(str(name))) and not re.search(r"\band\b|&", str(name), re.I)
         for i, block in enumerate(blocks):
             if block[0] == "h":
                 skip = skip or bool(_SUMMARY_SECTION.search(str(block[1])))
-            if skip or block[0] != "p":
+            if skip or block[0] != "p" or (fixed and verified_analysis.canonical(block[1]) in fixed):
                 continue
             parts = re.split(r"(?<=[.!?])(\s+)", str(block[1]))
             for j in range(0, len(parts), 2):
@@ -675,6 +684,70 @@ def _in_scope(reason, heading, extra, excerpt=""):
     return True
 
 
+_REFERRING = re.compile(
+    r"\b(?:this|these|that|those|such|it|its|they|them|their|he|she|his|her|former|latter|another|other|second|"
+    r"third|fourth|further|additional|also|same|above|aforementioned|aforesaid|previous|earlier|both|either|"
+    r"neither|similarly|likewise|however|therefore|thus|hence|consequently|moreover|furthermore|instead|"
+    r"respectively|then|here|there|again|too|conversely|accordingly|nevertheless|nonetheless|meanwhile|"
+    r"otherwise|besides|additionally|finally|first|next|lastly|in addition|as a result|in contrast|remaining|"
+    r"said|mentioned|described|discussed|noted|stated|aforecited|"
+    r"following|subsequent|resulting|resultant|corresponding|respective|one|ones|each|all|many|"
+    r"several|some|most|none|fifth|sixth|alternatively|yet|but|so|and|or|"
+    r"equally|overall|ultimately|afterward|afterwards|previously|the two|the three|"
+    r"in turn|even so|on the other hand|for example|for instance|specifically|in particular)\b", re.I)
+_DEFINITE_OPENING = re.compile(r"(?:^|[.!?]\s+)the\b", re.I)
+
+
+def self_contained(text):
+    """True when no word of the paragraph, and no definite opening, points outside it."""
+    text = str(text).strip()
+    return not _REFERRING.search(text) and not _DEFINITE_OPENING.match(text)
+
+
+_LEANS = re.compile(
+    r"\b(?:this|these|those|such|it|its|they|them|their|he|she|his|her|former|latter|another|second|third|"
+    r"fourth|further|additional|also|same|above|aforementioned|previous|earlier|both|either|neither|similarly|"
+    r"likewise|however|therefore|thus|hence|consequently|moreover|furthermore|instead|then|again|conversely|"
+    r"accordingly|nevertheless|nonetheless|meanwhile|otherwise|besides|additionally|finally|next|lastly|"
+    r"in addition|as a result|in contrast|remaining|alternatively|yet|but|on the other hand|for example|"
+    r"for instance|specifically|in particular|the other|other)\b", re.I)
+_LATER_LEAN = re.compile(r"\b(?:former|latter|aforementioned|above|previous|earlier|another|second|third|"
+                         r"respectively|aforesaid)\b", re.I)
+
+
+def stands_alone(text):
+    """Whether a paragraph's opening leans on nothing before it."""
+    parts = sentences(str(text).strip())
+    if not parts:
+        return False
+    opening = _SELF_CONTAINED.sub("", parts[0].strip())
+    return not _LEANS.search(opening) and not _DEFINITE_OPENING.match(parts[0].strip()) \
+        and not _LATER_LEAN.search(str(text))
+
+
+def _shared_key(extra, heading, text):
+    return "coherence-shared-v1:" + checkpoints.digest(dict(
+        extra=extra, heading=heading, text=" ".join(str(text).split()), criteria=COHERENCE_PROMPT,
+        policy=review_speed.policy()))
+
+
+def _coherence_extra(plan, analysis):
+    verified = [dict(result=s.get("label"), expression=s.get("expression")) for s in (analysis or {}).get("steps") or []]
+    extra = dict(title=plan.get("title"))
+    if verified:
+        extra.update(verifiedResults=verified, variedCases=analysis_chain.has_sensitivity(analysis))
+    return extra
+
+
+def _shareable(heading, text, extra):
+    """A repaired paragraph that passed its own check needs no second coherence reading."""
+    if re.search(r"benefit|advantage|merit|limitation|challenge|drawback|disadvantage|objective", heading, re.I):
+        return False
+    if "verifiedResults" in extra and not extra.get("variedCases") and _OWN_WORK.search(text):
+        return False
+    return stands_alone(text)
+
+
 async def model_findings(plan, d, call, protected, analysis):
     from .independent_review import _batched_verdicts, _finding, _locate, _norm, _retracted, sections
 
@@ -697,10 +770,32 @@ async def model_findings(plan, d, call, protected, analysis):
         extra.update(verifiedResults=verified, variedCases=analysis_chain.has_sensitivity(analysis))
 
     def saved_key(block):
-        return "coherence-check-v1:" + checkpoints.digest(dict(extra=extra, text=items[block], criteria=COHERENCE_PROMPT))
+        return "coherence-check-v1:" + checkpoints.digest(dict(
+            extra=extra, text=items[block], criteria=COHERENCE_PROMPT, policy=review_speed.policy()))
 
-    verdicts = await _batched_verdicts(COHERENCE_PROMPT, items, call, saved_key, checkpoints.current.get(), extra=extra,
-                                       batch=(16, 9000))
+    # A passing verdict also holds after only the preceding text changed, when nothing in the
+    # paragraph can depend on that text.
+    alone = {k: "coherence-alone-v1:" + checkpoints.digest(dict(
+        extra=extra, heading=owner[k]["section"], text=texts[k], criteria=COHERENCE_PROMPT,
+        policy=review_speed.policy())) for k in items if entailment.active() and self_contained(texts[k])}
+    # A verdict on this exact context always wins, and the first paragraph of a section is judged afresh.
+    settled = {k for k, name in alone.items() if "Before: (start of section)" not in items[k]
+               and review_speed.recall(name) is True and review_speed.recall(saved_key(k)) is None}
+    from . import reliability
+
+    shared = {k: _shared_key(extra, owner[k]["section"], texts[k]) for k in items
+              if stands_alone(texts[k])} if reliability.active() else {}
+    settled |= {k for k, name in shared.items()
+                if review_speed.recall(name) is True and review_speed.recall(saved_key(k)) is None}
+    verdicts = await _batched_verdicts(COHERENCE_PROMPT, {k: v for k, v in items.items() if k not in settled},
+                                       call, saved_key, checkpoints.current.get(), extra=extra, batch=(16, 9000))
+    fresh = {name: True for k, name in alone.items()
+             if k in verdicts and verdicts[k].get("correct") is True and "Before: (start of section)" not in items[k]
+             and review_speed.recall(name) is not True}
+    fresh.update({name: True for k, name in shared.items()
+                  if k in verdicts and verdicts[k].get("correct") is True})
+    if fresh:
+        review_speed.remember(fresh)
     out = []
     for key, verdict in verdicts.items():
         reason = str(verdict.get("reason") or "")
@@ -748,12 +843,22 @@ async def substance_findings(plan, d, call, protected, analysis, only=None):
             body.append(dict(block=key, section=section["section"], kind=group[index][0],
                              content=section["blocks"][key]))
     payload = dict(title=plan.get("title"), topic=d.get("input", ""), report=body, fixedBlocks=sorted(protected))
-    if only is not None:
-        if not only:
-            return []
-        payload["reportOnlyTheseBlocks"] = sorted(only)
+    if only is not None and not any(k in owner and k not in protected and kinds[k] in ("p", "fig") for k in only):
+        return []  # No defect reported for these blocks could count.
     if analysis:
         payload["verifiedResults"] = (analysis.get("table") or {}).get("rows")
+
+    def saved_key(body_):
+        return "substance-v1:" + checkpoints.digest((SUBSTANCE_PROMPT, body_, review_speed.policy()))
+
+    answer = None
+    if only is not None:
+        # A complete review of this same report already covers the changed blocks,
+        # unless it stopped at the eight-defect limit.
+        whole = review_speed.recall(saved_key(payload))
+        if isinstance(whole, dict) and isinstance(whole.get("defects"), list) and len(whole["defects"]) < 8:
+            answer = whole
+        payload["reportOnlyTheseBlocks"] = sorted(only)
 
     async def ask():
         for _ in range(2):
@@ -767,7 +872,9 @@ async def substance_findings(plan, d, call, protected, analysis, only=None):
                 return dict(defects=answer["defects"][:8])
         raise RecoverableAcademicError("The whole-report review is incomplete. Your work is saved; retry to continue.")
 
-    answer = await checkpoints.stage("substance-v1:" + checkpoints.digest((SUBSTANCE_PROMPT, payload)), ask)
+    if answer is None:
+        name = saved_key(payload)
+        answer = await review_speed.once(name, lambda: checkpoints.stage(name, ask))
     out = []
     for row in answer["defects"]:
         if not isinstance(row, dict):
@@ -797,7 +904,13 @@ async def substance_findings(plan, d, call, protected, analysis, only=None):
 
 # ---------------------------------------------------------------- repair
 
-def mend(original, text):
+_ORPHANED_VALUE = re.compile(
+    r"\b(?:this|that|these|those|such(?: a| an)?)\s+(?:same\s+)?(?:value|figure|number|level|rate|amount|result|"
+    r"finding|ratio|percentage|quantity|threshold|range|effect|phenomenon|behaviou?r|observation|relationship|"
+    r"adjustment|trade-off|mechanism)s?\b", re.I)
+
+
+def mend(original, text, floor=12):
     """After sentences were deleted, remove followers that depended on a deleted sentence."""
     old, new = sentences(original), sentences(text)
     kept_set = set(new)
@@ -812,11 +925,17 @@ def mend(original, text):
                      r"As a result|However|Instead|Similarly|Conversely|The latter|The former)\b", sentence)
             and not _SELF_CONTAINED.match(sentence)
             or dangling_reference(kept + [sentence], len(kept))
+            or _ORPHANED_VALUE.search(sentence)
         )
         (dropped if dependent else kept).append(sentence)
-    if not dropped or len(" ".join(kept).split()) < 12:
+    if not dropped or len(" ".join(kept).split()) < floor:
         return text, []
     return " ".join(kept), dropped
+
+
+def orphaned(original, text):
+    """Whether deleting sentences left a follower that depended on one of them."""
+    return bool(mend(original, text, floor=0)[1])
 
 
 def keep_terms(statement, source, topic, limit=7):
@@ -934,6 +1053,8 @@ def problems_in(original, text, sources, topic, analysis, removed, elsewhere, mu
     from .independent_review import (_PROSE_CITATION, _claim_scope_issue, _measurement_tokens, _norm, _source_issue,
                                      borrowed_voice, citation_numbers, supporting_passage_quote)
 
+    from . import guard_repair
+
     out = []
     before = {_norm(s) for s in sentences(original)}
     known = set(_measurement_tokens(original))
@@ -979,7 +1100,9 @@ def problems_in(original, text, sources, topic, analysis, removed, elsewhere, mu
             out.append(f"Do not spell numbers out; keep existing figures in digits: {sentence[:140]}")
         elif not cited and set(_measurement_tokens(sentence)) - known:
             out.append(f"Add no new numbers to an uncited sentence: {sentence[:140]}")
-        elif _sentence_repeats(sentence, [*removed, *must_remove], jaccard=0.75, containment=0.7):
+        elif _sentence_repeats(sentence, [o for o in [*removed, *must_remove]
+                                          if not (cited and guard_repair.correction(sentence, o, sources))],
+                               jaccard=0.75, containment=0.7):
             out.append(f"This restores a removed statement: {sentence[:160]}")
         elif len(concept_tokens(sentence)) >= 8 and _sentence_repeats(sentence, elsewhere, jaccard=0.6, containment=0.7):
             out.append(f"This repeats another paragraph: {sentence[:160]}")
@@ -1094,11 +1217,15 @@ def fresh_material(heading, text, pool, used, taken, must=(), limit=5, said=()):
     return rows[:limit]
 
 
-async def rewrite(plan, d, call, targets, sources, analysis, protected, removed, inventory, tight_groups=()):
+async def rewrite(plan, d, call, targets, sources, analysis, protected, removed, inventory, tight_groups=(),
+                  recurring=()):
     """Rewrite affected paragraphs whole. Returns {block: text} for the best candidate of each."""
     from .independent_review import (_CITED_AIM, _SUMMARY_SECTION, _flagged_sentence, _locate, _prose, _removable,
                                      citation_numbers, source_material)
 
+    from . import guard_repair, reliability, section_integrity
+
+    known = guard_repair.known_evidence(d, sources, analysis) if reliability.active() else ""
     tight = {int(g) for g in tight_groups}
     prose = _prose(plan)
     owner = {k: s for s in inventory.values() for k in s["blocks"]}
@@ -1122,7 +1249,7 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
                 for m in [re.search(r"Reference \[(\d+)\]", f["message"])] if m]
         gone = [s for f in rows if _removable(f) and f["category"] != "method mismatch" and f["message"] != _CITED_AIM
                 and (s := _flagged_sentence(text, f))]
-        widen = any(f["category"] == "missing analysis" for f in rows) or (entailment.active() and any(
+        widen = any(f["category"] in ("missing analysis", "incomplete section") for f in rows) or (entailment.active() and any(
             f["category"] in ("repetition", "incoherent paragraph") for f in rows))
         local = [] if (summary and not must) else material_for(
             plan, key, section["section"], text, sources, pool, must, taken, widen)
@@ -1163,7 +1290,7 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
                     must.append(n)
         held |= set(must)
         change = [s for f in rows if (s := _flagged_sentence(text, f)) and s not in gone
-                  and f["category"] != "missing analysis"]
+                  and f["category"] not in ("missing analysis", "incomplete section")]
         local = with_terms(local, sources, topic)
         words = len(text.split())
         is_tight = int(key.split(".")[0]) in tight
@@ -1171,7 +1298,9 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
             target_words = min(words, max(20, int(words * 0.8))) if words >= 28 else max(words, 22)
         else:
             target_words = max(words, 45) if any(
-                f["category"] in ("missing analysis", "incoherent paragraph") for f in rows) else words
+                f["category"] in ("missing analysis", "incoherent paragraph", "incomplete section") for f in rows) else words
+        if reliability.active() and not is_tight and not section_integrity.keeps_enough(plan, key, text):
+            target_words = max(target_words, words + 20, 45)
         requests[key] = dict(
             section=section["section"], paragraph=text, targetWords=target_words,
             problems=[f["message"] for f in rows][:6], mustRemove=gone, sourceMaterial=local,
@@ -1182,9 +1311,20 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
             )
         if duty:
             requests[key]["sectionDuty"] = duty
+        if reliability.active():
+            from . import claim_tracker
+
+            requests[key].update(claim_tracker.dependents_of(key))
         if renew:
             requests[key]["strategy"] = "renew"
             requests[key]["sameSection"] = neighbours[key]
+        if key in recurring:
+            # An earlier correction of this paragraph left the same kind of defect.
+            requests[key]["strategy"] = "rebuild"
+            requests[key]["recurringDefect"] = (
+                "An earlier repair of this paragraph left the same kind of problem. Write it afresh with fewer, "
+                "simpler claims and avoid the wording of the listed problems."
+            )
         if change:
             requests[key]["mustChange"] = list(dict.fromkeys(change))
         if must:
@@ -1239,102 +1379,159 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
                         issues.append("This paragraph repeats the same point as another paragraph in this report; develop a distinct point.")
                         break
         role = role_issue(requests[k]["section"], text)
+        if reliability.active():
+            issues += guard_repair.candidate_issues(plan, d, k, text, analysis, protected, known)
+            section = owner[k]
+            if next(iter(section["blocks"])) == k and not k.endswith(".0") \
+                    and not section_integrity._CLOSING.search(section["section"]):
+                parts = sentences(section_integrity.substance(text))
+                ref = section_integrity.back_reference(parts[0], f"{section['section']} {section['chapter']}",
+                                                       plan.get("title") or "") if parts else ""
+                if ref:
+                    issues.append(f'Open by naming the subject directly; "{ref}" refers to missing text.')
+            unfinished = section_integrity.paragraph_issue(text, last=list(section["blocks"])[-1] == k)
+            if unfinished:
+                issues.append(unfinished)
+            if len(section["blocks"]) == 1 and len(text.split()) < section_integrity.floor(d["kind"]):
+                issues.append("Develop this section further; it is too short to stand alone.")
         return issues + ([role] if role else [])
 
-    async def run(chunk):
-        pending = {k: dict(requests[k]) for k in chunk}
-        for attempt in range(3):
-            payload = dict(title=plan.get("title"), topic=topic, paragraphs=pending,
-                           otherParagraphs=context, removedStatements=list(removed)[-25:],
-                           studentNotes=str(d.get("notes") or ""))
-            _quant_renew_section = re.compile(
-                r"\b(?:method|calculat|analy|result|perform|sensitiv|conclus|summar|eval|worked|example)",
-                re.I,
-            )
-            needs_results = any(
-                row.get("strategy") != "renew" or _quant_renew_section.search(str(row.get("section") or ""))
-                for row in pending.values()
-            )
-            if analysis and needs_results:
-                payload["verifiedResults"] = (analysis.get("table") or {}).get("rows")
-                payload["verifiedAssumptions"] = (analysis.get("paragraphs") or [""])[0]
-                if analysis.get("sensitivity"):
-                    payload["verifiedSensitivity"] = analysis["paragraphs"][-1]
-            if meaning and attempt == 2:
-                # Repeating the same edit has failed twice: rebuild from different evidence.
-                for k, row in pending.items():
-                    offered, _, must = meta[k]
-                    said = [b for j, b in prose.items() if j != k and not j.startswith("0.")]
-                    covered = _covered_tokens([prose[k], *said])
-                    spare = [m for m in pool if m["statement"] not in taken and suits(row["section"], m["statement"])
-                             and not procedural(m["statement"]) and not is_used(m, used)
-                             and _fit(row["section"], m["statement"]) >= 0
-                             and not _restates_text(m["statement"], covered)]
-                    if row["sourceMaterial"] and spare:
-                        own = set(concept_tokens(f"{row['section']} {row['paragraph']}"))
-                        spare.sort(key=lambda m: (m["citation"].strip("[]") not in must,
-                                                  -_fit(row["section"], m["statement"]),
-                                                  -len(own & set(concept_tokens(m["statement"])))))
-                        fresh = spare[:5] + [m for m in row["sourceMaterial"] if m["citation"].strip("[]") in must]
-                        taken.update(m["statement"] for m in fresh)
-                        offered.update(m["citation"].strip("[]") for m in fresh)
-                        row["sourceMaterial"] = fresh
-                    elif row.get("strategy") == "renew":
-                        row["sourceMaterial"] = [
-                            m for m in row["sourceMaterial"]
-                            if m["citation"].strip("[]") in must or not _restates_text(m["statement"], covered)
-                        ]
-                    row.pop("previousAttempt", None)
-                    row["strategy"] = "rebuild"
-            try:
-                answer = await call(MEANING_REWRITE_PROMPT if meaning else REWRITE_PROMPT, payload)
-            except (ValueError, asyncio.TimeoutError) as exc:
-                if getattr(exc, "provider_failure", False):
-                    raise
-                continue
-            changes = answer.get("changes") if isinstance(answer, dict) else None
-            if not isinstance(changes, dict) and isinstance(answer, dict):
-                changes = {k: v for k, v in answer.items() if k in pending and isinstance(v, str)}
-            changes = changes if isinstance(changes, dict) else {}
-            if meaning:
-                await entailment.judge([" ".join(t.split()) for k, t in changes.items()
-                                        if k in pending and isinstance(t, str)], sources, call, topic)
-            trial = {}
-            for k in list(pending):
-                text = changes.get(k)
-                if not isinstance(text, str) or len(text.split()) < 12:
-                    pending[k]["previousAttemptRejected"] = "Return the complete paragraph as one string."
-                    continue
-                text = " ".join(text.split())
-                if meaning:
-                    text = entailment.settle_text(text, sources, bool(analysis), meta[k][2])
-                issues = check(k, text)
-                max_words = requests[k]["targetWords"] + 6 if requests[k].get("pageTight") else requests[k]["targetWords"] * 1.35 + 10
-                if len(text.split()) > max_words:
-                    issues.append(f"Shorten to about {requests[k]['targetWords']} words.")
-                elif issues and attempt == 2:
-                    text, issues = _salvage(text, issues, lambda t: check(k, t))
-                trial[k] = (text, issues)
-            clean = {k: t for k, (t, issues) in trial.items() if not issues}
-            unfaithful = await _unfaithful(call, clean, requests, sources, topic)
-            for k, reason in unfaithful.items():
-                trial[k][1].append(reason)
-            for k, (text, issues) in trial.items():
-                if meaning and k in unfaithful:
-                    # A candidate judged to distort meaning is never installed.
-                    distorted.add(k)
-                elif k not in best or len(issues) <= best[k][0]:
-                    best[k] = (len(issues), text)
-                if issues:
-                    pending[k]["previousAttempt"] = text
-                    pending[k]["previousAttemptRejected"] = " ".join(issues[:4])[:1400]
-                else:
-                    pending.pop(k)
-            if not pending:
-                break
-
+    pending = {k: dict(requests[k]) for k in keys}
+    refused = {}  # (block, candidate) -> (issues, distorted), for candidates already rejected here.
     size = 6 if meaning else 4
-    await asyncio.gather(*(run(keys[i:i + size]) for i in range(0, len(keys), size)))
+
+    def same(text):
+        return " ".join(str(text).split())
+
+    def groups(left):
+        # Leftover paragraphs of several chunks share the fewest requests of the same size.
+        count = -(-len(left) // size)
+        step = -(-len(left) // count) if count else size
+        return [left[i:i + step] for i in range(0, len(left), step)]
+
+    async def propose(chunk, attempt):
+        asked = {k: pending[k] for k in chunk}
+        payload = dict(title=plan.get("title"), topic=topic, paragraphs=asked,
+                       otherParagraphs=context, removedStatements=list(removed)[-25:],
+                       studentNotes=str(d.get("notes") or ""))
+        _quant_renew_section = re.compile(
+            r"\b(?:method|calculat|analy|result|perform|sensitiv|conclus|summar|eval|worked|example)",
+            re.I,
+        )
+        needs_results = any(
+            row.get("strategy") != "renew" or _quant_renew_section.search(str(row.get("section") or ""))
+            for row in asked.values()
+        )
+        if analysis and needs_results:
+            payload["verifiedResults"] = (analysis.get("table") or {}).get("rows")
+            payload["verifiedAssumptions"] = (analysis.get("paragraphs") or [""])[0]
+            if analysis.get("sensitivity"):
+                payload["verifiedSensitivity"] = analysis["paragraphs"][-1]
+        if meaning and (attempt == 2 or (attempt == 0 and any(k in recurring for k in asked))):
+            # Repeating the same edit has failed twice: rebuild from different evidence.
+            for k, row in asked.items():
+                if attempt == 0 and k not in recurring:
+                    continue
+                offered, _, must = meta[k]
+                said = [b for j, b in prose.items() if j != k and not j.startswith("0.")]
+                covered = _covered_tokens([prose[k], *said])
+                spare = [m for m in pool if m["statement"] not in taken and suits(row["section"], m["statement"])
+                         and not procedural(m["statement"]) and not is_used(m, used)
+                         and _fit(row["section"], m["statement"]) >= 0
+                         and not _restates_text(m["statement"], covered)]
+                if row["sourceMaterial"] and spare:
+                    own = set(concept_tokens(f"{row['section']} {row['paragraph']}"))
+                    spare.sort(key=lambda m: (m["citation"].strip("[]") not in must,
+                                              -_fit(row["section"], m["statement"]),
+                                              -len(own & set(concept_tokens(m["statement"])))))
+                    fresh = spare[:5] + [m for m in row["sourceMaterial"] if m["citation"].strip("[]") in must]
+                    taken.update(m["statement"] for m in fresh)
+                    offered.update(m["citation"].strip("[]") for m in fresh)
+                    row["sourceMaterial"] = fresh
+                elif row.get("strategy") == "renew" or (k in recurring and row.get("sameSection") is not None):
+                    row["sourceMaterial"] = [
+                        m for m in row["sourceMaterial"]
+                        if m["citation"].strip("[]") in must or not _restates_text(m["statement"], covered)
+                    ]
+                row.pop("previousAttempt", None)
+                row["strategy"] = "rebuild"
+        try:
+            answer = await call(MEANING_REWRITE_PROMPT if meaning else REWRITE_PROMPT, payload)
+        except (ValueError, asyncio.TimeoutError) as exc:
+            if getattr(exc, "provider_failure", False):
+                raise
+            return None
+        changes = answer.get("changes") if isinstance(answer, dict) else None
+        if not isinstance(changes, dict) and isinstance(answer, dict):
+            changes = {k: v for k, v in answer.items() if k in asked and isinstance(v, str)}
+        return changes if isinstance(changes, dict) else {}
+
+    # Every chunk advances one attempt at a time, so the candidates of all chunks are judged together.
+    attempts = 2 if recurring and set(keys) <= set(recurring) else 3
+    for attempt in range(attempts):
+        if not pending:
+            break
+        chunks = groups(list(pending))
+        answers = await review_speed.together([lambda c=c: propose(c, attempt) for c in chunks])
+        changes, judged = {}, []
+        for chunk, got in zip(chunks, answers):
+            if got is not None:
+                judged += chunk
+                changes.update({k: got[k] for k in chunk if k in got})
+        if meaning:
+            await entailment.judge([same(t) for k, t in changes.items()
+                                    if isinstance(t, str) and len(t.split()) >= 12 and (k, same(t)) not in refused],
+                                   sources, call, topic)
+        trial, again = {}, {}
+        for k in judged:
+            text = changes.get(k)
+            if not isinstance(text, str) or len(text.split()) < 12:
+                pending[k]["previousAttemptRejected"] = "Return the complete paragraph as one string."
+                continue
+            text = same(text)
+            if meaning:
+                text = entailment.settle_text(text, sources, bool(analysis), meta[k][2])
+            if (k, text) in refused and refused[(k, text)][1]:
+                again[k] = refused[(k, text)][0][0]
+                trial[k] = (text, [])
+                continue
+            issues = check(k, text)
+            max_words = requests[k]["targetWords"] + 6 if requests[k].get("pageTight") else requests[k]["targetWords"] * 1.35 + 10
+            if len(text.split()) > max_words:
+                issues.append(f"Shorten to about {requests[k]['targetWords']} words.")
+            elif issues and attempt == attempts - 1:
+                text, issues = _salvage(text, issues, lambda t: check(k, t))
+                if not issues and (k, text) in refused and refused[(k, text)][1]:
+                    again[k] = refused[(k, text)][0][0]
+            trial[k] = (text, issues)
+        # The unchanged paragraph is never installed, so judging it again would buy nothing.
+        clean = {k: t for k, (t, issues) in trial.items() if not issues and k not in again and t != same(prose[k])}
+        unfaithful = dict(again)
+        unfaithful.update(await _unfaithful(call, clean, requests, sources, topic, analysis))
+        if reliability.active() and clean:
+            extra = _coherence_extra(plan, analysis)
+            passed = {_shared_key(extra, requests[k]["section"], t): True for k, t in clean.items()
+                      if k not in unfaithful and _faithful(t, requests[k]) and _shareable(requests[k]["section"], t, extra)}
+            if passed:
+                review_speed.remember(passed)
+        for k, reason in unfaithful.items():
+            trial[k][1].append(reason)
+        for k, (text, issues) in trial.items():
+            if issues:
+                refused[(k, text)] = (list(issues), k in unfaithful)
+                if isinstance(changes.get(k), str):
+                    refused.setdefault((k, same(changes[k])), (list(issues), False))
+            if meaning and k in unfaithful:
+                # A candidate judged to distort meaning is never installed.
+                distorted.add(k)
+            elif k not in best or len(issues) <= best[k][0]:
+                best[k] = (len(issues), text)
+            if issues:
+                pending[k]["previousAttempt"] = text
+                pending[k]["previousAttemptRejected"] = " ".join(issues[:4])[:1400]
+            else:
+                pending.pop(k)
+
     out = {
         k: text for k, (_, text) in best.items()
         if " ".join(str(text).split()) != " ".join(str(prose[k]).split())
@@ -1364,7 +1561,20 @@ def nearest_context(text, source, limit=2400):
     return " ".join(parts[i] for i in sorted(chosen))
 
 
-async def _unfaithful(call, texts, requests, sources, topic):
+_OWN_RESULT = re.compile(
+    r"\d|\b(?:calculat\w*|comput\w*|model\w*|analys\w*|result\w*|simulat\w*|sav\w*|reduc\w*|increas\w*|"
+    r"decreas\w*|improv\w*|lower\w*|higher|faster|slower|baseline|illustrat\w*|assum\w*)\b", re.I)
+
+
+_PASSED = "fidelity-passed-v1:"
+
+
+def _faithful(text, request):
+    """Whether the repaired-paragraph check explicitly passed this text."""
+    return review_speed.recall(_PASSED + checkpoints.digest([request["section"], text])) is True
+
+
+async def _unfaithful(call, texts, requests, sources, topic, analysis=None):
     """Reasons to reject repaired paragraphs that pass the lexical checks but distort their sources."""
     from .independent_review import _norm, _retracted, citation_numbers
 
@@ -1372,6 +1582,9 @@ async def _unfaithful(call, texts, requests, sources, topic):
         return {}
     items = []
     sources_by_key = {}
+    # The criteria accept results of the verified analysis, so the judge has to see them.
+    verified = ("\nVerified analysis of this report (computed by the server; its values are established):\n"
+                + "\n".join(str(p) for p in analysis.get("paragraphs") or [])) if analysis else ""
     for k, text in texts.items():
         cited = [n for n in dict.fromkeys(citation_numbers(text, sources)) if (sources.get(n) or {}).get("passage")]
         evidence_text = "\n".join(
@@ -1383,26 +1596,69 @@ async def _unfaithful(call, texts, requests, sources, topic):
         items.append(dict(id=k, text=f"Heading: {requests[k]['section']}\nProblems: {' '.join(problems)}"
                                      f"\nParagraph: {text}\nSources:\n{evidence_text or '(none)'}"
                                      + ("\nSame section, which it must not repeat:\n" + "\n".join(requests[k]["sameSection"])
-                                        if requests[k].get("sameSection") else "")))
-    try:
-        answer = await call(FIDELITY_PROMPT, dict(topic=topic, statements=items))
-    except (ValueError, asyncio.TimeoutError) as exc:
-        if getattr(exc, "provider_failure", False):
-            raise
-        return {}  # The full independent review still judges every repaired paragraph.
-    rows = answer.get("results") if isinstance(answer, dict) else None
-    out = {}
-    for row in rows if isinstance(rows, list) else []:
-        if isinstance(row, dict) and row.get("correct") is False and str(row.get("id")) in texts:
-            key = str(row["id"])
-            ev = str(row.get("evidence") or "").strip()
-            norm_ev = _norm(ev)
-            if norm_ev and norm_ev not in _norm(texts[key]) and norm_ev in _norm(sources_by_key.get(key, "")):
+                                        if requests[k].get("sameSection") else "")
+                                     + (verified if _OWN_RESULT.search(text) else "")))
+
+    def saved_key(item):
+        cited = [n for n in dict.fromkeys(citation_numbers(texts[item["id"]], sources)) if (sources.get(n) or {}).get("passage")]
+        return review_speed.key(
+            "fidelity-check-v1", content=item["text"], criterion=FIDELITY_PROMPT, topic=topic,
+            source=[[n, sources[n].get("url"), sources[n].get("passage")] for n in cited],
+        )
+
+    keys = {item["id"]: saved_key(item) for item in items}
+    decided, asked, twins, first = {}, [], {}, {}
+    for item in items:
+        k = item["id"]
+        saved = review_speed.recall(keys[k])
+        if isinstance(saved, dict) and isinstance(saved.get("reason"), str):
+            decided[k] = saved["reason"]
+        elif keys[k] in first:
+            twins[k] = first[keys[k]]
+        else:
+            first[keys[k]] = k
+            asked.append(item)
+    async def judge(part):
+        try:
+            answer = await call(FIDELITY_PROMPT, dict(topic=topic, statements=part))
+        except (ValueError, asyncio.TimeoutError) as exc:
+            if getattr(exc, "provider_failure", False):
+                raise
+            answer = None  # The full independent review still judges every repaired paragraph.
+        rows = answer.get("results") if isinstance(answer, dict) else None
+        wanted = {item["id"] for item in part}
+        fresh, votes = {}, {}
+        for row in rows if isinstance(rows, list) else []:
+            if not isinstance(row, dict) or str(row.get("id")) not in wanted:
                 continue
-            reason = " ".join(str(row.get("reason") or "").split())[:300]
-            if reason and not _retracted(reason):
-                out[key] = reason
-    return out
+            key = str(row["id"])
+            if isinstance(row.get("correct"), bool):
+                votes.setdefault(key, set()).add(row["correct"])
+                fresh.setdefault(key, "")
+            if row.get("correct") is False:
+                ev = str(row.get("evidence") or "").strip()
+                norm_ev = _norm(ev)
+                if norm_ev and norm_ev not in _norm(texts[key]) and norm_ev in _norm(sources_by_key.get(key, "")):
+                    continue
+                reason = " ".join(str(row.get("reason") or "").split())[:300]
+                if reason and not _retracted(reason):
+                    fresh[key] = reason
+        # Only an explicit, consistent verdict is reused. Omitted or malformed rows are asked again.
+        review_speed.remember({keys[k]: dict(reason=r) for k, r in fresh.items() if len(votes[k]) == 1})
+        from . import reliability
+
+        if reliability.active():
+            review_speed.remember({_PASSED + checkpoints.digest([requests[k]["section"], texts[k]]): True
+                                   for k in fresh if votes[k] == {True}})
+        decided.update(fresh)
+
+    if asked:
+        # No request judges more paragraphs than one repair chunk holds.
+        most = 6 if entailment.active() else 4
+        step = -(-len(asked) // -(-len(asked) // most))
+        await review_speed.together([lambda i=i: judge(asked[i:i + step]) for i in range(0, len(asked), step)])
+        decided.update({k: decided[o] for k, o in twins.items() if o in decided})
+    return {k: decided[k] for k in texts if decided.get(k)}
 
 
 def _salvage(text, issues, check):

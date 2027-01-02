@@ -71,7 +71,7 @@
 | `ENABLE_STUDENT_TOOLS` | `"true"` | No | Global switch for active Student Tools (`false` disables all tools) |
 | **`ENABLE_NOTES_SHARING`** | **`"false"`** | No | **Owner-only flag.** Keeps Notes Sharing OFF (`404`) across restarts unless explicitly set `"true"` |
 | **`ENABLE_AI_ASSISTANT`** | **`"false"`** | No | **Owner-only flag.** Keeps standalone AI Assistant OFF (`404`) across restarts unless explicitly set `"true"` |
-| `SRIT_ALLOW_PAID_PROVIDERS` | **`0`** | No | Unconditionally disables paid fallback providers when `0` |
+| `SRIT_ALLOW_PAID_PROVIDERS` | **`0`** | No | Unconditionally disables paid providers when `0`, including explicit `AI_PROVIDER`. `OPENROUTER_API_KEY` then enables verified free models only |
 | `SRIT_REQUIRE_CAPABLE_MODELS` | **`1`** | No | Blocks light-model fallback for substantive report drafting/review |
 | `AI_PROVIDER` | `auto` | No | Provider selection (`auto`, `gemini`, etc.) |
 | `GEMINI_API_KEY` (+ `GOOGLE_API_KEY`, `_KEYS`, `_KEY_1.._N`) | `sync: false` | **Yes** | Approved Gemini key pool |

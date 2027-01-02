@@ -13,8 +13,14 @@ from tests.test_pdf_contracts import _create_and_fill, _mock_ai_provider
     ("caseStudy", 6, ""), ("caseStudy", 7, ""), ("seminar", 9, ""), ("seminar", 9, "formula"),
     ("seminar", 9, "expanded"), ("seminar", 9, "measurement"), ("seminar", 9, "late"),
     ("seminar", 9, "background"),
+    ("seminar", 9, "performance"), ("seminar", 9, "performance-background"),
+    ("seminar", 9, "performance-restored"), ("seminar", 9, "performance-review"),
 ])
-def test_default_pipeline_plans_reviews_and_renders(client, monkeypatch, kind, total, variant):
+def test_default_pipeline_plans_reviews_and_renders(client, monkeypatch, kind, total, variant, request):
+    run_default_pipeline(client, monkeypatch, kind, total, variant, request)
+
+
+def run_default_pipeline(client, monkeypatch, kind, total, variant, request=None):
     rebuild = variant == "formula"
     expanded = variant == "expanded"
     offered = []
@@ -165,6 +171,8 @@ def test_default_pipeline_plans_reviews_and_renders(client, monkeypatch, kind, t
     if expanded:
         from portal.pdf_engine import research_expansion
 
+        request.getfixturevalue("offline_research")
+
         async def unrelated(client, queries, topic):
             return [dict(doi="10.1234/other", url="https://doi.org/10.1234/other", title="Unrelated work",
                          abstract="Unrelated.", year=2020, cited=0, type="article", venue="V")]
@@ -187,6 +195,53 @@ def test_default_pipeline_plans_reviews_and_renders(client, monkeypatch, kind, t
         routes_assignments, "get_ai_provider_status",
         lambda: {"configured": True, "provider": "gemini"},
     )
+    performance = variant.startswith("performance")
+    builds = []
+
+    def inject_performance(candidate):
+        for _, _, blocks in candidate["body"]:
+            for i, block in enumerate(blocks):
+                if block[0] == "p" and len(block[1].split()) >= 12:
+                    blocks[i] = ("p", block[1] + " The query latency was 0.5 s for 100 records.")
+                    injected.append(i)
+                    return candidate
+        raise AssertionError("No suitable baseline paragraph")
+
+    if performance:
+        import copy
+        from portal.pdf_engine import checkpoints, independent_review as review
+
+        original_builder = routes_assignments.build_plan_async
+        original_review = review.enforce
+        original_render = routes_assignments._render_binaries_sync
+        reviews = []
+
+        async def faulty_builder(*args, **kwargs):
+            builds.append(1)
+            candidate = await original_builder(*args, **kwargs)
+            return candidate if variant == "performance-review" else inject_performance(candidate)
+
+        async def faulty_review(plan, *args, **kwargs):
+            reviews.append(1)
+            if variant == "performance-review" and len(reviews) == 1:
+                done, verdict = await original_review(plan, *args, **kwargs)
+                return inject_performance(copy.deepcopy(done)), verdict
+            return await original_review(plan, *args, **kwargs)
+
+        def interrupted_render(*args, **kwargs):
+            raise RuntimeError("Synthetic interruption after the plan was saved.")
+
+        monkeypatch.setattr(routes_assignments, "build_plan_async", faulty_builder)
+        monkeypatch.setattr(review, "enforce", faulty_review)
+        if variant == "performance-restored":
+            with monkeypatch.context() as old:
+                # An older engine saved the rejected plan without healing it.
+                old.setattr(routes_assignments, "check_performance", lambda plan: None)
+                old.setattr(routes_assignments, "_render_binaries_sync", interrupted_render)
+                stopped = client.post(f"/api/tools/assignments/drafts/{did}/render-pdf", json={"action": "generate"})
+                assert stopped.status_code == 500, stopped.text
+            assert routes_assignments._render_binaries_sync is original_render
+            assert any(checkpoints.draft_folder("", "").parent.rglob("*.json"))
     if variant == "late":
         # Simulate stale generated text reappearing after assembly. Keep real
         # verification, independent review and all export code in the loop.
@@ -237,7 +292,7 @@ def test_default_pipeline_plans_reviews_and_renders(client, monkeypatch, kind, t
         monkeypatch.setattr(evidence, "trusted", trusted)
     base = f"/api/tools/assignments/drafts/{did}"
     request = {"action": "generate", "style": "modern", "includeAll": True}
-    if variant == "background":
+    if variant in {"background", "performance-background"}:
         from tests.test_report_reliability import wait_job
 
         response = client.post(base + "/render-pdf/start", json=request)
@@ -270,6 +325,13 @@ def test_default_pipeline_plans_reviews_and_renders(client, monkeypatch, kind, t
         assert injected
         assert "We measured a rise" not in json.dumps(data["reportPlan"])
         assert "28.87" in json.dumps(data["reportPlan"]["body"])
+    if performance:
+        assert injected and len(builds) == 1
+        assert "0.5 s" not in json.dumps(data["reportPlan"]["body"])
+        assert "measure latency" in json.dumps(data["reportPlan"]["body"])
+        assert data["qa"]["academicReview"]["contentHash"] == review.content_digest(data["reportPlan"])
+        if variant == "performance-review":
+            assert len(reviews) == 2
     assert data["qa"]["academicReview"]["status"] == "passed"
     assert data["reportPlan"]["academicPlan"]["version"] == 15
     from portal.pdf_engine.academic_plan import SCREENING
@@ -289,12 +351,14 @@ def test_default_pipeline_plans_reviews_and_renders(client, monkeypatch, kind, t
             assert exported.status_code == 200
             paragraphs = " ".join(p.text for p in Document(io.BytesIO(exported.content)).paragraphs)
             assert "We measured a rise" not in paragraphs and "28.87" in paragraphs
+            assert "latency was 0.5 s" not in paragraphs
         assert binary == client.get(variant["openUrl"]).content
         with pymupdf.open(stream=binary, filetype="pdf") as doc:
             assert len(doc) == total
             if injected:
                 printed = " ".join(" ".join(page.get_text() for page in doc).split())
                 assert "We measured a rise" not in printed and "28.87" in printed
+                assert "latency was 0.5 s" not in printed
             for page in doc:
                 for font in page.get_fonts(full=True):
                     assert doc.extract_font(font[0])[3], font

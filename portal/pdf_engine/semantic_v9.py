@@ -331,6 +331,12 @@ def performance_parts(text):
     return claim_parts(text)
 
 
+def performance_metrics(text):
+    """Canonical metric names for local checks. Full entailment still runs downstream."""
+    aliases = {"transactions per second": "throughput", "cache hit": "cache hit rate"}
+    return {aliases.get(m[0].casefold(), m[0].casefold()) for m in _PERF.finditer(text)}
+
+
 def performance_claim_issues(plan, *, locations=None):
     """Require traceable metadata on numerical performance claims.
     Proof records must still be independently verified; matching metadata isn't proof.
@@ -381,6 +387,32 @@ def performance_claim_issues(plan, *, locations=None):
                 checked_lines = {" ".join(line.split()) for line in performance_parts(paragraphs[1])[::2]}
         return " ".join(sentence.split()) in checked_lines
 
+    checked_paragraphs = None
+
+    def checked_paragraph(text):
+        """True for a whole paragraph recomputed from the server contract, such as its assumptions.
+
+        Independent review requires these paragraphs verbatim, so rejecting one here would
+        make every analysis of latency or hit rate unpublishable. Only the complete paragraph
+        qualifies: a detached sentence loses the illustrative label that justifies it.
+        """
+        nonlocal checked_paragraphs
+        if not contract or not contract.get("analysisSpec") or not _PERF.search(text):
+            return False
+        if checked_paragraphs is None:
+            from . import verified_analysis
+
+            solved = verified_analysis.from_contract(contract)
+            checked_paragraphs = set()
+            if solved.get("type") == "chain":
+                # The chart sentence is computed from the same results and is equally fixed.
+                checked_paragraphs = verified_analysis.protected_forms(solved, contract.get("kind"), chart=True)
+        if not checked_paragraphs:
+            return False
+        from .display_consistency import display_notation
+
+        return " ".join(display_notation(text).split()) in checked_paragraphs
+
     def _ledger_supported(sentence: str, value_str: str, raw_unit: str) -> bool:
         if not ledger or not sources or first_person_measure.search(sentence):
             return False
@@ -398,16 +430,29 @@ def performance_claim_issues(plan, *, locations=None):
                         or entry.get("periodMismatch")
                     ):
                         continue
-                    available = prov_quantities(str(entry.get("passage") or ""))
-                    if pair in available or equivalent_quantity(pair, available):
-                        return True
+                    # A matching number elsewhere in the passage is insufficient.
+                    # Bind to the same metric in a single sentence or table-like clause.
+                    wanted = performance_metrics(sentence)
+                    for line in performance_parts(str(entry.get("passage") or ""))[::2]:
+                        for clause in re.split(r"[;|]", line):
+                            if not wanted or not wanted.issubset(performance_metrics(clause)):
+                                continue
+                            available = prov_quantities(clause)
+                            if pair in available or equivalent_quantity(pair, available):
+                                return True
         return False
 
     def chunks():
         for gi, group in enumerate(groups):
             for bi, block in enumerate(group):
                 if block[0] == "p":
+                    verified = checked_paragraph(str(block[1]))
                     for si, sentence in enumerate(performance_parts(str(block[1]))[::2]):
+                        if verified and not (
+                            first_person_measure.search(sentence)
+                            or re.search(r"\b(?:observed|measured|recorded|benchmarked)\b", sentence, re.I)
+                        ):
+                            continue
                         yield (gi, bi, si, None), sentence
                 elif block[0] == "table" and block[1]:
                     for col, head in enumerate(block[1][0]):
@@ -442,6 +487,7 @@ def performance_claim_issues(plan, *, locations=None):
                         not first_person_measure.search(sentence)
                         and number in markers and 1 <= number <= len(sources)
                         and sources[number - 1] == record.get("url")
+                        and _ledger_supported(sentence, m[1], unit)
                     )
                 return True
 

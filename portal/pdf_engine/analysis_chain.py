@@ -1046,6 +1046,28 @@ def _sensitivity(spec, solved, change=0.10):
     return rows, text
 
 
+_UNIT_BOUNDED = re.compile(
+    r"\b(?:efficienc\w*|probabilit\w*|porosity|emissivity|absorptivity|reflectivity|transmissivity|albedo|"
+    r"power factor|load factor|capacity factor|duty cycle|utili[sz]ation|availability|reliability|"
+    r"(?:discharge|velocity|contraction|drag|restitution|friction|runoff|run-off) coefficient|"
+    r"coefficient of (?:discharge|velocity|contraction|restitution|friction|utili[sz]ation)|"
+    r"hit (?:rate|ratio)|fill factor|void fraction|mass fraction|mole fraction|volume fraction|"
+    r"fraction|proportion|share|accuracy|recall|precision|coverage|occupancy|humidity|yield)\b", re.I)
+_UNBOUNDED = re.compile(r"\b(?:performance|drag|friction|amplification|gain|multiplier|thermal efficiency factor)\b", re.I)
+
+
+def _exceeds_bound(row, change=0.10):
+    """Whether raising this input would take a quantity bounded by one (or 100%) past its limit."""
+    meaning, unit, value = str(row.get("meaning") or ""), str(row.get("unit") or "").strip(), row["value"]
+    if not _UNIT_BOUNDED.search(meaning) or _UNBOUNDED.search(meaning):
+        return False
+    if unit in ("", "1", "dimensionless"):
+        return 0 < value <= 1 < value * (1 + change)
+    if unit in ("%", "percent"):
+        return 0 < value <= 100 < value * (1 + change)
+    return False
+
+
 def with_sensitivity(spec, earlier=None):
     """The chain specification with a usable sensitivity request, keeping an earlier one across repairs."""
     if not isinstance(spec, dict) or spec.get("type", "chain") != "chain" or not isinstance(spec.get("inputs"), dict):
@@ -1075,7 +1097,7 @@ def with_sensitivity(spec, earlier=None):
 
     if any(_VARIATION_LABEL.search(str(s.get("label") or "")) for s in solved["steps"]):
         return base
-    coupled = set(coupled_sensitivity_inputs(solved))
+    coupled = set(coupled_sensitivity_inputs(solved)) | {r["symbol"] for r in solved["inputs"] if _exceeds_bound(r)}
     safe_inputs = [n for n in spec["inputs"] if n not in coupled]
     asked = []
     for w in (spec.get("sensitivity"), earlier):

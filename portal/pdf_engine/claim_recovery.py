@@ -186,6 +186,12 @@ async def _repair_measurements(candidate, problems, call):
         raise problems
 
 
+def requires_own_data(intent):
+    return bool(re.search(r"\b(?:must (?:use|report|include)|use only|require[sd]?)\s+(?:my|our|the students?['’]?)"
+                          r"\s+(?:own |actual |original |experimental |measured )*(?:measurements?|results?|data)\b",
+                          intent, re.I))
+
+
 async def verify_generated(plan, notes, teaching, sources, reading, call):
     """No model may certify a measurement. Repair only generated content, atomically."""
     from .performance_recovery import recover_generated_performance, repair_performance
@@ -208,14 +214,13 @@ async def verify_generated(plan, notes, teaching, sources, reading, call):
         from . import evidence
         contract = evidence.active.get() or evidence.trusted(candidate.get("evidenceContract")) or {}
         intent = str(contract.get("topic", "")) + "\n" + notes
-        if re.search(r"\b(?:must (?:use|report|include)|use only|require[sd]?)\s+(?:my|our|the students?['’]?)"
-                     r"\s+(?:own |actual |original |experimental |measured )*(?:measurements?|results?|data)\b",
-                     intent, re.I):
+        if requires_own_data(intent):
             raise
         await _repair_measurements(candidate, exc, call)
         await _verify_quantities(candidate, notes, teaching, sources, reading, call)
         metrics.recovered("assignment.measurement")
-    if recover_generated_performance(candidate, notes):
+    recovered = recover_generated_performance(candidate, notes)
+    if recovered:
         verify_claims(candidate, notes, teaching)
         metrics.recovered("assignment.performance")
     plan.update(candidate)
@@ -441,10 +446,17 @@ async def _verify_quantities(plan, notes, teaching, sources, reading, call):
     if contract and contract.get("analysisSpec"):
         from .analysis_chain import normalized_rows, solve
 
+        from .verified_analysis import guard
+
+        fixed = guard(plan)
         expected = solve(contract["analysisSpec"])["table"]
         original_groups = [plan.get("abstract", [])] + [b for _, _, b in plan["body"]]
         for before, after in zip(original_groups, groups):
             for old, new in zip(before, after):
+                if fixed(old) and new[1] != old[1]:
+                    raise ValueError(
+                        "The verified analysis text could not be preserved. Retry to continue."
+                    )
                 if (
                     old[0] == "table" and len(old) > 3 and old[3] == expected["title"]
                     and normalized_rows(old[1]) == normalized_rows(expected["rows"])

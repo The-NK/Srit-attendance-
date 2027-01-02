@@ -6,6 +6,9 @@ from urllib.parse import quote
 
 import httpx
 
+from portal import job_metrics
+from portal.host_limits import gather
+
 _STOP = set("the and with for from into about using through study case project analysis effects impact how does design implementation research review based report seminar mini applications".split())
 
 
@@ -21,9 +24,28 @@ def clean_text(value):
     return " ".join(re.sub(r"<[^>]*>", " ", html.unescape(str(value or ""))).split())
 
 
+def grounding_blocked():
+    """Whether model-grounded web search is configured but known to be unavailable."""
+    from portal import ai_provider
+
+    return ai_provider.grounded_search_blocked()
+
+
+# Crossref work types that stand in for what web grounding used to find.
+REFERENCE_TYPES = "type:book,type:monograph,type:book-chapter,type:reference-entry,type:report,type:standard,type:dissertation"
+
+
 async def _query(client, service, query):
     if service == "openalex":
         return await _openalex(client, query)
+    if service == "crossref-reference":
+        response = await client.get("https://api.crossref.org/works", params={
+            "query.bibliographic": query, "rows": 15, "filter": "has-abstract:true," + REFERENCE_TYPES,
+            "select": "title,DOI,abstract",
+        })
+        response.raise_for_status()
+        return [((row.get("title") or [""])[0], row.get("DOI"), row.get("abstract"))
+                for row in response.json()["message"]["items"]]
     if service.startswith("crossref"):
         response = await client.get("https://api.crossref.org/works", params={
             ("query.title" if service == "crossref" else "query.bibliographic"): query, "rows": 20, "select": "title,DOI,abstract",
@@ -141,14 +163,27 @@ async def hydrate_passage(doi, topic=""):
     return passage if len(passage) >= 100 else ""
 
 
+async def _hydrate_all(dois, topic, limit=3):
+    """Fetch each distinct DOI once, a few at a time."""
+    gate = asyncio.Semaphore(limit)
+
+    async def one(doi):
+        async with gate:
+            return await hydrate_passage(doi, topic)
+
+    unique = list(dict.fromkeys(dois))
+    return dict(zip(unique, await gather(*(one(doi) for doi in unique))))
+
+
 async def _recover_short_abstracts(topic, keywords, pending, accepted):
     """Verify title-relevant papers whose search abstract was too short to use as evidence."""
     known = {url for _, _, url, _ in accepted}
     hydrated = []
+    passages = await _hydrate_all([doi for _, doi, url in pending[:6] if url not in known], topic)
     for title, doi, url in pending[:6]:
         if url in known:
             continue
-        passage = await hydrate_passage(doi, topic)
+        passage = passages[doi]
         score = _scholarly_score(topic, keywords, title, passage, doi) if passage else None
         if score is None:
             continue
@@ -157,6 +192,7 @@ async def _recover_short_abstracts(topic, keywords, pending, accepted):
     return hydrated
 
 
+@job_metrics.timed("academic-discovery")
 async def scholarly_sources(topic, *, retry=False, recover=False):
     keywords = terms(canonical_topic(topic))
     if not keywords:
@@ -172,6 +208,9 @@ async def scholarly_sources(topic, *, retry=False, recover=False):
     if "ai" in keywords and not recover:
         expanded = re.sub(r"\bai\b", "artificial intelligence", query)
         queries.append((services[0], expanded))
+    if not retry and grounding_blocked():
+        job_metrics.event("academic_fallback")
+        queries.append(("crossref-reference", query))
     async with httpx.AsyncClient(timeout=9) as client:
         results = await asyncio.gather(*(
             asyncio.wait_for(_query(client, service, phrase), 11)
@@ -307,6 +346,7 @@ def _centuries(text):
     return found
 
 
+@job_metrics.timed("academic-discovery")
 async def broader_scholarly_sources(topic):
     """Recover sources for long or application-specific titles without accepting unrelated papers."""
     phrases = fallback_phrases(topic)
@@ -449,6 +489,7 @@ async def broader_scholarly_sources(topic):
                 continue
             consider(title, doi, abstract)
     if sum(score > -50 for score, *_rest in candidates) < 2:
+        passages = await _hydrate_all([doi for _, doi in pending[:6]], topic)
         for title, doi in pending[:6]:
-            consider(title, doi, await hydrate_passage(doi, topic))
+            consider(title, doi, passages[doi])
     return [(title, url, note) for _, title, url, note in sorted(candidates, reverse=True)]

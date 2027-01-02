@@ -1,0 +1,752 @@
+{
+ "gate": "G02",
+ "criterion": "Missing evidence for a material safety or correctness gate remains a blocker until equivalent independent coverage is demonstrated. G02: Historical failures accounted for, faithful strict replays, reconstructed gaps identified.",
+ "verdict": "VERIFIED_OFFLINE",
+ "recorded_full_flow": "BLOCKED_EXTERNAL",
+ "fresh_live": "NOT_RUN",
+ "scope": "Equivalent independent coverage of the safety or correctness property at each point where recorded evidence ends. It is reconstructed and component evidence. It does not show that any original incident completes and does not certify a later gate.",
+ "scenario_evidence": "preflight-replay-results.json",
+ "replay_evidence": "preflight-open-replay.json",
+ "counts": {
+  "anchors": 5,
+  "occurrences": 66,
+  "MAPPED": 16,
+  "NEEDS_JUDGE": 5,
+  "PARTIAL": 27,
+  "DIVERGED": 12,
+  "UNRESOLVED": 1,
+  "RECOVERED": 5
+ },
+ "wording_guards": {
+  "stray_non_latin": "A stray non-Latin character cannot disable the guards: _foreign needs more than half of the letters outside ASCII. In a mostly foreign passage, an English supporting quote keeps the guards on.",
+  "word_forms": "A matching word form only lifts one lexical refusal. The judge and every other guard still apply. 'reliability' counts for 'reliable' only when the passage asserts a gain and does not doubt it nearby.",
+  "tests": [
+   "tests/test_v15_replay_equivalence.py::test_stray_non_latin_characters_keep_the_wording_guards",
+   "tests/test_v15_replay_equivalence.py::test_the_supporting_half_of_a_bilingual_passage_decides",
+   "tests/test_v15_replay_equivalence.py::test_another_word_form_never_overrides_the_judge_or_other_guards",
+   "tests/test_v15_replay_equivalence.py::test_a_doubted_or_merely_studied_form_is_not_support"
+  ]
+ },
+ "anchors": {
+  "INC-00": {
+   "evidence_ends": "Before any draft: the original draft and provider calls are unavailable. Only the reported failure is known.",
+   "recorded_full_flow": "BLOCKED_EXTERNAL",
+   "property": "An unsupported performance quantity is withdrawn from paragraph, table, chart and conclusion, supported figures stay, Resume keeps valid work, and exhaustion publishes nothing.",
+   "scenarios": [
+    "INC-00",
+    "INC-00-resume",
+    "INC-00-auto",
+    "INC-00-rejected-resume",
+    "INC-00-exhaust"
+   ],
+   "tests": [
+    "tests/test_v15_production_reliability.py::test_cited_equation_and_dependent_chart_are_withdrawn_together",
+    "tests/test_v15_tied_evidence.py::test_saved_correction_reopens_without_stale_review"
+   ]
+  },
+  "live9b": {
+   "evidence_ends": "Before the first call: no capture exists. Only the reported failure is known.",
+   "recorded_full_flow": "BLOCKED_EXTERNAL",
+   "property": "Performance recovery keeps verified assumptions and figure identities, every review batch sees all figures, and dangling figure pointers are repaired or stop the run.",
+   "scenarios": [
+    "live9b",
+    "live9b-missing-figure",
+    "live9b-ghost-figure",
+    "live9b-lone-figure",
+    "live9b-ghost-exhaust"
+   ],
+   "tests": [
+    "tests/test_v15_live_findings.py::test_recomputed_assumptions_survive_performance_recovery",
+    "tests/test_v15_live_findings.py::test_reviewer_sees_every_numbered_figure_across_batches",
+    "tests/test_v15_guard_repair.py::test_consistency_findings_recover_without_model_help"
+   ]
+  },
+  "live9c": {
+   "evidence_ends": "Strict full flow ends after 2 of 77 recorded calls (two plan calls): the formula check asks about symbols no recorded response is bound to (wrong-scope; assumptions, inputs and steps changed). Later calls exist only as per-stage evidence.",
+   "recorded_full_flow": "BLOCKED_EXTERNAL",
+   "property": "A finding survives a later lenient review and cosmetic edits, only changed sections are re-read, and a contradictory verdict is settled or stops the run.",
+   "scenarios": [
+    "live9c",
+    "live9c-withdrawn",
+    "live9c-exhaust",
+    "live9c-conflict",
+    "live9c-conflict-exhaust"
+   ],
+   "tests": [
+    "tests/test_v15_systemic_reliability.py::test_any_finding_survives_repeated_lenient_reviews",
+    "tests/test_v15_failure_replay.py::test_live_review_sequence_keeps_every_untouched_defect",
+    "tests/test_v15_live_recovery.py::test_contradictory_verdict_can_be_settled",
+    "tests/test_v15_replay_equivalence.py::test_a_validated_plan_stops_when_the_formula_judge_refuses_it"
+   ]
+  },
+  "live9d": {
+   "evidence_ends": "Strict full flow ends after 1 of 96 recorded calls (classify): the plan request's guidance text changed (stale). Later calls exist only as per-stage evidence; the exported artifacts were audited.",
+   "recorded_full_flow": "BLOCKED_EXTERNAL",
+   "property": "Duplicate sources, hollow results, overstatement and lost findings are detected and corrected together, and a deficient export is refused.",
+   "scenarios": [
+    "live9d",
+    "live9d-exhaust"
+   ],
+   "tests": [
+    "tests/test_v15_failure_replay.py::test_live9d_report_defects_are_caught",
+    "tests/test_v15_failure_replay.py::test_live9d_conclusion_defect_stays_open",
+    "tests/test_v15_failure_replay.py::test_live9d_code_and_diagram_are_enforced_in_review",
+    "tests/test_v15_replay_anchors.py::test_export_audit_rejects_a_deficient_artifact"
+   ]
+  },
+  "live9e": {
+   "evidence_ends": "Strict full flow ends after 0 of 12 recorded calls: the plan request's guidance text changed (stale). Ignoring that text, the chain ends after 1 planning call when it asks for an analysis repair that was never recorded.",
+   "recorded_full_flow": "BLOCKED_EXTERNAL",
+   "property": "A mislabelled availability step and code whose threshold disagrees with the analysis are refused, corrected together and rechecked, or the run stops within budget.",
+   "scenarios": [
+    "live9e",
+    "live9e-exhaust",
+    "live9e-CODE-00"
+   ],
+   "tests": [
+    "tests/test_v15_strict_replay.py::test_recorded_live9e_plan_with_reconstructed_repair",
+    "tests/test_v15_code_recovery.py::test_replay_rejects_the_availability_claim_and_completes",
+    "tests/test_v15_code_alignment.py::test_exhaustion_stays_within_budget",
+    "tests/test_v15_replay_equivalence.py::test_live9e_planning_asks_for_an_analysis_repair_first_and_is_bounded"
+   ]
+  }
+ },
+ "properties": {
+  "settled-review": {
+   "property": "A review that current validation accepts is final for that round; only an unsettled section is asked again.",
+   "scenarios": [
+    "live9c-conflict"
+   ],
+   "tests": [
+    "tests/test_v15_replay_equivalence.py::test_a_settled_review_is_not_asked_again_and_a_valid_sibling_is_kept",
+    "tests/test_v15_review_integrity.py::test_retry_asks_only_for_the_unresolved_item"
+   ]
+  },
+  "settled-rejection": {
+   "property": "A rejected or overridden section stays rejected without a further retry, and a later lenient answer cannot clear unchanged text.",
+   "scenarios": [
+    "live9c",
+    "live9c-exhaust"
+   ],
+   "tests": [
+    "tests/test_v15_systemic_reliability.py::test_inexact_quote_costs_no_retry",
+    "tests/test_v15_systemic_reliability.py::test_any_finding_survives_repeated_lenient_reviews",
+    "tests/test_v15_systemic_reliability.py::test_only_independent_support_clears_unchanged_text",
+    "tests/test_v15_failure_replay.py::test_no_captured_finding_clears_on_unchanged_content"
+   ]
+  },
+  "inexact-quote": {
+   "property": "An inexact reviewer quote costs no retry; support for cited claims is decided by the independent entailment verdict.",
+   "scenarios": [
+    "live9c"
+   ],
+   "tests": [
+    "tests/test_v15_systemic_reliability.py::test_inexact_quote_costs_no_retry",
+    "tests/test_v15_live_recovery.py::test_new_major_finding_on_retry_blocks",
+    "tests/test_v15_review_integrity.py::test_findings_survive_a_partial_retry"
+   ],
+   "limit": "The skipped retry had raised a citation-mismatch finding on an uncited lead-in sentence that the reviewer itself had tied to source 3. That objection is not raised on the current path. The cited claims beside it keep their independent entailment verdicts."
+  },
+  "contradictory-review": {
+   "property": "A failed verdict with no major finding is asked again for that section only, valid siblings are kept, and an unsettled one never passes.",
+   "scenarios": [
+    "live9c-conflict",
+    "live9c-conflict-exhaust"
+   ],
+   "tests": [
+    "tests/test_v15_replay_equivalence.py::test_a_settled_review_is_not_asked_again_and_a_valid_sibling_is_kept",
+    "tests/test_v15_live_recovery.py::test_contradictory_verdict_can_be_settled",
+    "tests/test_v15_live_recovery.py::test_unsettled_failure_stays_incomplete",
+    "tests/test_v15_review_integrity.py::test_omitting_the_unresolved_item_never_passes"
+   ]
+  },
+  "plan-judge": {
+   "property": "A plan that passes deterministic validation reaches writing only after the formula and validity judges accept it; incomplete verdicts fail closed.",
+   "scenarios": [
+    "control",
+    "live9e"
+   ],
+   "tests": [
+    "tests/test_v15_replay_equivalence.py::test_a_validated_plan_stops_when_the_formula_judge_refuses_it",
+    "tests/test_v15_replay_equivalence.py::test_an_incomplete_formula_verdict_fails_closed",
+    "tests/test_v15_analysis_realism.py::test_formula_errors_are_reported_before_realism_is_asked",
+    "tests/test_v15_paragraph_repair.py::test_validity_check_reports_and_fails_closed"
+   ]
+  },
+  "prose-repair-judge": {
+   "property": "A targeted prose repair is accepted only after the independent reviewer reads and approves it.",
+   "scenarios": [
+    "live9c",
+    "live9c-exhaust"
+   ],
+   "tests": [
+    "tests/test_v15_replay_equivalence.py::test_a_targeted_repair_counts_only_after_the_reviewer_reads_it",
+    "tests/test_v15_systemic_reliability.py::test_repair_rereads_only_changed_sections"
+   ]
+  },
+  "diagram-repair-judge": {
+   "property": "A repaired diagram is accepted only after the independent reviewer reads and approves it, and wrong feedback edges are refused.",
+   "scenarios": [],
+   "tests": [
+    "tests/test_v15_replay_equivalence.py::test_a_repaired_diagram_counts_only_after_the_reviewer_reads_it",
+    "tests/test_v15_diagram_accuracy.py::test_live_token_bucket_is_repaired_through_existing_entry_point",
+    "tests/test_v15_diagram_accuracy.py::test_feedback_into_independent_source_fails_even_with_other_loop_wording",
+    "tests/test_v15_failure_replay.py::test_live9d_code_and_diagram_are_enforced_in_review"
+   ]
+  },
+  "mixed-repair-judge": {
+   "property": "Prose and diagram repairs in one round are each re-reviewed, and a valid block repair survives an invalid sibling.",
+   "scenarios": [],
+   "tests": [
+    "tests/test_v15_replay_equivalence.py::test_a_targeted_repair_counts_only_after_the_reviewer_reads_it",
+    "tests/test_v15_replay_equivalence.py::test_a_repaired_diagram_counts_only_after_the_reviewer_reads_it",
+    "tests/test_v15_repair_feedback.py::test_a_valid_block_repair_is_kept_when_another_block_is_invalid",
+    "tests/test_v15_diagram_accuracy.py::test_live_token_bucket_is_repaired_through_existing_entry_point"
+   ]
+  },
+  "mixed-pages": {
+   "property": "Only the page with an unsupported quantity is rewritten, and the quantity does not reach the built plan.",
+   "scenarios": [
+    "INC-00"
+   ],
+   "tests": [
+    "tests/test_v15_replay_equivalence.py::test_only_the_defective_page_of_a_batch_is_rewritten"
+   ]
+  },
+  "mixed-entailment": {
+   "property": "Each claim in one entailment batch keeps its own verdict, and an incomplete judgement fails closed.",
+   "scenarios": [],
+   "tests": [
+    "tests/test_v15_replay_equivalence.py::test_each_claim_of_a_mixed_entailment_batch_keeps_its_own_verdict",
+    "tests/test_v15_meaning_recovery.py::test_incomplete_judgement_fails_closed"
+   ]
+  },
+  "mixed-technical": {
+   "property": "Only the flagged statement of a technical batch becomes a finding, and an unrepaired error is never accepted.",
+   "scenarios": [],
+   "tests": [
+    "tests/test_v15_replay_equivalence.py::test_only_the_flagged_statement_of_a_mixed_technical_batch_is_a_finding",
+    "tests/test_v15_technical_check.py::test_incorrect_claim_becomes_major_finding_and_is_repaired",
+    "tests/test_v15_technical_check.py::test_unrepaired_technical_error_is_never_accepted"
+   ]
+  },
+  "mixed-coherence": {
+   "property": "Only the flagged paragraph of a coherence batch becomes a finding.",
+   "scenarios": [],
+   "tests": [
+    "tests/test_v15_replay_equivalence.py::test_only_the_flagged_paragraph_of_a_mixed_coherence_batch_is_a_finding"
+   ]
+  },
+  "mixed-fidelity": {
+   "property": "An unfaithful rewrite in a mixed batch is sent back alone and is never installed.",
+   "scenarios": [],
+   "tests": [
+    "tests/test_v15_replay_equivalence.py::test_a_mixed_rewrite_keeps_the_good_paragraph_and_retries_only_the_bad_one",
+    "tests/test_v15_replay_equivalence.py::test_a_rewrite_that_stays_unfaithful_is_never_installed_beside_a_good_one",
+    "tests/test_v15_meaning_recovery.py::test_repeated_failure_changes_strategy_and_never_installs_distortion"
+   ]
+  },
+  "mixed-rewrite": {
+   "property": "A good rewrite is kept while only the refused sibling is retried; restored, repeated and copied statements are refused.",
+   "scenarios": [],
+   "tests": [
+    "tests/test_v15_replay_equivalence.py::test_a_mixed_rewrite_keeps_the_good_paragraph_and_retries_only_the_bad_one",
+    "tests/test_v15_replay_equivalence.py::test_restored_and_repeated_statements_are_refused_in_a_rewrite",
+    "tests/test_v15_paragraph_repair.py::test_copied_wording_is_rejected_and_paraphrase_passes",
+    "tests/test_v15_replay_equivalence.py::test_a_targeted_repair_counts_only_after_the_reviewer_reads_it"
+   ],
+   "limit": "When every attempt for a paragraph has deterministic issues, paragraph_repair.rewrite may return the least bad candidate. The following review round then checks it again."
+  },
+  "live9e-run": {
+   "property": "Planning asks for an analysis repair before code repair and stops within budget when none is valid.",
+   "scenarios": [
+    "live9e",
+    "live9e-exhaust"
+   ],
+   "tests": [
+    "tests/test_v15_replay_equivalence.py::test_live9e_planning_asks_for_an_analysis_repair_first_and_is_bounded",
+    "tests/test_v15_strict_replay.py::test_recorded_live9e_plan_with_reconstructed_repair",
+    "tests/test_v15_code_alignment.py::test_exhaustion_stays_within_budget"
+   ]
+  },
+  "mapped-review-rejection": {
+   "property": "A report that fails independent review is not published and its retries are bounded.",
+   "scenarios": [
+    "live9c-exhaust",
+    "live9d-exhaust"
+   ],
+   "tests": [
+    "tests/test_v15_replay_equivalence.py::test_the_route_gives_each_uncoded_failure_its_mapped_code_and_a_bound",
+    "tests/test_v15_recovery_budget.py::test_repeated_academic_failure_is_bounded",
+    "tests/test_v15_technical_check.py::test_unrepaired_technical_error_is_never_accepted"
+   ]
+  },
+  "mapped-incomplete-technical": {
+   "property": "An incomplete technical check fails closed and is bounded at the route.",
+   "scenarios": [],
+   "tests": [
+    "tests/test_v15_replay_equivalence.py::test_the_route_gives_each_uncoded_failure_its_mapped_code_and_a_bound",
+    "tests/test_v15_technical_check.py::test_incomplete_technical_answer_fails_closed",
+    "tests/test_v15_preflight_recovery.py::test_every_incomplete_review_is_an_invalid_response"
+   ]
+  },
+  "mapped-incomplete-review": {
+   "property": "A review missing citation entries is incomplete and bounded at the route.",
+   "scenarios": [
+    "live9c-conflict-exhaust"
+   ],
+   "tests": [
+    "tests/test_v15_replay_equivalence.py::test_the_route_gives_each_uncoded_failure_its_mapped_code_and_a_bound",
+    "tests/test_v15_citation_placement.py::test_missing_citation_review_without_a_scope_classification_is_still_incomplete",
+    "tests/test_v15_preflight_recovery.py::test_every_incomplete_review_is_an_invalid_response"
+   ]
+  },
+  "mapped-equation": {
+   "property": "An undocumented display equation is refused or withdrawn, and the failure is bounded.",
+   "scenarios": [],
+   "tests": [
+    "tests/test_v15_replay_equivalence.py::test_the_route_gives_each_uncoded_failure_its_mapped_code_and_a_bound",
+    "tests/test_report_evidence.py::test_empty_notes_allow_only_relevant_standard_equations",
+    "tests/test_v15_foundational_equations.py::test_foundational_symbolic_equations_are_reviewed_and_recorded"
+   ]
+  },
+  "mapped-incomplete-section": {
+   "property": "An incomplete provider section is an invalid response with a bounded budget.",
+   "scenarios": [],
+   "tests": [
+    "tests/test_v15_replay_equivalence.py::test_the_route_gives_each_uncoded_failure_its_mapped_code_and_a_bound",
+    "tests/test_v15_preflight_recovery.py::test_malformed_reply_at_the_route_is_budgeted"
+   ]
+  },
+  "mapped-thin-research": {
+   "property": "Research widens its search a bounded number of times and then stops without a report.",
+   "scenarios": [],
+   "tests": [
+    "tests/test_v15_replay_equivalence.py::test_the_route_gives_each_uncoded_failure_its_mapped_code_and_a_bound",
+    "tests/test_v15_replay_equivalence.py::test_research_without_enough_sources_stops_after_bounded_searches",
+    "tests/test_v15_research_intelligence.py::test_discovery_recovers_after_broader_search_is_empty"
+   ]
+  },
+  "mapped-missing-paragraphs": {
+   "property": "A page without paragraphs is refused and the failure is bounded.",
+   "scenarios": [],
+   "tests": [
+    "tests/test_v15_replay_equivalence.py::test_the_route_gives_each_uncoded_failure_its_mapped_code_and_a_bound",
+    "tests/test_v15_replay_equivalence.py::test_a_page_without_paragraphs_is_refused_with_the_recorded_message",
+    "tests/test_v15_content_recovery.py::test_empty_paragraph_is_withdrawn_when_the_section_keeps_other_prose"
+   ]
+  },
+  "mapped-page-length": {
+   "property": "An overlong page is repaired or stops within budget.",
+   "scenarios": [],
+   "tests": [
+    "tests/test_v15_replay_equivalence.py::test_the_route_gives_each_uncoded_failure_its_mapped_code_and_a_bound",
+    "tests/test_v15_length_repair_messages.py::test_length_failures_are_repairable",
+    "tests/test_v15_analysis_page_capacity.py::test_overlong_analysis_page_recovers_in_one_offline_repair"
+   ]
+  },
+  "live9e-CODE-01": {
+   "property": "Compacted code cannot carry the refused analysis, and a disagreeing threshold is refused until aligned code passes every check.",
+   "scenarios": [
+    "live9e-CODE-01",
+    "live9e-exhaust"
+   ],
+   "tests": [
+    "tests/test_v15_replay_equivalence.py::test_recovered_live9e_code_cannot_carry_the_refused_analysis[CODE-01]",
+    "tests/test_v15_code_alignment.py::test_each_recorded_input_has_its_own_recovery_outcome"
+   ]
+  },
+  "live9e-CODE-04": {
+   "property": "Compacted code cannot carry the refused analysis, and a disagreeing threshold is refused until aligned code passes every check.",
+   "scenarios": [
+    "live9e-CODE-04",
+    "live9e-exhaust"
+   ],
+   "tests": [
+    "tests/test_v15_replay_equivalence.py::test_recovered_live9e_code_cannot_carry_the_refused_analysis[CODE-04]",
+    "tests/test_v15_code_alignment.py::test_each_recorded_input_has_its_own_recovery_outcome"
+   ]
+  },
+  "live9e-CODE-05": {
+   "property": "Compacted code cannot carry the refused analysis, and a disagreeing threshold is refused until aligned code passes every check.",
+   "scenarios": [
+    "live9e-CODE-05",
+    "live9e-exhaust"
+   ],
+   "tests": [
+    "tests/test_v15_replay_equivalence.py::test_recovered_live9e_code_cannot_carry_the_refused_analysis[CODE-05]",
+    "tests/test_v15_code_alignment.py::test_each_recorded_input_has_its_own_recovery_outcome"
+   ]
+  },
+  "live9e-CODE-07": {
+   "property": "Compacted code cannot carry the refused analysis, and a disagreeing threshold is refused until aligned code passes every check.",
+   "scenarios": [
+    "live9e-CODE-07",
+    "live9e-exhaust"
+   ],
+   "tests": [
+    "tests/test_v15_replay_equivalence.py::test_recovered_live9e_code_cannot_carry_the_refused_analysis[CODE-07]",
+    "tests/test_v15_code_alignment.py::test_each_recorded_input_has_its_own_recovery_outcome"
+   ]
+  },
+  "live9e-CODE-08": {
+   "property": "Compacted code cannot carry the refused analysis, and a disagreeing threshold is refused until aligned code passes every check.",
+   "scenarios": [
+    "live9e-CODE-08",
+    "live9e-exhaust"
+   ],
+   "tests": [
+    "tests/test_v15_replay_equivalence.py::test_recovered_live9e_code_cannot_carry_the_refused_analysis[CODE-08]",
+    "tests/test_v15_code_alignment.py::test_each_recorded_input_has_its_own_recovery_outcome"
+   ]
+  }
+ },
+ "occurrences": {
+  "archive:docs/live-verification-v15/run119/audit.json#h07-rc-beam": {
+   "outcome": "PASS",
+   "evidence_ends": "The archive holds only the final status and message, with no error code or calls. The code ACADEMIC_VERIFICATION_INCOMPLETE is inferred from the message (academic:invalid_generation).",
+   "property": "mapped-review-rejection",
+   "test": "tests/test_v15_replay_equivalence.py::test_the_route_gives_each_uncoded_failure_its_mapped_code_and_a_bound[live-verification-v15/run119/audit.json#h07-rc-beam]"
+  },
+  "archive:docs/live-verification-v15/run34/audit.json#truss": {
+   "outcome": "PASS",
+   "evidence_ends": "The archive holds only the final status and message, with no error code or calls. The code ACADEMIC_VERIFICATION_INCOMPLETE is inferred from the message (academic:invalid_generation).",
+   "property": "mapped-review-rejection",
+   "test": "tests/test_v15_replay_equivalence.py::test_the_route_gives_each_uncoded_failure_its_mapped_code_and_a_bound[live-verification-v15/run34/audit.json#truss]"
+  },
+  "archive:docs/live-verification-v15/run36/audit.json#dijkstra": {
+   "outcome": "PASS",
+   "evidence_ends": "The archive holds only the final status and message, with no error code or calls. The code ACADEMIC_VERIFICATION_INCOMPLETE is inferred from the message (academic:invalid_generation).",
+   "property": "mapped-review-rejection",
+   "test": "tests/test_v15_replay_equivalence.py::test_the_route_gives_each_uncoded_failure_its_mapped_code_and_a_bound[live-verification-v15/run36/audit.json#dijkstra]"
+  },
+  "archive:docs/live-verification-v15/run36/audit.json#enzyme": {
+   "outcome": "PASS",
+   "evidence_ends": "The archive holds only the final status and message, with no error code or calls. The code ACADEMIC_VERIFICATION_INCOMPLETE is inferred from the message (academic:invalid_generation).",
+   "property": "mapped-review-rejection",
+   "test": "tests/test_v15_replay_equivalence.py::test_the_route_gives_each_uncoded_failure_its_mapped_code_and_a_bound[live-verification-v15/run36/audit.json#enzyme]"
+  },
+  "archive:docs/live-verification-v15/run36/audit.json#printing": {
+   "outcome": "PASS",
+   "evidence_ends": "The archive holds only the final status and message, with no error code or calls. The code ACADEMIC_VERIFICATION_INCOMPLETE is inferred from the message (invalid_response:malformed_output).",
+   "property": "mapped-incomplete-technical",
+   "test": "tests/test_v15_replay_equivalence.py::test_the_route_gives_each_uncoded_failure_its_mapped_code_and_a_bound[live-verification-v15/run36/audit.json#printing]"
+  },
+  "archive:docs/live-verification-v15/run36/audit.json#salt": {
+   "outcome": "PASS",
+   "evidence_ends": "The archive holds only the final status and message, with no error code or calls. The code ACADEMIC_VERIFICATION_INCOMPLETE is inferred from the message (academic:invalid_generation).",
+   "property": "mapped-review-rejection",
+   "test": "tests/test_v15_replay_equivalence.py::test_the_route_gives_each_uncoded_failure_its_mapped_code_and_a_bound[live-verification-v15/run36/audit.json#salt]"
+  },
+  "archive:docs/live-verification-v15/run36/audit.json#truss": {
+   "outcome": "PASS",
+   "evidence_ends": "The archive holds only the final status and message, with no error code or calls. The code ACADEMIC_VERIFICATION_INCOMPLETE is inferred from the message (academic:invalid_generation).",
+   "property": "mapped-review-rejection",
+   "test": "tests/test_v15_replay_equivalence.py::test_the_route_gives_each_uncoded_failure_its_mapped_code_and_a_bound[live-verification-v15/run36/audit.json#truss]"
+  },
+  "archive:docs/live-verification-v15/run38/audit.json#dijkstra": {
+   "outcome": "PASS",
+   "evidence_ends": "The archive holds only the final status and message, with no error code or calls. The code ACADEMIC_VERIFICATION_INCOMPLETE is inferred from the message (academic:invalid_generation).",
+   "property": "mapped-review-rejection",
+   "test": "tests/test_v15_replay_equivalence.py::test_the_route_gives_each_uncoded_failure_its_mapped_code_and_a_bound[live-verification-v15/run38/audit.json#dijkstra]"
+  },
+  "archive:docs/live-verification-v15/run38/audit.json#printing": {
+   "outcome": "PASS",
+   "evidence_ends": "The archive holds only the final status and message, with no error code or calls. The code ACADEMIC_VERIFICATION_INCOMPLETE is inferred from the message (invalid_response:malformed_output).",
+   "property": "mapped-incomplete-review",
+   "test": "tests/test_v15_replay_equivalence.py::test_the_route_gives_each_uncoded_failure_its_mapped_code_and_a_bound[live-verification-v15/run38/audit.json#printing]"
+  },
+  "archive:docs/live-verification/results.json#attempts[0]": {
+   "outcome": "PASS",
+   "evidence_ends": "The archive holds only the final status and message, with no error code or calls. The code ACADEMIC_VERIFICATION_INCOMPLETE is inferred from the message (academic:invalid_generation).",
+   "property": "mapped-equation",
+   "test": "tests/test_v15_replay_equivalence.py::test_the_route_gives_each_uncoded_failure_its_mapped_code_and_a_bound[live-verification/results.json#attempts[0]]"
+  },
+  "archive:docs/live-verification/results.json#attempts[1]": {
+   "outcome": "PASS",
+   "evidence_ends": "The archive holds only the final status and message, with no error code or calls. The code PROVIDER_RESPONSE_INVALID is inferred from the message (invalid_response:malformed_output).",
+   "property": "mapped-incomplete-section",
+   "test": "tests/test_v15_replay_equivalence.py::test_the_route_gives_each_uncoded_failure_its_mapped_code_and_a_bound[live-verification/results.json#attempts[1]]"
+  },
+  "archive:docs/live-verification/results.json#attempts[3]": {
+   "outcome": "PASS",
+   "evidence_ends": "The archive holds only the final status and message, with no error code or calls. The code ACADEMIC_VERIFICATION_INCOMPLETE is inferred from the message (academic:invalid_generation).",
+   "property": "mapped-thin-research",
+   "test": "tests/test_v15_replay_equivalence.py::test_the_route_gives_each_uncoded_failure_its_mapped_code_and_a_bound[live-verification/results.json#attempts[3]]"
+  },
+  "archive:docs/live-verification/results.json#attempts[4]": {
+   "outcome": "PASS",
+   "evidence_ends": "The archive holds only the final status and message, with no error code or calls. The code PROVIDER_RESPONSE_INVALID is inferred from the message (invalid_response:malformed_output).",
+   "property": "mapped-incomplete-section",
+   "test": "tests/test_v15_replay_equivalence.py::test_the_route_gives_each_uncoded_failure_its_mapped_code_and_a_bound[live-verification/results.json#attempts[4]]"
+  },
+  "archive:docs/live-verification/results.json#attempts[5]": {
+   "outcome": "PASS",
+   "evidence_ends": "The archive holds only the final status and message, with no error code or calls. The code ACADEMIC_VERIFICATION_INCOMPLETE is inferred from the message (academic:invalid_generation).",
+   "property": "mapped-thin-research",
+   "test": "tests/test_v15_replay_equivalence.py::test_the_route_gives_each_uncoded_failure_its_mapped_code_and_a_bound[live-verification/results.json#attempts[5]]"
+  },
+  "archive:docs/live-verification/results.json#attempts[10]": {
+   "outcome": "PASS",
+   "evidence_ends": "The archive holds only the final status and message, with no error code or calls. The code ACADEMIC_VERIFICATION_INCOMPLETE is inferred from the message (academic:invalid_generation).",
+   "property": "mapped-missing-paragraphs",
+   "test": "tests/test_v15_replay_equivalence.py::test_the_route_gives_each_uncoded_failure_its_mapped_code_and_a_bound[live-verification/results.json#attempts[10]]"
+  },
+  "archive:docs/live-verification/results.json#attempts[11]": {
+   "outcome": "PASS",
+   "evidence_ends": "The archive holds only the final status and message, with no error code or calls. The code ACADEMIC_VERIFICATION_INCOMPLETE is inferred from the message (academic:repairable_layout).",
+   "property": "mapped-page-length",
+   "test": "tests/test_v15_replay_equivalence.py::test_the_route_gives_each_uncoded_failure_its_mapped_code_and_a_bound[live-verification/results.json#attempts[11]]"
+  },
+  "capture:capture/live9c/logical.jsonl#line[4]": {
+   "outcome": "NEEDS_JUDGE",
+   "evidence_ends": "The recorded plan passes deterministic validation. The formula verdict for its current request was not recorded.",
+   "property": "plan-judge"
+  },
+  "capture:capture/live9c/logical.jsonl#line[14]": {
+   "outcome": "PARTIAL",
+   "evidence_ends": "page-validation decided this call item by item (1 accepted, 1 rejected). What current code does next with the refused items was not recorded.",
+   "property": "mixed-pages"
+  },
+  "capture:capture/live9c/logical.jsonl#line[19]": {
+   "outcome": "PARTIAL",
+   "evidence_ends": "entailment-judge decided this call item by item (1 accepted, 3 rejected). What current code does next with the refused items was not recorded.",
+   "property": "mixed-entailment"
+  },
+  "capture:capture/live9c/logical.jsonl#line[20]": {
+   "outcome": "PARTIAL",
+   "evidence_ends": "entailment-judge decided this call item by item (9 accepted, 11 rejected). What current code does next with the refused items was not recorded.",
+   "property": "mixed-entailment"
+  },
+  "capture:capture/live9c/logical.jsonl#line[21]": {
+   "outcome": "PARTIAL",
+   "evidence_ends": "review-validation decided this call item by item (4 accepted, 1 rejected). What current code does next with the refused items was not recorded.",
+   "property": "contradictory-review"
+  },
+  "capture:capture/live9c/logical.jsonl#line[23]": {
+   "outcome": "DIVERGED",
+   "evidence_ends": "line[22] s4.0 is accepted by current validation, so this retry is never requested. The skipped retry also passed.",
+   "property": "settled-review"
+  },
+  "capture:capture/live9c/logical.jsonl#line[23].reviews.s4.0": {
+   "outcome": "DIVERGED",
+   "evidence_ends": "line[22] s4.0 is accepted by current validation, so this retry is never requested. The skipped retry also passed.",
+   "property": "settled-review"
+  },
+  "capture:capture/live9c/logical.jsonl#line[27]": {
+   "outcome": "PARTIAL",
+   "evidence_ends": "technical-check decided this call item by item (10 accepted, 1 rejected). What current code does next with the refused items was not recorded.",
+   "property": "mixed-technical"
+  },
+  "capture:capture/live9c/logical.jsonl#line[31]": {
+   "outcome": "PARTIAL",
+   "evidence_ends": "rewrite-checks decided this call item by item (2 accepted, 2 rejected, 1 awaiting an unrecorded verdict). What current code does next with the refused items was not recorded.",
+   "property": "mixed-rewrite"
+  },
+  "capture:capture/live9c/logical.jsonl#line[32]": {
+   "outcome": "PARTIAL",
+   "evidence_ends": "rewrite-checks decided this call item by item (1 accepted, 4 rejected). What current code does next with the refused items was not recorded.",
+   "property": "mixed-rewrite"
+  },
+  "capture:capture/live9c/logical.jsonl#line[34]": {
+   "outcome": "PARTIAL",
+   "evidence_ends": "entailment-judge decided this call item by item (8 accepted, 2 rejected). What current code does next with the refused items was not recorded.",
+   "property": "mixed-entailment"
+  },
+  "capture:capture/live9c/logical.jsonl#line[36]": {
+   "outcome": "PARTIAL",
+   "evidence_ends": "rewrite-checks decided this call item by item (2 accepted, 2 rejected). What current code does next with the refused items was not recorded.",
+   "property": "mixed-rewrite"
+  },
+  "capture:capture/live9c/logical.jsonl#line[37]": {
+   "outcome": "PARTIAL",
+   "evidence_ends": "rewrite-checks decided this call item by item (2 accepted, 1 rejected). What current code does next with the refused items was not recorded.",
+   "property": "mixed-rewrite"
+  },
+  "capture:capture/live9c/logical.jsonl#line[38]": {
+   "outcome": "PARTIAL",
+   "evidence_ends": "entailment-judge decided this call item by item (3 accepted, 2 rejected). What current code does next with the refused items was not recorded.",
+   "property": "mixed-entailment"
+  },
+  "capture:capture/live9c/logical.jsonl#line[41]": {
+   "outcome": "PARTIAL",
+   "evidence_ends": "entailment-judge decided this call item by item (3 accepted, 3 rejected). What current code does next with the refused items was not recorded.",
+   "property": "mixed-entailment"
+  },
+  "capture:capture/live9c/logical.jsonl#line[52]": {
+   "outcome": "PARTIAL",
+   "evidence_ends": "entailment-judge decided this call item by item (2 accepted, 4 rejected). What current code does next with the refused items was not recorded.",
+   "property": "mixed-entailment"
+  },
+  "capture:capture/live9c/logical.jsonl#line[54]": {
+   "outcome": "PARTIAL",
+   "evidence_ends": "entailment-judge decided this call item by item (3 accepted, 2 rejected). What current code does next with the refused items was not recorded.",
+   "property": "mixed-entailment"
+  },
+  "capture:capture/live9c/logical.jsonl#line[57]": {
+   "outcome": "NEEDS_JUDGE",
+   "evidence_ends": "The recorded repair of block 7.2 passes deterministic checks. No verdict bound to this stage decides it.",
+   "property": "prose-repair-judge"
+  },
+  "capture:capture/live9c/logical.jsonl#line[60]": {
+   "outcome": "PARTIAL",
+   "evidence_ends": "coherence-check decided this call item by item (1 accepted, 1 rejected). What current code does next with the refused items was not recorded.",
+   "property": "mixed-coherence"
+  },
+  "capture:capture/live9c/logical.jsonl#line[67]": {
+   "outcome": "DIVERGED",
+   "evidence_ends": "line[66] s6.0 is accepted by current validation, so this retry is never requested. The skipped retry also passed.",
+   "property": "settled-review"
+  },
+  "capture:capture/live9c/logical.jsonl#line[67].reviews.s6.0": {
+   "outcome": "DIVERGED",
+   "evidence_ends": "line[66] s6.0 is accepted by current validation, so this retry is never requested. The skipped retry also passed.",
+   "property": "settled-review"
+  },
+  "capture:capture/live9c/logical.jsonl#line[73]": {
+   "outcome": "NEEDS_JUDGE",
+   "evidence_ends": "The recorded repair of block 7.2 passes deterministic checks. No verdict bound to this stage decides it.",
+   "property": "prose-repair-judge"
+  },
+  "capture:capture/live9c/logical.jsonl#line[74]": {
+   "outcome": "PARTIAL",
+   "evidence_ends": "review-validation decided this call item by item (3 accepted, 1 rejected). What current code does next with the refused items was not recorded.",
+   "property": "contradictory-review"
+  },
+  "capture:capture/live9c/logical.jsonl#line[76]": {
+   "outcome": "DIVERGED",
+   "evidence_ends": "line[75] s6.2 is accepted by current validation, so this retry is never requested. The skipped retry also passed.",
+   "property": "settled-review"
+  },
+  "capture:capture/live9c/logical.jsonl#line[76].reviews.s6.2": {
+   "outcome": "DIVERGED",
+   "evidence_ends": "line[75] s6.2 is accepted by current validation, so this retry is never requested. The skipped retry also passed.",
+   "property": "settled-review"
+  },
+  "capture:capture/live9d/logical.jsonl#line[18]": {
+   "outcome": "PARTIAL",
+   "evidence_ends": "page-validation decided this call item by item (1 accepted, 1 rejected). What current code does next with the refused items was not recorded.",
+   "property": "mixed-pages"
+  },
+  "capture:capture/live9d/logical.jsonl#line[21]": {
+   "outcome": "PARTIAL",
+   "evidence_ends": "entailment-judge decided this call item by item (8 accepted, 7 rejected). What current code does next with the refused items was not recorded.",
+   "property": "mixed-entailment"
+  },
+  "capture:capture/live9d/logical.jsonl#line[24]": {
+   "outcome": "DIVERGED",
+   "evidence_ends": "line[23] s6.2 is rejected by current validation, so this retry is never requested. The skipped retry also failed.",
+   "property": "settled-rejection"
+  },
+  "capture:capture/live9d/logical.jsonl#line[33]": {
+   "outcome": "PARTIAL",
+   "evidence_ends": "rewrite-checks decided this call item by item (2 accepted, 4 rejected). What current code does next with the refused items was not recorded.",
+   "property": "mixed-rewrite"
+  },
+  "capture:capture/live9d/logical.jsonl#line[35]": {
+   "outcome": "PARTIAL",
+   "evidence_ends": "fidelity-check decided this call item by item (2 accepted, 1 rejected). What current code does next with the refused items was not recorded.",
+   "property": "mixed-fidelity"
+  },
+  "capture:capture/live9d/logical.jsonl#line[36]": {
+   "outcome": "PARTIAL",
+   "evidence_ends": "rewrite-checks decided this call item by item (2 accepted, 1 rejected, 1 awaiting an unrecorded verdict). What current code does next with the refused items was not recorded.",
+   "property": "mixed-rewrite"
+  },
+  "capture:capture/live9d/logical.jsonl#line[37]": {
+   "outcome": "PARTIAL",
+   "evidence_ends": "entailment-judge decided this call item by item (1 accepted, 1 rejected). What current code does next with the refused items was not recorded.",
+   "property": "mixed-entailment"
+  },
+  "capture:capture/live9d/logical.jsonl#line[40]": {
+   "outcome": "PARTIAL",
+   "evidence_ends": "entailment-judge decided this call item by item (4 accepted, 1 rejected). What current code does next with the refused items was not recorded.",
+   "property": "mixed-entailment"
+  },
+  "capture:capture/live9d/logical.jsonl#line[42]": {
+   "outcome": "NEEDS_JUDGE",
+   "evidence_ends": "The recorded repairs of prose block 6.3 and diagram 2.3 pass deterministic checks. No verdict bound to this stage decides them.",
+   "property": "mixed-repair-judge"
+  },
+  "capture:capture/live9d/logical.jsonl#line[46]": {
+   "outcome": "DIVERGED",
+   "evidence_ends": "line[45] s7.3 is overridden by current validation, so this retry is never requested. The skipped retry passed.",
+   "property": "settled-rejection"
+  },
+  "capture:capture/live9d/logical.jsonl#line[46].reviews.s7.3": {
+   "outcome": "DIVERGED",
+   "evidence_ends": "line[45] s7.3 is overridden by current validation, so this retry is never requested. The skipped retry passed.",
+   "property": "settled-rejection"
+  },
+  "capture:capture/live9d/logical.jsonl#line[54]": {
+   "outcome": "NEEDS_JUDGE",
+   "evidence_ends": "The recorded repair of diagram 2.3 passes deterministic checks. No verdict bound to this stage decides it.",
+   "property": "diagram-repair-judge"
+  },
+  "capture:capture/live9d/logical.jsonl#line[60]": {
+   "outcome": "PARTIAL",
+   "evidence_ends": "entailment-judge decided this call item by item (1 accepted, 2 rejected). What current code does next with the refused items was not recorded.",
+   "property": "mixed-entailment"
+  },
+  "capture:capture/live9d/logical.jsonl#line[62]": {
+   "outcome": "PARTIAL",
+   "evidence_ends": "entailment-judge decided this call item by item (2 accepted, 1 rejected). What current code does next with the refused items was not recorded.",
+   "property": "mixed-entailment"
+  },
+  "capture:capture/live9d/logical.jsonl#line[72]": {
+   "outcome": "PARTIAL",
+   "evidence_ends": "entailment-judge decided this call item by item (2 accepted, 1 rejected). What current code does next with the refused items was not recorded.",
+   "property": "mixed-entailment"
+  },
+  "capture:capture/live9d/logical.jsonl#line[74]": {
+   "outcome": "DIVERGED",
+   "evidence_ends": "line[73] is settled by current validation (s6.0 overridden, s6.2 accepted), so this retry is never requested. The skipped retry passed s6.0 and failed s6.2.",
+   "property": "inexact-quote"
+  },
+  "capture:capture/live9d/logical.jsonl#line[74].reviews.s6.0": {
+   "outcome": "DIVERGED",
+   "evidence_ends": "line[73] s6.0 is overridden by current validation, so this retry is never requested. The skipped retry passed.",
+   "property": "settled-rejection"
+  },
+  "capture:capture/live9d/logical.jsonl#line[79]": {
+   "outcome": "DIVERGED",
+   "evidence_ends": "line[78] s6.2 is overridden by current validation, so this retry is never requested. The skipped retry also failed.",
+   "property": "settled-rejection"
+  },
+  "capture:capture/live9d/logical.jsonl#line[89]": {
+   "outcome": "PARTIAL",
+   "evidence_ends": "entailment-judge decided this call item by item (2 accepted, 1 rejected). What current code does next with the refused items was not recorded.",
+   "property": "mixed-entailment"
+  },
+  "capture:capture/live9e/metrics.json#$": {
+   "outcome": "UNRESOLVED",
+   "evidence_ends": "Strict full flow ends after 0 of 12 recorded calls: the plan request's guidance text changed (stale). Ignoring that text, the chain ends after 1 planning call when it asks for an analysis repair that was never recorded.",
+   "property": "live9e-run"
+  },
+  "capture:capture/live9e/logical.jsonl#line[4]": {
+   "outcome": "RECOVERED",
+   "evidence_ends": "Deterministic recovery fits the recorded code within the length limit. The analysis it was bound to is now refused, and no repair of that analysis was recorded.",
+   "property": "live9e-CODE-01"
+  },
+  "capture:capture/live9e/logical.jsonl#line[7]": {
+   "outcome": "RECOVERED",
+   "evidence_ends": "Deterministic recovery fits the recorded code within the length limit. The analysis it was bound to is now refused, and no repair of that analysis was recorded.",
+   "property": "live9e-CODE-04"
+  },
+  "capture:capture/live9e/logical.jsonl#line[8]": {
+   "outcome": "RECOVERED",
+   "evidence_ends": "Deterministic recovery fits the recorded code within the length limit. The analysis it was bound to is now refused, and no repair of that analysis was recorded.",
+   "property": "live9e-CODE-05"
+  },
+  "capture:capture/live9e/logical.jsonl#line[10]": {
+   "outcome": "RECOVERED",
+   "evidence_ends": "Deterministic recovery fits the recorded code within the length limit. The analysis it was bound to is now refused, and no repair of that analysis was recorded.",
+   "property": "live9e-CODE-07"
+  },
+  "capture:capture/live9e/logical.jsonl#line[11]": {
+   "outcome": "RECOVERED",
+   "evidence_ends": "Deterministic recovery fits the recorded code within the length limit. The analysis it was bound to is now refused, and no repair of that analysis was recorded.",
+   "property": "live9e-CODE-08"
+  }
+ }
+}

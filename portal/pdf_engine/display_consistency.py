@@ -117,12 +117,12 @@ _REFERENCE_KIND = {
 }
 
 
-def correct_position_references(groups: list) -> None:
+def correct_position_references(groups: list, fixed=lambda block: False) -> None:
     """Point "below" or "above" at the side where the unnumbered code, figure or table actually is."""
     order = [(g, i) for g, group in enumerate(groups) for i in range(len(group))]
     for position, (g, i) in enumerate(order):
         block = groups[g][i]
-        if block[0] != "p":
+        if block[0] != "p" or fixed(block):
             continue
 
         def kinds(span):
@@ -206,11 +206,15 @@ def normalize_generated_display(plan: dict, supplied: str = "") -> None:
         return t
 
     groups = [plan.get("abstract", [])] + [page[2] for page in plan.get("body", [])]
-    correct_position_references(groups)
+    from .verified_analysis import guard
+
+    fixed = guard(plan)
+    correct_position_references(groups, fixed)
     for group in groups:
         for i, block in enumerate(group):
             if block[0] == "p":
-                group[i] = (block[0], prose(block[1]), *block[2:])
+                # Verified analysis takes notation changes only; every gate compares that form.
+                group[i] = (block[0], display_notation(block[1]) if fixed(block) else prose(block[1]), *block[2:])
             elif block[0] == "eq" and isinstance(block[1], str):
                 group[i] = (block[0], display_notation(block[1]), *block[2:])
             elif block[0] == "table":

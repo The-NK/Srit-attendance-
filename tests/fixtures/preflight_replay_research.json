@@ -1,0 +1,112 @@
+{
+ "sources": [
+  [
+   "Molchanov, Zhmaiev (2018). Circuit Breaker in Systems Based on Microservices Architecture.",
+   "https://doi.org/10.20998/2522-9052.2018.4.13"
+  ],
+  [
+   "Falahah, Surendro, Sunindyo (2021). Circuit Breaker in Microservices: State of the Art and Future Prospects.",
+   "https://doi.org/10.1088/1757-899x/1077/1/012065"
+  ],
+  [
+   "Paprotskyi, Pashko (2025). Improving the Fault Tolerance of Microservices in Highly Loaded Systems Based on Load Monitoring.",
+   "https://doi.org/10.32347/st.2025.4.1205"
+  ]
+ ],
+ "reading": "Source [1] abstract excerpt: The subject of the article is a review of Circuit Breaker pattern in systems based on microservices architecture. The purpose of the article is to analyze the advantages and disadvantages of Circuit Breaker for microservices. Results. The precise way that the circuit opening and closing occurs is as follows: assuming the volume across a circuit meets a certain threshold; and if the error percentage exceeds the threshold error percentage; then the circuit-breaker transitions from closed to open; while it is open, it short-circuits all requests made against that circuit-breaker. After some amount of time, the next single request is let through (this is the half-open state). If the request fails, the circuit-breaker returns to the open state for the duration of the sleep window. If the request succeeds, the circuit-breaker transitions to closed and the logic in 1 takes over again. Conclusions. Circuit Breaker has been reviewed and explained. This pattern is emerging as essential for the reliability, ease of access, and flexibility of MSAs. Since microservices is in its early development, we can expect more patterns like this to appear in the future. It is interesting that it is structural, in the sense that they do not change the operations that services offer. Being of this nature, their implementations benefit from parametricity to achieve reusability. However, their adoption also makes MSAs more complicated, and they influence the communication structures that will be enacted in a system. This suggests that methods for the programming and verification of communications among services should keep patterns such as these into account. Source [2] abstract excerpt: Resilience is one of the important issues in the implementation of microservices architecture, and to handle it, various approaches and solutions are available. A circuit breaker is a solution to handle failure in microservices and is now widely implemented both as a library and as a pattern embedded in the service and client modules. Despite the widespread use of circuit breaker, the research on circuit breaker is relatively less than research subject on other microservices area, or in microservices resiliency. This article provides an overview of recent research in circuit breaker, map the research subject, and find the opportunities for future research. The research is conducted using a systematic map study but the results focused on extract the knowledge and find important keywords to build a conceptual overview of the research field circuit breaker. The result shows that there are five categories of research subjects which are concept, strategy, management, implementation, and products. After exploring each category, we can propose the opportunity in enhancing the use of circuit breaker in microservices architecture, by explore the potential implementation of proxy circuit breaker. Source [3] abstract excerpt: The article investigates the problem of configuring communication between servers in high-load systems that operate under periodic conditions. The primary attention is on fault-tolerance patterns that directly affect synchronous communication between services. The study focuses on the Circuit Breaker method, which formalizes the analogy to a real circuit breaker for fault control and isolation in distributed systems. The goal of the work is to increase the fault tolerance of a microservice by dynamically adjusting the sliding data collection window size, enabling the context to adapt to current traffic fluctuations. To achieve this goal, a mathematical model for calculating the target sliding window size has been developed based on the load analysis over the observed time interval and incorporated into Circuit Breaker. The algorithm periodically calculates and adapts the size of the sliding data collection window to traffic fluctuations in the system, based on current load calculations and exponential smoothing, as described in the proposed model. The practical significance of the results obtained is seen in the possibility of implementing new algorithms to improve the communication rating of microservices in highly loaded systems, which will allow for increasing their fault tolerance and ensuring system stability under different load conditions. The scientific novelty lies in the further development of the methodology for increasing the fault tolerance of microservices in highly loaded systems, based on the determination of their interaction state using statistical data from previous requests and their outcomes.",
+ "entries": [
+  {
+   "citation": 1,
+   "url": "https://doi.org/10.20998/2522-9052.2018.4.13",
+   "title": "CIRCUIT BREAKER IN SYSTEMS BASED ON MICROSERVICES ARCHITECTURE",
+   "authors": [
+    "Molchanov",
+    "Zhmaiev"
+   ],
+   "year": 2018,
+   "doi": "10.20998/2522-9052.2018.4.13",
+   "metadataStatus": "verified",
+   "evidenceScope": "abstract only",
+   "passage": "The subject of the article is a review of Circuit Breaker pattern in systems based on microservices architecture. The purpose of the article is to analyze the advantages and disadvantages of Circuit Breaker for microservices. Results. The precise way that the circuit opening and closing occurs is as follows: assuming the volume across a circuit meets a certain threshold; and if the error percentage exceeds the threshold error percentage; then the circuit-breaker transitions from closed to open; while it is open, it short-circuits all requests made against that circuit-breaker. After some amount of time, the next single request is let through (this is the half-open state). If the request fails, the circuit-breaker returns to the open state for the duration of the sleep window. If the request succeeds, the circuit-breaker transitions to closed and the logic in 1 takes over again. Conclusions. Circuit Breaker has been reviewed and explained. This pattern is emerging as essential for the reliability, ease of access, and flexibility of MSAs. Since microservices is in its early development, we can expect more patterns like this to appear in the future. It is interesting that it is structural, in the sense that they do not change the operations that services offer. Being of this nature, their implementations benefit from parametricity to achieve reusability. However, their adoption also makes MSAs more complicated, and they influence the communication structures that will be enacted in a system. This suggests that methods for the programming and verification of communications among services should keep patterns such as these into account.",
+   "issues": [],
+   "type": "journal-article",
+   "venue": "Advanced Information Systems",
+   "registry": "Crossref",
+   "relevance": 0.667,
+   "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+   "fit": "core"
+  },
+  {
+   "citation": 2,
+   "url": "https://doi.org/10.1088/1757-899x/1077/1/012065",
+   "title": "Circuit Breaker in Microservices: State of the Art and Future Prospects",
+   "authors": [
+    "Falahah",
+    "Surendro",
+    "Sunindyo"
+   ],
+   "year": 2021,
+   "doi": "10.1088/1757-899x/1077/1/012065",
+   "metadataStatus": "verified",
+   "evidenceScope": "abstract only",
+   "passage": "Resilience is one of the important issues in the implementation of microservices architecture, and to handle it, various approaches and solutions are available. A circuit breaker is a solution to handle failure in microservices and is now widely implemented both as a library and as a pattern embedded in the service and client modules. Despite the widespread use of circuit breaker, the research on circuit breaker is relatively less than research subject on other microservices area, or in microservices resiliency. This article provides an overview of recent research in circuit breaker, map the research subject, and find the opportunities for future research. The research is conducted using a systematic map study but the results focused on extract the knowledge and find important keywords to build a conceptual overview of the research field circuit breaker. The result shows that there are five categories of research subjects which are concept, strategy, management, implementation, and products. After exploring each category, we can propose the opportunity in enhancing the use of circuit breaker in microservices architecture, by explore the potential implementation of proxy circuit breaker.",
+   "issues": [],
+   "type": "journal-article",
+   "venue": "IOP Conference Series: Materials Science and Engineering",
+   "registry": "Crossref",
+   "relevance": 0.667,
+   "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+   "fit": "core"
+  },
+  {
+   "citation": 3,
+   "url": "https://doi.org/10.32347/st.2025.4.1205",
+   "title": "Improving the Fault Tolerance of Microservices in Highly Loaded Systems Based on Load Monitoring",
+   "authors": [
+    "Paprotskyi",
+    "Pashko"
+   ],
+   "year": 2025,
+   "doi": "10.32347/st.2025.4.1205",
+   "metadataStatus": "verified",
+   "evidenceScope": "abstract only",
+   "passage": "The article investigates the problem of configuring communication between servers in high-load systems that operate under periodic conditions. The primary attention is on fault-tolerance patterns that directly affect synchronous communication between services. The study focuses on the Circuit Breaker method, which formalizes the analogy to a real circuit breaker for fault control and isolation in distributed systems. The goal of the work is to increase the fault tolerance of a microservice by dynamically adjusting the sliding data collection window size, enabling the context to adapt to current traffic fluctuations. To achieve this goal, a mathematical model for calculating the target sliding window size has been developed based on the load analysis over the observed time interval and incorporated into Circuit Breaker. The algorithm periodically calculates and adapts the size of the sliding data collection window to traffic fluctuations in the system, based on current load calculations and exponential smoothing, as described in the proposed model. The practical significance of the results obtained is seen in the possibility of implementing new algorithms to improve the communication rating of microservices in highly loaded systems, which will allow for increasing their fault tolerance and ensuring system stability under different load conditions. The scientific novelty lies in the further development of the methodology for increasing the fault tolerance of microservices in highly loaded systems, based on the determination of their interaction state using statistical data from previous requests and their outcomes.",
+   "issues": [],
+   "type": "journal-article",
+   "venue": "Smart technologies: Industrial and Civil Engineering",
+   "registry": "Crossref",
+   "relevance": 1.0,
+   "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+   "fit": "core"
+  }
+ ],
+ "excluded": [
+  {
+   "title": "Controlled Switching of 11 kV vacuum circuit breaker for fault interruption",
+   "url": "https://doi.org/10.51415/10321/4361",
+   "issues": [
+    "Screened out before planning: Studies electrical power system vacuum circuit breakers, not software."
+   ]
+  }
+ ],
+ "limitations": [],
+ "archiveCheck": 2,
+ "officialRank": 1,
+ "expansion": 5,
+ "queries": [
+  "Circuit breaker pattern microservices",
+  "Fault tolerance microservices specification",
+  "Distributed systems resilience method",
+  "Circuit breaker resilience",
+  "Microservices fault tolerance"
+ ],
+ "centralPrinciple": "Preventing cascading failures via closed, open, half-open state transitions",
+ "evidenceBudget": {
+  "sources": 3,
+  "words": 1040,
+  "minimum": 1,
+  "qualitative": false,
+  "retrievedWords": 676,
+  "status": "met"
+ }
+}

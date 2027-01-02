@@ -13,11 +13,18 @@ Supports:
 Safety defaults:
   - Never exposes API key values or secret material.
   - Paid providers are never silently used as automatic fallback unless explicitly authorized
-    (SRIT_ALLOW_PAID_PROVIDERS=1, or explicit AI_PROVIDER=<provider>). Legacy OpenAI backup
-    remains compatible when SRIT_ALLOW_PAID_PROVIDERS is unset so existing contracts hold;
-    setting SRIT_ALLOW_PAID_PROVIDERS=0 disables all paid fallback unconditionally.
+    (SRIT_ALLOW_PAID_PROVIDERS=1, or explicit AI_PROVIDER=<provider> while the flag is unset).
+    Legacy OpenAI backup remains compatible when SRIT_ALLOW_PAID_PROVIDERS is unset so existing
+    contracts hold. SRIT_ALLOW_PAID_PROVIDERS=0 (or any unrecognised value) disables every paid
+    provider, explicit selection included, and limits OpenRouter to verified free models.
+    route_allowed() is the single decision point for that restriction. Route selection and every
+    transport call it, and it judges the destination host as well as the provider name, so the
+    Vertex gateway and custom base URLs aimed at known paid hosts are refused too. Vertex is a
+    billed service reached silently with a Gemini key, so it always needs the explicit opt-in.
   - Optional process-level call and token budgets via SRIT_MAX_PROVIDER_CALLS /
     SRIT_MAX_PROVIDER_TOKENS halt cleanly with AI_BUDGET_EXCEEDED before issuing upstream calls.
+    That budget counts successful responses. SRIT_MAX_PHYSICAL_ATTEMPTS with SRIT_ATTEMPT_LEDGER
+    caps every physical attempt atomically and across restarts (see portal.attempt_ledger).
 """
 
 from __future__ import annotations
@@ -29,12 +36,15 @@ import threading
 import time
 from dataclasses import dataclass, field
 from typing import Any, Optional
+from urllib.parse import unquote, urlsplit
 
 import httpx
 
-from portal import model_tiers
+from portal import attempt_ledger, job_metrics, model_tiers, openrouter_free
 
 logger = logging.getLogger("srit-portal.providers")
+if attempt_ledger.enabled():
+    attempt_ledger.install()
 
 
 @dataclass(frozen=True)
@@ -256,9 +266,161 @@ def discover_keys(family: str, environ: Optional[dict[str, str]] = None) -> list
     return ordered
 
 
+def _paid_flag(environ: Optional[dict[str, str]] = None) -> str:
+    env = os.environ if environ is None else environ
+    return str(env.get("SRIT_ALLOW_PAID_PROVIDERS") or "").strip().lower()
+
+
+def paid_allowed(environ: Optional[dict[str, str]] = None) -> bool:
+    return _paid_flag(environ) in ("1", "true", "yes")
+
+
+def free_only(environ: Optional[dict[str, str]] = None) -> bool:
+    """True when the operator set the flag to anything other than an explicit opt-in."""
+    return bool(_paid_flag(environ)) and not paid_allowed(environ)
+
+
+def free_openrouter(environ: Optional[dict[str, str]] = None) -> bool:
+    """Whether OpenRouter runs in verified free mode."""
+    env = os.environ if environ is None else environ
+    if free_only(env):
+        return True
+    chosen = openrouter_free.configured(env)
+    return not paid_allowed(env) and bool(chosen) and all(m.lower().endswith(":free") for m in chosen)
+
+
+# Host suffixes of known paid inference services. Subdomains match.
+PAID_HOSTS: tuple[str, ...] = (
+    "openai.com", "openai.azure.com", "cognitiveservices.azure.com", "services.ai.azure.com",
+    "inference.ai.azure.com", "models.ai.azure.com", "models.github.ai",
+    "anthropic.com", "x.ai", "deepseek.com", "mistral.ai", "openrouter.ai",
+    "together.xyz", "together.ai", "fireworks.ai", "perplexity.ai", "cohere.ai", "cohere.com",
+    "deepinfra.com", "replicate.com", "novita.ai", "moonshot.ai", "moonshot.cn", "dashscope.aliyuncs.com",
+    "dashscope-intl.aliyuncs.com", "hyperbolic.xyz", "nebius.com", "studio.nebius.ai", "baseten.co",
+    "router.huggingface.co",
+    "api-inference.huggingface.co", "endpoints.huggingface.cloud", "gateway.ai.cloudflare.com",
+    "ai-gateway.vercel.sh", "aihubmix.com", "api.poe.com",
+)
+_PAID_HOST_RE = re.compile(
+    r"(?:^|[.-])(?:aiplatform|prediction\.vertexai|bedrock|bedrock-runtime|bedrock-mantle|"
+    r"bedrock-agent-runtime|sagemaker)(?:[.-]|$)")
+# Vertex-style resource paths, which also catch a proxy that forwards them unchanged.
+_VERTEX_PATH_RE = re.compile(r"/publishers/|/projects/[^/]+/locations/|aiplatform")
+_FREE_OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
+_FREE_OPENROUTER_FIELDS = frozenset({"model", "messages", "response_format", "provider", "max_tokens",
+                                     "temperature", "reasoning"})
+_FREE_OPENROUTER_ROUTING = frozenset({"require_parameters", "allow_fallbacks", "max_price"})
+
+
+def _normal_host(host: str) -> str:
+    host = unquote(unquote(host)).strip().lower()
+    host = host.translate(str.maketrans("\u3002\uff0e\uff61", "...")).strip(".")
+    try:
+        return host.encode("idna").decode("ascii").lower().strip(".")
+    except UnicodeError:
+        return host
+
+
+def _paid_host(host: str) -> bool:
+    host = _normal_host(host)
+    if not host:
+        return False
+    return bool(_PAID_HOST_RE.search(host)) or any(host == h or host.endswith("." + h) for h in PAID_HOSTS)
+
+
+def _paid_url(url: str) -> bool:
+    """True when a destination is a known paid host, or is too ambiguous to judge."""
+    text = str(url).strip()
+    if "\\" in text or any(ch.isspace() or ord(ch) < 32 or ord(ch) == 127 for ch in text):
+        return True
+    try:
+        parsed = httpx.URL(text)
+        split = urlsplit(text)
+        hosts = {parsed.host, parsed.raw_host.decode("ascii", "replace"), split.hostname or ""}
+    except (httpx.InvalidURL, ValueError, TypeError, UnicodeError):
+        return True
+    if "://" in text and not parsed.host:
+        return True
+    if parsed.scheme and parsed.scheme not in ("http", "https"):
+        return True
+    if any(_paid_host(h) for h in hosts):
+        return True
+    return bool(_VERTEX_PATH_RE.search(unquote(unquote(split.path)).lower()))
+
+
+def _vertex(url: Optional[str], gateway: str) -> bool:
+    if "vertex" in str(gateway or "").lower():
+        return True
+    text = unquote(unquote(str(url or ""))).lower()
+    return bool(re.search(r"aiplatform|vertexai|/publishers/|/projects/[^/]+/locations/", text))
+
+
+def _zero_priced(body: Any) -> bool:
+    """Whether a request body has the exact shape of a verified free OpenRouter call."""
+    if not isinstance(body, dict) or not set(body) <= _FREE_OPENROUTER_FIELDS:
+        return False
+    routing = body.get("provider")
+    if not openrouter_free.free_id(body.get("model")) or not isinstance(routing, dict) \
+            or not set(routing) <= _FREE_OPENROUTER_ROUTING:
+        return False
+    cap = routing.get("max_price")
+    return isinstance(cap, dict) and {"prompt", "completion", "request", "image"} <= set(cap) and all(
+        type(v) in (int, float) and v == 0 for v in cap.values())
+
+
+def route_allowed(name: str, url: Optional[str] = None, *, gateway: str = "", free_body: Any = None,
+                  environ: Optional[dict[str, str]] = None) -> bool:
+    """Central decision on whether one inference request may leave this server.
+
+    `name` is the provider, `url` the destination, `gateway` a Gemini gateway label. `free_body`
+    is supplied only by the verified free OpenRouter transport.
+    """
+    if not free_only(environ):
+        return paid_allowed(environ) or not _vertex(url, gateway)
+    name = str(name or "").strip().lower()
+    if free_body is not None:
+        return name == "openrouter" and url == _FREE_OPENROUTER_URL and _zero_priced(free_body)
+    spec = PROVIDERS.get(name)
+    if spec is None or spec.paid or name == "openrouter":
+        return False
+    if "vertex" in str(gateway or "").lower():
+        return False
+    return url is None or not _paid_url(url)
+
+
+def require_authorized(name: str, url: Optional[str] = None, *, gateway: str = "", free_body: Any = None) -> None:
+    """Last check before a request leaves for a paid provider."""
+    if not route_allowed(name, url, gateway=gateway, free_body=free_body):
+        from portal.ai_provider import AIProviderError
+
+        raise AIProviderError("Paid AI providers are disabled on this server. Your saved work is preserved.",
+                              "AI_PERMISSION", 503)
+
+
+def authorized_gateways(gateways) -> list:
+    """The Gemini gateways that may be used now. Raises when every offered gateway is refused."""
+    allowed = [g for g in gateways if route_allowed("gemini", g[1], gateway=g[0])]
+    if gateways and not allowed:
+        require_authorized("gemini", gateways[0][1], gateway=gateways[0][0])
+    return allowed
+
+
+def no_redirects(client: Any) -> dict[str, bool]:
+    """Keep a checked request from being redirected to an unchecked host."""
+    if not paid_allowed() and getattr(client, "follow_redirects", False) is True:
+        return {"follow_redirects": False}
+    return {}
+
+
+def _configured_url(spec: ProviderSpec, env) -> str:
+    return str(env.get(spec.url_env) or "").strip() or spec.default_url
+
+
 def select_model(spec: ProviderSpec, *, environ: Optional[dict[str, str]] = None, want_tier: Optional[str] = None) -> str:
     env = os.environ if environ is None else environ
     tier = want_tier if want_tier is not None else model_tiers.tier()
+    if spec.name == "openrouter" and free_openrouter(env):
+        return openrouter_free.ROUTER.selected(tier)
     if tier == model_tiers.LIGHT and not model_tiers.strict():
         for var in spec.light_model_envs:
             val = str(env.get(var) or "").strip()
@@ -284,6 +446,12 @@ def is_paid_model(spec: ProviderSpec, model: Optional[str] = None) -> bool:
 def is_authorized(spec: ProviderSpec, *, explicit: bool = False, environ: Optional[dict[str, str]] = None) -> bool:
     """Return True if a provider may be called under current paid-provider policy."""
     env = os.environ if environ is None else environ
+    if spec.name == "openrouter" and free_openrouter(env):
+        return openrouter_free.allowed_config(env)
+    if free_only(env):
+        return route_allowed(spec.name, _configured_url(spec, env), environ=env)
+    if not route_allowed(spec.name, _configured_url(spec, env), environ=env):
+        return False
     model = select_model(spec, environ=env)
     if not is_paid_model(spec, model):
         return True
@@ -324,6 +492,7 @@ class ProviderBudget:
     def check_before_call(self) -> None:
         from portal.ai_provider import AIProviderError
 
+        attempt_ledger.require()
         max_calls = self._limit("SRIT_MAX_PROVIDER_CALLS")
         max_tokens = self._limit("SRIT_MAX_PROVIDER_TOKENS")
         with self._lock:
@@ -351,10 +520,14 @@ class ProviderBudget:
     def remaining(self) -> dict[str, Optional[int]]:
         max_calls = self._limit("SRIT_MAX_PROVIDER_CALLS")
         max_tokens = self._limit("SRIT_MAX_PROVIDER_TOKENS")
+        physical = attempt_ledger.remaining()
         with self._lock:
+            left = None if max_calls is None else max(0, max_calls - self.calls)
+            if physical is not None:
+                left = physical if left is None else min(left, physical)
             return {
                 "callsUsed": self.calls,
-                "callsRemaining": None if max_calls is None else max(0, max_calls - self.calls),
+                "callsRemaining": left,
                 "tokensUsed": self.tokens,
                 "tokensRemaining": None if max_tokens is None else max(0, max_tokens - self.tokens),
             }
@@ -392,29 +565,32 @@ class ProviderAdapter:
     def __init__(self, spec: ProviderSpec) -> None:
         self.spec = spec
         self._key_cooldowns: dict[str, float] = {}
+        self._held: dict[str, int] = {}
         self._rr_idx = 0
 
     def endpoint(self, environ: Optional[dict[str, str]] = None) -> str:
         env = os.environ if environ is None else environ
-        val = str(env.get(self.spec.url_env) or "").strip()
-        return val or self.spec.default_url
+        return _configured_url(self.spec, env)
 
     def ordered_keys(self, environ: Optional[dict[str, str]] = None) -> list[str]:
+        """Keys that may be used now. Keys in cooldown are left out."""
         keys = [k for _, k in discover_keys(self.spec.name, environ=environ)]
-        if len(keys) <= 1:
-            return keys
-        start = self._rr_idx % len(keys)
-        self._rr_idx = (self._rr_idx + 1) % len(keys)
-        rotated = keys[start:] + keys[:start]
-        now = time.monotonic()
-        ready = [k for k in rotated if self._key_cooldowns.get(k, 0.0) <= now]
-        return ready or rotated
+        if len(keys) > 1:
+            start = self._rr_idx % len(keys)
+            self._rr_idx = (self._rr_idx + 1) % len(keys)
+            keys = keys[start:] + keys[:start]
+        return [k for k in keys if not self.cooling(k)]
 
-    def cooldown(self, key: str, seconds: float) -> None:
+    def cooling(self, key: str) -> bool:
+        return self._key_cooldowns.get(key, 0.0) > time.monotonic()
+
+    def cooldown(self, key: str, seconds: float, status: int = 429) -> None:
         self._key_cooldowns[key] = max(self._key_cooldowns.get(key, 0.0), time.monotonic() + seconds)
+        self._held[key] = status
 
     def clear_cooldowns(self) -> None:
         self._key_cooldowns.clear()
+        self._held.clear()
 
     def build_request(
         self, system_prompt: str, user_prompt: str, model: str, api_key: str, *, json_mode: bool = True
@@ -439,11 +615,17 @@ class ProviderAdapter:
         """
         from portal.reliability import provider_gate
 
+        url = self.endpoint()
+        require_authorized(self.spec.name, url)
         keys = self.ordered_keys()
         if not keys:
+            held = [k for _, k in discover_keys(self.spec.name)]
+            if held:  # Every key is cooling down, so answer as the provider last did.
+                status = 429 if any(self._held.get(k) == 429 for k in held) else self._held.get(held[0], 429)
+                return httpx.Response(status, json={"error": {"message": "Cooldown in effect"}}), \
+                    select_model(self.spec), ""
             return None, select_model(self.spec), ""
         model = select_model(self.spec)
-        url = self.endpoint()
         gate = provider_gate(self.spec.name)
         deadline = time.monotonic() + max(5.0, float(total_budget))
         last_resp: Optional[httpx.Response] = None
@@ -453,6 +635,8 @@ class ProviderAdapter:
             for api_key in keys:
                 if time.monotonic() >= deadline:
                     return last_resp, model, last_key
+                if self.cooling(api_key):
+                    continue
                 BUDGET.check_before_call()
                 headers, payload = self.build_request(
                     system_prompt, user_prompt, model, api_key, json_mode=self.spec.supports_json_mode
@@ -460,7 +644,12 @@ class ProviderAdapter:
                 last_key = api_key
                 try:
                     async with gate.slot():
-                        resp = await client.post(url, headers=headers, json=payload)
+                        require_authorized(self.spec.name, url)
+                        if self.cooling(api_key):
+                            continue
+                        resp = await job_metrics.measure(
+                            lambda: client.post(url, headers=headers, json=payload, **no_redirects(client)),
+                            provider=self.spec.name)
                 except httpx.HTTPError:
                     continue
                 last_resp = resp
@@ -472,7 +661,7 @@ class ProviderAdapter:
                     BUDGET.record(tokens)
                     return resp, model, api_key
                 if resp.status_code in (401, 403):
-                    self.cooldown(api_key, 3600.0)
+                    self.cooldown(api_key, 3600.0, resp.status_code)
                     continue
                 if resp.status_code == 429:
                     self.cooldown(api_key, _retry_after_seconds(resp, 45.0))
@@ -523,6 +712,24 @@ class OpenAICompatibleAdapter(ProviderAdapter):
         return content
 
 
+class OpenRouterAdapter(OpenAICompatibleAdapter):
+    async def complete_json(self, client, system_prompt, user_prompt, *, total_budget=60.0, retry_rounds=2):
+        if not free_openrouter():
+            return await super().complete_json(client, system_prompt, user_prompt,
+                                               total_budget=total_budget, retry_rounds=retry_rounds)
+        import json
+
+        out = await openrouter_free.ROUTER.generate(client, system_prompt, user_prompt, total_budget,
+                                                    max_attempts=min(openrouter_free.MAX_ATTEMPTS, max(1, retry_rounds)))
+        if out.answer is not None:
+            return httpx.Response(200, json={"choices": [{"finish_reason": "stop", "message": {
+                "content": json.dumps(out.answer, ensure_ascii=False)}}]}), out.model, ""
+        if out.failure in ("timeout", "network", "busy"):
+            return None, out.model, ""
+        return httpx.Response(out.error().status_code if out.failure != "credential" else 401,
+                              json={"error": {"message": out.reason}}), out.model, ""
+
+
 class AnthropicAdapter(ProviderAdapter):
     def build_request(
         self, system_prompt: str, user_prompt: str, model: str, api_key: str, *, json_mode: bool = True
@@ -553,7 +760,9 @@ class AnthropicAdapter(ProviderAdapter):
         blocks = data.get("content")
         if not isinstance(blocks, list):
             raise ValueError("Missing content blocks")
-        texts = [str(b.get("text") or "") for b in blocks if isinstance(b, dict) and b.get("type") == "text"]
+        texts = [b.get("text") or "" for b in blocks if isinstance(b, dict) and b.get("type") == "text"]
+        if not all(isinstance(t, str) for t in texts):
+            raise ValueError("Non-text content block")
         joined = "".join(texts).strip()
         if not joined:
             raise ValueError("Empty completion")
@@ -564,6 +773,8 @@ ADAPTERS: dict[str, ProviderAdapter] = {
     name: (
         AnthropicAdapter(spec)
         if spec.protocol == "anthropic"
+        else OpenRouterAdapter(spec)
+        if name == "openrouter"
         else OpenAICompatibleAdapter(spec)
         if spec.protocol == "openai_compatible"
         else ProviderAdapter(spec)
@@ -572,12 +783,23 @@ ADAPTERS: dict[str, ProviderAdapter] = {
 }
 
 
+# Providers with an implemented grounded web search path. Others serve generation only.
+SEARCH_PROVIDERS = frozenset({"gemini", "openai"})
+
+
+def supports(provider: str, capability: str) -> bool:
+    if capability == "search":
+        return provider in SEARCH_PROVIDERS and route_allowed(provider, _configured_url(PROVIDERS[provider], os.environ))
+    return capability == "generation" and provider in PROVIDERS
+
+
 def configured_chain(environ: Optional[dict[str, str]] = None) -> list[str]:
     """Return ordered list of authorized configured provider IDs."""
     env = os.environ if environ is None else environ
     pref = str(env.get("AI_PROVIDER") or "auto").strip().lower()
     if pref and pref != "auto":
-        if pref in PROVIDERS and discover_keys(pref, environ=env):
+        if pref in PROVIDERS and discover_keys(pref, environ=env) and (
+                not free_only(env) or is_authorized(PROVIDERS[pref], explicit=True, environ=env)):
             chain = [pref]
         else:
             return []
@@ -618,6 +840,8 @@ def provider_readiness_summary(*, include_var_names: bool = False, environ: Opti
             "paid": paid,
             "authorized": is_authorized(spec, explicit=(str(env.get("AI_PROVIDER") or "").strip().lower() == name), environ=env),
         }
+        if name == "openrouter" and free_openrouter(env):
+            item["freeRouting"] = openrouter_free.ROUTER.diagnostics()
         if include_var_names:
             item["keyVarNames"] = [label for label, _ in found]
         out[name] = item

@@ -93,9 +93,13 @@ _SCALES = {}
 for _dimension, _entries in {
     "force": {"n": "1", "kn": "1000", "mn": "1000000"},
     "pressure": {"pa": "1", "kpa": "1000", "mpa": "1000000", "gpa": "1000000000"},
-    "energy": {"j": "1", "kj": "1000", "mj": "1000000", "gj": "1000000000"},
+    "energy": {"j": "1", "kj": "1000", "mj": "1000000", "gj": "1000000000", "wh": "3600", "kwh": "3600000"},
     "length": {"mm": "0.001", "cm": "0.01", "m": "1", "km": "1000"},
     "time": {"ms": "0.001", "s": "1", "min": "60", "hours": "3600"},
+    # "mw", "mwh" and "mv" are left out: case folding merges milli and mega.
+    "power": {"w": "1", "kw": "1000"},
+    "frequency": {"hz": "1", "khz": "1000"},
+    "voltage": {"v": "1", "kv": "1000"},
 }.items():
     for _name, _factor in _entries.items():
         _SCALES[_name] = (_dimension, Decimal(_factor))

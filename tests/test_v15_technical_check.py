@@ -49,7 +49,7 @@ def test_long_reports_are_checked_in_small_batches():
     filler = "This paragraph describes one stage of the method with enough words to be checked. "
     plan["body"][1][2][1][1] = WRONG + " " + filler * 3
     for n in range(12):
-        plan["body"][1][2].append(["p", filler * (1 + n % 4)])
+        plan["body"][1][2].append(["p", f"Stage {n}. " + filler * (1 + n % 4)])
     sent = []
 
     async def call(prompt, payload):

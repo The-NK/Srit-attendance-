@@ -969,6 +969,16 @@ async def _checked_figure(page, spec, kind, group, subject, notes, used, analysi
                     issue = diagram_semantics.unperformed_check(fig[1], fig[3], analysis)
                     if issue:
                         raise ValueError(issue)
+            if prewriting is not None and len(fig) > 3 and expected not in ("bar", "line"):
+                from . import diagram_semantics, evidence as contract_state, reliability
+
+                if reliability.enabled_for(contract_state.active.get()):
+                    checked = diagram_semantics.enforce_diagram(
+                        fig, subject, str(prewriting.get("method") or ""), _page_prose(page),
+                        strict=attempt < max_repairs)
+                    if checked != fig:
+                        fig = checked
+                        sig = (fig[1], json.dumps(fig[3], sort_keys=True))
             if sig in used:
                 raise ValueError("Duplicate figure. Use a distinct subject-specific illustration.")
             if expected in ("bar", "line"):
@@ -1226,9 +1236,19 @@ def _diagram_kind_for(k: str, idx: int, group: Any) -> str:
     return "flow"
 
 
+def _call_key(instruction, payload, search=False):
+    return "call:" + digest((instruction, payload)) + ":" + digest(("search" if search else "json", instruction))
+
+
 async def _cached_call(instruction, payload, search=False):
-    key = "call:" + digest((instruction, payload)) + ":" + digest(("search" if search else "json", instruction))
-    return await stage(key, provider_call, instruction, payload, search)
+    return await stage(_call_key(instruction, payload, search), provider_call, instruction, payload, search)
+
+
+def _provider_outage(exc):
+    """Whether the provider could not serve a request, so no correction was attempted."""
+    from .review_speed import outage
+
+    return outage(exc)
 
 
 async def provider_call(instruction: str, payload: Any, search: bool = False, timeout: float = 60.0) -> Any:
@@ -1241,7 +1261,20 @@ async def provider_call(instruction: str, payload: Any, search: bool = False, ti
     with model_tiers.scope(instruction):
         if model_tiers.tier() == model_tiers.CAPABLE and timeout == 60.0:
             timeout = model_tiers.budget()[1]
-        return await _provider_call(instruction, payload, search, timeout)
+        from . import recovery_engine
+
+        observed = recovery_engine.current.get()
+        if observed is None:
+            return await _provider_call(instruction, payload, search, timeout)
+        name = (model_tiers.current.get() or ("",))[0] or str(instruction)[:60]
+        try:
+            answer = await _provider_call(instruction, payload, search, timeout)
+        except ValueError as exc:
+            if getattr(exc, "provider_failure", False):
+                observed.failed(exc.provider_code, name)
+            raise
+        observed.succeeded(name)
+        return answer
 
 
 async def _provider_call(instruction: str, payload: Any, search: bool = False, timeout: float = 60.0) -> Any:
@@ -1281,7 +1314,17 @@ async def _provider_call(instruction: str, payload: Any, search: bool = False, t
                 from portal import ai_provider
 
                 delay = float(2 ** (attempt + 1)) if attempt < 4 else 25.0
-                if ai_provider.get_ai_provider_status().get("provider") == "gemini":
+                now_status = ai_provider.get_ai_provider_status()
+                fallback = ai_provider.free_fallback_wait(now_status.get("providerChain"), instruction)
+                if fallback is not None and set(now_status["providerChain"]) <= {"gemini", "openrouter"}:
+                    earliest = fallback
+                    if "gemini" in now_status["providerChain"]:
+                        r, keys = ai_provider.router, ai_provider._get_gemini_api_keys()
+                        if r.allowed and r.eligible(keys):
+                            earliest = min(earliest, r.wait_seconds(keys))
+                    if earliest > 0:
+                        delay = max(delay, earliest + 0.25)
+                elif now_status.get("provider") == "gemini":
                     r = ai_provider.router
                     if not r.allowed or not r.eligible(ai_provider._get_gemini_api_keys()):
                         raise
@@ -1289,7 +1332,12 @@ async def _provider_call(instruction: str, payload: Any, search: bool = False, t
                     if earliest > 0:
                         delay = max(delay, earliest + 0.25)
                 # Daily quotas and permission problems should fail promptly.
-                if waited + delay > 240:
+                if waited + delay > 240 or not model_tiers.model_health.may_retry(delay):
+                    raise
+                from . import recovery_engine
+
+                observed = recovery_engine.current.get()
+                if observed is not None and not observed.allow_backoff(delay):
                     raise
                 logger.info("Report AI request temporarily unavailable (%s); retrying in %.1f seconds.", exc.code, delay)
                 await asyncio.sleep(delay)
@@ -1412,7 +1460,9 @@ async def discover_sources(
     if len(found) < min_required:
         add_papers(await scholarly_sources(topic))
     if len(found) < min_required:
-        _, papers = await asyncio.gather(
+        from portal.host_limits import gather
+
+        _, papers = await gather(
             search(f"Academic studies and official technical guidance on {topic}"),
             scholarly_sources(topic, retry=True),
         )
@@ -1555,7 +1605,9 @@ async def _expand_short_pages_async(
                         pages_out[i]["table"] = cand["table"]
 
     groups = [short_indices[s : s + 2] for s in range(0, len(short_indices), 2)]
-    await asyncio.gather(*(_expand_group(g) for g in groups))
+    from portal.host_limits import gather
+
+    await gather(*(_expand_group(g) for g in groups))
 
 
 def _sanitize_citations(text: str, max_src: int) -> str:
@@ -1563,7 +1615,9 @@ def _sanitize_citations(text: str, max_src: int) -> str:
     if not text:
         return text
 
-    merged = merge_citations(text)
+    from .citation_ranges import expand_citations
+
+    merged = merge_citations(expand_citations(text))
     seen_in_para: set[int] = set()
     kept_total = 0
     # Evidence-led reports check support sentence by sentence, so each sentence keeps its own citation.
@@ -2016,7 +2070,8 @@ def rebalance_adjacent_pages(plan: dict[str, Any], kind: str) -> int:
             prev_is_p = len(blks_a) >= 2 and blks_a[-2][0] == "p"
             cand_txt = str(blks_a[-1][1])
             page_a_has_visual = any(b[0] in ("fig", "table", "eq", "code") for b in blks_a)
-            if prev_is_p and not (page_a_has_visual and _has_visual_reference(cand_txt)):
+            if prev_is_p and not (page_a_has_visual and _has_visual_reference(cand_txt)) \
+                    and not _protected_analysis_indices(plan, [blks_a[-1]]):
                 if not blks_b or blks_b[0][0] == "p":
                     para = blks_a.pop()
                     blks_b.insert(0, para)
@@ -2028,7 +2083,8 @@ def rebalance_adjacent_pages(plan: dict[str, Any], kind: str) -> int:
             next_is_p = len(blks_b) >= 2 and blks_b[1][0] == "p"
             cand_txt = str(blks_b[0][1])
             page_b_has_visual = any(b[0] in ("fig", "table", "eq", "code") for b in blks_b)
-            if next_is_p and not (page_b_has_visual and _has_visual_reference(cand_txt)):
+            if next_is_p and not (page_b_has_visual and _has_visual_reference(cand_txt)) \
+                    and not _protected_analysis_indices(plan, [blks_b[0]]):
                 para = blks_b.pop(0)
                 blks_a.append(para)
                 moves += 1
@@ -2255,6 +2311,8 @@ def _assign_academic_analysis(specs, prewriting, kind, worked_index):
             "The server will insert the planned executable example here. Explain its purpose, "
             "invariants and edge cases without repeating the code."
         )
+        if code.get("note"):
+            sp["codeInstruction"] += " State this about the example: " + code["note"]
         _set_words(sp, min(sp["targetWords"], max(100, 330 - 13 * len(code["source"].splitlines())
                                                 - (150 if sp["draw"] else 0))))
 
@@ -2384,6 +2442,8 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
         if requirement not in requirements:
             requirements.append(requirement)
     layout = section_plan(k, total)
+    from . import attempt_need
+
     prewriting = None
     analysis = None
     analysis_text = ""
@@ -2396,7 +2456,8 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
             (raw, supplied_notes, k, total, research_record, academic_plan.PROMPT, d.get("sdgs"))
         )
         prewriting = await stage(
-            plan_key, academic_plan.create, d, layout, subject_contract, research_record, provider_call,
+            plan_key, academic_plan.create, d, layout, subject_contract, research_record,
+            attempt_need.planning_call(provider_call, len(layout)),
             MINI_TOPICS, seed[k].get("sections", []), planning_chapters,
         )
         stale_issue = academic_plan.saved_plan_issue(prewriting, raw, subject_contract.get("disciplines", []))
@@ -2425,19 +2486,41 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                 if found and analysis_validity.restated_step(spec, found):
                     verdict = await stage(key + ":reviewed", check, spec, raw, provider_call, *args)
                     found = verdict.get("issue", "") if isinstance(verdict, dict) else ""
+                settled[key] = verdict
                 return found
 
-            issue = await judged(
-                "analysis-formula-v15:" + digest((raw, spec, academic_plan.FORMULA_PROMPT, academic_plan.REALISM_PROMPT)),
-                academic_plan.formula_check,
+            settled = {}
+
+            from . import verified_analysis
+
+            # Fixed analysis text cannot be repaired later, so every later gate judges it here first.
+            cited = {str(e["citation"]): e for e in research_record.get("entries") or [] if e.get("citation")}
+            issue = verified_analysis.preflight(
+                spec, d, cited, coherence=bool(research_record.get("expansion")),
             )
+            if issue.startswith("Measured claims require") and not str(supplied_notes or "").strip():
+                # One word in an input's name does not justify planning the whole report again.
+                renamed = verified_analysis.assumed_inputs(spec)
+                if renamed and not verified_analysis.preflight(
+                        renamed, d, cited, coherence=bool(research_record.get("expansion"))):
+                    from . import analysis_chain
+
+                    solved = analysis_chain.solve(renamed)
+                    source = (prewriting.get("code") or {}).get("source")
+                    if not source or not academic_plan.code_issue(source, solved):
+                        spec, issue = renamed, ""
+                        prewriting = dict(prewriting, analysisSpec=renamed, analysis=solved)
+            if not issue:
+                issue = await judged(
+                    "analysis-formula-v15:" + digest((raw, spec, academic_plan.FORMULA_PROMPT, academic_plan.REALISM_PROMPT)),
+                    academic_plan.formula_check,
+                )
             if not issue and (research_record.get("expansion") or 0) >= 4:
                 method = str(prewriting.get("method") or "")
                 validity_key = "analysis-validity-v2:" + digest((raw, spec, method, analysis_validity.METHOD_PROMPT))
                 issue = await judged(validity_key, analysis_validity.check, supplied_notes, method)
                 if not issue and spec.get("sensitivity"):
-                    verdict = await stage(validity_key, analysis_validity.check, spec, raw, provider_call,
-                                          supplied_notes, method)
+                    verdict = settled[validity_key]  # The verdict that just cleared this analysis.
                     coupled = verdict.get("coupled") if isinstance(verdict, dict) else None
                     if coupled:
                         from .analysis_chain import without_coupled
@@ -2468,7 +2551,10 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                 MINI_TOPICS, seed[k].get("sections", []), planning_chapters, correction=issue,
             )
         if prewriting.get("code"):
-            code_issue = academic_plan.code_issue(prewriting["code"]["source"], prewriting.get("analysis"))
+            code_issue = academic_plan.code_issue(prewriting["code"]["source"], prewriting.get("analysis"),
+                                                  planning=(research_record.get("expansion") or 0) >= 4)
+            if not code_issue and (research_record.get("expansion") or 0) >= 4:
+                code_issue = academic_plan.planned_code_issue(prewriting["code"]["source"], prewriting.get("analysis"))
             if code_issue:
                 prewriting = await academic_plan.repair_saved_code(prewriting, d, provider_call, code_issue)
                 from . import checkpoints
@@ -2476,6 +2562,10 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                 job = checkpoints.current.get()
                 if job is not None:
                     job.put(plan_key, prewriting)
+            elif (research_record.get("expansion") or 0) >= 4:
+                from .code_alignment import annotate
+
+                prewriting = dict(prewriting, code=annotate(dict(prewriting["code"]), prewriting.get("analysis")))
         from .content_recovery import selected_sdgs
 
         prewriting = dict(prewriting, selectedSdgs=selected_sdgs(d))
@@ -2507,6 +2597,16 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                        for c in doubtful},
                 }
         prewriting = dict(prewriting, screening=academic_plan.SCREENING)
+        if (research_record.get("expansion") or 0) >= 4:
+            from . import bibliography
+
+            if bibliography.duplicates(research_record.get("entries") or []):
+                research_record, prewriting = bibliography.merge(research_record, prewriting, k, d.get("userRefs"))
+                src = [tuple(s) for s in research_record["sources"]]
+                facts = research_record["reading"]
+                max_src = len(src)
+                flags = list(dict.fromkeys(list(flags) + list(research_record.get("limitations") or [])))
+                subject_contract = evidence_contract.build_contract(d, src, facts, inferred=inferred)
         if prewriting.get("rejectedSources"):
             research_record, prewriting = research_ledger.remove_rejected(
                 research_record, prewriting, k, d.get("userRefs")
@@ -2542,6 +2642,9 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                 from . import entailment
 
                 subject_contract["entailment"] = entailment.VERSION
+                from . import reliability
+
+                subject_contract[reliability.FIELD] = reliability.VERSION
                 if k == "caseStudy" and analysis and not prewriting.get("code"):
                     layout, prewriting = room_for_results(layout, prewriting, analysis)
         for source, entry in zip(subject_contract["sources"], research_record["entries"]):
@@ -2645,6 +2748,7 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
         # Checkpoint only a complete, verified outline, never either raw provider reply.
         step2_prompt = prompt
         for s2_try in range(2):
+            attempt_need.ahead(len(layout), subject_contract.get("academicVersion") == 15)
             cand = await provider_call(step2_prompt, payload)
             if isinstance(cand, list) and len(cand) == 1 and isinstance(cand[0], dict):
                 cand = cand[0]
@@ -2690,7 +2794,7 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
             except RequiredFormulaError:
                 raise
             except ValueError as err:
-                if s2_try:
+                if s2_try or _provider_outage(err):
                     raise
                 logger.info("Step 2 outline validation failed (%s); retrying once.", err)
                 step2_prompt = prompt + f"\nREPAIR REQUIRED: Your previous outline failed validation ({err}). " + consistency_clause
@@ -3202,8 +3306,9 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                             # Preserve usable content for a previously missing page.
                             # Final assembly and evidence checks still apply.
                             mapped[sp["pageId"]] = cand
-            except Exception:
-                pass
+            except Exception as exc:
+                if _provider_outage(exc):
+                    raise  # Saving this batch would keep its defective pages for good.
             still_defective = [
                 sp for sp in defective
                 if _page_defect_reason(mapped.get(sp["pageId"]), sp)
@@ -3221,8 +3326,9 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                             issue = _page_defect_reason(cand, sp)
                             if not issue or issue.startswith("returned "):
                                 mapped[sp["pageId"]] = cand
-                except Exception:
-                    pass
+                except Exception as exc:
+                    if _provider_outage(exc):
+                        raise
 
         ordered: list[dict[str, Any]] = []
         for sp in batch:
@@ -3243,7 +3349,14 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
         return ordered
 
     section_key = digest((instruction, page_payload))
-    batch_results = await asyncio.gather(*(
+    attempt_need.writing(
+        ((f"sections[{b[0]['pageId']}]:{section_key}",
+          _call_key(instruction, dict(page_payload, pages=b, allPagesOverview=all_pages_overview))) for b in batches),
+        subject_contract.get("academicVersion") == 15,
+    )
+    from portal.host_limits import gather
+
+    batch_results = await gather(*(
         stage(f"sections[{b[0]['pageId']}]:{section_key}", _run_batch, b) for b in batches
     ))
     result: list[dict[str, Any]] = [obj for group_objs in batch_results for obj in group_objs]
@@ -3286,7 +3399,9 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
             ans = await _cached_call(tbl_prompt, payload)
             if isinstance(ans, dict):
                 return _parse_optional_table(ans.get("table"))
-        except Exception:
+        except Exception as exc:
+            if _provider_outage(exc):
+                raise
             return None
         return None
 
@@ -3439,10 +3554,10 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                     blocks.append(tbl_block)
                     tbl_inserted = True
             if prewriting is not None and prewriting.get("code") and sp.get("codeSection") == z:
+                from .code_alignment import label as code_label
+
                 checked_code = prewriting["code"]
-                blocks.append(_clean_code_snippet(
-                    checked_code["source"], checked_code["language"] + " · Illustrative implementation"
-                ))
+                blocks.append(_clean_code_snippet(checked_code["source"], code_label(checked_code)))
             elif part.get("code") and not (prewriting is not None and prewriting.get("code")):
                 code_blk = _clean_code_snippet(part.get("code"), part.get("codeLabel", ""))
                 crowded = (
@@ -3698,6 +3813,10 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
     validate_plan_v4_guards(plan, k)
     from portal.pdf_engine.semantic_v9 import validate_semantics
 
+    from .performance_recovery import recover_generated_performance
+
+    if recover_generated_performance(plan, supplied_notes):
+        verify_claims(plan, supplied_notes, teaching)
     verify_claims(plan, supplied_notes, teaching)
     validate_semantics(plan)
     audit(raw, plan)
@@ -3850,29 +3969,14 @@ def _split_complete_sentences(text: str) -> list[str]:
 
 
 def _protected_analysis_indices(plan: dict[str, Any], blocks: list[Any]) -> set[int]:
-    from . import evidence
+    from . import evidence, verified_analysis
     from .analysis_chain import solve
-    from .display_consistency import display_notation
 
     contract = evidence.active.get() or evidence.trusted(plan.get("evidenceContract"))
-    analysis = None
     if contract and contract.get("analysisSpec"):
-        analysis = solve(contract["analysisSpec"])
-    elif isinstance(plan.get("academicPlan"), dict):
-        analysis = plan["academicPlan"].get("analysis")
-    if not analysis:
-        return set()
-
-    def canonical(value):
-        return " ".join(display_notation(str(value)).split())
-
-    protected = {canonical(value) for value in analysis.get("paragraphs", [])}
-    protected |= {canonical(clean_soft(value, value)) for value in analysis.get("paragraphs", [])}
-    return {
-        i for i, block in enumerate(blocks)
-        if isinstance(block, (list, tuple)) and len(block) >= 2
-        and block[0] == "p" and canonical(block[1]) in protected
-    }
+        solve(contract["analysisSpec"])
+    fixed = verified_analysis.guard(plan)
+    return {i for i, block in enumerate(blocks) if fixed(block)}
 
 
 def _trim_overflow_blocks_sentence_safe(
@@ -3979,7 +4083,9 @@ async def repair_length_async(
                 "No markdown, no LaTeX, no repeated sentences, no filler.",
                 dict(paragraphs=old),
             )
-        except Exception:
+        except Exception as exc:
+            if _provider_outage(exc):
+                raise
             return False
         new = result.get("paragraphs") if isinstance(result, dict) else None
         if not isinstance(new, list) or len(old) != len(new):
@@ -4033,6 +4139,7 @@ async def repair_length_async(
         reduction = int(all_words * (1 - prose_ratio))
         target_words = max(int(editable_words * 0.4), editable_words - reduction)
 
+    down = None
     if allow_ai:
         try:
             result = await _cached_call(
@@ -4043,8 +4150,9 @@ async def repair_length_async(
                 "source numbers and findings. Keep exactly the same number of paragraphs. No markdown or LaTeX.",
                 dict(paragraphs=old),
             )
-        except Exception:
+        except Exception as exc:
             result = None
+            down = exc if _provider_outage(exc) else None
         new = result.get("paragraphs") if isinstance(result, dict) else None
         if isinstance(new, list) and len(old) == len(new):
             new_clean = [clean(s, kind=kind, strip_abstract_cits=is_abs) for s in new]
@@ -4086,6 +4194,8 @@ async def repair_length_async(
                     )
                     del blocks[index]
                     return True
+    if down is not None:
+        raise down  # Neither the provider nor local trimming fitted the page.
     return False
 
 
@@ -4155,6 +4265,8 @@ async def repair_density_async(
         low, high = scale.get(n, (1.25, 1.45))
         return f"{max(words + 1, int(words * low))}-{max(words + 2, int(words * high))}"
 
+    down = []
+
     async def propose(rows: list[tuple[int, list[str], str]]) -> dict[int, Any]:
         pages = []
         for n, old, problem in rows:
@@ -4181,7 +4293,9 @@ async def repair_density_async(
                 "Do not pad with repetition.",
                 {"title": draft.get("title", ""), "pages": pages},
             )
-        except Exception:
+        except Exception as exc:
+            if _provider_outage(exc):
+                down.append(exc)
             return {}
         if not isinstance(answer, dict):
             return {}
@@ -4254,6 +4368,8 @@ async def repair_density_async(
     # One corrective round: an identical request would return the same cached answer.
     for _round in range(2):
         proposed = await propose([(n, old, problem) for n, _, _, old, problem in pending])
+        if down:
+            break  # Nothing was proposed, so there is nothing to correct.
         retry = []
         for n, blocks, indices, old, _ in pending:
             try:
@@ -4358,7 +4474,9 @@ async def repair_arithmetic_async(kind: str, plan: dict[str, Any]) -> bool:
             "Keep the exact wording, sentence count, citations [n], symbols, and units intact.",
             {"title": draft.get("title", ""), "fixes": items},
         )
-    except Exception:
+    except Exception as exc:
+        if _provider_outage(exc):
+            raise
         return False
 
     if not isinstance(answer, dict) or not isinstance(answer.get("fixes"), list):

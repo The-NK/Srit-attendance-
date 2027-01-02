@@ -27,6 +27,7 @@ from portal.auth import (
     resolve_actor,
     set_user_cookie,
 )
+from portal import incidents
 from portal.pdf_engine import checkpoints
 from portal.pdf_engine.provenance import ModelMeasurement, UnsupportedMeasurement, UnsupportedQuantity
 from portal.pdf_engine.semantic_v9 import PerformanceEvidenceError, check_performance
@@ -89,6 +90,8 @@ from portal.templates_repo import (
 
 from contextlib import asynccontextmanager
 from portal.report_runtime import run_render
+from portal import host_limits
+import itertools
 
 
 @asynccontextmanager
@@ -434,6 +437,7 @@ def clear_guest_data(request: Request):
             ).fetchall()
             for dr in draft_rows:
                 invalidate_draft_renders(actor.owner_id, dr["id"])
+                checkpoints.remove_draft(actor.owner_id, dr["id"])
             files = conn.execute(
                 "SELECT stored_path FROM assignment_files WHERE owner_id = ?",
                 (actor.owner_id,),
@@ -454,6 +458,7 @@ def clear_guest_data(request: Request):
             conn.execute("DELETE FROM tool_checkpoints WHERE owner_id = ?", (actor.owner_id,))
             if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='ppt_operation_leases'").fetchone():
                 conn.execute("DELETE FROM ppt_operation_leases WHERE owner_id = ?", (actor.owner_id,))
+        incidents.forget(actor.owner_id)
     resp = JSONResponse(content={"ok": True, "cleared": True}, headers={"Cache-Control": "no-store"})
     clear_guest_cookie(resp, request)
     return resp
@@ -831,7 +836,9 @@ async def update_assignment_draft(draft_id: str, request: Request):
             raise HTTPException(status_code=422, detail="Choose a whole number of pages.")
         try:
             tp_int = int(tp_raw)
-        except (TypeError, ValueError):
+        except (TypeError, ValueError, OverflowError):
+            raise HTTPException(status_code=422, detail="Choose a whole number of pages.")
+        if isinstance(tp_raw, float) and tp_raw != tp_int:
             raise HTTPException(status_code=422, detail="Choose a whole number of pages.")
         if report_type == "mini" and not (12 <= tp_int <= 24):
             raise HTTPException(status_code=422, detail="Mini Project total PDF pages must be between 12 and 24.")
@@ -1164,19 +1171,28 @@ def _load_prepared_seminar_photos(files: list[dict[str, Any]]) -> list[bytes]:
     photos: list[bytes] = []
     for f in files[:MAX_PHOTOS_PER_DRAFT]:
         spath = f.get("storedPath")
+        lost = "An uploaded photo is missing or damaged. Remove it and upload it again."
         if not spath or not Path(spath).exists():
-            continue
+            raise ValueError(lost)
         raw = Path(spath).read_bytes()
         rot = int(f.get("rotation") or 0) % 360
+        photos.append(_prepare_photo(raw, rot, lost))
+    return photos
+
+
+@host_limits.one_decode
+def _prepare_photo(raw: bytes, rot: int, lost: str) -> bytes:
+    try:
         with Image.open(io.BytesIO(raw)) as pic:
             pic = ImageOps.exif_transpose(pic).convert("RGB")
-            if rot:
-                pic = pic.rotate(-rot, expand=True)
-            pic.thumbnail((1800, 1800))
-            buf = io.BytesIO()
-            pic.save(buf, "JPEG", quality=90)
-            photos.append(buf.getvalue())
-    return photos
+    except (OSError, SyntaxError, ValueError, Image.DecompressionBombError):
+        raise ValueError(lost) from None
+    if rot:
+        pic = pic.rotate(-rot, expand=True)
+    pic.thumbnail((1800, 1800))
+    buf = io.BytesIO()
+    pic.save(buf, "JPEG", quality=90)
+    return buf.getvalue()
 
 
 def _prepare_render_input(existing: dict[str, Any], style_override: Optional[str]) -> dict[str, Any]:
@@ -1467,6 +1483,11 @@ def _prepare_render_input(existing: dict[str, Any], style_override: Optional[str
 _render_jobs: dict[str, dict[str, Any]] = {}
 RENDER_JOB_TTL_SECONDS = 900  # 15 minutes
 RENDER_JOB_MAX_ITEMS = 120
+RENDER_JOBS_ACTIVE = host_limits.ACTIVE_JOBS
+RENDER_JOBS_QUEUED = host_limits.QUEUED_JOBS
+RENDER_QUEUE_WAIT = host_limits.QUEUE_WAIT
+_QUEUED_STAGE = "Queued. Waiting for other reports to finish…"
+RENDER_JOB_INLINE_BYTES = host_limits.INLINE_BYTES
 
 
 def _job_active(job) -> bool:
@@ -1489,6 +1510,47 @@ def _prune_render_jobs() -> None:
         for jid, job in oldest[: len(_render_jobs) - RENDER_JOB_MAX_ITEMS]:
             if not _job_active(job):
                 _render_jobs.pop(jid, None)
+    for jid in host_limits.excess(_render_jobs, RENDER_JOB_INLINE_BYTES):
+        if not _job_active(_render_jobs[jid]):
+            _render_jobs.pop(jid, None)
+
+
+def _render_work():
+    """(photo weights of running generations, generations waiting in arrival order)."""
+    work = [j for j in list(_render_jobs.values()) if _job_active(j)]
+    work += [e for e in list(_direct_renders.values()) if not e["task"].done()]
+    waiting = sorted((w for w in work if w.get("turn")), key=lambda w: w["turn"])
+    return [w.get("weight", 0) for w in work if not w.get("turn")], waiting
+
+
+_render_turns = itertools.count(1)
+
+
+def _admit_render(existing) -> dict:
+    """Admit new work, or give it a place in the bounded queue. Refuse only when that is full."""
+    active, waiting = _render_work()
+    weight = host_limits.photo_bytes(existing.get("files"))
+    if not waiting and host_limits.admits(active, weight, RENDER_JOBS_ACTIVE):
+        return {"weight": weight, "turn": 0}
+    if len(waiting) >= RENDER_JOBS_QUEUED:
+        raise HTTPException(status_code=503, detail="Several reports are being generated. Please retry shortly.")
+    return {"weight": weight, "turn": next(_render_turns)}
+
+
+async def _await_turn(entry) -> None:
+    """Hold queued work before its pipeline, and so before any provider call."""
+    if not entry["turn"]:
+        return
+    loop = asyncio.get_running_loop()
+    deadline = loop.time() + RENDER_QUEUE_WAIT
+    while True:
+        active, waiting = _render_work()
+        if waiting and waiting[0] is entry and host_limits.admits(active, entry["weight"], RENDER_JOBS_ACTIVE):
+            entry["turn"] = 0
+            return
+        if loop.time() >= deadline:
+            raise HTTPException(status_code=503, detail="Several reports are being generated. Please retry shortly.")
+        await asyncio.sleep(0.2)
 
 
 class _QualityAuditError(ValueError):
@@ -1569,6 +1631,7 @@ def _render_binaries_sync(
             pass
         # An interrupted or truncated local export gets one uncached rebuild.
         # Do not retry the provider or redo the other styles.
+        incidents.repair("render-rebuild")
         binary = render_pdf_bytes(data, plan, template=pinned_tpl)
         if not (isinstance(binary, bytes) and binary.startswith(b"%PDF-") and binary.rstrip().endswith(b"%%EOF")):
             raise checkpoints.InvalidRender("Could not build a complete PDF for this style.")
@@ -1688,7 +1751,7 @@ def _internal_render_error(exc: Exception) -> HTTPException:
     import logging
     from .reliability import classify, new_reference
 
-    reference = new_reference()
+    reference = getattr(exc, "safe_reference", None) or incidents.current_reference() or new_reference()
     logging.getLogger(__name__).error(
         "Assignment rendering failed reference=%s type=%s", reference, type(exc).__name__
     )
@@ -1707,7 +1770,7 @@ def _safe_job_error(exc: HTTPException) -> tuple[str, dict]:
     from .reliability import classify, new_reference, unsafe_detail
 
     failure = classify(exc)
-    reference = new_reference()
+    reference = getattr(exc, "safe_reference", None) or new_reference()
     detail = exc.detail
     if isinstance(detail, dict):
         detail = detail.get("message") or failure.message
@@ -1716,19 +1779,74 @@ def _safe_job_error(exc: HTTPException) -> tuple[str, dict]:
         if getattr(exc, "safe_reference", None):
             message = str(detail)
             reference = exc.safe_reference
+            if reference not in message:
+                message = f"{failure.message} {failure.action} Reference: {reference}."
         else:
             message = f"{failure.message} {failure.action} Reference: {reference}."
     elif not isinstance(detail, str) or unsafe_detail(detail):
         message = f"The submitted request could not be processed. Reference: {reference}."
     else:
         message = _student_safe_academic_detail(detail)[:1500]
+        if getattr(exc, "safe_reference", None) and reference not in message:
+            message = f"{message} Reference: {reference}."
     logging.getLogger(__name__).warning(
-        "Assignment job failed reference=%s status=%s code=%s", reference, exc.status_code, failure.code,
+        "Assignment job failed reference=%s status=%s code=%s", reference, exc.status_code,
+        incidents.safe_code(failure.code),
     )
-    return message, {**failure.as_dict(), "message": message, "reference": reference}
+    details = {**failure.as_dict(), "message": message, "reference": reference}
+    if not re.fullmatch(r"[A-Z][A-Z0-9_]{0,63}", str(failure.code)):
+        details["code"] = f"HTTP_{exc.status_code}"
+    if failure.code == "RECOVERY_EXHAUSTED":
+        details.update(reference=getattr(exc, "safe_reference", reference), resumable=False)
+        if getattr(exc, "fresh_start", False):
+            details["freshStart"] = True
+    return message, details
 
 
 async def _execute_render_pipeline(owner_id, draft_id, req, progress_cb=None, job_id=None):
+    from . import ai_provider, job_metrics
+
+    metrics = job_metrics.start()
+    timeline = incidents.begin(owner_id, getattr(req, "action", "other"), "background" if job_id else "direct")
+    outcome, preflight, error = "failed", {}, None
+    try:
+        try:
+            report = ai_provider.preflight_capabilities()
+            preflight = {name: row.get("state") for name, row in report["capabilities"].items()}
+            incidents.capabilities(report, ai_provider.get_ai_provider_status().get("providerChain"))
+        except Exception:
+            pass  # Diagnostics only; keep whatever was read.
+        result = await _run_render_pipeline(owner_id, draft_id, req, progress_cb, job_id)
+        outcome = "done"
+        return result
+    except asyncio.CancelledError:
+        outcome = "cancelled"
+        raise
+    except HTTPException as exc:
+        error = exc
+        outcome = getattr(getattr(exc, "failure", None), "code", "") or str(exc.status_code)
+        raise
+    except Exception as exc:
+        error = exc
+        raise
+    finally:
+        reference = incidents.finish(timeline, metrics, error, cancelled=outcome == "cancelled")
+        try:
+            logging.getLogger(__name__).info("Assignment job metrics %s", json.dumps({
+                "outcome": outcome, "preflight": preflight, "storage": checkpoints.durability(),
+                **({"reference": reference} if reference else {}), **incidents.loggable(metrics.snapshot()),
+            }, sort_keys=True))
+            if getattr(metrics, "pages", None):
+                from . import stage_budget
+
+                logging.getLogger(__name__).info("Assignment stage budget %s", json.dumps(
+                    stage_budget.assess(incidents.loggable(metrics.snapshot()), metrics.pages), sort_keys=True))
+        except Exception:
+            pass
+        job_metrics.stop()
+
+
+async def _run_render_pipeline(owner_id, draft_id, req, progress_cb=None, job_id=None):
     existing = _load_owned_draft(draft_id, owner_id)
     default_id = checkpoints.digest((owner_id, draft_id))[:32]
     selected_id = job_id or req.jobId or default_id
@@ -1737,10 +1855,21 @@ async def _execute_render_pipeline(owner_id, draft_id, req, progress_cb=None, jo
         key = _checkpoint_key(existing, req)
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc))
-    with checkpoints.scope(identity, key, req.force):
+    budget = _recovery_budget(owner_id, draft_id, req, existing)
+    reference = budget.exhausted() if budget else None
+    fresh = bool(reference and req.freshStart and budget.take_fresh_start())
+    if reference and not fresh:
+        incidents.exhausted(budget, blocked=True)
+        raise _exhausted_error(reference, budget.can_start_fresh())
+    from .pdf_engine.publication import delivery
+
+    with delivery(), checkpoints.scope(identity, key, req.force or fresh):
         result = await _render_with_stage_recovery(
-            owner_id, draft_id, req, progress_cb, existing,
+            owner_id, draft_id, req, progress_cb, existing, budget=budget,
         )
+        if budget:
+            budget.clear()
+            incidents.checkpoint("cleared")
         # A completed default generation starts fresh next time. Interrupted work
         # retains its checkpoints for either direct or background resumption.
         if selected_id == default_id:
@@ -1759,30 +1888,169 @@ _GENERATOR_RECOVERY_CODES = {
     "PDF_EXPORT_INCOMPLETE",
 }
 _MAX_GENERATOR_RECOVERIES = 2
+_CLAIM_CODES = {"PERFORMANCE_EVIDENCE_REQUIRED", "MEASUREMENT_EVIDENCE_REQUIRED"}
+_BUDGETED_CODES = _CLAIM_CODES | {"GENERATED_CODE_REPAIR_INCOMPLETE", "ACADEMIC_VERIFICATION_INCOMPLETE",
+                                  "PROVIDER_RESPONSE_INVALID"}
 
 
-async def _render_with_stage_recovery(owner_id, draft_id, req, progress_cb, existing):
+def _recovery_budget(owner_id, draft_id, req, existing):
+    from .pdf_engine.recovery_budget import Budget
+
+    if req.action == "rerender":
+        return None
+    try:
+        d = _prepare_render_input(existing, req.style)
+    except (ValueError, HTTPException):
+        return None
+    return Budget(owner_id, draft_id, d) if d.get("source") == "ai" else None
+
+
+def _exhausted_error(reference, fresh=False):
+    from .reliability import FailureKind, ReliabilityError
+
+    if fresh:
+        error = ReliabilityError(
+            FailureKind.BLOCKED, "RECOVERY_EXHAUSTED",
+            "The saved progress for this report can’t be repaired. Your form is kept.",
+            f"Start fresh to generate the report again from the beginning. Reference: {reference}.", 422,
+        )
+        error.safe_reference, error.fresh_start = reference, True
+        return error
+    error = ReliabilityError(
+        FailureKind.BLOCKED, "RECOVERY_EXHAUSTED",
+        "We couldn’t verify this report after several attempts. Your draft is saved.",
+        f"Trying the same inputs again would repeat that result. Reference: {reference}.", 422,
+    )
+    error.safe_reference = reference
+    return error
+
+
+def _discard_assembled(job, reason="regeneration", replan=False):
+    """Preserve research and objectives, but regenerate assembled content that failed validation."""
+    with job.lock:
+        before = len(job.data)
+        for key in list(job.data):
+            if key == "validated_plan" or key.startswith((
+                "call:", "sections[", "checked-outline:", "render_pdf:", "independent-review-",
+            )) or (replan and key.startswith(("academic-plan-", "substance-", "analysis-"))):
+                job.data.pop(key, None)
+        job.save()
+        incidents.checkpoint("invalidated", "validated_plan", before - len(job.data), reason)
+
+
+async def _render_with_stage_recovery(owner_id, draft_id, req, progress_cb, existing, budget=None):
     """Retry a generator-stage failure from saved checkpoints, without repeating finished work."""
+    from . import job_metrics
+    from .pdf_engine import recovery_budget, recovery_engine
     from .reliability import ReliabilityError
 
     recoveries = 0
+    limit = min(_MAX_GENERATOR_RECOVERIES, recovery_engine.MAX_RECOVERIES)
+    shared = recovery_engine.shared_limits(((existing or {}).get("draft") or {}).get("totalPages"))
+    failed = set()
+    defect_sets = []
+    run = uuid.uuid4().hex[:12]
+    log = logging.getLogger(__name__)
     while True:
-        try:
-            current = _load_owned_draft(draft_id, owner_id) if recoveries else existing
-            return await _render_impl(owner_id, draft_id, req, progress_cb, current)
-        except ReliabilityError as exc:
-            code = getattr(getattr(exc, "failure", None), "code", "")
-            if code not in _GENERATOR_RECOVERY_CODES or recoveries >= _MAX_GENERATOR_RECOVERIES:
-                raise
-            recoveries += 1
-            logging.getLogger(__name__).info(
-                "Recovering generator stage code=%s attempt=%s", code, recoveries,
+        job = checkpoints.current.get()
+        before = recovery_budget.progress_state(job) if budget else ""
+        incidents.attempt()
+        with recovery_engine.attempt(shared) as observed, job_metrics.stage("pipeline-pass"):
+            try:
+                current = _load_owned_draft(draft_id, owner_id) if recoveries else existing
+                result = await _render_impl(owner_id, draft_id, req, progress_cb, current)
+                recovery_engine.check_cancelled()
+                return result
+            except ReliabilityError as exc:
+                failure = exc
+        recovery_engine.check_cancelled()
+        if isinstance(job, checkpoints.Job) and not job.active():
+            incidents.supersede()
+            raise HTTPException(status_code=409, detail="A newer generation replaced this one.") from failure
+        room = recoveries < limit and not recovery_engine.expired(shared)
+        code = getattr(getattr(failure, "failure", None), "code", "")
+        retry = code in _GENERATOR_RECOVERY_CODES
+        kind, upstream = recovery_engine.classify(code, failure, observed)
+        strategy = "resume-from-checkpoint"
+
+        def observe(progressed=None, seen=None):
+            incidents.failure(code, failure, kind, upstream, budget, progressed, seen,
+                              backoff=max(0.0, recovery_engine.MAX_SHARED_BACKOFF - shared["backoff"]),
+                              limit=limit, state=observed)
+        if kind in recovery_engine.EXTERNAL and code in _GENERATOR_RECOVERY_CODES | _BUDGETED_CODES:
+            # The service failed, so the academic budget and saved content stay untouched.
+            log.info("Generator interrupted class=%s code=%s", kind, incidents.safe_code(upstream))
+            observe()
+            strategy = "wait-for-service"
+            if not room or not recovery_engine.should_retry(kind, recoveries, False):
+                outage = ValueError(upstream)
+                outage.provider_failure, outage.provider_code = True, upstream
+                raise _service_error(outage) from failure
+            retry = True
+        else:
+            progressed = bool(budget) and before != recovery_budget.progress_state(job)
+            stalled = code == "ACADEMIC_REVIEW_TIMEOUT" and not progressed
+            budgeted = budget and kind in recovery_engine.BUDGETED and (code in _BUDGETED_CODES or stalled)
+            if not budgeted:
+                observe(progressed if budget else None)
+            if budgeted:
+                content = recovery_budget.content_state(job)
+                sig = recovery_budget.signature(code, failure)
+                seen, exhausted = budget.record(sig, content, kind, token=f"{run}:{recoveries}")
+                log.info("Generator failure class=%s code=%s seen=%s exhausted=%s", kind, code, seen, exhausted)
+                observe(progressed, seen)
+                defects = recovery_budget.defects_of(failure)
+                if recovery_budget.unrepairable(failure):
+                    # The defect is in content no repair may change: rebuild it once, then stop.
+                    if job is not None and room and budget.take_regeneration():
+                        _discard_assembled(job, replan=True)
+                        retry, strategy = True, "regenerate-content"
+                        defects = None
+                    elif job is not None and recoveries < limit and not room and budget.can_regenerate():
+                        raise failure  # Only time ran out; Resume may still regenerate.
+                    else:
+                        fresh = budget.stop(sig)
+                        incidents.exhausted(budget)
+                        raise _exhausted_error(budget.exhausted() or incidents.current_reference() or "",
+                                               fresh) from failure
+                elif exhausted:
+                    incidents.exhausted(budget)
+                    raise _exhausted_error(budget.exhausted() or incidents.current_reference() or "") from failure
+                if defects is None:
+                    defect_sets.clear()
+                    budget.forget_cycles()
+                elif code in _CLAIM_CODES:
+                    if job is not None and room and budget.take_regeneration():
+                        # Replaying the rejected plan cannot succeed. Rebuild only the assembled content once.
+                        _discard_assembled(job)
+                        retry = True
+                        strategy = "regenerate-content"
+                elif retry:
+                    repeated = bool(content) and (sig, content) in failed and not progressed
+                    if kind == recovery_engine.ACADEMIC:
+                        shape = None if defects else recovery_budget.sketch(failure)
+                        repeated = repeated or budget.cycled(defects, content, sig, shape, run)
+                        budget.remember(defects, content, sig, shape, run)
+                    if defects:
+                        from .pdf_engine.recurrence import futile
+
+                        # A full pass of repairs left the same defects; another pass would repeat it.
+                        repeated = repeated or futile(defects, defect_sets)
+                        defect_sets.append(defects)
+                    retry = recovery_engine.should_retry(kind, recoveries, repeated)
+                failed.add((sig, content))
+        if not retry or not room:
+            raise failure
+        recoveries += 1
+        incidents.retry(kind, strategy)
+        logging.getLogger(__name__).info(
+            "Recovering generator stage code=%s attempt=%s", incidents.safe_code(code), recoveries,
+        )
+        if callable(progress_cb):
+            progress_cb(
+                f"Recovering the interrupted generation stage ({recoveries}/{limit})…",
+                20,
             )
-            if callable(progress_cb):
-                progress_cb(
-                    f"Recovering the interrupted generation stage ({recoveries}/{_MAX_GENERATOR_RECOVERIES})…",
-                    20,
-                )
 
 
 async def _execute_direct_render(owner_id, draft_id, req):
@@ -1805,6 +2073,7 @@ async def _execute_direct_render(owner_id, draft_id, req):
                 await asyncio.shield(task)
                 if job["status"] == "done":
                     return copy.deepcopy(job["result"])
+                incidents.share((job.get("error") or {}).get("reference"))
                 raise HTTPException(status_code=job.get("statusCode") or 409,
                                     detail=job.get("detail") or "Generation was canceled.")
             raise HTTPException(
@@ -1812,8 +2081,14 @@ async def _execute_direct_render(owner_id, draft_id, req):
                 detail="Another report is being generated for this draft. Wait for it to finish or cancel it.",
             )
 
-    task = asyncio.create_task(_execute_render_pipeline(owner_id, draft_id, req))
-    entry = dict(task=task, fingerprint=fingerprint, loop=loop, waiters=0)
+    entry = dict(fingerprint=fingerprint, loop=loop, waiters=0, **_admit_render(existing))
+
+    async def queued():
+        await _await_turn(entry)
+        return await _execute_render_pipeline(owner_id, draft_id, req)
+
+    task = entry["task"] = asyncio.create_task(
+        queued() if entry["turn"] else _execute_render_pipeline(owner_id, draft_id, req))
     _direct_renders[key] = entry
 
     def finished(done):
@@ -1831,6 +2106,10 @@ async def _wait_direct(entry):
     entry["waiters"] += 1
     try:
         return await asyncio.shield(task)
+    except Exception as exc:
+        # A caller that joined another request's render reports the same incident.
+        incidents.share(getattr(exc, "safe_reference", None))
+        raise
     except asyncio.CancelledError:
         # Stop the work only when every caller has disconnected.
         if entry["waiters"] == 1 and not task.done():
@@ -1842,25 +2121,42 @@ async def _wait_direct(entry):
 
 def _service_error(exc):
     """Preserve validated work even when a verifier wraps an upstream failure."""
-    from .ai_provider import AIProviderError
+    from .pdf_engine.recovery_engine import provider_code
     from .reliability import FailureKind, ReliabilityError
 
-    seen = set()
-    while exc is not None and id(exc) not in seen:
-        seen.add(id(exc))
-        if isinstance(exc, AIProviderError) or getattr(exc, "provider_failure", False):
-            code = getattr(exc, "provider_code", None) or getattr(exc, "code", "")
-            category, detail, status = {
-                "AI_RATE_LIMIT": ("PROVIDER_LIMIT", "The generation service is rate limited.", 429),
-                "AI_TIMEOUT": ("PROVIDER_TIMEOUT", "The generation service timed out.", 504),
-                "AI_INVALID_SCHEMA": ("PROVIDER_RESPONSE_INVALID", "The service returned incomplete content.", 502),
-            }.get(code, ("PROVIDER_UNAVAILABLE", "The generation service is unavailable.", 503))
-            return ReliabilityError(
-                FailureKind.RETRYABLE, category, detail,
-                "Your progress is saved. Resume when the service is available.", status,
-            )
-        exc = exc.__cause__ or exc.__context__
+    code = provider_code(exc)
+    if code:
+        category, detail, status = {
+            "AI_RATE_LIMIT": ("PROVIDER_LIMIT", "The generation service is rate limited.", 429),
+            "AI_BUDGET_EXCEEDED": ("PROVIDER_LIMIT", "The generation service reached its usage limit.", 429),
+            "AI_TIMEOUT": ("PROVIDER_TIMEOUT", "The generation service timed out.", 504),
+            "AI_INVALID_SCHEMA": ("PROVIDER_RESPONSE_INVALID", "The service returned incomplete content.", 502),
+            "AI_EMPTY": ("PROVIDER_RESPONSE_INVALID", "The service returned incomplete content.", 502),
+        }.get(code, ("PROVIDER_UNAVAILABLE", "The generation service is unavailable.", 503))
+        return ReliabilityError(
+            FailureKind.RETRYABLE, category, detail,
+            "Your progress is saved. Resume when the service is available.", status,
+        )
     return None
+
+
+def _unrecoverable_error():
+    from .pdf_engine.verified_analysis import Unrecoverable
+
+    return Unrecoverable
+
+
+def _restore_saved_analysis(job, saved_plan, d):
+    """Repair verified analysis that an older engine altered in saved work."""
+    from .pdf_engine import independent_review
+
+    pending_key = independent_review.PENDING_REVIEW
+    pending = job.get(pending_key)
+    if isinstance(pending, dict) and isinstance(pending.get("plan"), dict):
+        independent_review.restore_saved_analysis(pending["plan"], d, job)
+    if independent_review.restore_saved_analysis(saved_plan, d):
+        job.put("validated_plan", saved_plan)
+        incidents.checkpoint("repaired", "validated_plan")
 
 
 async def _repair_generated_claims(d, plan):
@@ -1902,6 +2198,19 @@ async def _repair_generated_claims(d, plan):
         evidence.active.reset(token)
 
 
+async def _commit_claim_repair(job, d, plan):
+    """Commit a claim repair of the base plan, applying the same checks to a pending review draft."""
+    held = job.review_history() if isinstance(job, checkpoints.Job) else None
+    draft = None
+    if held is not None:
+        try:
+            draft = await _repair_generated_claims(d, held["plan"])
+        except ValueError as exc:
+            if _service_error(exc):
+                raise
+    job.commit_repair(plan, draft=draft)
+
+
 async def _render_impl(
     owner_id: str,
     draft_id: str,
@@ -1909,7 +2218,12 @@ async def _render_impl(
     progress_cb: Any,
     existing: dict,
 ) -> dict[str, Any]:
+    stage_started = time.monotonic()
+    stage_marks = []
+
     def _emit(stage: str, pct: int) -> None:
+        stage_marks.append((incidents.phase_of(stage, pct) or "other", round(time.monotonic() - stage_started, 3)))
+        incidents.progress(stage, pct)
         if callable(progress_cb):
             try:
                 progress_cb(stage, pct)
@@ -1962,6 +2276,13 @@ async def _render_impl(
             job = checkpoints.current.get()
             if job is not None and d["source"] == "ai":
                 saved_plan = job.get("validated_plan")
+                from .pdf_engine.publication import required, reviewable
+
+                if isinstance(saved_plan, dict) and not saved_plan.get("academicPlan") and required() \
+                        and not reviewable(saved_plan):
+                    # Saved while the V15 pipeline was off; it has no evidence to review against.
+                    _discard_assembled(job, "stale-plan")
+                    saved_plan = None
                 if isinstance(saved_plan, dict) and saved_plan.get("academicPlan"):
                     from .pdf_engine.analysis_chain import validate_plan_tables
                     from .pdf_engine import evidence as saved_evidence, research_expansion
@@ -1990,6 +2311,7 @@ async def _render_impl(
                         saved_contract = saved_evidence.trusted(saved_plan.get("evidenceContract"))
                         if not saved_contract:
                             raise ValueError("The saved evidence signature is no longer valid.")
+                        _restore_saved_analysis(job, saved_plan, d)
                         validate_plan_tables(saved_plan, saved_plan["academicPlan"].get("analysis"))
                         from .pdf_engine.academic_plan import (
                             classification_issue, saved_plan_issue, screening_issue, stale_analysis_issue,
@@ -2047,12 +2369,19 @@ async def _render_impl(
                             )
                             if code_issue:
                                 raise ValueError(code_issue)
+                    except _unrecoverable_error() as stuck:
+                        from .pdf_engine.academic_plan import RecoverableAcademicError as _Stuck
+
+                        error = _Stuck("The saved report cannot be repaired. " + str(stuck))
+                        error.defects, error.unrepairable = ["verified-analysis"], True
+                        raise error from stuck
                     except ValueError:
                         # Discard only the invalid assembled plan; retain earlier verified stages.
                         with job.lock:
                             job.data.pop("validated_plan", None)
                             job.data.pop("independent-review-unresolved-v15", None)
                             job.save()
+                        incidents.checkpoint("invalidated", "validated_plan", 1, "stale-plan")
             plan = await checkpoints.stage("validated_plan", build_plan_async, d, progress_cb=_emit)
             used_ai = d["source"] == "ai"
             if used_ai:
@@ -2072,22 +2401,33 @@ async def _render_impl(
                     key.startswith("verified-research-v15:") and research_expansion.applicable(job.get(key))
                     for key in list(job.data)
                 )
+                from .pdf_engine import reliability as review_policy
+
                 if adopt:
-                    plan = paragraph_repair.adopt(plan)
+                    plan = review_policy.adopt(paragraph_repair.adopt(plan))
                 pending = job.get("independent-review-unresolved-v15") if job is not None else None
                 if isinstance(pending, dict) and isinstance(pending.get("plan"), dict):
                     pending["plan"] = restore_reference_links(
                         await refresh_incomplete_authors(pending["plan"])
                     )
                     if adopt:
-                        pending["plan"] = paragraph_repair.adopt(pending["plan"])
+                        pending["plan"] = review_policy.adopt(paragraph_repair.adopt(pending["plan"]))
                     job.put("independent-review-unresolved-v15", pending)
 
         plan["generatedFor"] = context
         if used_ai:
             from .pdf_engine.content_recovery import ensure_figure_references
+            from .pdf_engine.performance_recovery import recover_generated_performance
 
             ensure_figure_references(plan)
+            # A resumed checkpoint can still hold a plan rejected for a generated claim.
+            # Heal that saved plan before rendering so Resume does not replay it unchanged.
+            try:
+                check_performance(plan)
+            except PerformanceEvidenceError:
+                if recover_generated_performance(plan, d.get("notes", "")):
+                    if job is not None:
+                        job.commit_repair(plan, keep_draft=True)
         _emit("Step 4/4: Typesetting & auditing Modern, SRIT Classic & SRIT Original A4 PDFs…", 86)
         binaries: dict[str, bytes] = {}
         primary_qa: dict[str, Any] = {"pages": 0, "warnings": [], "fill": {}, "page_metrics": []}
@@ -2099,7 +2439,8 @@ async def _render_impl(
         sparse_attempts: dict[int, int] = {}
         _sparse_pat = re.compile(r"Page (\d+): sparse(?: or imbalanced)? body")
 
-        claim_repair = False
+        claim_repair = 0
+        rejected_claims = set()
         for attempt in range(12):
             try:
                 binaries, primary_qa, qa_by_style, strict_audit = await run_render(
@@ -2112,10 +2453,11 @@ async def _render_impl(
                     raise
                 if layout_repairs < 4 and not only_sparse(qerr.failures):
                     _emit(f"Step 4/4: Repairing generated page layout (pass {layout_repairs + 1})…", min(94, 88 + attempt))
+                    incidents.repair("layout", qerr)
                     if await _recover_generated_layout(d, plan, qerr.failures, overflow_attempts):
                         layout_repairs += 1
                         if job is not None:
-                            job.commit_repair(plan)
+                            job.commit_repair(plan, keep_draft=True)
                         continue
                 sparse_pages: set[int] = set()
                 all_sparse = True
@@ -2129,6 +2471,7 @@ async def _render_impl(
                 if all_sparse and pending_sparse and density_repairs < 3:
                     batch_pages = sorted(pending_sparse)[:4]
                     _emit(f"Step 4/4: Deepening sparse page(s) (pass {density_repairs + 1})…", min(94, 88 + attempt))
+                    incidents.repair("density", qerr)
                     repaired = await repair_density_async(d["kind"], plan, batch_pages, d["pages"])
                     density_repairs += 1
                     for pg in batch_pages:
@@ -2146,17 +2489,22 @@ async def _render_impl(
                         if repaired:
                             continue
                 raise
-            except (UnsupportedMeasurement, UnsupportedQuantity, ModelMeasurement, PerformanceEvidenceError):
-                if not used_ai or claim_repair or attempt == 11:
+            except (UnsupportedMeasurement, UnsupportedQuantity, ModelMeasurement, PerformanceEvidenceError) as claim_error:
+                fingerprint = checkpoints.digest((type(claim_error).__name__, plan))
+                if not used_ai or claim_repair >= 2 or attempt == 11 or fingerprint in rejected_claims:
                     raise
-                claim_repair = True
+                claim_repair += 1
+                rejected_claims.add(fingerprint)
                 _emit("Checking measurement sources and revising unsupported claims…", 87)
+                incidents.repair("claim", claim_error)
                 repaired = await _repair_generated_claims(d, plan)
-                if repaired is None or repaired == plan:
+                if repaired is None or checkpoints.digest(repaired) == checkpoints.digest(plan) or (
+                    checkpoints.digest((type(claim_error).__name__, repaired)) in rejected_claims
+                ):
                     raise
                 plan = repaired
                 if job is not None:
-                    job.commit_repair(plan)
+                    await _commit_claim_repair(job, d, plan)
                 continue
             except FieldOverflow:
                 # Field layout already retried locally. Prose edits cannot fix it.
@@ -2169,12 +2517,13 @@ async def _render_impl(
                     if layout_repairs < 4 and await _recover_generated_layout(d, plan, [err_msg], overflow_attempts):
                         layout_repairs += 1
                         if job is not None:
-                            job.commit_repair(plan)
+                            job.commit_repair(plan, keep_draft=True)
                         continue
                     raise
                 if not _length_repairable(err_msg):
                     raise
                 _emit(f"Step 4/4: Tightening page fit (pass {attempt + 1})…", min(94, 88 + attempt))
+                incidents.repair("page-fit", err)
                 # Earlier dense pages must not consume every later page's repair.
                 use_ai_here = overflow_attempts.get(err_msg, 0) < 2 and sum(overflow_attempts.values()) < 6
                 repaired = await repair_length_async(
@@ -2187,8 +2536,11 @@ async def _render_impl(
                 )
                 if use_ai_here:
                     overflow_attempts[err_msg] = overflow_attempts.get(err_msg, 0) + 1
+                fit_page = re.search(r"\bpage (\d{1,3})\b", err_msg, re.I)
                 logging.getLogger(__name__).info(
-                    "Page-fit pass %d: %s ai=%s repaired=%s", attempt + 1, err_msg[:80], use_ai_here, bool(repaired),
+                    "Page-fit pass %d: %s ai=%s repaired=%s", attempt + 1,
+                    f"page {fit_page[1]}" if fit_page else "opening summary" if "opening summary" in err_msg.lower()
+                    else "overflow", use_ai_here, bool(repaired),
                 )
                 if not repaired:
                     raise
@@ -2295,18 +2647,7 @@ async def _render_impl(
 
             failed_job = checkpoints.current.get()
             if failed_job is not None:
-                with failed_job.lock:
-                    # Preserve research and objectives, but regenerate assembled content that failed validation.
-                    for key in list(failed_job.data):
-                        if (
-                            key == "validated_plan"
-                            or key.startswith((
-                                "call:", "sections[", "checked-outline:",
-                                "render_pdf:", "independent-review-",
-                            ))
-                        ):
-                            failed_job.data.pop(key, None)
-                    failed_job.save()
+                _discard_assembled(failed_job, "stale-plan")
             raise ReliabilityError(
                 FailureKind.RECOVERABLE, "ACADEMIC_VERIFICATION_INCOMPLETE",
                 "The generated report did not pass verification. Your completed research is saved. "
@@ -2322,22 +2663,50 @@ async def _render_impl(
             raise service_error from e
         raise _internal_render_error(e)
 
+    from .pdf_engine import publication, recovery_engine
+
     academic_review = {"status": "unreviewed"}
     from .pdf_engine import independent_review
     from .pdf_engine import evidence as review_evidence
 
     review_contract = review_evidence.trusted(plan.get("evidenceContract")) or {}
+    if used_ai and publication.required() and review_contract.get("academicVersion") != 15:
+        from .reliability import FailureKind, ReliabilityError
+
+        unreviewable = checkpoints.current.get()
+        if unreviewable is not None:
+            _discard_assembled(unreviewable, "stale-plan")
+        raise ReliabilityError(
+            FailureKind.RECOVERABLE, "ACADEMIC_VERIFICATION_INCOMPLETE",
+            "The generated report has no verified evidence to review. Your completed research is saved.",
+            "Retry to continue from your saved work.", 503,
+        )
     if used_ai and review_contract.get("academicVersion") == 15:
         from .pdf_engine.planner import provider_call
         from .pdf_engine.content_recovery import prepare_generated_plan
 
-        if prepare_generated_plan(plan, d):
-            binaries, primary_qa, qa_by_style, strict_audit = await run_render(
-                _render_binaries_sync, d, plan, styles_to_render, pinned_tpl,
-            )
         _emit("Independently reviewing academic content and source evidence…", 94)
         rendered = {}
+        review_deadline = time.monotonic() + recovery_engine.REVIEW_DEADLINE
 
+        from . import job_metrics
+
+        metrics_now = job_metrics.current()
+        if metrics_now is not None:
+            metrics_now.pages = len(plan.get("body") or []) + (int(plan.get("bodyStart", 9)) if d["kind"] == "mini" else 2)
+
+        @job_metrics.timed("independent-review")
+        async def run_review(candidate):
+            left = max(0.0, review_deadline - time.monotonic())
+            with recovery_engine.deadline(recovery_engine.clock() + left):
+                return await asyncio.wait_for(
+                    independent_review.enforce(
+                        candidate, d, provider_call, rerender=rerender_reviewed, grounded=True,
+                    ),
+                    timeout=left,
+                )
+
+        @job_metrics.timed("review-render")
         async def rerender_reviewed(candidate):
             # Keep the last successfully rendered candidate separate until review completes.
             review_claim_repair = False
@@ -2359,7 +2728,7 @@ async def _render_impl(
                     candidate.update(repaired)
                     review_job = checkpoints.current.get()
                     if review_job is not None:
-                        review_job.commit_repair(candidate)
+                        review_job.commit_repair(candidate, fit=True)
                     continue
                 except _QualityAuditError as exc:
                     if not only_sparse(exc.failures):
@@ -2368,7 +2737,7 @@ async def _render_impl(
                         ):
                             review_job = checkpoints.current.get()
                             if review_job is not None:
-                                review_job.commit_repair(candidate)
+                                review_job.commit_repair(candidate, fit=True)
                             continue
                         if any(classify_layout(message) != "sparse" for _, message in exc.failures):
                             raise ValueError(str(exc)) from exc
@@ -2398,18 +2767,42 @@ async def _render_impl(
                         raise
             raise ValueError("The repaired report could not be rendered.")
 
+        async def repaired_or_raise(candidate, error, base=False):
+            repaired = await _repair_generated_claims(d, candidate)
+            if repaired is None or repaired == candidate:
+                raise error
+            if job is not None and base:
+                await _commit_claim_repair(job, d, repaired)
+            elif job is not None:
+                job.commit_repair(repaired)
+            return repaired
+
+        claim_errors = (UnsupportedMeasurement, UnsupportedQuantity, ModelMeasurement, PerformanceEvidenceError)
         try:
-            if not get_ai_provider_status().get("configured"):
-                raise ValueError("Independent academic review requires the configured AI service. Retry when it is available.")
             job = checkpoints.current.get()
+            if prepare_generated_plan(plan, d):
+                try:
+                    binaries, primary_qa, qa_by_style, strict_audit = await run_render(
+                        _render_binaries_sync, d, plan, styles_to_render, pinned_tpl,
+                    )
+                except claim_errors as error:
+                    plan = await repaired_or_raise(plan, error, base=True)
+                    binaries, primary_qa, qa_by_style, strict_audit = await run_render(
+                        _render_binaries_sync, d, plan, styles_to_render, pinned_tpl,
+                    )
+            if not get_ai_provider_status().get("configured"):
+                unavailable = ValueError("Independent academic review requires the configured AI service. Retry when it is available.")
+                unavailable.provider_failure, unavailable.provider_code = True, "AI_KEY_MISSING"
+                raise unavailable
             original_review_hash = independent_review.content_digest(plan)
             review_input = independent_review.review_input(plan, job)
-            plan, academic_review = await asyncio.wait_for(
-                independent_review.enforce(
-                    review_input, d, provider_call, rerender=rerender_reviewed, grounded=True,
-                ),
-                timeout=900,
-            )
+            if review_input is not plan:
+                # A saved review draft can predate the current performance checks.
+                from .pdf_engine.performance_recovery import recover_generated_performance
+
+                if recover_generated_performance(review_input, d.get("notes", "")) and job is not None:
+                    job.commit_repair(review_input)
+            plan, academic_review = await run_review(review_input)
             final_hash = independent_review.content_digest(plan)
             if final_hash in rendered:
                 binaries, primary_qa, qa_by_style, strict_audit = rendered[final_hash]
@@ -2418,17 +2811,25 @@ async def _render_impl(
                     binaries, primary_qa, qa_by_style, strict_audit = await run_render(
                         _render_binaries_sync, d, plan, styles_to_render, pinned_tpl,
                     )
-                except (UnsupportedMeasurement, UnsupportedQuantity, ModelMeasurement, PerformanceEvidenceError):
-                    repaired = await _repair_generated_claims(d, plan)
-                    if repaired is None or repaired == plan:
-                        raise
-                    plan = repaired
-                    if job is not None:
-                        job.commit_repair(plan)
+                except claim_errors as error:
+                    plan = await repaired_or_raise(plan, error)
                     binaries, primary_qa, qa_by_style, strict_audit = await run_render(
                         _render_binaries_sync, d, plan, styles_to_render, pinned_tpl,
                     )
+                    # The earlier verdict covered different text, so review the repaired content.
+                    repaired_hash = independent_review.content_digest(plan)
+                    plan, academic_review = await run_review(plan)
+                    final_hash = independent_review.content_digest(plan)
+                    if final_hash in rendered:
+                        binaries, primary_qa, qa_by_style, strict_audit = rendered[final_hash]
+                    elif final_hash != repaired_hash:
+                        binaries, primary_qa, qa_by_style, strict_audit = await run_render(
+                            _render_binaries_sync, d, plan, styles_to_render, pinned_tpl,
+                        )
+            if not publication.approves(academic_review, final_hash):
+                raise ValueError("The academic review does not cover the content to be published.")
             independent_review.record_passed(job, final_hash, plan, original_review_hash)
+            publication.seal(plan, academic_review, owner_id, draft_id)
         except asyncio.CancelledError:
             raise
         except asyncio.TimeoutError:
@@ -2473,7 +2874,8 @@ async def _render_impl(
     elif not used_ai and review_contract.get("academicVersion") == 15:
         previous_review = plan.get("independentReview") or {}
         if (
-            previous_review.get("status") == "passed"
+            publication.sealed(plan, owner_id, draft_id)
+            and previous_review.get("status") == "passed"
             and previous_review.get("contentHash") == independent_review.content_digest(plan)
         ):
             academic_review = previous_review
@@ -2497,7 +2899,8 @@ async def _render_impl(
             from .pdf_engine.subject_review import inventory
 
             reason = "Review time limit reached." if isinstance(exc, asyncio.TimeoutError) else str(exc)
-            logging.getLogger(__name__).warning("Academic review incomplete: %s", reason)
+            logging.getLogger(__name__).warning("Academic review incomplete: %s", type(exc).__name__)
+            incidents.note("failure", verdict="incomplete", stage="review")
             academic_review = {
                 "status": "incomplete",
                 "reason": reason,
@@ -2506,7 +2909,28 @@ async def _render_impl(
                 "flagged": sum(item["level"] < 2 for item in partial_review.values()),
                 "ledger": partial_review,
             }
+    if not used_ai and review_contract.get("academicVersion") != 15:
+        plan.pop("independentReview", None)
     _emit("Step 4/4: Saving draft & preparing preview pages…", 95)
+
+    # Reviewed content is published only with a validated Word document for every style.
+    paired = {}
+    if publication.required() and review_contract.get("academicVersion") == 15:
+        from .pdf_engine import paired_export
+        from .reliability import FailureKind, ReliabilityError
+
+        try:
+            binaries, paired["documents"] = await run_render(
+                paired_export.pair, {"input": d, "plan": plan, "template": pinned_tpl}, binaries)
+        except HTTPException:
+            raise
+        except Exception as exc:
+            logging.getLogger(__name__).error("Word export failed before publication type=%s", type(exc).__name__)
+            raise ReliabilityError(
+                FailureKind.RETRYABLE, "WORD_EXPORT_FAILED",
+                "The Word document could not be completed, so the report was not published.",
+                "Your work is saved. Resume to rebuild the files.", 503,
+            ) from None
 
     qa_warnings: list[str] = []
     for w in list(plan.get("qaWarnings") or []):
@@ -2540,6 +2964,11 @@ async def _render_impl(
     current_task = asyncio.current_task()
     if current_task and getattr(current_task, "cancelling", lambda: 0)():
         raise asyncio.CancelledError()
+
+    publisher = checkpoints.current.get()
+    if isinstance(publisher, checkpoints.Job) and not publisher.active():
+        incidents.supersede()
+        raise HTTPException(status_code=409, detail="A newer generation replaced this one.")
 
     now = int(time.time())
     conflict = False
@@ -2594,6 +3023,11 @@ async def _render_impl(
                         merged["title"] = plan["title"]
                 updated_draft = merged
         saved_title = str(updated_draft.get("title") or updated_draft.get("topicInput") or "")[:240]
+        if not conflict:
+            publication.announce(compute_draft_revision_hash(
+                report_type=existing["reportType"], draft_data=updated_draft,
+                template_revision=existing["templateRevision"], files=existing.get("files", []),
+            ))
         conn.execute(
             """
             UPDATE assignment_drafts
@@ -2610,6 +3044,7 @@ async def _render_impl(
         )
 
     if conflict:
+        incidents.supersede()
         raise HTTPException(
             status_code=409,
             detail="The draft was edited during generation. Your newer edits were preserved. Update or generate the PDF again to preview the current draft.",
@@ -2622,11 +3057,13 @@ async def _render_impl(
         template_revision=existing["templateRevision"], files=existing.get("files", []),
     )
     if rev_hash != expected_revision:
+        incidents.supersede()
         raise HTTPException(status_code=409, detail="The draft changed before export. Your newer edits are saved.")
 
+    expected_total = d["pages"] if d["kind"] != "seminar" else 9 + math.ceil(len(d.get("photos", [])) / 2)
     try:
-        cache_meta = await asyncio.to_thread(
-            store_rendered_variants,
+        cache_meta = await publication.publish(
+            store_rendered_variants, publisher, expected_pages=expected_total,
             owner_id=owner_id,
             draft_id=draft_id,
             revision_hash=rev_hash,
@@ -2634,25 +3071,16 @@ async def _render_impl(
             report_title=plan["title"],
             binaries=binaries,
             snapshot={"input": d, "plan": plan, "template": pinned_tpl},
+            **paired,
         )
+    except publication.Withdrawn:
+        incidents.supersede()
+        raise HTTPException(status_code=409, detail="A newer generation replaced this one.")
     except ValueError as e:
         raise HTTPException(status_code=422, detail=str(e))
 
     render_id = cache_meta["renderId"]
-    after_cache = _load_owned_draft(draft_id, owner_id)
-    if after_cache["revisionHash"] != rev_hash:
-        from .pdf_engine import cache
-
-        with cache._cache_lock:
-            import shutil
-
-            shutil.rmtree(cache.PDF_CACHE_DIR / render_id, ignore_errors=True)
-        raise HTTPException(
-            status_code=409,
-            detail="The draft was edited during generation. Your newer edits were preserved. Update or generate the PDF again to preview the current draft.",
-        )
     total_pages = int(cache_meta["totalPages"])
-    expected_total = d["pages"] if d["kind"] != "seminar" else 9 + math.ceil(len(d.get("photos", [])) / 2)
     if total_pages != expected_total:
         raise HTTPException(status_code=422, detail=f"Expected {expected_total} pages, rendered {total_pages}.")
 
@@ -2689,9 +3117,23 @@ async def _render_impl(
         }
 
     scorecard_by_style = await run_render(_score_all)
+    # The previous render is revoked only after this check; failing here withdraws the new one.
+    if _load_owned_draft(draft_id, owner_id)["revisionHash"] != rev_hash:
+        incidents.supersede()
+        raise HTTPException(
+            status_code=409,
+            detail="The draft was edited during generation. Your newer edits were preserved. Update or generate the PDF again to preview the current draft.",
+        )
+    if isinstance(publisher, checkpoints.Job) and not publisher.active():
+        incidents.supersede()
+        raise HTTPException(status_code=409, detail="A newer generation replaced this one.")
     primary_scorecard = scorecard_by_style.get(primary_style) or (next(iter(scorecard_by_style.values())) if scorecard_by_style else None)
 
     _emit("Ready", 100)
+    logging.getLogger(__name__).info(
+        "Assignment stage timings seconds=%s",
+        stage_marks,
+    )
     return {
         "ok": True,
         "renderId": render_id,
@@ -2808,6 +3250,14 @@ async def start_assignment_pdf_job(draft_id: str, req: RenderPdfRequest, request
             ):
                 prev_task = prev_job.get("task")
                 if prev_job.get("status") == "running":
+                    if prev_job.get("publishing") == existing["revisionHash"]:
+                        # This job wrote the revision itself; it is finishing, not obsolete.
+                        if (req.action, req.includeAll, req.includeInlinePages) == prev_job.get("shape"):
+                            return response(prev_job, reused=True)
+                        raise HTTPException(
+                            status_code=409,
+                            detail="Another report is being generated for this draft. Wait for it to finish or cancel it.",
+                        )
                     if prev_job.get("fingerprint") == fingerprint:
                         return response(prev_job, reused=True)
                     if prev_job.get("revisionHash") == existing["revisionHash"]:
@@ -2816,6 +3266,8 @@ async def start_assignment_pdf_job(draft_id: str, req: RenderPdfRequest, request
                             detail="Another report is being generated for this draft. Wait for it to finish or cancel it.",
                         )
                     # The student changed the draft, so the previous work is obsolete.
+                    if prev_task is not None:
+                        incidents.mark_superseded(prev_task)
                     prev_job["status"] = "canceled"
                     prev_job["stage"] = "Canceled"
                     prev_job["detail"] = "The draft changed. Your newer edits were preserved."
@@ -2831,16 +3283,19 @@ async def start_assignment_pdf_job(draft_id: str, req: RenderPdfRequest, request
         if any(not t.done() for t in waiting):
             raise HTTPException(status_code=409, detail="The previous report is stopping. Please retry shortly.")
 
+    place = _admit_render(existing)
     started_at = time.time()
     job: dict[str, Any] = {
         "jobId": job_id,
+        **place,
         "ownerId": actor.owner_id,
         "draftId": draft_id,
         "fingerprint": fingerprint,
         "revisionHash": existing["revisionHash"],
         "action": req.action,
+        "shape": (req.action, req.includeAll, req.includeInlinePages),
         "status": "running",
-        "stage": "Starting PDF generation…",
+        "stage": _QUEUED_STAGE if place["turn"] else "Starting PDF generation…",
         "progress": 5,
         "startedAt": started_at,
         "updatedAt": started_at,
@@ -2859,9 +3314,19 @@ async def start_assignment_pdf_job(draft_id: str, req: RenderPdfRequest, request
 
     async def _runner() -> None:
         try:
+            from .pdf_engine import publication
+
+            if job["turn"]:
+                await _await_turn(job)
+                _on_progress("Starting PDF generation…", 5)
+            publication.publishing.set(lambda revision: job.update(publishing=revision))
             res = await _execute_render_pipeline(actor.owner_id, draft_id, req, progress_cb=_on_progress, job_id=job_id)
             if job["status"] != "canceled":
                 job["result"] = res
+                if req.includeInlinePages:
+                    for old in host_limits.excess(_render_jobs, RENDER_JOB_INLINE_BYTES):
+                        if old != job_id:
+                            _render_jobs.pop(old, None)
                 job["status"] = "done"
                 job["stage"] = "Ready"
                 job["progress"] = 100
@@ -2871,12 +3336,16 @@ async def start_assignment_pdf_job(draft_id: str, req: RenderPdfRequest, request
             job["detail"] = "Generation canceled. Your form inputs were preserved."
         except HTTPException as exc:
             if job["status"] != "canceled":
+                if not getattr(exc, "safe_reference", None):
+                    incidents.record_standalone(actor.owner_id, exc, req.action)
                 job["status"] = "error"
                 job["stage"] = "Generation stopped"
                 job["statusCode"] = exc.status_code
                 job["detail"], job["error"] = _safe_job_error(exc)
         except Exception as exc:
             if job["status"] != "canceled":
+                if not getattr(exc, "safe_reference", None):
+                    incidents.record_standalone(actor.owner_id, exc, req.action)
                 safe = _internal_render_error(exc)
                 job["status"] = "error"
                 job["stage"] = "Generation stopped"
@@ -2887,6 +3356,13 @@ async def start_assignment_pdf_job(draft_id: str, req: RenderPdfRequest, request
 
     job["task"] = asyncio.create_task(_runner())
     return response(job)
+
+
+def _result_gone(result, existing):
+    from .pdf_engine import cache
+
+    return result.get("revisionHash") != existing["revisionHash"] or (
+        bool(result.get("renderId")) and not cache.available(result["renderId"], result.get("style")))
 
 
 @router.get("/assignments/drafts/{draft_id}/render-pdf/jobs")
@@ -2908,14 +3384,22 @@ async def latest_assignment_pdf_job(draft_id: str, request: Request):
             "progress": job["progress"],
             "action": job.get("action", "generate"),
             "stale": (
-                job.get("result", {}).get("revisionHash") != existing["revisionHash"]
+                _result_gone(job["result"], existing)
                 if job["status"] == "done" and isinstance(job.get("result"), dict)
-                else job.get("revisionHash") != existing["revisionHash"]
+                else existing["revisionHash"] not in (job.get("revisionHash"), job.get("publishing"))
             ),
         }
     folder = checkpoints.draft_folder(actor.owner_id, draft_id)
     if folder.is_dir():
         body["resumable"] = any(folder.glob("*.json"))
+        from .pdf_engine.recovery_budget import FILENAME
+
+        if (folder / FILENAME).exists():
+            budget = _recovery_budget(actor.owner_id, draft_id, RenderPdfRequest(), existing)
+            if budget and budget.exhausted():
+                body.update(resumable=False, recoveryExhausted=True)
+                if budget.can_start_fresh():
+                    body["freshStart"] = True
     return JSONResponse(content=body, headers={"Cache-Control": "private, no-store"})
 
 
@@ -2944,6 +3428,9 @@ async def poll_assignment_pdf_job(draft_id: str, job_id: str, request: Request):
                 stage="Draft changed",
                 detail="The draft was edited after this report was generated. Your newer edits were preserved. Update or generate the PDF again.",
             )
+        elif result and _result_gone(result, existing):
+            body.update(status="error", statusCode=409, stage="Report replaced",
+                        detail="This report was replaced or has expired. Update or generate the PDF again.")
         else:
             body["result"] = result
     elif job["status"] in ("error", "canceled"):
@@ -2963,6 +3450,8 @@ async def cancel_assignment_pdf_job(draft_id: str, job_id: str, request: Request
         return JSONResponse(content={"ok": True, "status": "not_found"})
     if job.get("status") == "done":
         return JSONResponse(content={"ok": True, "status": "done"})
+    if job.get("status") == "error":
+        return JSONResponse(content={"ok": True, "status": "error"})
     task = job.get("task")
     if task and not task.done() and job.get("status") != "canceled":
         task.cancel()
@@ -3062,10 +3551,10 @@ def _latest_render_id(owner_id: str, draft_id: str) -> str:
     if cache.PDF_CACHE_DIR.exists():
         for entry in cache.PDF_CACHE_DIR.iterdir():
             try:
-                meta = json.loads((entry / "meta.json").read_text(encoding="utf-8"))
+                meta = cache._read_manifest(entry / "meta.json")
                 if meta.get("ownerId") == owner_id and meta.get("draftId") == draft_id:
                     candidates.append((int(meta.get("createdAt", 0)), str(meta["renderId"])))
-            except (OSError, ValueError, KeyError, TypeError):
+            except (OSError, ValueError, KeyError, TypeError, OverflowError):
                 continue
     if not candidates:
         raise HTTPException(status_code=409, detail="Generate or update the PDF before downloading the Word document.")
@@ -3104,7 +3593,7 @@ async def _export_docx(draft_id: str, request: Request, render_id: Optional[str]
             if hashlib.sha256(pdf_path.read_bytes()).hexdigest() != meta.get("pdfSha256", {}).get(chosen):
                 raise HTTPException(status_code=409, detail="The saved report could not be verified. Update the PDF and retry.")
             snapshot = checkpoints.unpack(json.loads(encoded))
-            return snapshot, meta
+            return snapshot, meta, cache.stored_document(pdf_path.parent, meta, chosen)
         except PermissionError:
             raise HTTPException(status_code=403, detail="Access denied.")
         except FileNotFoundError:
@@ -3112,36 +3601,25 @@ async def _export_docx(draft_id: str, request: Request, render_id: Optional[str]
         except ValueError as exc:
             raise HTTPException(status_code=409, detail=str(exc))
 
-    snapshot, meta = load()
+    from .pdf_engine.paired_export import checked_word
 
-    def checked_word():
-        import zipfile
-        from docx import Document
-
-        for attempt in range(2):
-            try:
-                data = report_docx.build(snapshot["input"], snapshot["plan"], snapshot["template"], chosen)
-                if not isinstance(data, bytes):
-                    raise zipfile.BadZipFile("Incomplete Word package")
-                with zipfile.ZipFile(io.BytesIO(data)) as package:
-                    if "word/document.xml" not in package.namelist() or package.testzip() is not None:
-                        raise zipfile.BadZipFile("Incomplete Word package")
-                Document(io.BytesIO(data))
-                return data
-            except (zipfile.BadZipFile, TimeoutError):
-                if attempt:
-                    raise
+    snapshot, meta, binary = load()
 
     try:
-        binary = await run_render(checked_word)
+        if binary is None:
+            binary = await run_render(checked_word, snapshot, chosen)
     except HTTPException:
         raise
-    except Exception:
+    except Exception as exc:
         import logging
         from .reliability import new_reference
 
         reference = new_reference()
-        logging.getLogger(__name__).error("Word export failed reference=%s", reference)
+        error = HTTPException(status_code=503)
+        incidents.attach(error, reference)
+        incidents.record_standalone(actor.owner_id, error, "word-export", "direct",
+                                    code="WORD_EXPORT_FAILED", phase="word-export")
+        logging.getLogger(__name__).error("Word export failed reference=%s type=%s", reference, type(exc).__name__)
         raise HTTPException(
             status_code=503,
             detail=(
@@ -3194,3 +3672,57 @@ async def export_assignment_docx(draft_id: str, request: Request):
     if (render_id is not None and not isinstance(render_id, str)) or (style is not None and not isinstance(style, str)):
         raise HTTPException(status_code=400, detail="Invalid export request.")
     return await _export_docx(draft_id, request, render_id, style)
+
+
+# ==================== PRIVATE INCIDENT DIAGNOSTICS ====================
+
+_INCIDENT_HEADERS = {"Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff"}
+
+
+def _incident_response(request, reference=None, operator=False, export=False):
+    """Expired, missing, malformed and foreign references all get the same answer."""
+    actor = resolve_actor(request, create_guest=False)
+    allowed = actor.is_author if operator else actor.owner_id != "guest:anonymous"
+    try:
+        if reference is None and allowed:
+            rows = incidents.recent(actor.owner_id, operator=operator)
+            return JSONResponse({"incidents": rows, "policy": incidents.policy()}, headers=_INCIDENT_HEADERS)
+        record = incidents.lookup(reference, actor.owner_id, operator=operator) if allowed else None
+    except Exception:
+        record = None
+    if record is None:
+        return JSONResponse({"detail": "Incident not found or expired."}, status_code=404, headers=_INCIDENT_HEADERS)
+    if export:
+        return Response(incidents.handoff(record), media_type="text/plain; charset=utf-8", headers={
+            **_INCIDENT_HEADERS, "Content-Disposition": f'attachment; filename="incident-{record["reference"]}.txt"'})
+    return JSONResponse({"incident": record}, headers=_INCIDENT_HEADERS)
+
+
+@router.get("/assignments/incidents")
+def list_own_incidents(request: Request):
+    return _incident_response(request)
+
+
+@router.get("/assignments/incidents/{reference}")
+def get_own_incident(reference: str, request: Request):
+    return _incident_response(request, reference)
+
+
+@router.get("/assignments/incidents/{reference}/handoff")
+def export_own_incident(reference: str, request: Request):
+    return _incident_response(request, reference, export=True)
+
+
+@router.get("/admin/incidents")
+def list_all_incidents(request: Request):
+    return _incident_response(request, operator=True)
+
+
+@router.get("/admin/incidents/{reference}")
+def get_any_incident(reference: str, request: Request):
+    return _incident_response(request, reference, operator=True)
+
+
+@router.get("/admin/incidents/{reference}/handoff")
+def export_any_incident(reference: str, request: Request):
+    return _incident_response(request, reference, operator=True, export=True)
