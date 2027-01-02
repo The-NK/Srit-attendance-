@@ -1241,7 +1241,20 @@ async def provider_call(instruction: str, payload: Any, search: bool = False, ti
     with model_tiers.scope(instruction):
         if model_tiers.tier() == model_tiers.CAPABLE and timeout == 60.0:
             timeout = model_tiers.budget()[1]
-        return await _provider_call(instruction, payload, search, timeout)
+        from . import recovery_engine
+
+        observed = recovery_engine.current.get()
+        if observed is None:
+            return await _provider_call(instruction, payload, search, timeout)
+        name = (model_tiers.current.get() or ("",))[0] or str(instruction)[:60]
+        try:
+            answer = await _provider_call(instruction, payload, search, timeout)
+        except ValueError as exc:
+            if getattr(exc, "provider_failure", False):
+                observed.failed(exc.provider_code, name)
+            raise
+        observed.succeeded(name)
+        return answer
 
 
 async def _provider_call(instruction: str, payload: Any, search: bool = False, timeout: float = 60.0) -> Any:
@@ -1290,6 +1303,11 @@ async def _provider_call(instruction: str, payload: Any, search: bool = False, t
                         delay = max(delay, earliest + 0.25)
                 # Daily quotas and permission problems should fail promptly.
                 if waited + delay > 240:
+                    raise
+                from . import recovery_engine
+
+                observed = recovery_engine.current.get()
+                if observed is not None and not observed.allow_backoff(delay):
                     raise
                 logger.info("Report AI request temporarily unavailable (%s); retrying in %.1f seconds.", exc.code, delay)
                 await asyncio.sleep(delay)

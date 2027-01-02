@@ -1810,44 +1810,64 @@ def _discard_assembled(job):
 
 async def _render_with_stage_recovery(owner_id, draft_id, req, progress_cb, existing, budget=None):
     """Retry a generator-stage failure from saved checkpoints, without repeating finished work."""
-    from .pdf_engine import recovery_budget
+    from .pdf_engine import recovery_budget, recovery_engine
     from .reliability import ReliabilityError
 
     recoveries = 0
+    shared = {"backoff": 0.0}
+    failed = set()
+    run = uuid.uuid4().hex[:12]
+    log = logging.getLogger(__name__)
     while True:
         job = checkpoints.current.get()
         before = recovery_budget.progress_state(job) if budget else ""
-        try:
-            current = _load_owned_draft(draft_id, owner_id) if recoveries else existing
-            return await _render_impl(owner_id, draft_id, req, progress_cb, current)
-        except ReliabilityError as exc:
-            code = getattr(getattr(exc, "failure", None), "code", "")
-            retry = code in _GENERATOR_RECOVERY_CODES
-            stalled = budget and code == "ACADEMIC_REVIEW_TIMEOUT" and before == recovery_budget.progress_state(job)
-            if budget and (code in _BUDGETED_CODES or stalled):
+        with recovery_engine.attempt(shared) as observed:
+            try:
+                current = _load_owned_draft(draft_id, owner_id) if recoveries else existing
+                return await _render_impl(owner_id, draft_id, req, progress_cb, current)
+            except ReliabilityError as exc:
+                failure = exc
+        code = getattr(getattr(failure, "failure", None), "code", "")
+        retry = code in _GENERATOR_RECOVERY_CODES
+        kind, upstream = recovery_engine.classify(code, failure, observed)
+        if kind in recovery_engine.EXTERNAL and code in _GENERATOR_RECOVERY_CODES | _BUDGETED_CODES:
+            # The service failed, so the academic budget and saved content stay untouched.
+            log.info("Generator interrupted class=%s code=%s", kind, upstream)
+            if not recovery_engine.should_retry(kind, recoveries, False):
+                outage = ValueError(upstream)
+                outage.provider_failure, outage.provider_code = True, upstream
+                raise _service_error(outage) from failure
+            retry = True
+        else:
+            progressed = bool(budget) and before != recovery_budget.progress_state(job)
+            stalled = code == "ACADEMIC_REVIEW_TIMEOUT" and not progressed
+            if budget and kind in recovery_engine.BUDGETED and (code in _BUDGETED_CODES or stalled):
                 content = recovery_budget.content_state(job)
-                seen, exhausted = budget.record(recovery_budget.signature(code, exc), content)
-                logging.getLogger(__name__).info(
-                    "Generator failure code=%s seen=%s exhausted=%s", code, seen, exhausted,
-                )
+                sig = recovery_budget.signature(code, failure)
+                seen, exhausted = budget.record(sig, content, kind, token=f"{run}:{recoveries}")
+                log.info("Generator failure class=%s code=%s seen=%s exhausted=%s", kind, code, seen, exhausted)
                 if exhausted:
-                    raise _exhausted_error(budget.exhausted() or "") from exc
-                if code in _CLAIM_CODES and job is not None and recoveries < _MAX_GENERATOR_RECOVERIES \
-                        and budget.take_regeneration():
-                    # Replaying the rejected plan cannot succeed. Rebuild only the assembled content once.
-                    _discard_assembled(job)
-                    retry = True
-            if not retry or recoveries >= _MAX_GENERATOR_RECOVERIES:
-                raise
-            recoveries += 1
-            logging.getLogger(__name__).info(
-                "Recovering generator stage code=%s attempt=%s", code, recoveries,
+                    raise _exhausted_error(budget.exhausted() or "") from failure
+                if code in _CLAIM_CODES:
+                    if job is not None and recoveries < _MAX_GENERATOR_RECOVERIES and budget.take_regeneration():
+                        # Replaying the rejected plan cannot succeed. Rebuild only the assembled content once.
+                        _discard_assembled(job)
+                        retry = True
+                elif retry:
+                    repeated = bool(content) and (sig, content) in failed and not progressed
+                    retry = recovery_engine.should_retry(kind, recoveries, repeated)
+                failed.add((sig, content))
+        if not retry or recoveries >= _MAX_GENERATOR_RECOVERIES:
+            raise failure
+        recoveries += 1
+        logging.getLogger(__name__).info(
+            "Recovering generator stage code=%s attempt=%s", code, recoveries,
+        )
+        if callable(progress_cb):
+            progress_cb(
+                f"Recovering the interrupted generation stage ({recoveries}/{_MAX_GENERATOR_RECOVERIES})…",
+                20,
             )
-            if callable(progress_cb):
-                progress_cb(
-                    f"Recovering the interrupted generation stage ({recoveries}/{_MAX_GENERATOR_RECOVERIES})…",
-                    20,
-                )
 
 
 async def _execute_direct_render(owner_id, draft_id, req):
@@ -2642,6 +2662,10 @@ async def _render_impl(
     current_task = asyncio.current_task()
     if current_task and getattr(current_task, "cancelling", lambda: 0)():
         raise asyncio.CancelledError()
+
+    publisher = checkpoints.current.get()
+    if isinstance(publisher, checkpoints.Job) and not publisher.active():
+        raise HTTPException(status_code=409, detail="A newer generation replaced this one.")
 
     now = int(time.time())
     conflict = False

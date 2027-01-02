@@ -1,7 +1,7 @@
 """Persisted bound on repeated generator failures for one draft and one set of content inputs.
 
-The ledger lives beside the checkpoints, so a reload, a worker restart, a new job ID or a
-forced restart cannot reset it. Only digests and counters are stored, never report text.
+The ledger lives beside the checkpoints, so a reload, a process restart on the same disk, a
+new job ID or a forced restart cannot reset it. It is only as durable as that disk. Only digests and counters are stored, never report text.
 """
 
 import json
@@ -98,6 +98,7 @@ def _load(path):
         state = json.loads(path.read_text(encoding="utf-8"))
         body = state["body"]
         if state["checksum"] != checkpoints.digest(body) or body["policy"] != POLICY \
+                or body.get("binding", path.parent.name) != path.parent.name \
                 or body["engine"] != checkpoints.renderer_fingerprint():
             return {}
         now = time.time()
@@ -112,7 +113,8 @@ def _store(path, inputs):
             path.unlink(missing_ok=True)
             return
         kept = dict(sorted(inputs.items(), key=lambda kv: kv[1]["updated"])[-MAX_INPUTS:])
-        body = {"policy": POLICY, "engine": checkpoints.renderer_fingerprint(), "inputs": kept}
+        body = {"policy": POLICY, "engine": checkpoints.renderer_fingerprint(),
+                "binding": path.parent.name, "inputs": kept}
         atomic_write(path, json.dumps({"checksum": checkpoints.digest(body), "body": body}).encode())
     except OSError:
         # Per-submission limits still apply when storage is unavailable.
@@ -139,11 +141,19 @@ class Budget:
             entry = _load(self.path).get(self.key)
         return entry["reference"] if entry and entry.get("exhausted") else None
 
-    def record(self, sig, content):
-        """Record one failure. Returns (occurrences of this signature, exhausted)."""
+    def record(self, sig, content, kind="academic", token=None):
+        """Record one failure. Returns (occurrences of this signature, exhausted).
+
+        A token makes the record idempotent when the same attempt is reported twice.
+        """
         with _lock:
             inputs = _load(self.path)
             entry = self._entry(inputs)
+            if token and entry.get("token") == token:
+                return sum(1 for s, _ in entry["history"] if s == sig), entry["exhausted"]
+            classes = entry.setdefault("classes", {})
+            classes[kind] = classes.get(kind, 0) + 1
+            entry["token"] = token
             history = (entry["history"] + [[sig, content]])[-MAX_HISTORY:]
             entry.update(history=history, total=entry["total"] + 1, updated=time.time())
             same = sum(1 for s, _ in history if s == sig)

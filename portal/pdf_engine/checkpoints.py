@@ -1,6 +1,6 @@
 """Private resumable PDF stages. Only JSON data, never pickle or executable code."""
 
-import asyncio, base64, contextvars, hashlib, json, os, tempfile, threading
+import asyncio, base64, contextvars, hashlib, json, os, tempfile, threading, uuid
 from pathlib import Path
 from weakref import WeakValueDictionary
 from contextlib import contextmanager
@@ -56,30 +56,73 @@ def remove_draft(owner, draft):
         path.unlink(missing_ok=True)
 
 
+def _intact(entry):
+    try:
+        checksum, value = entry
+        return checksum == digest(value)
+    except (ValueError, TypeError, RecursionError):
+        return False
+
+
+def durability():
+    """Describe where checkpoints live. Only an operator-declared persistent disk survives redeploys."""
+    declared = os.environ.get("SRIT_PERSISTENT_DISK", "").strip().lower() in ("1", "true", "yes")
+    return "persistent-disk" if declared else "local-disk"
+
+
 class Job:
     def __init__(self, job_id, inputs, force=False):
         folder = Path(db.get_db_path()).parent / "pdf_jobs"
         if isinstance(job_id, tuple) and len(job_id) == 3:
             folder = draft_folder(*job_id[:2])
         folder.mkdir(mode=0o700, parents=True, exist_ok=True)
-        self.path = folder / (digest(job_id) + ".json")
+        self.binding = digest(job_id)
+        self.path = folder / (self.binding + ".json")
         self.key = digest(inputs)
+        self.writer = uuid.uuid4().hex
+        self.superseded = False
         self.data = {}
         self.lock = threading.RLock()
         self.pending = {}
         self.closed = False
         with _writer_lock:
             _writers[self.path] = self
+        self.stamp = self._stamp()
         if not force:
             try:
                 state = json.loads(self.path.read_text())
+                # State copied from another owner, draft or job is never adopted.
                 if (state.get("schema", 1) == 1 and state["input"] == self.key
+                        and state.get("binding", self.binding) == self.binding
                         and isinstance(state["outputs"], dict)):
-                    self.data = state["outputs"]
+                    self.data = {k: v for k, v in state["outputs"].items() if _intact(v)}
             except (FileNotFoundError, ValueError, KeyError, TypeError, AttributeError, RecursionError):
                 pass
         else:
             self.save()
+
+    def _stamp(self):
+        try:
+            info = self.path.stat()
+            return info.st_mtime_ns, info.st_size, info.st_ino
+        except OSError:
+            return None
+
+    def active(self):
+        """Whether this worker may still publish, including against another process."""
+        with _writer_lock:
+            if self.closed or self.superseded or _writers.get(self.path) is not self:
+                return False
+            stamp = self._stamp()
+            if stamp is not None and stamp != self.stamp:
+                try:
+                    other = json.loads(self.path.read_text()).get("writer")
+                except (OSError, ValueError, AttributeError, RecursionError):
+                    other = None
+                if other and other != self.writer:
+                    self.superseded = True
+                    return False
+            return True
 
     def save(self):
         with self.lock:
@@ -89,20 +132,23 @@ class Job:
                     mode="w", dir=self.path.parent, suffix=".tmp", delete=False
                 ) as f:
                     tmp = Path(f.name)
-                    json.dump({"schema": 1, "input": self.key, "outputs": self.data}, f)
+                    json.dump({"schema": 1, "input": self.key, "binding": self.binding,
+                               "writer": self.writer, "outputs": self.data}, f)
                     f.flush()
                     os.fsync(f.fileno())
                 with _writer_lock:
-                    if not self.closed and _writers.get(self.path) is self:
+                    if self.active():
                         os.replace(tmp, self.path)
+                        self.stamp = self._stamp()
             finally:
                 if tmp is not None:
                     tmp.unlink(missing_ok=True)
 
     def complete(self):
         with self.lock, _writer_lock:
+            owner = self.active() or (not self.superseded and _writers.get(self.path) is self)
             self.closed = True
-            if _writers.get(self.path) is self:
+            if owner:
                 self.path.unlink(missing_ok=True)
 
     def commit_repair(self, plan):
