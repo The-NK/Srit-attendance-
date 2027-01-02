@@ -131,6 +131,37 @@ def test_verdict_for_other_content_is_not_published(flow, monkeypatch):
     assert flow.generate().status_code == 503 and not flow.published()
 
 
+@pytest.mark.parametrize("approved", [True, False])
+def test_cli_resume_exports_only_approved_content(store, monkeypatch, approved):
+    from portal.pdf_engine import resume
+    data = {"source": "ai", "input": "Query planning", "kind": "caseStudy", "pages": 9}
+
+    async def nothing():
+        return None
+
+    async def build(d):
+        contract = evidence.seal(dict(evidence.build_contract(d), academicVersion=15))
+        return {"title": "T", "body": [["Intro", "", [["p", "Body."]]]], "refs": [], "evidenceContract": contract}
+
+    async def enforce(plan, d, call, **kwargs):
+        return plan, {"status": "passed", "contentHash": review.content_digest(plan) if approved else "0" * 64}
+
+    monkeypatch.setattr(resume, "refresh_models", nothing)
+    monkeypatch.setattr(resume, "build_plan_async", build)
+    monkeypatch.setattr(resume, "_render_binaries_sync", lambda d, p, styles, t: ({s: b"%PDF-x" for s in styles},))
+    monkeypatch.setattr(review, "enforce", enforce)
+    source, out = store / "in.json", store / "out"
+    source.write_text(json.dumps(data))
+    monkeypatch.setattr("sys.argv", ["resume", str(source), "--job-id", "cli", "--output", str(out)])
+    if approved:
+        asyncio.run(resume.main())
+        assert len(list(out.iterdir())) == 3
+    else:
+        with pytest.raises(ValueError, match="does not cover"):
+            asyncio.run(resume.main())
+        assert not out.exists()
+
+
 def test_corrupt_open_findings_force_a_new_examination(store):
     from tests.test_v15_resumed_review import interrupted
     from tests.test_v15_meaning_recovery import GOOD, ON, engine
