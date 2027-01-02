@@ -42,6 +42,69 @@ class AIProviderError(Exception):
         self.status_code = status_code
 
 
+_FAILURE_CODES = {
+    "budget": ("AI_BUDGET_EXCEEDED", "RECOVERY_EXHAUSTED"),
+    "quota": ("AI_RATE_LIMIT", "PROVIDER_LIMIT"),
+    "invalid_response": ("AI_INVALID_SCHEMA", "AI_EMPTY", "PROVIDER_RESPONSE_INVALID",
+                         "ACADEMIC_VERIFICATION_INCOMPLETE", "GENERATED_CODE_REPAIR_INCOMPLETE"),
+    "transport": ("AI_TIMEOUT", "AI_NETWORK", "AI_HIGH_DEMAND", "AI_UNAVAILABLE", "AI_CIRCUIT_OPEN",
+                  "AI_QUEUE_BUSY", "PROVIDER_TIMEOUT", "PROVIDER_UNAVAILABLE", "ACADEMIC_REVIEW_TIMEOUT"),
+    "other": ("AI_KEY_MISSING", "AI_PERMISSION", "AI_BAD_REQUEST", "AI_UPSTREAM_ERROR"),
+}
+_CODE_CLASS = {code: name for name, codes in _FAILURE_CODES.items() for code in codes}
+
+
+def _own_failure_class(exc):
+    """(class, strong). Weak classes yield to a strong class found deeper in the chain."""
+    failure = getattr(exc, "failure", None)
+    code = getattr(exc, "provider_code", None) or getattr(exc, "code", None) or getattr(failure, "code", None)
+    code = code.upper() if isinstance(code, str) else ""
+    names = [cls.__name__ for cls in type(exc).__mro__]
+    if code == "PROVIDER_UNAVAILABLE":
+        return "transport", False  # The route-level wrapper for several provider codes, budget included.
+    if code in _CODE_CLASS:
+        return _CODE_CLASS[code], True
+    if "BUDGET" in code or any("budget" in n.lower() for n in names):
+        return "budget", True
+    if "RATE_LIMIT" in code or "QUOTA" in code:
+        return "quota", True
+    if isinstance(exc, httpx.HTTPStatusError):
+        status = exc.response.status_code
+        if status == 429:
+            return "quota", True
+        return ("transport" if status >= 500 or status in (408, 425) else "other"), True
+    if isinstance(exc, (httpx.HTTPError, TimeoutError, asyncio.TimeoutError, ConnectionError)):
+        return "transport", True
+    if isinstance(exc, (json.JSONDecodeError, UnicodeDecodeError)) or \
+            "RecoverableAcademicError" in names or "ValidationError" in names:
+        return "invalid_response", False
+    if isinstance(exc, (ValueError, RecursionError)):
+        return "invalid_response", False
+    return None, False
+
+
+def failure_class(exc) -> str:
+    """Classify a failure as "transport", "quota", "invalid_response", "budget" or "other".
+
+    Walks __cause__ before __context__. A provider, budget or transport cause outranks the
+    validation error that wraps it.
+    """
+    seen, weak = set(), None
+    pending = [exc]
+    while pending and len(seen) < 50:
+        item = pending.pop()
+        if not isinstance(item, BaseException) or id(item) in seen:
+            continue
+        seen.add(id(item))
+        found, strong = _own_failure_class(item)
+        if strong:
+            return found
+        weak = weak or found
+        pending.extend(getattr(item, "exceptions", None) or ())
+        pending.extend((item.__context__, item.__cause__))
+    return weak or "other"
+
+
 # Lightweight cooldown trackers (keyed only by hashed key fingerprints or model names — never raw secrets)
 _key_cooldown_until: dict[str, float] = {}
 _key_rr_counter: int = 0
@@ -57,13 +120,96 @@ _loop_semaphores: "weakref.WeakKeyDictionary[asyncio.AbstractEventLoop, asyncio.
 TRANSIENT_STATUS_CODES = frozenset({429, 500, 502, 503, 504})
 
 DEFAULT_GEMINI_MODEL = "gemini-helium"
-from . import model_tiers
-from .gemini_router import Router, MODELS
+from . import capabilities, job_metrics, model_tiers
+from .gemini_router import Router, MODELS, fingerprint as _router_fp
 GEMINI_FALLBACK_MODELS = MODELS
 router = Router()
 # Optional search grounding has separate quotas from ordinary text generation.
-grounding_router = Router()
-_grounding_unavailable_until = 0.0
+grounding_router = capabilities.SearchRouter(router)
+
+
+def _search_router():
+    grounding_router.generation = router
+    if os.getenv("SRIT_GEMINI_KEY_PROJECTS"):
+        declared = capabilities.declared_projects(provider_key_sources("gemini"))
+        grounding_router.projects.update(declared)
+        router.key_project.update(declared)
+    return grounding_router
+
+
+def _search_providers(status) -> list[str]:
+    """Authorized providers that can search, in the order grounded search tries them."""
+    order = [status.get("provider"), status.get("backupProvider")]
+    return [p for p in dict.fromkeys(order) if p and _providers.supports(p, "search")]
+
+
+def _openai_search_model() -> str:
+    return os.getenv("OPENAI_MODEL", "gpt-4.1-mini")
+
+
+def _search_state(status) -> tuple[str, float, Optional[str]]:
+    if not capabilities.search_enabled():
+        return "disabled", 0.0, None
+    search = _search_router()
+    states = []
+    for name in _search_providers(status):
+        if name == "gemini":
+            state, wait = search.status(_get_gemini_api_keys())
+        else:
+            blocks = [search.cache.lookup(name, capabilities.SEARCH, _openai_search_model(), _router_fp(k))
+                      for k in _get_openai_api_keys()]
+            state, wait = ("unknown", 0.0) if any(b is None for b in blocks) else \
+                min(blocks, key=lambda b: b[1], default=(capabilities.UNSUPPORTED, 0.0))
+        if state in ("available", "unknown"):
+            return state, 0.0, name
+        states.append((state, wait, name))
+    return min(states, key=lambda s: s[1]) if states else (capabilities.UNSUPPORTED, 0.0, None)
+
+
+def grounded_search_blocked() -> bool:
+    """True when a configured provider's grounded search is known to be unavailable right now."""
+    status = get_ai_provider_status()
+    return bool(status.get("configured")) and _search_state(status)[0] not in ("available", "unknown")
+
+
+def preflight_capabilities(required=("generation", "search")) -> dict[str, Any]:
+    """What the configured providers can do now, from cached state only. Makes no network call.
+
+    `usable` is True for "available" and for "unknown", which the first real search call probes.
+    """
+    status = get_ai_provider_status()
+    chain = list(status.get("providerChain") or [])
+    report: dict[str, Any] = {}
+    for name in required:
+        if not chain:
+            state, wait, via = "unconfigured", 0.0, None
+        elif name == capabilities.SEARCH:
+            state, wait, via = _search_state(status)
+        elif name == capabilities.GENERATION:
+            state, wait, via = "available", 0.0, chain[0]
+            remaining = _providers.BUDGET.remaining()
+            if remaining["callsRemaining"] == 0 or remaining["tokensRemaining"] == 0:
+                state, via = "budget", None
+            elif chain == ["gemini"]:
+                keys = _get_gemini_api_keys()
+                token = model_tiers.current.set(("other", model_tiers.CAPABLE)) if model_tiers.enabled() \
+                    and model_tiers.current.get() is None else None
+                try:
+                    wait = router.wait_seconds(keys)
+                    if not router.eligible(keys):
+                        state, via = capabilities.UNSUPPORTED, None
+                    elif wait > 0:
+                        state = capabilities.EXHAUSTED if router.daily_exhausted(keys) else capabilities.UNAVAILABLE
+                finally:
+                    if token is not None:
+                        model_tiers.current.reset(token)
+        else:
+            state, wait, via = capabilities.UNSUPPORTED, 0.0, None
+        report[name] = {"state": state, "usable": state in ("available", "unknown"), "provider": via,
+                        "retryAfterSeconds": int(round(wait))}
+        if name == capabilities.SEARCH:
+            report[name]["fallback"] = "academic-discovery"
+    return {"ready": all(row["usable"] for row in report.values()), "capabilities": report}
 GEMINI_STUDIO_BASE = "https://generativelanguage.googleapis.com/v1beta"
 GEMINI_VERTEX_EXPRESS_BASE = "https://aiplatform.googleapis.com/v1/publishers/google"
 
@@ -264,7 +410,7 @@ def get_ai_provider_status() -> dict[str, Any]:
     }
 
 
-async def _metered_provider_call(provider: str, send) -> httpx.Response:
+async def _metered_provider_call(provider: str, send, search: bool = False) -> httpx.Response:
     from portal.reliability import metrics, provider_gate, trace
 
     gate = provider_gate(provider)
@@ -275,7 +421,7 @@ async def _metered_provider_call(provider: str, send) -> httpx.Response:
             current.ai_calls += 1
         started = time.monotonic()
         try:
-            response = await send()
+            response = await job_metrics.measure(send, search=search, provider=provider)
         except (httpx.HTTPError, asyncio.TimeoutError):
             metrics.count(f"ai.{provider}.network_errors")
             raise
@@ -325,7 +471,11 @@ async def _post_gemini_generate(
             json=safe_body,
         )
 
-    return await _metered_provider_call("gemini", send)
+    return await _metered_provider_call("gemini", send, search=_is_search(body))
+
+
+def _is_search(body) -> bool:
+    return any("google_search" in tool for tool in body.get("tools") or [] if isinstance(tool, dict))
 
 
 async def _post_openai_chat(
@@ -376,13 +526,15 @@ async def _call_gemini_resilient(
         return await _post_gemini_generate(client, base, model, key, payload)
 
     validate = _valid_gemini_object if body.get("generationConfig", {}).get("responseMimeType") == "application/json" else None
-    selected_router = router
-    if any("google_search" in tool for tool in body.get("tools", []) if isinstance(tool, dict)):
-        selected_router = grounding_router
-        if router.expires:
-            selected_router.allowed.intersection_update(router.allowed)
+    if _is_search(body):
+        return await asyncio.wait_for(
+            _search_router().run(_order_keys_round_robin(keys), gateways, body, post, _with_fast_thinking_config),
+            min(total_budget, model_tiers.budget()[1]),
+        )
+    if os.getenv("SRIT_GEMINI_KEY_PROJECTS"):
+        _search_router()
     result = await asyncio.wait_for(
-        selected_router.run(_order_keys_round_robin(keys), gateways, body, post, _with_fast_thinking_config, validate=validate),
+        router.run(_order_keys_round_robin(keys), gateways, body, post, _with_fast_thinking_config, validate=validate),
         min(total_budget, model_tiers.budget()[1]),
     )
     return result
@@ -1031,12 +1183,14 @@ async def _generate_json(system_prompt: str, user_prompt: str, timeout: float = 
         sem.release()
 
 
+def _grounding_cache_key(topic) -> str:
+    return re.sub(r"\s+", " ", str(topic or "").strip().lower())
+
+
 async def call_llm_grounded_sources(topic: str, timeout: float = 16.0):
-    if (
-        time.monotonic() < _grounding_unavailable_until
-        and get_ai_provider_status().get("provider") == "gemini"
-        and not get_ai_provider_status().get("backupProvider")
-    ):
+    cached = _grounded_source_cache.get(_grounding_cache_key(topic))
+    if not (cached and cached[0] > time.monotonic()) and grounded_search_blocked():
+        job_metrics.event("search_skipped")
         return [], ""
     try:
         return await asyncio.wait_for(_grounded(topic, timeout), min(60, timeout))
@@ -1047,7 +1201,6 @@ async def call_llm_grounded_sources(topic: str, timeout: float = 16.0):
 async def _grounded(topic: str, timeout: float) -> tuple[list[tuple[str, str]], str]:
     """Fetch 4-5 verified educational/primary HTTPS web citations using server AI search grounding.
     Receives ONLY the academic topic (never personal student/staff fields) and caches shared topic research."""
-    global _grounding_unavailable_until
     from urllib.parse import urlparse
 
     status = get_ai_provider_status()
@@ -1058,14 +1211,13 @@ async def _grounded(topic: str, timeout: float) -> tuple[list[tuple[str, str]], 
             status_code=503,
         )
 
-    cache_key = re.sub(r"\s+", " ", str(topic or "").strip().lower())
+    cache_key = _grounding_cache_key(topic)
     now = time.monotonic()
     cached = _grounded_source_cache.get(cache_key)
     if cached and cached[0] > now:
         return list(cached[1]), cached[2]
 
-    provider = status["provider"]
-    backup_provider = status.get("backupProvider")
+    providers_order = _search_providers(status)
     instruction = (
         "Find four to six reliable primary, textbook, standards, or educational web sources "
         "(e.g., IEEE, ACM, OpenStax, NIST, MIT OCW, UN SDGs, official docs) to support this academic engineering report topic. "
@@ -1084,10 +1236,6 @@ async def _grounded(topic: str, timeout: float) -> tuple[list[tuple[str, str]], 
     search_budget = min(16.0, max(10.0, float(timeout)))
     try:
         async with httpx.AsyncClient(timeout=httpx.Timeout(25, connect=5)) as client:
-            providers_order = [provider]
-            if backup_provider and backup_provider not in providers_order:
-                providers_order.append(backup_provider)
-
             for active_prov in providers_order:
                 if active_prov == "gemini":
                     body = {
@@ -1098,14 +1246,6 @@ async def _grounded(topic: str, timeout: float) -> tuple[list[tuple[str, str]], 
                     resp, _gw, _m, _k = await _call_gemini_resilient(
                         client, body, total_budget=search_budget
                     )
-                    grounding_limited = any(
-                        h.rate_limited and h.cooldown_until > time.monotonic()
-                        for h in grounding_router.health.values()
-                    )
-                    if (resp is None or resp.status_code != 200) and (
-                        grounding_limited or (resp is not None and resp.status_code in (403, 429))
-                    ):
-                        _grounding_unavailable_until = time.monotonic() + 300
                     if resp is not None and resp.status_code == 200:
                         data = resp.json()
                         txt = _extract_gemini_text(data)
@@ -1131,8 +1271,11 @@ async def _grounded(topic: str, timeout: float) -> tuple[list[tuple[str, str]], 
                     for api_key in _order_keys_round_robin(_get_openai_api_keys()):
                         from portal.privacy import sanitize
 
+                        cache, scope = grounding_router.cache, (_openai_search_model(), _router_fp(api_key))
+                        if cache.lookup("openai", capabilities.SEARCH, *scope):
+                            continue
                         grounded_body = {
-                            "model": os.getenv("OPENAI_MODEL", "gpt-4.1-mini"),
+                            "model": scope[0],
                             "instructions": instruction,
                             "input": json.dumps(sanitize(topic[:240]), ensure_ascii=False),
                             "store": False,
@@ -1147,7 +1290,15 @@ async def _grounded(topic: str, timeout: float) -> tuple[list[tuple[str, str]], 
                                 json=grounded_body,
                             )
 
-                        resp = await _metered_provider_call("openai", send_grounded)
+                        resp = await _metered_provider_call("openai", send_grounded, search=True)
+                        if resp.status_code in (401, 402, 403, 404) or (
+                                resp.status_code == 429 and "insufficient_quota" in resp.text):
+                            cache.block("openai", capabilities.SEARCH, capabilities.EXHAUSTED
+                                        if resp.status_code in (402, 429) else capabilities.UNSUPPORTED, 3600.0, *scope)
+                        elif resp.status_code == 429:
+                            cache.block("openai", capabilities.SEARCH, capabilities.RATE_LIMITED, 60.0, *scope)
+                        elif resp.status_code >= 400:
+                            cache.block("openai", capabilities.SEARCH, capabilities.UNAVAILABLE, 60.0, scope[0])
                         if resp.status_code == 200:
                             data = resp.json()
                             for item in data.get("output") or []:

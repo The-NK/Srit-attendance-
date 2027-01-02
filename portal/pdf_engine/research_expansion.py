@@ -21,7 +21,10 @@ import httpx
 
 from . import background_sources as background
 from . import research_ledger as ledger
-from .research import _centuries, _stem, canonical_topic, clean_text, fallback_phrases, terms
+from portal import job_metrics
+
+from .research import (_centuries, _stem, canonical_topic, clean_text, fallback_phrases, grounding_blocked,
+                       terms)
 
 logger = logging.getLogger(__name__)
 
@@ -500,6 +503,22 @@ async def _books(client, query):
     return [c for c in rows if c and len(wanted & _stems(c["title"])) >= max(1, (len(wanted) + 1) // 2)]
 
 
+async def _reports(client, query):
+    """Institutional reports, standards and dissertations, sought when web grounding is unavailable."""
+    r = await client.get("https://api.crossref.org/works", params={
+        "query.bibliographic": query, "rows": 15,
+        "filter": "has-abstract:true,type:report,type:standard,type:dissertation",
+        "select": "title,DOI,abstract,is-referenced-by-count,container-title,publisher,issued,type",
+    })
+    r.raise_for_status()
+    rows = [_make(x.get("DOI"), (x.get("title") or [""])[0], x.get("abstract"), year=ledger._year(x),
+                  cited=int(x.get("is-referenced-by-count") or 0), type=str(x.get("type") or "report"),
+                  venue=clean_text((x.get("container-title") or [x.get("publisher") or ""])[0]))
+            for x in r.json()["message"]["items"]]
+    wanted = {_stem(w) for w in terms(query)}
+    return [c for c in rows if c and len(wanted & _stems(c["title"])) >= max(1, (len(wanted) + 1) // 2)]
+
+
 async def _crossref(client, query):
     r = await client.get("https://api.crossref.org/works", params={
         "query.bibliographic": query, "rows": 20, "filter": "has-abstract:true,type:journal-article",
@@ -612,6 +631,9 @@ async def gather_candidates(client, queries, topic, cited=()):
     # OpenAlex meters searches, so one request covers the core subject and the other services the facets.
     jobs = [(_openalex, queries[0])] + [(_crossref, q) for q in queries[:3]] + [(_europepmc, q) for q in queries[:2]]
     jobs.append((_books, queries[0]))
+    if grounding_blocked():
+        job_metrics.event("academic_fallback")
+        jobs.append((_reports, queries[0]))
     if cited:
         async def foundational(c, _):
             return await _foundational(c, list(cited))
@@ -888,6 +910,7 @@ def _fallback(original, need, status):
     return dict(original, expansion=VERSION, evidenceBudget=dict(need, status=status))
 
 
+@job_metrics.timed("research-expansion")
 async def expand(d, record, disciplines, call, client=None, rejected=()):
     """Return a screened and deepened research record, or the original, marked, when nothing better exists."""
     topic = str(d.get("input") or "")
@@ -929,9 +952,13 @@ async def expand(d, record, disciplines, call, client=None, rejected=()):
             return default
 
     try:
+        named = plan.get("overview")
+        guessed = "" if named or not grounding_blocked() else background.fallback_overview(queries[0])
         books, (overview, cited) = await asyncio.gather(
             quietly(background.textbook(client, plan.get("textbook"), focus), []),
-            quietly(background.overview(client, plan.get("overview"), focus), (None, [])))
+            quietly(background.overview(client, guessed or named, focus), (None, [])))
+        if guessed:
+            overview = None  # A guessed article only leads to the works it cites.
         pool = await (gather_candidates(client, queries, topic, cited) if cited
                       else gather_candidates(client, queries, topic))
         if not pool:

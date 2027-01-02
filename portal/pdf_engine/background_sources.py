@@ -223,6 +223,12 @@ async def textbook(client, choice, focus):
 _WIKI = "https://en.wikipedia.org/w/api.php"
 
 
+def fallback_overview(query):
+    """An exact article name to try when the search plan named none and web grounding is unavailable."""
+    words = " ".join(str(query or "").split())
+    return words[:1].upper() + words[1:] if 1 <= len(words.split()) <= 4 else ""
+
+
 async def overview(client, name, focus):
     """(entry or None, DOIs cited) for the overview article with exactly this name."""
     name = " ".join(str(name or "").split())[:120]

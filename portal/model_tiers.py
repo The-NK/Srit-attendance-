@@ -10,6 +10,8 @@ import re
 import threading
 from contextlib import contextmanager
 
+from . import job_metrics
+
 CAPABLE = "capable"
 LIGHT = "light"
 
@@ -82,15 +84,16 @@ def classify(instruction):
 
 @contextmanager
 def scope(instruction):
-    if not enabled():
-        yield None
-        return
     route = classify(instruction)
-    token = current.set(route)
-    try:
-        yield route
-    finally:
-        current.reset(token)
+    with job_metrics.stage(route[0]):
+        if not enabled():
+            yield None
+            return
+        token = current.set(route)
+        try:
+            yield route
+        finally:
+            current.reset(token)
 
 
 def tier():

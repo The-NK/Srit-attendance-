@@ -32,7 +32,7 @@ from typing import Any, Optional
 
 import httpx
 
-from portal import model_tiers
+from portal import job_metrics, model_tiers
 
 logger = logging.getLogger("srit-portal.providers")
 
@@ -460,7 +460,8 @@ class ProviderAdapter:
                 last_key = api_key
                 try:
                     async with gate.slot():
-                        resp = await client.post(url, headers=headers, json=payload)
+                        resp = await job_metrics.measure(
+                            lambda: client.post(url, headers=headers, json=payload), provider=self.spec.name)
                 except httpx.HTTPError:
                     continue
                 last_resp = resp
@@ -570,6 +571,16 @@ ADAPTERS: dict[str, ProviderAdapter] = {
     )
     for name, spec in PROVIDERS.items()
 }
+
+
+# Providers with an implemented grounded web search path. Others serve generation only.
+SEARCH_PROVIDERS = frozenset({"gemini", "openai"})
+
+
+def supports(provider: str, capability: str) -> bool:
+    if capability == "search":
+        return provider in SEARCH_PROVIDERS
+    return capability == "generation" and provider in PROVIDERS
 
 
 def configured_chain(environ: Optional[dict[str, str]] = None) -> list[str]:

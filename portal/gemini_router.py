@@ -52,6 +52,9 @@ def rate_limit_delay(response):
         match = re.search(r"retry in\s+(\d+(?:\.\d+)?)\s*s", str(err.get("message", "")), re.I)
         if match:
             return float(match[1]) + 0.5
+        match = re.search(r"retry in\s+(?:(\d+)h)?(?:(\d+)m(?!s))?(?:(\d+(?:\.\d+)?)s)?", str(err.get("message", "")), re.I)
+        if match and (match[1] or match[2]):
+            return int(match[1] or 0) * 3600 + int(match[2] or 0) * 60 + float(match[3] or 0) + 0.5
     except (ValueError, TypeError, AttributeError):
         pass
     return 45
@@ -68,6 +71,9 @@ MODEL_UNAVAILABLE = "model_unavailable"
 OVERLOAD = "overload"
 # Upper bound on switching keys for one model within a single request.
 MAX_KEY_SWITCHES = 4
+# How long report stages prefer another model of the same class after repeated timeouts or failures.
+STRAIN_WINDOW = 900
+RETIRED_TTL = 86400
 
 
 def _error_details(response):
@@ -175,6 +181,22 @@ class Router:
         self.key_reason = {}
         # key fingerprint -> fingerprint of the Google Cloud project an error named for it.
         self.key_project = {}
+        # model -> recent timeouts, kept across successes so one good reply does not hide a pattern.
+        self.timeouts = {}
+        self.served = set()
+        self.retired = {}
+
+    def retire(self, model):
+        """Drop a model the provider reports as gone, including from later discovery results."""
+        self.allowed.discard(model)
+        self.retired[model] = time.monotonic() + RETIRED_TTL
+
+    def strained(self, model, now):
+        recent = [t for t in self.timeouts.get(model, ()) if now - t < STRAIN_WINDOW]
+        if len(recent) >= 2:
+            return True
+        h = self.health[model]
+        return model not in self.served and h.consecutive_failures >= 2 and not h.rate_limited
 
     def key_ready_at(self, model, key):
         fp = fingerprint(key)
@@ -317,7 +339,7 @@ class Router:
                     m["name"].removeprefix("models/")
                     for m in r.json()["models"]
                     if "generateContent" in m.get("supportedGenerationMethods", [])
-                }
+                } - {m for m, until in self.retired.items() if until > time.monotonic()}
         except (
             httpx.HTTPError,
             TimeoutError,
@@ -396,7 +418,16 @@ class Router:
             deferred = bool(failed and now - failed < 300 and alternatives)
             if tier is None:
                 return (1 if deferred else 0, MODELS.index(model))
-            mismatch = model_tiers.is_light(model) != (tier == model_tiers.LIGHT)
+            light = model_tiers.is_light(model)
+            mismatch = light != (tier == model_tiers.LIGHT)
+            if not deferred and self.strained(model, now):
+                # Only reorder within one class: eligibility and the class preference are untouched.
+                deferred = any(
+                    m != model and model_tiers.is_light(m) == light and self.health[m].healthy
+                    and self.health[m].last_success_at and self.health[m].cooldown_until <= now
+                    and not self.strained(m, now) and self.ready_keys(m, keys, now)
+                    for m in models
+                )
             return (1 if mismatch else 0, 1 if deferred else 0, MODELS.index(model))
 
         for model in sorted(models, key=priority):
@@ -427,7 +458,9 @@ class Router:
                     began = time.monotonic()
                     try:
                         r = await post(base, model, key, payload)
-                    except (httpx.HTTPError, TimeoutError, asyncio.CancelledError):
+                    except (httpx.HTTPError, TimeoutError, asyncio.CancelledError) as exc:
+                        if isinstance(exc, (httpx.TimeoutException, TimeoutError)):
+                            self.timeouts[model] = [*self.timeouts.get(model, ())[-3:], time.monotonic()]
                         model_tiers.record(model, False, time.monotonic() - began)
                         raise
                     model_tiers.record(model, r.status_code == 200, time.monotonic() - began)
@@ -442,6 +475,7 @@ class Router:
                                 continue_to_next = True
                             break
                         self.health[model] = Health(last_success_at=time.monotonic())
+                        self.served.add(model)
                         self.recent_failures.pop(model, None)
                         self.gateway = (gw, base)
                         return last
@@ -470,10 +504,14 @@ class Router:
                     if code == 403:
                         log.error("Check API key and billing permissions for %s", model)
                     if code == 503 and tier is not None and attempt == 1 and not probe and h.last_success_at \
-                            and not body.get("tools"):
+                            and not body.get("tools") and h.cooldown_until <= time.monotonic():
                         # A brief overload on a model that was just serving is retried once before a cooldown.
                         await asyncio.sleep(1.5)
+                        if h.cooldown_until > time.monotonic():
+                            break  # A concurrent request has meanwhile found this model unavailable.
                         key = ready[1] if len(ready) > 1 else key
+                        if self.key_ready_at(model, key) > time.monotonic():
+                            key = next(iter(self.ready_keys(model, ready, time.monotonic())), key)
                         continue
                     if key_specific(r):
                         self.pause_key(model, key, r, single_gateway=len(gateways) == 1)
@@ -491,7 +529,7 @@ class Router:
                         )
                     elif code == 404:
                         # A listed model may still be unavailable to this account.
-                        self.allowed.discard(model)
+                        self.retire(model)
                         delay = 3600
                     break
             except asyncio.CancelledError:
