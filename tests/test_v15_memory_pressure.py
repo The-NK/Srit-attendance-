@@ -267,6 +267,13 @@ def test_large_photo_keeps_its_proportions(tmp_path, fmt, mode):
     assert (w, h) == (1350, 1800)
 
 
+def test_reduced_photo_drops_its_metadata(tmp_path):
+    out = io.BytesIO()
+    Image.new("RGB", (4000, 2000)).save(out, "JPEG", comment=b"private-comment", icc_profile=b"private-icc" * 20)
+    diagram_renderer.sanitize_and_save_photo(out.getvalue(), tmp_path / "a.jpg")
+    assert b"private-" not in (tmp_path / "a.jpg").read_bytes()
+
+
 def test_retained_inline_pages_are_bounded(monkeypatch):
     now = time.time()
     big = {"variants": {"modern": {"pages": ["x" * 600], "pdf": "y" * 100}}}

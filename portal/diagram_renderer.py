@@ -104,6 +104,7 @@ def sanitize_and_save_photo(
                 clean.paste(rgba, mask=rgba.getchannel("A"))
             elif target and transposed.mode == "RGB":
                 clean = transposed  # The resize below makes the copy.
+                clean.info = {}
             else:
                 clean = transposed.convert("RGB")
 
