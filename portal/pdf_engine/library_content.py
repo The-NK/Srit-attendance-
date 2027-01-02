@@ -113,7 +113,7 @@ more={
 'force':'As a worked projection, a 200 N pull on a cable inclined at 30° to the ground has a horizontal component of 200 × cos 30° = 173.2 N and a vertical component of 200 × sin 30° = 100.0 N. Recombining them with the Pythagorean theorem returns the original 200 N.',
 'quadrant':'The sign at 210° follows from the reference angle of 30°. The point lies in the third quadrant at (cos 210°, sin 210°) = (−0.866, −0.500). Both coordinates are negative, so their ratio, the tangent, is positive and equals tan 30°.',
 'slope':'Consider a 50.00 m tape laid along a 5° incline. Its horizontal projection is 50 × cos 5° = 49.81 m and its ends differ in height by 50 × sin 5° = 4.36 m. Treating the tape length as the baseline at a 30° sight angle would overstate the rise by 0.11 m.',
-'derivative':'Differentiating h = d × tan θ gives the local sensitivity dh/dθ = d / cos² θ, with θ in radians. At 50 m and 30° this is 66.67 m per radian, so half a degree, or 0.00873 rad, shifts the rise by 0.582 m.',
+'derivative':'To quantify that change, differentiate h = d × tan θ to get dh/dθ = d / cos² θ, with θ in radians. At 50 m and 30° this is 66.67 m per radian, so half a degree, or 0.00873 rad, shifts the rise by 0.582 m.',
 'tolerance':'Inverting the model gives the angular precision that the 0.50 m tolerance demands. A rise 0.50 m above the central value corresponds to 30.43°, so the angle must be held within about 0.43°, or roughly 26 minutes of arc. An instrument good to 0.4° would move the rise by at most 0.467 m.',
 'combined':'If both errors act in the same direction, a 50.10 m baseline at 30.5° gives a total height of 31.01 m and a 49.90 m baseline at 29.5° gives 29.73 m. This worst-case band spans 1.28 m.',
 'units':'The size of a unit mistake is easy to demonstrate. Passing 30 to a function that expects radians gives tan 30 rad = −6.405, and the computed rise becomes −320.27 m. A negative or implausibly large rise is therefore a strong sign that the conversion was skipped.',
@@ -122,7 +122,7 @@ more={
 'decision':'Holding the rise within 0.50 m at this station requires an angle error below 0.43°, about 26 minutes of arc.',
 'roof':'A pitched roof shows the same ratios at building scale. For a horizontal run of 4.00 m and a pitch of 25°, the ridge rises 4 × tan 25° = 1.87 m and each rafter measures 4 / cos 25° = 4.41 m, before any allowance for overhang.',
 'guy':'A guy wire anchored to a mast 20 m above level ground and meeting the ground at 60° needs a straight length of 20 / sin 60° = 23.09 m. Its anchor lies 20 / tan 60° = 11.55 m from the foot of the mast.',
-'depression':'Working downward uses the same triangle. From a point 20 m above the water, a boat seen at a 25° angle of depression is 20 / tan 25° = 42.89 m away horizontally.',
+'depression':'The same choice of ratio works in reverse. From a point 20 m above the water, a boat seen at a 25° angle of depression is 20 / tan 25° = 42.89 m away horizontally.',
 'rms':'For an ideal sinusoid the root-mean-square voltage is the peak divided by √2. A 10 V peak therefore corresponds to 7.07 V RMS, which equals the instantaneous value one eighth of a cycle, or 2.5 ms, after the upward zero crossing.',
 'steep':'Sensitivity grows quickly at steeper angles because dh/dθ = d / cos² θ. On the same 50 m baseline, raising the angle by half a degree adds 0.58 m at 30° but 1.77 m at 60°, where the rise itself is 86.60 m.',
 }
@@ -234,8 +234,14 @@ def case_example(title,pages,sections):
                 8:'Both readings may share the same calibration error. Check the inclinometer against a known horizontal reference, and compare the instrument height with a separate tape reading before accepting the result.'
             }[first]))
         if pages!=9:
-            blocks+=x(*{(1,2,3,4):('derivative',),(1,):('twostation',),(2,):('zenith',),(6,):('tolerance','combined'),
-                        (7,8):('units',),(8,):('decision',)}.get(tuple(group),()))
+            for key,anchor in {(1,2,3,4):[('derivative',case_text[3][0])],(1,):[('twostation',None)],(2,):[('zenith',None)],
+                               (6,):[('tolerance',case_text[6][0]),('combined',case_text[6][0])],
+                               (8,):[('decision',None)]}.get(tuple(group),()):
+                at=blocks.index(anchor)+1 if anchor else len(blocks)
+                blocks[at:at]=x(key)
+            if group==[7,8]:
+                at=blocks.index(h(f'9. {sections[8]}'))
+                blocks[at:at]=x('units')
         body.append((f'{first+1}. {sections[first]}','',blocks))
     # Publication-grade nine-page offline case. Each added block is substantive,
     # reproducible, and tied to a particular page rather than generic filler.
