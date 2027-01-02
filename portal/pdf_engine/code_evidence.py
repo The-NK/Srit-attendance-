@@ -156,6 +156,12 @@ def _math_members():
 
 
 class Interpreter:
+    # Subclasses that probe generated examples may watch each loop iteration.
+    observe_loops = False
+
+    def loop_iteration(self, node, env):
+        pass
+
     def __init__(self, record_assertions=False):
         self.steps = 0
         self.allocated = 0
@@ -409,6 +415,8 @@ class Interpreter:
                         self.assign(node.target, item, env)
                     elif not self.expr(node.test, env):
                         break
+                    if self.observe_loops:
+                        self.loop_iteration(node, env)
                     try:
                         self.block(node.body, env)
                     except _Break:

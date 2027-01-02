@@ -969,6 +969,16 @@ async def _checked_figure(page, spec, kind, group, subject, notes, used, analysi
                     issue = diagram_semantics.unperformed_check(fig[1], fig[3], analysis)
                     if issue:
                         raise ValueError(issue)
+            if prewriting is not None and len(fig) > 3 and expected not in ("bar", "line"):
+                from . import diagram_semantics, evidence as contract_state, reliability
+
+                if reliability.enabled_for(contract_state.active.get()):
+                    checked = diagram_semantics.enforce_diagram(
+                        fig, subject, str(prewriting.get("method") or ""), _page_prose(page),
+                        strict=attempt < max_repairs)
+                    if checked != fig:
+                        fig = checked
+                        sig = (fig[1], json.dumps(fig[3], sort_keys=True))
             if sig in used:
                 raise ValueError("Duplicate figure. Use a distinct subject-specific illustration.")
             if expected in ("bar", "line"):
@@ -2527,7 +2537,8 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                 MINI_TOPICS, seed[k].get("sections", []), planning_chapters, correction=issue,
             )
         if prewriting.get("code"):
-            code_issue = academic_plan.code_issue(prewriting["code"]["source"], prewriting.get("analysis"))
+            code_issue = academic_plan.code_issue(prewriting["code"]["source"], prewriting.get("analysis"),
+                                                  planning=(research_record.get("expansion") or 0) >= 4)
             if code_issue:
                 prewriting = await academic_plan.repair_saved_code(prewriting, d, provider_call, code_issue)
                 from . import checkpoints
@@ -2566,6 +2577,16 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                        for c in doubtful},
                 }
         prewriting = dict(prewriting, screening=academic_plan.SCREENING)
+        if (research_record.get("expansion") or 0) >= 4:
+            from . import bibliography
+
+            if bibliography.duplicates(research_record.get("entries") or []):
+                research_record, prewriting = bibliography.merge(research_record, prewriting, k, d.get("userRefs"))
+                src = [tuple(s) for s in research_record["sources"]]
+                facts = research_record["reading"]
+                max_src = len(src)
+                flags = list(dict.fromkeys(list(flags) + list(research_record.get("limitations") or [])))
+                subject_contract = evidence_contract.build_contract(d, src, facts, inferred=inferred)
         if prewriting.get("rejectedSources"):
             research_record, prewriting = research_ledger.remove_rejected(
                 research_record, prewriting, k, d.get("userRefs")
@@ -2601,6 +2622,9 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                 from . import entailment
 
                 subject_contract["entailment"] = entailment.VERSION
+                from . import reliability
+
+                subject_contract[reliability.FIELD] = reliability.VERSION
                 if k == "caseStudy" and analysis and not prewriting.get("code"):
                     layout, prewriting = room_for_results(layout, prewriting, analysis)
         for source, entry in zip(subject_contract["sources"], research_record["entries"]):

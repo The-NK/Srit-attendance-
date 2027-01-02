@@ -1777,6 +1777,11 @@ async def _execute_render_pipeline(owner_id, draft_id, req, progress_cb=None, jo
                 "outcome": outcome, "preflight": preflight, "storage": checkpoints.durability(),
                 **({"reference": reference} if reference else {}), **incidents.loggable(metrics.snapshot()),
             }, sort_keys=True))
+            if getattr(metrics, "pages", None):
+                from . import stage_budget
+
+                logging.getLogger(__name__).info("Assignment stage budget %s", json.dumps(
+                    stage_budget.assess(incidents.loggable(metrics.snapshot()), metrics.pages), sort_keys=True))
         except Exception:
             pass
         job_metrics.stop()
@@ -2296,15 +2301,17 @@ async def _render_impl(
                     key.startswith("verified-research-v15:") and research_expansion.applicable(job.get(key))
                     for key in list(job.data)
                 )
+                from .pdf_engine import reliability as review_policy
+
                 if adopt:
-                    plan = paragraph_repair.adopt(plan)
+                    plan = review_policy.adopt(paragraph_repair.adopt(plan))
                 pending = job.get("independent-review-unresolved-v15") if job is not None else None
                 if isinstance(pending, dict) and isinstance(pending.get("plan"), dict):
                     pending["plan"] = restore_reference_links(
                         await refresh_incomplete_authors(pending["plan"])
                     )
                     if adopt:
-                        pending["plan"] = paragraph_repair.adopt(pending["plan"])
+                        pending["plan"] = review_policy.adopt(paragraph_repair.adopt(pending["plan"]))
                     job.put("independent-review-unresolved-v15", pending)
 
         plan["generatedFor"] = context
@@ -2571,6 +2578,10 @@ async def _render_impl(
 
         from . import job_metrics
 
+        metrics_now = job_metrics.current()
+        if metrics_now is not None:
+            metrics_now.pages = len(plan.get("body") or []) + (int(plan.get("bodyStart", 9)) if d["kind"] == "mini" else 2)
+
         @job_metrics.timed("independent-review")
         async def run_review(candidate):
             return await asyncio.wait_for(
@@ -2580,6 +2591,7 @@ async def _render_impl(
                 timeout=max(0.0, review_deadline - time.monotonic()),
             )
 
+        @job_metrics.timed("review-render")
         async def rerender_reviewed(candidate):
             # Keep the last successfully rendered candidate separate until review completes.
             review_claim_repair = False

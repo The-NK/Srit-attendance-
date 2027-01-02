@@ -430,11 +430,12 @@ def get_ai_provider_status() -> dict[str, Any]:
     }
 
 
-async def _metered_provider_call(provider: str, send, search: bool = False) -> httpx.Response:
+async def _metered_provider_call(provider: str, send, search: bool = False, url: Optional[str] = None) -> httpx.Response:
     from portal.reliability import metrics, provider_gate, trace
 
     gate = provider_gate(provider)
     async with gate.slot():
+        _providers.require_authorized(provider, url)
         metrics.count(f"ai.{provider}.calls")
         current = trace.get()
         if current is not None:
@@ -475,6 +476,7 @@ async def _post_gemini_generate(
     body: dict[str, Any],
 ) -> httpx.Response:
     url = f"{base_url.rstrip('/')}/models/{model}:generateContent"
+    _providers.require_authorized("gemini", url)
     from portal.privacy import sanitize
 
     safe_body = dict(body)
@@ -489,9 +491,10 @@ async def _post_gemini_generate(
                 "x-goog-api-key": api_key,
             },
             json=safe_body,
+            **_providers.no_redirects(client),
         )
 
-    return await _metered_provider_call("gemini", send, search=_is_search(body))
+    return await _metered_provider_call("gemini", send, search=_is_search(body), url=url)
 
 
 def _is_search(body) -> bool:
@@ -508,7 +511,7 @@ async def _post_openai_chat(
 ) -> httpx.Response:
     from portal.privacy import sanitize
 
-    _providers.require_authorized("openai")
+    _providers.require_authorized("openai", url)
     safe_prompt = sanitize(user_prompt)
 
     async def send():
@@ -526,7 +529,7 @@ async def _post_openai_chat(
             },
         )
 
-    return await _metered_provider_call("openai", send)
+    return await _metered_provider_call("openai", send, url=url)
 
 
 async def _call_gemini_resilient(
@@ -542,8 +545,10 @@ async def _call_gemini_resilient(
         if custom_base
         else [("studio", GEMINI_STUDIO_BASE), ("vertex", GEMINI_VERTEX_EXPRESS_BASE)]
     )
+    gateways = _providers.authorized_gateways(gateways)
 
     async def post(base, model, key, payload):
+        _providers.require_authorized("gemini", base)
         return await _post_gemini_generate(client, base, model, key, payload)
 
     validate = _valid_gemini_object if body.get("generationConfig", {}).get("responseMimeType") == "application/json" else None
@@ -572,7 +577,7 @@ async def refresh_models():
     while True:
         keys = _get_gemini_api_keys()
         if keys:
-            await router.discover(os.getenv("GEMINI_BASE_URL") or GEMINI_STUDIO_BASE, keys[0])
+            await router.discover(os.getenv("GEMINI_BASE_URL", "").strip() or GEMINI_STUDIO_BASE, keys[0])
         if _free_fallback(_providers.configured_chain()):
             try:
                 async with httpx.AsyncClient() as client:
@@ -594,6 +599,7 @@ async def _call_openai_resilient(
 ) -> tuple[Optional[httpx.Response], str]:
     from portal.reliability import provider_gate
 
+    _providers.require_authorized("openai")
     breaker = provider_gate("openai").breaker
     if not breaker.acquire():
         raise AIProviderError(
@@ -1024,7 +1030,8 @@ _SPARE_MIN = 15.0
 async def _generate_json(system_prompt: str, user_prompt: str, timeout: float = 60.0) -> dict[str, Any]:
     status = get_ai_provider_status()
     if not status["configured"] and _providers.free_only() and any(
-            _providers.discover_keys(name) for name, spec in _providers.PROVIDERS.items() if spec.paid):
+            _providers.discover_keys(name) for name, spec in _providers.PROVIDERS.items()
+            if spec.paid or not _providers.is_authorized(spec)):
         raise AIProviderError(
             "Paid or unverified AI providers and models are disabled on this server. "
             "Configure Gemini or a free OpenRouter model.", "AI_PERMISSION", 503)
@@ -1368,14 +1375,16 @@ async def _grounded(topic: str, timeout: float) -> tuple[list[tuple[str, str]], 
                             "tool_choice": "required",
                         }
 
+                        grounded_url = "https://api.openai.com/v1/responses"
+
                         async def send_grounded(key=api_key):
                             return await client.post(
-                                "https://api.openai.com/v1/responses",
+                                grounded_url,
                                 headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
                                 json=grounded_body,
                             )
 
-                        resp = await _metered_provider_call("openai", send_grounded, search=True)
+                        resp = await _metered_provider_call("openai", send_grounded, search=True, url=grounded_url)
                         if resp.status_code in (401, 402, 403, 404) or (
                                 resp.status_code == 429 and "insufficient_quota" in resp.text):
                             cache.block("openai", capabilities.SEARCH, capabilities.EXHAUSTED

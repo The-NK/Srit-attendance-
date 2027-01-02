@@ -323,6 +323,11 @@ class Router:
         }
 
     async def discover(self, base, key):
+        from .providers import route_allowed
+
+        if not route_allowed("gemini", base):
+            log.warning("Model discovery skipped: the configured endpoint is a paid route")
+            return
         if time.monotonic() < self.expires:
             return
         self.expires = time.monotonic() + 21600
@@ -373,6 +378,9 @@ class Router:
         return "Gemini did not complete this request. Please retry to resume generation."
 
     async def run(self, keys, gateways, body, post, tune, *, validate=None):
+        from .providers import authorized_gateways
+
+        gateways = authorized_gateways(gateways)
         tried = self.eligible(keys)
         result = await self._run(keys, gateways, body, post, tune, validate=validate)
         response = result[0]
@@ -403,6 +411,9 @@ class Router:
         return result
 
     async def _run(self, keys, gateways, body, post, tune, *, validate=None):
+        from .providers import authorized_gateways
+
+        gateways = authorized_gateways(gateways)
         last = (None, "", "", keys[0])
         count = 0
         attempts = 0

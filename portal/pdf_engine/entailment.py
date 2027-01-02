@@ -34,10 +34,20 @@ supported is false when the claim:
 - adds a cause, consequence, benefit, mechanism or condition the source does not state;
 - turns a possibility, hypothesis or partial result into a certainty or a general rule;
 - presents one study's result for a specific case as a universal fact;
+- presents what one paper proposes, designs, simulates or evaluates as established or widespread practice in an
+  industry or field ("modern systems use", "engineers adopt", "is widely used");
+- widens the studied scope: a result for one case study, dataset, sample, prototype or setting must stay tied to
+  that setting and may not be stated as holding generally;
+- adds a universal or absolute term ("all", "every", "always", "guarantees") the source does not state;
+- replaces a specific technical term of the source with a different or more specific one;
 - is garbled, self-contradictory or has no clear meaning.
+The cited source must itself state the claim. Use only the numbered sentences of that claim's own source. Do not
+borrow support from other sources in this request, from other claims, or from background knowledge, even when
+the claim sounds true.
 Ordinary compression, synonyms, a restatement of the same idea at the same strength, and mild descriptive
 wording that adds no new fact are acceptable. Do not judge style.
-evidence: the numbers of the consecutive source sentences used (one to three), or [] when unsupported.
+evidence: the numbers of the consecutive source sentences that directly state the claim (one to three), or []
+when unsupported. Never name a sentence that only shares the topic.
 A source whose scope is "established relations only" lists standard relations; a correct verbal statement of
 one listed relation is supported.
 reason: when unsupported, what differs and what the source actually says, under 35 words; otherwise "".
@@ -186,6 +196,140 @@ def unsupported_attachment(claim, passage):
     return ""
 
 
+# What one paper proposes or evaluates is not established practice.
+_USE_VERB = (r"(?:use|uses|utili[sz]e|utili[sz]es|employ|employs|adopt|adopts|implement|implements|rely|relies|"
+             r"deploy|deploys|apply|applies|leverage|leverages|incorporate|incorporates|integrate|integrates|"
+             r"facilitate|facilitates|feature|features|prefer|prefers|depend|depends|favou?r|favou?rs|"
+             r"embrace|embraces|combine|combines|offer|offers|provide|provides)")
+_ADVERB = r"(?:(?:now|often|typically|commonly|widely|routinely|generally|increasingly|usually|also|frequently)\s+)?"
+_ACTORS = (r"(?:engineers|developers|practitioners|organi[sz]ations|companies|firms|businesses|enterprises|"
+           r"industries|industry|operators|providers|vendors|manufacturers|administrators|clinicians|hospitals|"
+           r"institutions|banks|governments|professionals|teams|designers|architects)")
+_PRACTICE = re.compile(
+    rf"\b(?:modern|contemporary|present-day|today'?s|today’s)\s+(?:[\w-]+\s+){{0,3}}?{_ADVERB}{_USE_VERB}\b"
+    rf"|\b(?:modern|contemporary|today'?s|today’s)\s+(?:[\w-]+\s+){{0,3}}?are\s+{_ADVERB}"
+    r"(?:built|based|equipped|designed|using|adopting|relying|moving|shifting)\b"
+    rf"|(?:^|,\s*|\b(?:and|so|thus|therefore)\s+)(?:many\s+|most\s+|the\s+)?{_ACTORS}\s+{_ADVERB}{_USE_VERB}\b"
+    r"|\b(?:is|are|has been|have been|being)\s+(?:widely|commonly|routinely|typically|broadly|extensively|"
+    r"increasingly|universally)\s+(?:used|utili[sz]ed|adopted|employed|deployed|implemented|applied|accepted|"
+    r"relied)\b"
+    r"|\b(?:widespread|industry[- ]standard|industry[- ]wide|standard practice|common practice|commonplace|"
+    r"de facto standard|mainstream)\b",
+    re.I,
+)
+_PROPOSED = re.compile(
+    r"\bpropos(?:e|es|ed|ing|al)\b"
+    r"|\b(?:we|authors?|paper|article|study|work|research)\s+(?:\w+\s+)?"
+    r"(?:introduc|present|develop|design|devis|evaluat|investigat|examin|analy[sz]|simulat|test|synthesi[sz]|"
+    r"assess|compar|explor)\w*"
+    r"|\b(?:novel|proof[- ]of[- ]concept|prototype|case stud(?:y|ies)|pilot study|our (?:method|approach|"
+    r"framework|model|system|mechanism|algorithm))\b",
+    re.I,
+)
+_POSSIBLE = re.compile(r"\b(?:could|might|may|potentially|can be (?:used|applied|employed|adopted|implemented|"
+                       r"deployed|utili[sz]ed|leveraged)|can (?:help|improve|reduce|achieve|mitigate|enable))\b", re.I)
+_STATED_PRACTICE = re.compile(
+    r"\b(?:widely|commonly|routinely|typically|widespread|ubiquitous|popular|prevalent|pervasive|mainstream|"
+    r"commonplace|de facto|industry[- ]standard|standard practice|common practice|common|often|frequently|"
+    r"usually|increasingly|many|most|today|nowadays|currently|in practice|adopted|adoption|deployed|"
+    r"state[- ]of[- ]the[- ]art|modern|contemporary)\b",
+    re.I,
+)
+_KEPT_FRAME = re.compile(
+    r"\b(?:can|could|may|might|would|should|propos\w*|introduc\w*|suggest\w*|recommend\w*|novel|prototype|"
+    r"case stud(?:y|ies)|authors?|et al|the cited|this (?:study|paper|work|article|approach|method|framework)|"
+    r"(?:one|a|the) (?:study|paper|article|evaluation|experiment)|evaluated|examined|studied|tested)\b",
+    re.I,
+)
+_REFERS_BACK = re.compile(r"^\s*(?:\w+,\s+)?(?:the|this|our|it|its)\s+(?:[\w-]+\s+)?(?:mechanism|method|approach|"
+                          r"framework|model|system|technique|scheme|algorithm|architecture|design|tool|solution)\b"
+                          r"|^\s*(?:it|this)\s", re.I)
+
+
+def _foreign(text):
+    """Whether the text is mostly outside the Latin script, where English wording rules do not apply."""
+    letters = [c for c in str(text) if c.isalpha()]
+    return bool(letters) and sum(c.isascii() for c in letters) < len(letters) / 2
+
+
+def practice_shift(claim, quote, before=""):
+    """The wording that turns a proposal or evaluation in the quote into widespread practice."""
+    text, quote = _CITE.sub(" ", str(claim or "")).strip(), str(quote or "")
+    if not quote.strip() or _foreign(quote):
+        return ""
+    match = _PRACTICE.search(text)
+    if not match or _KEPT_FRAME.search(text):
+        return ""
+    if _STATED_PRACTICE.search(quote) or _PRACTICE.search(quote):
+        return ""
+    framed = _PROPOSED.search(quote) or _POSSIBLE.search(quote) or (
+        before and _REFERS_BACK.search(quote) and _PROPOSED.search(before))
+    return match.group(0).strip(" ,").casefold() if framed else ""
+
+
+_ABSOLUTES = (
+    (re.compile(r"(?<!at )(?<!after )(?<!above )(?<!in )\b(?:all|every|everyone|everything|everybody|everywhere|"
+                r"each and every)\b(?!\s+(?:but|the (?:more|same|while)|of a sudden|too)\b)(?![- ](?:in|out)\b)",
+                re.I),
+     re.compile(r"\b(?:all|every\w*|each|any|entire\w*|whole|both|universal\w*|throughout|across|full|fully|"
+                r"complete\w*|total\w*|comprehensive\w*|no|none|without exception|regardless|irrespective|"
+                r"100\s*%|100 percent|consistently|always|invariably|overall|global\w*)\b", re.I)),
+    (re.compile(r"\b(?:always|invariably|universally|in all cases|without exception|under any circumstances)\b", re.I),
+     re.compile(r"\b(?:always|invariabl\w*|universal\w*|all|every\w*|each|any|consistent\w*|without exception|"
+                r"regardless|irrespective|100\s*%|throughout|constant\w*|permanent\w*)\b", re.I)),
+    (re.compile(r"\b(?:never|nobody|no one|none of|impossible|cannot ever)\b", re.I),
+     re.compile(r"\b(?:never|no|none|not|nobody|nothing|cannot|can't|n't|impossible|unable|without|neither|nor|"
+                r"fail\w*|lack\w*|absent|absence|zero|prevent\w*|avoid\w*|eliminat\w*|infeasible)\b|n't", re.I)),
+    (re.compile(r"\b(?:guarantee[sd]?|guaranteeing|foolproof|infallible|flawless\w*|error[- ]free|"
+                r"completely (?:eliminat|prevent|remov)\w*|eliminates? (?:all|any))\b", re.I),
+     re.compile(r"\b(?:guarant\w*|ensur\w*|assur\w*|warrant\w*|prov(?:e|es|ed|en|ably)|certain\w*|always|"
+                r"eliminat\w*|error[- ]free|foolproof|flawless|bound\w*|deterministic|must|promis\w*|"
+                r"commit\w*|secur\w*|safeguard\w*|insur\w*)\b", re.I)),
+)
+_HEDGED_ABSOLUTE = re.compile(r"(?:\b(?:not|almost|nearly|hardly|virtually|cannot|no|without|whether|if|rarely|"
+                              r"seldom|n't)\s+(?:\w+\s+)?|n't\s+)$", re.I)
+
+
+def absolute_addition(claim, quote):
+    """A universal quantifier or absolute guarantee in the claim that the quote does not carry."""
+    text, quote = _CITE.sub(" ", str(claim or "")), str(quote or "")
+    if not quote.strip() or _foreign(quote):
+        return ""
+    for claimed, stated in _ABSOLUTES:
+        for match in claimed.finditer(text):
+            if _HEDGED_ABSOLUTE.search(text[:match.start()]):
+                continue
+            if not stated.search(quote):
+                return match.group(0).casefold()
+    return ""
+
+
+def _stems(text):
+    return {t[:5] for t in concept_tokens(text) if len(t) >= 4 or t.isdigit()}
+
+
+def _connected(parts, quote, claim):
+    """The window that carries the claim when the named one shares nothing with it.
+
+    Low overlap alone never rejects a claim, since a faithful paraphrase may share no words.
+    """
+    mine = _stems(claim)
+    if len(mine) < 4 or len(parts) < 2 or _foreign(quote) or mine & _stems(quote):
+        return quote
+    scores = [len(mine & _stems(p)) for p in parts]
+    best = max(range(len(parts)), key=lambda i: scores[i])
+    if scores[best] < max(4, len(mine) / 2):
+        return quote
+    return parts[best] if _numbers_present(claim, parts[best]) else quote
+
+
+def _before(parts, quote):
+    for i, part in enumerate(parts):
+        if i and quote.startswith(part):
+            return parts[i - 1]
+    return ""
+
+
 def enabled_for(contract):
     return isinstance(contract, dict) and contract.get("entailment") == VERSION
 
@@ -245,11 +389,42 @@ def verdict(claim, source):
         if len(hits) == 1:
             return hits[0]
         # Or span several judged sentences of one source.
-        inner = [row for known, row in rows.items() if f" {known} " in f" {key} "]
-        if inner and not hits:
+        found = [known for known in rows if f" {known} " in f" {key} "]
+        if found and not hits:
+            inner = [rows[known] for known in found]
             failed = next((row for row in inner if not row.get("ok")), None)
-            return failed or inner[0]
+            if failed:
+                return failed
+            # Sealed verdicts keep the matching they were recorded under.
+            if not (_session.get() or {}).get("replay") and _unjudged(claim, found, state, sid, source):
+                return None
+            return inner[0]
     return None
+
+
+def _unjudged(claim, found, state, sid, source):
+    """Whether a span holds content for this source that none of its judged sentences covers."""
+    from .independent_review import _SELF_DESCRIPTION, citation_numbers
+    from .paragraph_repair import sentences as whole
+
+    parts = whole(str(claim))
+    keys = [_key(p) for p in parts]
+    mine = {n for p, k in zip(parts, keys) if k in found for n in citation_numbers(p, {"0": source})}
+    others = {k for other, rows in state.items() if other != sid for k in (rows or {})}
+    padded = [f" {k} " for k in found]
+    for part, k in zip(parts, keys):
+        if not k or _SELF_DESCRIPTION.search(part):
+            continue
+        cited = set(citation_numbers(part, {"0": source}))
+        if k in others or (cited and mine and not cited & mine):
+            continue  # This sentence rests on another source.
+        rest = f" {k} "
+        for known in sorted(padded, key=len, reverse=True):
+            rest = rest.replace(known, " ")
+        left = len(rest.split())
+        if left >= 4 and not (left == len(k.split()) and any(f" {k} " in known for known in padded)):
+            return True
+    return False
 
 
 def _eligible(source):
@@ -294,6 +469,10 @@ def _window(parts, picked, claim):
     return quote
 
 
+_POINTER = re.compile(r"^\W*(?:see|cf|refer|sources?|adapted|adopted from|taken from|fig(?:ure)?|table|"
+                      r"as (?:shown|cited|noted|reported)|according to)\b", re.I)
+
+
 def _claims(texts, sources):
     from .independent_review import _SELF_DESCRIPTION, citation_numbers
     from .paragraph_repair import sentences as whole
@@ -303,7 +482,10 @@ def _claims(texts, sources):
         parts = list(dict.fromkeys(whole(text)))
         for part in parts:
             cited = list(dict.fromkeys(citation_numbers(part, sources)))
-            if not 1 <= len(cited) <= 3 or len(part.split()) < 6 or _SELF_DESCRIPTION.search(part):
+            if not cited or _SELF_DESCRIPTION.search(part):
+                continue
+            # Fragments such as "See [1]." carry no claim of their own.
+            if len(part.split()) < 6 and (len(_key(part).split()) < 3 or _POINTER.match(part)):
                 continue
             for n in cited:  # Each source of a group must establish the sentence by itself.
                 source = sources.get(n)
@@ -407,6 +589,19 @@ async def judge(texts, sources, call, topic=""):
                     record = dict(ok=False, reason=f"The claim attaches the finding to '{attached}', which the cited passage does not state.")
                 elif not _relations(sources[n]) and not _numbers_present(claim, quote):
                     record = dict(ok=False, reason="A number in the claim is absent from the supporting sentences.")
+                elif not _relations(sources[n]):
+                    basis_ = _connected(numbered[n], quote, claim)
+                    if basis_ != quote and _quote_matches(basis_, sources[n]["passage"]):
+                        quote = basis_
+                        record = dict(ok=True, quote=quote)
+                    shift = practice_shift(claim, quote, _before(numbered[n], quote))
+                    absolute = absolute_addition(claim, quote)
+                    if shift:
+                        record = dict(ok=False, reason=f"The claim presents as established practice ('{shift}') "
+                                                       "what the cited source only proposes, evaluates or calls possible.")
+                    elif absolute:
+                        record = dict(ok=False, reason=f"The claim adds the absolute term '{absolute}', which the "
+                                                       "supporting sentences do not state.")
             else:
                 record = dict(ok=False, reason=reason)
                 if row.get("standard") is True and _detachable(claim, sources[n]) and not re.search(

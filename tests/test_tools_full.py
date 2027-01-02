@@ -395,6 +395,7 @@ def test_gemini_aq_key_dual_gateway_fallback(monkeypatch):
     import portal.ai_provider as ai_mod
 
     monkeypatch.setenv("GEMINI_API_KEY", "AQ.SyntheticTestKeyForGatewayFallback12345")
+    monkeypatch.setenv("SRIT_ALLOW_PAID_PROVIDERS", "1")
     monkeypatch.delenv("GEMINI_BASE_URL", raising=False)
     monkeypatch.delenv("GEMINI_MODEL", raising=False)
     monkeypatch.setattr(ai_mod, "router", ai_mod.Router())
@@ -432,6 +433,7 @@ def test_gemini_404_model_fallback_and_thought_part_filtering(monkeypatch):
     import portal.ai_provider as ai_mod
 
     monkeypatch.setenv("GEMINI_API_KEY", "AQ.SyntheticModelFallbackKey67890")
+    monkeypatch.setenv("SRIT_ALLOW_PAID_PROVIDERS", "1")
     monkeypatch.setenv("GEMINI_MODEL", "gemini-2.5-flash")
     monkeypatch.delenv("GEMINI_BASE_URL", raising=False)
     monkeypatch.setattr(ai_mod, "router", ai_mod.Router())

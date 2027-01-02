@@ -68,7 +68,7 @@ STAGES = _words("""
 unstaged other pipeline-pass independent-review grounded-search research-expansion academic-discovery
 classification research-plan indicator-choice source-screen planning analysis-check analysis-repair review
 technical-check entailment-check coherence-check substance-review repair page-balance writing outline summary
-figure-repair claim-recovery layout-repair
+figure-repair claim-recovery layout-repair review-render
 """)
 FAMILIES = _words("plan model-call section outline render diagram review research other")
 TRANSITIONS = _words("fresh resumed reset rejected corrupt-dropped saved hit miss repaired invalidated "

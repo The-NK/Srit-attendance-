@@ -351,7 +351,9 @@ def synthesized_example(analysis):
     checked = check_code(source)
     if checked.get("status") != "executed":
         return ""
-    return source
+    from .code_boundaries import boundary_issue
+
+    return "" if boundary_issue(source) else source
 
 
 def _exact_literal(value):

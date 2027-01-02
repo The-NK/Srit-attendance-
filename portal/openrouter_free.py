@@ -516,7 +516,10 @@ class FreeRouter:
 
     # ---- discovery ----
     async def _get(self, client, path, headers=None, timeout=META_TIMEOUT):
-        return await asyncio.wait_for(client.get(BASE + path, headers=headers or {}, timeout=timeout), timeout)
+        from portal.providers import no_redirects
+
+        return await asyncio.wait_for(
+            client.get(BASE + path, headers=headers or {}, timeout=timeout, **no_redirects(client)), timeout)
 
     async def discover(self, client, timeout=META_TIMEOUT):
         async with self._loop_lock():
@@ -711,6 +714,7 @@ class FreeRouter:
             async def send():
                 nonlocal reserved
                 async with gate.slot(timeout=max(0.1, left())):
+                    providers.require_authorized("openrouter", CHAT_URL, free_body=body)
                     refused = self._reserve(model)
                     if refused:
                         return refused
@@ -718,7 +722,7 @@ class FreeRouter:
                     return await job_metrics.measure(lambda: asyncio.wait_for(client.post(
                         CHAT_URL, json=body, timeout=httpx.Timeout(per_try, connect=min(5.0, per_try)),
                         headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json",
-                                 "X-Title": "SRIT Academic Portal"}), per_try), provider="openrouter")
+                                 "X-Title": "SRIT Academic Portal"}, **providers.no_redirects(client)), per_try), provider="openrouter")
 
             try:
                 resp = await asyncio.wait_for(send(), max(0.1, left()))

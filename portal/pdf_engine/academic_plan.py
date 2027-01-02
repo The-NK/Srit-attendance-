@@ -153,7 +153,12 @@ def code_parameter_issue(source, analysis):
     return ""
 
 
-def code_issue(source, analysis):
+def code_issue(source, analysis, planning=False):
+    """Describe why a code example is unacceptable.
+
+    Boundary checks apply only while code is being planned or repaired, so that
+    saved and signed plans accepted under earlier rules stay valid.
+    """
     from .code_evidence import demonstration_issue
     from . import assertion_repair
 
@@ -161,7 +166,12 @@ def code_issue(source, analysis):
     if issue:
         extra = assertion_repair.diagnosis(source, analysis)
         return issue + (" " + extra if extra else "")
-    return assertion_repair.agreement_issue(source, analysis)
+    issue = assertion_repair.agreement_issue(source, analysis)
+    if issue or not planning:
+        return issue
+    from .code_boundaries import boundary_issue
+
+    return boundary_issue(source)
 
 
 class RecoverableAcademicError(ValueError):
@@ -194,6 +204,8 @@ def code_repair_prompt(issue):
         "Independently verify the algorithm and the expected result against the supplied analysis. "
         "Correct the actual fault, keep every assertion, and do not loosen a comparison. "
         "Do not replace an expected value with the program output unless that output matches the verified calculation. "
+        "The server also runs the functions on boundary inputs: loops and recursion must terminate, assertions "
+        "must fail for a wrong result, and stored time or sequence state must never move backwards. "
         "The implementation must agree with the supplied analysis. Correct this problem: " + issue
     )
 
@@ -539,7 +551,7 @@ def validate(answer, sections, entries, topic, disciplines, notes="", outline_on
             if (
                 candidate and not code_size_issue(candidate)
                 and check_code(candidate)["status"] == "executed"
-                and not code_issue(candidate, result)
+                and not code_issue(candidate, result, planning=True)
             ):
                 code_replacements = assertion_repair.dependent_replacements(source, candidate)
                 source = candidate
@@ -566,7 +578,7 @@ def validate(answer, sections, entries, topic, disciplines, notes="", outline_on
                 "The code example could not be executed by the restricted interpreter: "
                 + detail + " " + SANDBOX_RULES
             )
-        issue = code_issue(source, result)
+        issue = code_issue(source, result, planning=True)
         if issue:
             raise CodeIssue(issue)
         checked_code = dict(
@@ -1200,7 +1212,7 @@ async def repair_saved_code(plan, d, call, issue):
         repaired = assertion_repair.repair_source(source, analysis)
         if repaired:
             source = fit_generated_code(repaired)
-        issue = code_issue(source, plan.get("analysis"))
+        issue = code_issue(source, plan.get("analysis"), planning=True)
         if not issue:
             execution = check_code(source)
             if execution["status"] != "executed":
@@ -1223,7 +1235,7 @@ async def repair_saved_code(plan, d, call, issue):
     disciplines = list(plan.get("disciplines") or [])
     if disciplines and disciplines[0] != "software":
         simpler = assertion_repair.simpler_example(analysis)
-        if simpler and not code_issue(simpler, plan.get("analysis")):
+        if simpler and not code_issue(simpler, plan.get("analysis"), planning=True):
             execution = check_code(simpler)
             result = copy.deepcopy(plan)
             result["code"] = dict(

@@ -17,6 +17,10 @@ Safety defaults:
     Legacy OpenAI backup remains compatible when SRIT_ALLOW_PAID_PROVIDERS is unset so existing
     contracts hold. SRIT_ALLOW_PAID_PROVIDERS=0 (or any unrecognised value) disables every paid
     provider, explicit selection included, and limits OpenRouter to verified free models.
+    route_allowed() is the single decision point for that restriction. Route selection and every
+    transport call it, and it judges the destination host as well as the provider name, so the
+    Vertex gateway and custom base URLs aimed at known paid hosts are refused too. Vertex is a
+    billed service reached silently with a Gemini key, so it always needs the explicit opt-in.
   - Optional process-level call and token budgets via SRIT_MAX_PROVIDER_CALLS /
     SRIT_MAX_PROVIDER_TOKENS halt cleanly with AI_BUDGET_EXCEEDED before issuing upstream calls.
 """
@@ -30,6 +34,7 @@ import threading
 import time
 from dataclasses import dataclass, field
 from typing import Any, Optional
+from urllib.parse import unquote, urlsplit
 
 import httpx
 
@@ -280,13 +285,131 @@ def free_openrouter(environ: Optional[dict[str, str]] = None) -> bool:
     return not paid_allowed(env) and bool(chosen) and all(m.lower().endswith(":free") for m in chosen)
 
 
-def require_authorized(name: str) -> None:
+# Host suffixes of known paid inference services. Subdomains match.
+PAID_HOSTS: tuple[str, ...] = (
+    "openai.com", "openai.azure.com", "cognitiveservices.azure.com", "services.ai.azure.com",
+    "inference.ai.azure.com", "models.ai.azure.com", "models.github.ai",
+    "anthropic.com", "x.ai", "deepseek.com", "mistral.ai", "openrouter.ai",
+    "together.xyz", "together.ai", "fireworks.ai", "perplexity.ai", "cohere.ai", "cohere.com",
+    "deepinfra.com", "replicate.com", "novita.ai", "moonshot.ai", "moonshot.cn", "dashscope.aliyuncs.com",
+    "dashscope-intl.aliyuncs.com", "hyperbolic.xyz", "nebius.com", "studio.nebius.ai", "baseten.co",
+    "router.huggingface.co",
+    "api-inference.huggingface.co", "endpoints.huggingface.cloud", "gateway.ai.cloudflare.com",
+    "ai-gateway.vercel.sh", "aihubmix.com", "api.poe.com",
+)
+_PAID_HOST_RE = re.compile(
+    r"(?:^|[.-])(?:aiplatform|prediction\.vertexai|bedrock|bedrock-runtime|bedrock-mantle|"
+    r"bedrock-agent-runtime|sagemaker)(?:[.-]|$)")
+# Vertex-style resource paths, which also catch a proxy that forwards them unchanged.
+_VERTEX_PATH_RE = re.compile(r"/publishers/|/projects/[^/]+/locations/|aiplatform")
+_FREE_OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
+_FREE_OPENROUTER_FIELDS = frozenset({"model", "messages", "response_format", "provider", "max_tokens",
+                                     "temperature", "reasoning"})
+_FREE_OPENROUTER_ROUTING = frozenset({"require_parameters", "allow_fallbacks", "max_price"})
+
+
+def _normal_host(host: str) -> str:
+    host = unquote(unquote(host)).strip().lower()
+    host = host.translate(str.maketrans("\u3002\uff0e\uff61", "...")).strip(".")
+    try:
+        return host.encode("idna").decode("ascii").lower().strip(".")
+    except UnicodeError:
+        return host
+
+
+def _paid_host(host: str) -> bool:
+    host = _normal_host(host)
+    if not host:
+        return False
+    return bool(_PAID_HOST_RE.search(host)) or any(host == h or host.endswith("." + h) for h in PAID_HOSTS)
+
+
+def _paid_url(url: str) -> bool:
+    """True when a destination is a known paid host, or is too ambiguous to judge."""
+    text = str(url).strip()
+    if "\\" in text or any(ch.isspace() or ord(ch) < 32 or ord(ch) == 127 for ch in text):
+        return True
+    try:
+        parsed = httpx.URL(text)
+        split = urlsplit(text)
+        hosts = {parsed.host, parsed.raw_host.decode("ascii", "replace"), split.hostname or ""}
+    except (httpx.InvalidURL, ValueError, TypeError, UnicodeError):
+        return True
+    if "://" in text and not parsed.host:
+        return True
+    if parsed.scheme and parsed.scheme not in ("http", "https"):
+        return True
+    if any(_paid_host(h) for h in hosts):
+        return True
+    return bool(_VERTEX_PATH_RE.search(unquote(unquote(split.path)).lower()))
+
+
+def _vertex(url: Optional[str], gateway: str) -> bool:
+    if "vertex" in str(gateway or "").lower():
+        return True
+    text = unquote(unquote(str(url or ""))).lower()
+    return bool(re.search(r"aiplatform|vertexai|/publishers/|/projects/[^/]+/locations/", text))
+
+
+def _zero_priced(body: Any) -> bool:
+    """Whether a request body has the exact shape of a verified free OpenRouter call."""
+    if not isinstance(body, dict) or not set(body) <= _FREE_OPENROUTER_FIELDS:
+        return False
+    routing = body.get("provider")
+    if not openrouter_free.free_id(body.get("model")) or not isinstance(routing, dict) \
+            or not set(routing) <= _FREE_OPENROUTER_ROUTING:
+        return False
+    cap = routing.get("max_price")
+    return isinstance(cap, dict) and {"prompt", "completion", "request", "image"} <= set(cap) and all(
+        type(v) in (int, float) and v == 0 for v in cap.values())
+
+
+def route_allowed(name: str, url: Optional[str] = None, *, gateway: str = "", free_body: Any = None,
+                  environ: Optional[dict[str, str]] = None) -> bool:
+    """Central decision on whether one inference request may leave this server.
+
+    `name` is the provider, `url` the destination, `gateway` a Gemini gateway label. `free_body`
+    is supplied only by the verified free OpenRouter transport.
+    """
+    if not free_only(environ):
+        return paid_allowed(environ) or not _vertex(url, gateway)
+    name = str(name or "").strip().lower()
+    if free_body is not None:
+        return name == "openrouter" and url == _FREE_OPENROUTER_URL and _zero_priced(free_body)
+    spec = PROVIDERS.get(name)
+    if spec is None or spec.paid or name == "openrouter":
+        return False
+    if "vertex" in str(gateway or "").lower():
+        return False
+    return url is None or not _paid_url(url)
+
+
+def require_authorized(name: str, url: Optional[str] = None, *, gateway: str = "", free_body: Any = None) -> None:
     """Last check before a request leaves for a paid provider."""
-    if free_only() and (name == "openrouter" or PROVIDERS[name].paid):
+    if not route_allowed(name, url, gateway=gateway, free_body=free_body):
         from portal.ai_provider import AIProviderError
 
         raise AIProviderError("Paid AI providers are disabled on this server. Your saved work is preserved.",
                               "AI_PERMISSION", 503)
+
+
+def authorized_gateways(gateways) -> list:
+    """The Gemini gateways that may be used now. Raises when every offered gateway is refused."""
+    allowed = [g for g in gateways if route_allowed("gemini", g[1], gateway=g[0])]
+    if gateways and not allowed:
+        require_authorized("gemini", gateways[0][1], gateway=gateways[0][0])
+    return allowed
+
+
+def no_redirects(client: Any) -> dict[str, bool]:
+    """Keep a checked request from being redirected to an unchecked host."""
+    if not paid_allowed() and getattr(client, "follow_redirects", False) is True:
+        return {"follow_redirects": False}
+    return {}
+
+
+def _configured_url(spec: ProviderSpec, env) -> str:
+    return str(env.get(spec.url_env) or "").strip() or spec.default_url
 
 
 def select_model(spec: ProviderSpec, *, environ: Optional[dict[str, str]] = None, want_tier: Optional[str] = None) -> str:
@@ -322,7 +445,9 @@ def is_authorized(spec: ProviderSpec, *, explicit: bool = False, environ: Option
     if spec.name == "openrouter" and free_openrouter(env):
         return openrouter_free.allowed_config(env)
     if free_only(env):
-        return not spec.paid
+        return route_allowed(spec.name, _configured_url(spec, env), environ=env)
+    if not route_allowed(spec.name, _configured_url(spec, env), environ=env):
+        return False
     model = select_model(spec, environ=env)
     if not is_paid_model(spec, model):
         return True
@@ -435,8 +560,7 @@ class ProviderAdapter:
 
     def endpoint(self, environ: Optional[dict[str, str]] = None) -> str:
         env = os.environ if environ is None else environ
-        val = str(env.get(self.spec.url_env) or "").strip()
-        return val or self.spec.default_url
+        return _configured_url(self.spec, env)
 
     def ordered_keys(self, environ: Optional[dict[str, str]] = None) -> list[str]:
         keys = [k for _, k in discover_keys(self.spec.name, environ=environ)]
@@ -478,12 +602,12 @@ class ProviderAdapter:
         """
         from portal.reliability import provider_gate
 
-        require_authorized(self.spec.name)
+        url = self.endpoint()
+        require_authorized(self.spec.name, url)
         keys = self.ordered_keys()
         if not keys:
             return None, select_model(self.spec), ""
         model = select_model(self.spec)
-        url = self.endpoint()
         gate = provider_gate(self.spec.name)
         deadline = time.monotonic() + max(5.0, float(total_budget))
         last_resp: Optional[httpx.Response] = None
@@ -500,8 +624,10 @@ class ProviderAdapter:
                 last_key = api_key
                 try:
                     async with gate.slot():
+                        require_authorized(self.spec.name, url)
                         resp = await job_metrics.measure(
-                            lambda: client.post(url, headers=headers, json=payload), provider=self.spec.name)
+                            lambda: client.post(url, headers=headers, json=payload, **no_redirects(client)),
+                            provider=self.spec.name)
                 except httpx.HTTPError:
                     continue
                 last_resp = resp
@@ -639,7 +765,7 @@ SEARCH_PROVIDERS = frozenset({"gemini", "openai"})
 
 def supports(provider: str, capability: str) -> bool:
     if capability == "search":
-        return provider in SEARCH_PROVIDERS and not (free_only() and PROVIDERS[provider].paid)
+        return provider in SEARCH_PROVIDERS and route_allowed(provider, _configured_url(PROVIDERS[provider], os.environ))
     return capability == "generation" and provider in PROVIDERS
 
 

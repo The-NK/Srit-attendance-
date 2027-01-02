@@ -257,6 +257,9 @@ class SearchRouter:
         return False
 
     async def run(self, keys, gateways, body, post, tune):
+        from .providers import authorized_gateways
+
+        gateways = authorized_gateways(gateways)
         empty = (None, "", "", keys[0] if keys else "")
         if not keys or self.status(keys)[0] not in ("available", "unknown"):
             job_metrics.event("search_skipped")
@@ -285,6 +288,9 @@ class SearchRouter:
         return await self._attempt(keys, gateways, body, post, tune)
 
     async def _attempt(self, keys, gateways, body, post, tune):
+        from .providers import authorized_gateways
+
+        gateways = authorized_gateways(gateways)
         last = (None, "", "", keys[0])
         attempts = refused = transient = 0
         tried = set()

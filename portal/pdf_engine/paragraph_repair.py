@@ -704,6 +704,50 @@ def self_contained(text):
     return not _REFERRING.search(text) and not _DEFINITE_OPENING.match(text)
 
 
+_LEANS = re.compile(
+    r"\b(?:this|these|those|such|it|its|they|them|their|he|she|his|her|former|latter|another|second|third|"
+    r"fourth|further|additional|also|same|above|aforementioned|previous|earlier|both|either|neither|similarly|"
+    r"likewise|however|therefore|thus|hence|consequently|moreover|furthermore|instead|then|again|conversely|"
+    r"accordingly|nevertheless|nonetheless|meanwhile|otherwise|besides|additionally|finally|next|lastly|"
+    r"in addition|as a result|in contrast|remaining|alternatively|yet|but|on the other hand|for example|"
+    r"for instance|specifically|in particular|the other|other)\b", re.I)
+_LATER_LEAN = re.compile(r"\b(?:former|latter|aforementioned|above|previous|earlier|another|second|third|"
+                         r"respectively|aforesaid)\b", re.I)
+
+
+def stands_alone(text):
+    """Whether a paragraph's opening leans on nothing before it."""
+    parts = sentences(str(text).strip())
+    if not parts:
+        return False
+    opening = _SELF_CONTAINED.sub("", parts[0].strip())
+    return not _LEANS.search(opening) and not _DEFINITE_OPENING.match(parts[0].strip()) \
+        and not _LATER_LEAN.search(str(text))
+
+
+def _shared_key(extra, heading, text):
+    return "coherence-shared-v1:" + checkpoints.digest(dict(
+        extra=extra, heading=heading, text=" ".join(str(text).split()), criteria=COHERENCE_PROMPT,
+        policy=review_speed.policy()))
+
+
+def _coherence_extra(plan, analysis):
+    verified = [dict(result=s.get("label"), expression=s.get("expression")) for s in (analysis or {}).get("steps") or []]
+    extra = dict(title=plan.get("title"))
+    if verified:
+        extra.update(verifiedResults=verified, variedCases=analysis_chain.has_sensitivity(analysis))
+    return extra
+
+
+def _shareable(heading, text, extra):
+    """A repaired paragraph that passed its own check needs no second coherence reading."""
+    if re.search(r"benefit|advantage|merit|limitation|challenge|drawback|disadvantage|objective", heading, re.I):
+        return False
+    if "verifiedResults" in extra and not extra.get("variedCases") and _OWN_WORK.search(text):
+        return False
+    return stands_alone(text)
+
+
 async def model_findings(plan, d, call, protected, analysis):
     from .independent_review import _batched_verdicts, _finding, _locate, _norm, _retracted, sections
 
@@ -737,11 +781,19 @@ async def model_findings(plan, d, call, protected, analysis):
     # A verdict on this exact context always wins, and the first paragraph of a section is judged afresh.
     settled = {k for k, name in alone.items() if "Before: (start of section)" not in items[k]
                and review_speed.recall(name) is True and review_speed.recall(saved_key(k)) is None}
+    from . import reliability
+
+    shared = {k: _shared_key(extra, owner[k]["section"], texts[k]) for k in items
+              if stands_alone(texts[k])} if reliability.active() else {}
+    settled |= {k for k, name in shared.items()
+                if review_speed.recall(name) is True and review_speed.recall(saved_key(k)) is None}
     verdicts = await _batched_verdicts(COHERENCE_PROMPT, {k: v for k, v in items.items() if k not in settled},
                                        call, saved_key, checkpoints.current.get(), extra=extra, batch=(16, 9000))
     fresh = {name: True for k, name in alone.items()
              if k in verdicts and verdicts[k].get("correct") is True and "Before: (start of section)" not in items[k]
              and review_speed.recall(name) is not True}
+    fresh.update({name: True for k, name in shared.items()
+                  if k in verdicts and verdicts[k].get("correct") is True})
     if fresh:
         review_speed.remember(fresh)
     out = []
@@ -1167,6 +1219,8 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
     from .independent_review import (_CITED_AIM, _SUMMARY_SECTION, _flagged_sentence, _locate, _prose, _removable,
                                      citation_numbers, source_material)
 
+    from . import reliability, section_integrity
+
     tight = {int(g) for g in tight_groups}
     prose = _prose(plan)
     owner = {k: s for s in inventory.values() for k in s["blocks"]}
@@ -1190,7 +1244,7 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
                 for m in [re.search(r"Reference \[(\d+)\]", f["message"])] if m]
         gone = [s for f in rows if _removable(f) and f["category"] != "method mismatch" and f["message"] != _CITED_AIM
                 and (s := _flagged_sentence(text, f))]
-        widen = any(f["category"] == "missing analysis" for f in rows) or (entailment.active() and any(
+        widen = any(f["category"] in ("missing analysis", "incomplete section") for f in rows) or (entailment.active() and any(
             f["category"] in ("repetition", "incoherent paragraph") for f in rows))
         local = [] if (summary and not must) else material_for(
             plan, key, section["section"], text, sources, pool, must, taken, widen)
@@ -1231,7 +1285,7 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
                     must.append(n)
         held |= set(must)
         change = [s for f in rows if (s := _flagged_sentence(text, f)) and s not in gone
-                  and f["category"] != "missing analysis"]
+                  and f["category"] not in ("missing analysis", "incomplete section")]
         local = with_terms(local, sources, topic)
         words = len(text.split())
         is_tight = int(key.split(".")[0]) in tight
@@ -1239,7 +1293,9 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
             target_words = min(words, max(20, int(words * 0.8))) if words >= 28 else max(words, 22)
         else:
             target_words = max(words, 45) if any(
-                f["category"] in ("missing analysis", "incoherent paragraph") for f in rows) else words
+                f["category"] in ("missing analysis", "incoherent paragraph", "incomplete section") for f in rows) else words
+        if reliability.active() and not is_tight and not section_integrity.keeps_enough(plan, key, text):
+            target_words = max(target_words, words + 20, 45)
         requests[key] = dict(
             section=section["section"], paragraph=text, targetWords=target_words,
             problems=[f["message"] for f in rows][:6], mustRemove=gone, sourceMaterial=local,
@@ -1314,6 +1370,20 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
                         issues.append("This paragraph repeats the same point as another paragraph in this report; develop a distinct point.")
                         break
         role = role_issue(requests[k]["section"], text)
+        if reliability.active():
+            section = owner[k]
+            if next(iter(section["blocks"])) == k and not k.endswith(".0") \
+                    and not section_integrity._CLOSING.search(section["section"]):
+                parts = sentences(section_integrity.substance(text))
+                ref = section_integrity.back_reference(parts[0], f"{section['section']} {section['chapter']}",
+                                                       plan.get("title") or "") if parts else ""
+                if ref:
+                    issues.append(f'Open by naming the subject directly; "{ref}" refers to missing text.')
+            unfinished = section_integrity.paragraph_issue(text, last=list(section["blocks"])[-1] == k)
+            if unfinished:
+                issues.append(unfinished)
+            if len(section["blocks"]) == 1 and len(text.split()) < section_integrity.floor(d["kind"]):
+                issues.append("Develop this section further; it is too short to stand alone.")
         return issues + ([role] if role else [])
 
     pending = {k: dict(requests[k]) for k in keys}
@@ -1428,6 +1498,12 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
         clean = {k: t for k, (t, issues) in trial.items() if not issues and k not in again and t != same(prose[k])}
         unfaithful = dict(again)
         unfaithful.update(await _unfaithful(call, clean, requests, sources, topic, analysis))
+        if reliability.active() and clean:
+            extra = _coherence_extra(plan, analysis)
+            passed = {_shared_key(extra, requests[k]["section"], t): True for k, t in clean.items()
+                      if k not in unfaithful and _faithful(t, requests[k]) and _shareable(requests[k]["section"], t, extra)}
+            if passed:
+                review_speed.remember(passed)
         for k, reason in unfaithful.items():
             trial[k][1].append(reason)
         for k, (text, issues) in trial.items():
@@ -1478,6 +1554,14 @@ def nearest_context(text, source, limit=2400):
 _OWN_RESULT = re.compile(
     r"\d|\b(?:calculat\w*|comput\w*|model\w*|analys\w*|result\w*|simulat\w*|sav\w*|reduc\w*|increas\w*|"
     r"decreas\w*|improv\w*|lower\w*|higher|faster|slower|baseline|illustrat\w*|assum\w*)\b", re.I)
+
+
+_PASSED = "fidelity-passed-v1:"
+
+
+def _faithful(text, request):
+    """Whether the repaired-paragraph check explicitly passed this text."""
+    return review_speed.recall(_PASSED + checkpoints.digest([request["section"], text])) is True
 
 
 async def _unfaithful(call, texts, requests, sources, topic, analysis=None):
@@ -1551,6 +1635,11 @@ async def _unfaithful(call, texts, requests, sources, topic, analysis=None):
                     fresh[key] = reason
         # Only an explicit, consistent verdict is reused. Omitted or malformed rows are asked again.
         review_speed.remember({keys[k]: dict(reason=r) for k, r in fresh.items() if len(votes[k]) == 1})
+        from . import reliability
+
+        if reliability.active():
+            review_speed.remember({_PASSED + checkpoints.digest([requests[k]["section"], texts[k]]): True
+                                   for k in fresh if votes[k] == {True}})
         decided.update(fresh)
 
     if asked:

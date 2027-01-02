@@ -31,6 +31,27 @@ def concurrency():
     return max(1, min(MAX_CONCURRENCY, value))
 
 
+HEADROOM = 12  # Calls kept in reserve before overlapping work under a call budget turns serial.
+
+
+def configured():
+    try:
+        value = int(os.environ.get("SRIT_REVIEW_CONCURRENCY", "").strip() or DEFAULT_CONCURRENCY)
+    except ValueError:
+        value = DEFAULT_CONCURRENCY
+    return max(1, min(MAX_CONCURRENCY, value))
+
+
+def headroom():
+    """Whether a call budget leaves room for overlapping calls without overshooting it."""
+    if os.environ.get("SRIT_MAX_PROVIDER_TOKENS", "").strip():
+        return False
+    from portal import providers
+
+    left = providers.BUDGET.remaining().get("callsRemaining")
+    return left is None or left > HEADROOM
+
+
 def policy():
     """Verdicts reached under a looser model policy are not reused under a stricter one."""
     return dict(version=POLICY, tiers=model_tiers.enabled(), capableOnly=model_tiers.strict())
@@ -44,7 +65,13 @@ def key(prefix, *, content, source, criterion, **extra):
 
 class _Scope:
     def __init__(self):
+        from . import reliability
+
         self.limit = concurrency()
+        self.guarded = False
+        if self.limit <= 1 and reliability.active() and configured() > 1 and headroom():
+            self.limit, self.guarded = configured(), True
+        self.single = None
         self.gate = None
         self.loop = None
         self.memo = {}
@@ -55,6 +82,7 @@ class _Scope:
         loop = asyncio.get_running_loop()
         if self.loop is not loop:
             self.gate, self.loop = asyncio.Semaphore(self.limit), loop
+            self.single = asyncio.Semaphore(1)
         return self.gate
 
 
@@ -69,6 +97,9 @@ def scope(call):
             if state.limit <= 1:
                 return await call(prompt, payload)
             async with state.semaphore():
+                if state.guarded and not headroom():
+                    async with state.single:  # Near the limit, calls go one at a time.
+                        return await call(prompt, payload)
                 return await call(prompt, payload)
         except Exception as exc:
             if outage(exc):
