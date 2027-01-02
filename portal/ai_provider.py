@@ -1030,7 +1030,7 @@ async def _call_llm_json(system_prompt: str, user_prompt: str, timeout: float = 
     try:
         if model_tiers.stage() is None:
             return await asyncio.wait_for(_generate_json(system_prompt, user_prompt, timeout), limit)
-        with model_health.request(time.monotonic() + limit):
+        with model_health.request(time.monotonic() + limit, limit if left is not None else float("inf")):
             return await asyncio.wait_for(_generate_json(system_prompt, user_prompt, timeout), limit)
     except asyncio.TimeoutError:
         raise AIProviderError("AI generation timed out.", "AI_TIMEOUT", 504) from None
@@ -1077,7 +1077,7 @@ async def _generate_json(system_prompt: str, user_prompt: str, timeout: float = 
     state = model_health.current_request()
     stage = model_tiers.stage() if state is not None else None
     if stage is not None:
-        total_budget = max(0.0, min(total_budget, state["end"] - began))
+        total_budget = min(total_budget, state["cap"])
     try:
         async with httpx.AsyncClient(timeout=httpx.Timeout(read_limit, connect=5)) as client:
             providers_order = list(status.get("providerChain") or [provider])

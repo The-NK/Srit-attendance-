@@ -115,8 +115,8 @@ def may_retry(delay):
 
 
 @contextmanager
-def request(end):
-    state = dict(end=end, timeouts=0)
+def request(end, cap=float("inf")):
+    state = dict(end=end, cap=cap, timeouts=0)
     token = _request.set(state)
     try:
         yield state
