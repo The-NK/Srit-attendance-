@@ -48,6 +48,16 @@ def test_same_figure_with_opposite_direction():
     assert not conflict("The adoption of these varieties increased crop yields by 44 percent.", quote)
 
 
+@pytest.mark.parametrize("quote,claim", [
+    ("Salmon runs in restored streams were larger than in channelised streams.",
+     "Salmon runs in channelised streams were smaller than in restored streams."),
+    ("The viscosity of the oil drops when it is heated and climbs when it is cooled.",
+     "When the oil is cooled, its viscosity climbs."),
+])
+def test_restated_conditions_pass(quote, claim):
+    assert not conflict(claim, quote)
+
+
 def test_gallons_for_litres():
     assert "different unit" in conflict("The tank holds 450 gallons.", "The tank holds 450 litres.")
 

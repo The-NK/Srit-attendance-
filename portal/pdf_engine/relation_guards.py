@@ -535,6 +535,8 @@ def _moves(text):
                 cause = _set(ct)
             else:
                 target, tt, cause, ct = obj, obj_t, subj, subj_t
+            if not target and out and out[-1]["n"] == n and not obj and re.search(r"\b(?:and|or)\s*$", before):
+                target, tt = out[-1]["t"], out[-1]["tt"]  # "X drops when heated and climbs when cooled"
             if not target:
                 continue
             axis, s = _sign(m, tt)
@@ -1020,6 +1022,13 @@ def _left(text):
     t = _core(text)
     t = re.split(r"\b(?:that|because|since|and|but)\b|,", t, flags=re.I)[-1] if "," in t or " that " in t else t
     m = _CMP_VERB.search(t, 2)
+    if m and re.match(r"(?:runs|costs|needs|flows|yields|gains|returns|holds|records|reports|uses|results|"
+                      r"changes|increases|declines|stores|charges|faces|lives|works|savings|pays)\b", t[m.start():], re.I):
+        later = re.search(r"\b(?:is|are|was|were|has|have|had)\b", t[m.end():], re.I)
+        if later and later.start() < 60:
+            m = _CMP_VERB.search(t, m.end() + later.start())
+    if m and re.search(r"\b(?:in|among|for|on|at|under|with)\s", t[:m.start()], re.I):
+        return t[:m.start()].strip()  # "Runs in restored streams were larger than in ..."
     return _entity(t[:m.start()]) if m else _entity(" ".join(t.split()[-6:]))
 
 
