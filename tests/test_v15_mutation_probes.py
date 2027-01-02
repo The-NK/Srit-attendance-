@@ -76,8 +76,8 @@ def tagged(extra):
     return raised(lambda: _run_review(report(), _reviewer([], tamper)))
 
 
-THIRD = "Overflow weirs discharge surplus water away from the foundations of the building during heavy storms. "
-         "A soakaway pit lined with gravel then lets that discharge infiltrate slowly into the subsoil."
+THIRD = ("Overflow weirs discharge surplus water away from the foundations of the building during heavy storms. "
+         "A soakaway pit lined with gravel then lets that discharge infiltrate slowly into the subsoil.")
 ROMAN = [("I. Introduction", INTRO), ("II. Collection design", BODY), ("III. Overflow handling", THIRD),
          ("IV. Conclusion", CLOSE)]
 
@@ -179,7 +179,7 @@ def test_corrected_cited_passage_and_reference():
     clean(report(FAITHFUL, f"{wind} [2].", ledger=ledger))
     assert "Citation [7] has no corresponding source." in cited("[7]")
     clean(report(f"{wind} [1].", FAITHFUL.replace("[1]", "[2]"),
-                 ledger=[dict(other, citation=1), source(2, PASSAGE)]))
+                 ledger=[source(1, other["passage"]), source(2, PASSAGE)]))
 
 
 def test_corrected_evidence_scope():
