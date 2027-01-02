@@ -1613,7 +1613,9 @@ def _sanitize_citations(text: str, max_src: int) -> str:
     if not text:
         return text
 
-    merged = merge_citations(text)
+    from .citation_ranges import expand_citations
+
+    merged = merge_citations(expand_citations(text))
     seen_in_para: set[int] = set()
     kept_total = 0
     # Evidence-led reports check support sentence by sentence, so each sentence keeps its own citation.

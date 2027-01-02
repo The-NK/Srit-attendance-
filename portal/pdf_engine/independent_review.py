@@ -1464,9 +1464,16 @@ def deterministic(plan, d, sources, analysis):
                 continue
             from .quality_gate import mask_program_lists
 
-            for citation in re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", mask_program_lists(text)):
+            from .citation_ranges import expand_citations
+
+            # A range that bypassed ingestion is checked for missing sources only.
+            plain = {n for g in re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", mask_program_lists(text))
+                     for n in re.findall(r"\d+", g)}
+            for citation in re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", mask_program_lists(expand_citations(text))):
                 for n in re.findall(r"\d+", citation):
                     source = sources.get(n)
+                    if source is not None and n not in plain:
+                        continue
                     if source is None:
                         findings.append(_finding(
                             section, key, "citation", "critical",

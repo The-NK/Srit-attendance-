@@ -223,10 +223,10 @@ def load_verified_render(
         raise FileNotFoundError("Rendered PDF expired. Please re-render.")
     if expected_revision_hash and meta.get("revisionHash") != expected_revision_hash:
         raise ValueError("Draft changed after this PDF was rendered. Please generate or update the PDF again.")
-    if "pdfSha256" in meta:
-        expected = meta["pdfSha256"].get(style)
-        if not expected or hashlib.sha256(pdf_file.read_bytes()).hexdigest() != expected:
-            raise ValueError("The stored PDF could not be verified. Update the PDF to restore it.")
+    # Every live render was stored with digests, so a missing one is damage.
+    expected = meta.get("pdfSha256", {}).get(style)
+    if not expected or hashlib.sha256(pdf_file.read_bytes()).hexdigest() != expected:
+        raise ValueError("The stored PDF could not be verified. Update the PDF to restore it.")
     return pdf_file, meta
 
 

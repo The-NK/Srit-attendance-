@@ -262,6 +262,9 @@ def normalize_math_and_prose(
         s = s.replace("->", "→").replace("<-", "←")
 
     # 2. Merge adjacent citations; strip inline citations from Abstract
+    if not equation:
+        from .citation_ranges import expand_citations
+        s = expand_citations(s)
     s = merge_citations(s)
     if strip_abstract_cits:
         s = strip_citations(s)
@@ -1468,7 +1471,9 @@ def _audit_references(
                     line = _norm_ws(line)
                     if len(line) >= 8 and re.search(r"=|\(|\)|\b(?:return|assert|print)\b", line):
                         before = before.replace(line, " ", 1)
-        before = mask_program_lists(before)
+        from .citation_ranges import expand_citations
+
+        before = mask_program_lists(expand_citations(before))
         if page_refs:
             refs = page_refs
             cited_text.append(before)
