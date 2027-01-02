@@ -447,3 +447,46 @@ def behaviour(source):
         return None
     return (trace.output, trace.assertions, [r["passed"] for r in trace.assertion_records], trace.calls,
             sorted((k, show(v)) for k, v in env.items()))
+
+
+# ------------------------------------------------------------------ safe normalisation
+
+def renamed_discards(source):
+    """The source with each unused `_` loop variable given a plain name, or the source unchanged."""
+    if "_" not in source:
+        return source
+    try:
+        tree = ast.parse(source)
+    except (SyntaxError, ValueError, RecursionError):
+        return source
+    names = [n for n in ast.walk(tree) if isinstance(n, ast.Name) and n.id == "_"]
+    if not names or any(not isinstance(n.ctx, ast.Store) for n in names):
+        return source
+    targets = [x for n in ast.walk(tree) if isinstance(n, (ast.For, ast.comprehension))
+               for x in ast.walk(n.target) if isinstance(x, ast.Name) and x.id == "_"]
+    if len(targets) != len(names):
+        return source
+    taken = {getattr(n, "id", None) or getattr(n, "arg", None) or getattr(n, "name", None)
+             or getattr(n, "asname", None) for n in ast.walk(tree)}
+    taken |= {n.asname for n in ast.walk(tree) if isinstance(n, ast.alias)}
+    fresh = next((c for c in "ijkmnxyz" if c not in taken), None)
+    if fresh is None:
+        return source
+    lines = [line.encode("utf8") for line in source.splitlines(keepends=True)]
+    for n in targets:
+        line = lines[n.lineno - 1]
+        if line[n.col_offset:n.end_col_offset] != b"_":
+            return source
+        lines[n.lineno - 1] = line[:n.col_offset] + fresh.encode() + line[n.end_col_offset:]
+    return b"".join(lines).decode("utf8")
+
+
+def crowded_assertions(source):
+    """Whether two assertion statements start on one line."""
+    if source.count("assert") < 2 or ";" not in source:
+        return False
+    try:
+        rows = [n.lineno for n in ast.walk(ast.parse(source)) if isinstance(n, ast.Assert)]
+    except (SyntaxError, ValueError, RecursionError):
+        return False
+    return len(rows) != len(set(rows))
