@@ -186,6 +186,12 @@ async def _repair_measurements(candidate, problems, call):
         raise problems
 
 
+def requires_own_data(intent):
+    return bool(re.search(r"\b(?:must (?:use|report|include)|use only|require[sd]?)\s+(?:my|our|the students?['’]?)"
+                          r"\s+(?:own |actual |original |experimental |measured )*(?:measurements?|results?|data)\b",
+                          intent, re.I))
+
+
 async def verify_generated(plan, notes, teaching, sources, reading, call):
     """No model may certify a measurement. Repair only generated content, atomically."""
     from .performance_recovery import recover_generated_performance, repair_performance
@@ -208,9 +214,7 @@ async def verify_generated(plan, notes, teaching, sources, reading, call):
         from . import evidence
         contract = evidence.active.get() or evidence.trusted(candidate.get("evidenceContract")) or {}
         intent = str(contract.get("topic", "")) + "\n" + notes
-        if re.search(r"\b(?:must (?:use|report|include)|use only|require[sd]?)\s+(?:my|our|the students?['’]?)"
-                     r"\s+(?:own |actual |original |experimental |measured )*(?:measurements?|results?|data)\b",
-                     intent, re.I):
+        if requires_own_data(intent):
             raise
         await _repair_measurements(candidate, exc, call)
         await _verify_quantities(candidate, notes, teaching, sources, reading, call)

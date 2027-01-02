@@ -156,3 +156,6 @@ def test_claim_regeneration_heals_in_one_submission(store, monkeypatch):
     with checkpoints.scope(("o", "d", "j"), "k"):
         assert asyncio.run(routes._render_with_stage_recovery("o", "d", None, None, {}, budget=budget))
     assert seen[1] == (None, {"ok": True})
+
+def test_required_student_data_is_not_regenerated(store):
+    assert not recovery_budget.Budget('o', 'd', {**D, 'notes': 'Use only my own measurements.'}).take_regeneration()

@@ -123,6 +123,9 @@ class Budget:
     def __init__(self, owner, draft, d):
         self.path = _path(owner, draft)
         self.key = input_key(d)
+        from .claim_recovery import requires_own_data
+
+        self.own_data = requires_own_data(f"{d.get('input') or ''}\n{d.get('notes') or ''}")
 
     def _entry(self, inputs):
         return inputs.setdefault(self.key, {
@@ -153,6 +156,8 @@ class Budget:
             return same, entry["exhausted"]
 
     def take_regeneration(self):
+        if self.own_data:
+            return False
         with _lock:
             inputs = _load(self.path)
             entry = self._entry(inputs)
