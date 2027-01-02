@@ -135,6 +135,14 @@ def isolate(data_dir, root=ROOT):
     socket.socket.connect, socket.socket.connect_ex, socket.getaddrinfo = guard(connect), guard(connect_ex), lookup
 
 
+def blocked():
+    """Attempts refused here or by the test suite's own guard, which newer checkouts install on import."""
+    guard = sys.modules.get("tests.egress_guard")
+    if guard is not None:
+        BLOCKED.extend(guard.drain())
+    return sorted(set(BLOCKED))
+
+
 # ---------------------------------------------------------------- text helpers
 
 def squash(text):
@@ -972,7 +980,7 @@ def matrix(args):
                            if r.get("error") or r["issues"]], flush=True)
             if not args.quick and not args.cases:
                 report["extras"] = extras(client, seed, out)
-    report["blockedNetwork"] = sorted(set(BLOCKED))
+    report["blockedNetwork"] = blocked()
     report["seconds"] = round(time.perf_counter() - began, 1)
     report["totals"] = dict(collections.Counter(c["status"] for c in report["cases"].values()))
     (out / "matrix.json").write_text(json.dumps(report, indent=1, ensure_ascii=False), encoding="utf-8")
@@ -1070,7 +1078,7 @@ def bench(args):
                     report_docx.build(d, copy.deepcopy(plan), seed, "modern")
                 timed(f"reexport-{pages}", offline)
             timed("synthetic-ai-6", lambda: run_synthetic(client, "caseStudy", 6, 0, ("modern",)))
-    result["blockedNetwork"] = sorted(set(BLOCKED))
+    result["blockedNetwork"] = blocked()
     (out / f"bench-{root.name}.json").write_text(json.dumps(result, indent=1), encoding="utf-8")
     return 0
 

@@ -24,5 +24,9 @@
     "paid usage",
     "merge",
     "deployment"
-  ]
+  ],
+  "dispatch": {
+    "state": "HOLD",
+    "reason": "Owner-directed preflight in progress; gates G01-G13 are not yet verified."
+  }
 }

@@ -1,3 +1,9 @@
+# SRIT V15.1 — Preflight in progress: live9f on HOLD (2027-01-02)
+
+**HOLD live9f.** The owner directed at 13:07 UTC on 2027-01-02, in agent `bc-49f3f482-fb99-49e1-b2e3-517825e1a7b6`, that the single scheduled test may run only after all preflight gates G01-G13 pass. This supersedes the earlier instruction to run `00f5142`. Keep the existing reservation, owner `bc-aada8aed-76ca-4523-93e2-8f1bf70798a1`, run ID and timer. Do not dispatch, and do not create another timer, unless a later entry here and `dispatch` in `scheduled-live-pin.json` both record that the preflight passed.
+
+---
+
 # SRIT V15.1 — Code recovery and stage deadlines (2027-01-02)
 
 **Verdict: NOT READY.** Do not merge or deploy without owner approval. Application revision `00f51429acde1e5ac390e9a0532b5f2a19115b66` on `cursor/srit-recovery-speed-universe-98a1`, draft PR #7.

@@ -15,6 +15,8 @@ from portal.pdf_engine import analysis_chain, analysis_validity, code_boundaries
 CASE = json.loads((Path(__file__).parent / "fixtures" / "live9e_code_recovery.json").read_text(encoding="utf8"))
 SPEC = CASE["answer"]["analysis"]
 ORIGINAL = CASE["answer"]["code"]["source"]
+# The recorded repairs count 3 of 5 failures, so the full planning path needs an aligned repair.
+ALIGNED = json.loads((Path(__file__).parent / "fixtures" / "live9e_aligned.json").read_text(encoding="utf8"))
 
 
 def checks(source):
@@ -227,7 +229,7 @@ def test_replay_recovers_most_recorded_examples():
         out = plan.recover_code(source, solved)
         if not plan.code_issue(out, solved, planning=True):
             recovered += 1
-            assert checks(out) == checks(source)
+            assert checks(out) == checks(code_layout.renamed_discards(source))
             assert ".clear()" in out
     assert recovered >= 6
 
@@ -236,7 +238,7 @@ def test_replay_rejects_the_availability_claim_and_completes():
     with pytest.raises(ValueError, match="availEff"):
         plan.validate(copy.deepcopy(CASE["answer"]), CASE["sections"], CASE["entries"], CASE["topic"],
                       CASE["disciplines"])
-    result, calls = replay(CASE["answer"], [{"analysis": corrected_spec(), "code": code(CASE["repairs"][0])}])
+    result, calls = replay(CASE["answer"], [{"analysis": corrected_spec(), "code": ALIGNED["code"]}])
     assert plan.CODE_GUIDANCE in calls[0][1]["guidance"]
     assert calls[1][0].startswith("ACADEMIC ANALYSIS REPAIR") and "(1 - failRate)" in calls[1][0]
     assert result["code"]["status"] == "executed"
@@ -245,10 +247,10 @@ def test_replay_rejects_the_availability_claim_and_completes():
 
 def test_replay_code_repair_path():
     answer = dict(copy.deepcopy(CASE["answer"]), analysis=corrected_spec())
-    result, calls = replay(answer, [{"code": code(CASE["repairs"][0])}])
+    result, calls = replay(answer, [{"code": ALIGNED["code"]}])
     assert calls[1][0].startswith("ACADEMIC CODE REPAIR")
     assert "after recovering" in calls[1][0] and "remove at least" in calls[1][0]
-    assert checks(result["code"]["source"]) == checks(CASE["repairs"][0])
+    assert checks(result["code"]["source"]) == checks(ALIGNED["code"]["source"])
 
 
 def test_replay_never_accepts_dropped_assertions_or_missing_code():

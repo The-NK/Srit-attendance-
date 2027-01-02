@@ -2302,6 +2302,8 @@ def _assign_academic_analysis(specs, prewriting, kind, worked_index):
             "The server will insert the planned executable example here. Explain its purpose, "
             "invariants and edge cases without repeating the code."
         )
+        if code.get("note"):
+            sp["codeInstruction"] += " State this about the example: " + code["note"]
         _set_words(sp, min(sp["targetWords"], max(100, 330 - 13 * len(code["source"].splitlines())
                                                 - (150 if sp["draw"] else 0))))
 
@@ -2539,6 +2541,8 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
         if prewriting.get("code"):
             code_issue = academic_plan.code_issue(prewriting["code"]["source"], prewriting.get("analysis"),
                                                   planning=(research_record.get("expansion") or 0) >= 4)
+            if not code_issue and (research_record.get("expansion") or 0) >= 4:
+                code_issue = academic_plan.planned_code_issue(prewriting["code"]["source"], prewriting.get("analysis"))
             if code_issue:
                 prewriting = await academic_plan.repair_saved_code(prewriting, d, provider_call, code_issue)
                 from . import checkpoints
@@ -3526,10 +3530,10 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                     blocks.append(tbl_block)
                     tbl_inserted = True
             if prewriting is not None and prewriting.get("code") and sp.get("codeSection") == z:
+                from .code_alignment import label as code_label
+
                 checked_code = prewriting["code"]
-                blocks.append(_clean_code_snippet(
-                    checked_code["source"], checked_code["language"] + " · Illustrative implementation"
-                ))
+                blocks.append(_clean_code_snippet(checked_code["source"], code_label(checked_code)))
             elif part.get("code") and not (prewriting is not None and prewriting.get("code")):
                 code_blk = _clean_code_snippet(part.get("code"), part.get("codeLabel", ""))
                 crowded = (

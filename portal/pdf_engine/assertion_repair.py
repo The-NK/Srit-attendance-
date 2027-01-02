@@ -458,6 +458,16 @@ def repair_guard(before, after, analysis):
     return ""
 
 
+def dropped_reason(before, after):
+    """Why a replacement in a combined repair was set aside."""
+    try:
+        ast.parse(str(after or ""))
+    except SyntaxError as exc:
+        return f"The replacement code was not used: syntax error on line {exc.lineno}."
+    return "The replacement code was not used. " + (repair_guard(before, after, None)
+                                                    or "Keep every assertion.")
+
+
 def replace_dependents(value, replacements):
     if not replacements:
         return value

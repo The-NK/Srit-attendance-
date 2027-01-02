@@ -1,0 +1,66 @@
+{
+ "analysis": {
+  "type": "chain",
+  "assumptions": "Expected values for an accumulated-failure model: constant arrival rate, failures accumulate until the threshold, the count resets on recovery, no requests are served while open and probe overhead is negligible. Results are illustrative expectations for this model only.",
+  "inputs": {
+   "lambdaReq": {
+    "value": 1000,
+    "unit": "1/s",
+    "meaning": "Request rate"
+   },
+   "tSleep": {
+    "value": 5,
+    "unit": "s",
+    "meaning": "Sleep window duration in open state"
+   },
+   "failRate": {
+    "value": 0.5,
+    "unit": "1",
+    "meaning": "Service failure probability when closed"
+   },
+   "nFailMax": {
+    "value": 10,
+    "unit": "1",
+    "meaning": "Failure threshold to open circuit"
+   }
+  },
+  "steps": [
+   {
+    "symbol": "tToOpen",
+    "label": "Mean time until circuit opens",
+    "expression": "nFailMax / (lambdaReq * failRate)",
+    "unit": "s"
+   },
+   {
+    "symbol": "totalCycle",
+    "label": "Mean duration of one open-close cycle",
+    "expression": "tToOpen + tSleep",
+    "unit": "s"
+   },
+   {
+    "symbol": "reqSaved",
+    "label": "Requests blocked during sleep window",
+    "expression": "lambdaReq * tSleep",
+    "unit": "1"
+   },
+   {
+    "symbol": "okShare",
+    "label": "Successful share of offered requests",
+    "expression": "(1 - failRate) * tToOpen / totalCycle",
+    "unit": "1"
+   }
+  ],
+  "checks": [
+   {
+    "label": "Successful share upper bound",
+    "left": "okShare",
+    "right": "1.0",
+    "relation": "<="
+   }
+  ]
+ },
+ "code": {
+  "language": "Python",
+  "source": "def breaker(ok, st):\n    if st['s'] == 'OPEN': return 'REJECTED'\n    if st['s'] == 'HALF-OPEN':\n        st['s'] = 'CLOSED' if ok else 'OPEN'\n        st['n'] = 0 if ok else st['n']\n        return 'RECOVERED' if ok else 'RE-OPENED'\n    st['n'] += 0 if ok else 1\n    if st['n'] >= 10: st['s'] = 'OPEN'; return 'OPENED'\n    return 'SUCCESS' if ok else 'FAILURE'\nst = {'s': 'CLOSED', 'n': 0}\nassert breaker(True, st) == 'SUCCESS'\nassert breaker(False, st) == 'FAILURE'\nassert [breaker(False, st) for i in range(8)] == ['FAILURE'] * 8\nassert breaker(False, st) == 'OPENED'\nassert breaker(True, st) == 'REJECTED'\nst['s'] = 'HALF-OPEN'  # external timer ends the sleep interval\nassert breaker(True, st) == 'RECOVERED'\nassert st == {'s': 'CLOSED', 'n': 0}"
+ }
+}

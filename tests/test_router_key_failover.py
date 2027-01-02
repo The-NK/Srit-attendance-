@@ -93,7 +93,8 @@ def test_unusable_key_is_skipped_and_logs_hold_only_fingerprints(caplog):
     assert response.status_code == 200 and key == "key-working" and model == MODELS[0]
     left = router.key_cooldown[(MODELS[0], fingerprint("key-disabled-project"))] - time.monotonic()
     assert left == pytest.approx(3600, abs=2)
-    assert fingerprint("key-disabled-project") in caplog.text
+    # Logs name keys by a process-local alias; raw fingerprints are no longer allowed there.
+    assert fingerprint("key-disabled-project") not in caplog.text and "paused for" in caplog.text
     assert "key-disabled-project" not in caplog.text and "key-working" not in caplog.text
 
 

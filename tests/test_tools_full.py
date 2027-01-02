@@ -4,8 +4,14 @@ from unittest.mock import AsyncMock
 from pptx import Presentation
 
 
-def test_ai_key_missing_mocked_privacy_and_edit_rerender(client, monkeypatch):
+def test_ai_key_missing_mocked_privacy_and_edit_rerender(client, monkeypatch, offline_research):
     import portal.pdf_engine.planner as planner_mod
+
+    offline_research.extend({"title": [f"Microgrid Fault Isolation {aspect}"], "DOI": f"10.1234/microgrid{i}",
+        "abstract": "Microgrid fault isolation separates a faulted feeder from the healthy network. "
+                    "Protection relays detect the fault current and open breakers so that the microgrid "
+                    "keeps supplying its remaining loads during fault isolation."}
+        for i, aspect in enumerate(("Methods", "Schemes", "Strategies")))
 
     did = client.post("/api/tools/assignments/drafts", json={"reportType": "caseStudy"}).json()["id"]
     client.put(

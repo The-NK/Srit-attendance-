@@ -1880,6 +1880,8 @@ def deterministic(plan, d, sources, analysis):
         findings.extend(f for f in section_integrity.findings(plan, inventory, fixed, kind)
                         if (f["block"], f["category"]) not in known)
         findings.extend(_artifact_findings(plan, d, inventory, fixed))
+        from . import consistency_guards
+        findings.extend(consistency_guards.findings(plan, d, inventory, analysis, fixed, all_evidence))
         for twin, first in bibliography.printed(evidence.references(plan), sources).items():
             section = list(inventory.values())[-1]
             findings.append(_finding(section, next(iter(section["blocks"])), "duplicate reference", "major",
@@ -2657,6 +2659,14 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
                 elif basis == "user-supplied" and not str(d.get("notes") or "").strip():
                     message = _reconcile_student_basis(record, analysis, section, interpretive)
                     if message:
+                        findings.append(_finding(section, block, "unsupported claim", "major", message, text))
+                elif basis == "user-supplied":
+                    from . import consistency_guards
+                    message = consistency_guards.invented_student_figure(
+                        text, d.get("notes"), f"{d.get('input') or ''} "
+                        + (json.dumps(analysis, default=str) if analysis else ""))
+                    if message:
+                        record["supported"] = False
                         findings.append(_finding(section, block, "unsupported claim", "major", message, text))
                 if record in checked_claims:
                     # An identical evaluation adds nothing. A conflicting one is kept, so its finding stands.
@@ -4497,6 +4507,12 @@ def _effective_planned_objectives(academic, analysis):
                 "No parametric or percentage sensitivity sweep was computed in calculatedAnalysis; "
                 "do not require sensitivity percentages or sensitivity results."
             )
+    code = academic.get("code")
+    if isinstance(code, dict):
+        if code.get("review"):
+            planned["codeReview"] = list(code["review"])
+        if code.get("note"):
+            planned["codeNote"] = code["note"]
     return planned
 
 
@@ -5018,6 +5034,8 @@ def screen_repair(original, text, sources, topic, removed, elsewhere=(), analysi
     Returns the screened text and the dropped sentences. Nothing is dropped when too little
     of the paragraph would remain; the review then judges it.
     """
+    from . import guard_repair
+
     before = {_norm(s) for s in sentences(original)}
     kept, dropped = [], []
     for sentence in sentences(text):
@@ -5028,7 +5046,8 @@ def screen_repair(original, text, sources, topic, removed, elsewhere=(), analysi
         weak = bool(_claim_scope_issue(sentence, sources, False, analysis, topic)) or any(
             (sources.get(n) or {}).get("passage") and not supporting_passage_quote(sentence, sources[n], topic)
             for n in cited
-        ) or any(similarity(sentence, old) >= 0.75 for old in removed) or (
+        ) or any(similarity(sentence, old) >= 0.75 and not guard_repair.correction(sentence, old, sources)
+                 for old in removed) or (
             coherent and bool(paragraph_repair.sentence_issue(sentence, sources, analysis))
         ) or (
             len(concept_tokens(sentence)) >= 8 and any(similarity(sentence, old) >= 0.6 for old in elsewhere)
@@ -5502,6 +5521,11 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
         except verified_analysis.Unrecoverable:
             pass  # The deterministic finding below still withholds the report.
     retire_objectives(working)
+    from . import guard_repair
+    guarded = coherent and reliability.active()
+    if guarded and guard_repair.reorder(working):
+        baseline = _page_words(working)
+        layout_pending = layout_pending or rerender is not None
 
     paused = []
 
@@ -5625,10 +5649,17 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                     raise error
 
     protected = protected_blocks(working, analysis)
+    if guarded and guard_repair.settle(working, d, sources, analysis, protected):
+        protected = protected_blocks(working, analysis)
+        layout_pending = layout_pending or rerender is not None
+        save_draft([], layout_pending)
+
     def settle_citations(candidate):
         done = entailment.narrow_groups(candidate, sources, protected)
         if reliability.active():
             done = done + settle_diagrams(candidate, d, protected)
+        if guarded:
+            done = done + guard_repair.settle(candidate, d, sources, analysis, protected, shift=False)
         return done + (entailment.detach_standard(candidate, sources, protected) if analysis else [])
 
     if coherent and reliability.active():

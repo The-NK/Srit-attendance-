@@ -15,6 +15,7 @@ from fastapi.testclient import TestClient
 
 from tests.test_pdf_contracts import _create_and_fill, _make_jpeg_with_fake_exif
 from tests.test_report_reliability import wait_job
+from tests.test_v15_preflight_lifecycle import flow  # noqa: F401
 
 CANARY = "Zqcanaryexport"
 REQUEST = {"action": "generate", "style": "modern", "includeAll": True}
@@ -328,3 +329,65 @@ def test_abandoned_damaged_manifest_is_cleaned(tmp_path, monkeypatch):
     cache._cleanup_expired()
     assert [p.name for p in tmp_path.iterdir()] == ["new"]
     shutil.rmtree(tmp_path / "new")
+
+
+@pytest.mark.parametrize("how", ["crash", "cancel", "swallowed", "takeover", "edit"])
+def test_failure_after_storage_keeps_the_previous_render(flow, monkeypatch, how):
+    import asyncio
+    from portal import routes_assignments as routes
+    from portal.pdf_engine import checkpoints, scorecard
+    from tests.test_v15_preflight_lifecycle import Gate
+
+    old = flow.generate().json()
+    url = old["variants"]["modern"]["downloadUrl"]
+    kept = flow.client.get(url).content
+    gate, seen = Gate(), []
+
+    def score(*args, **kwargs):
+        seen.append(len(flow.published()))
+        if how == "crash":
+            raise RuntimeError("scoring failed")
+        if how in ("cancel", "takeover", "edit"):
+            gate.hold()
+        return {}
+
+    monkeypatch.setattr(scorecard, "assess", score)
+    if how == "swallowed":
+        real = routes._render_impl
+
+        async def late(*args):
+            result = await real(*args)
+            asyncio.current_task().cancel()
+            return result
+        monkeypatch.setattr(routes, "_render_impl", late)
+    job = flow.start(jobId=f"late-{how}").json()["jobId"]
+    if how in ("cancel", "takeover", "edit"):
+        assert gate.reached.wait(20)
+        assert flow.client.get(url).content == kept
+        entry = routes._render_jobs[job]
+        try:
+            if how == "cancel":
+                threading.Timer(0.05, gate.opened.set).start()
+                assert flow.cancel(job).json()["status"] == "canceled"
+            elif how == "takeover":
+                checkpoints.Job((entry["ownerId"], entry["draftId"], job), flow.jobs[-1].key)
+            else:
+                assert flow.client.put(flow.base, json={"studentName": "Another Student"}).status_code == 200
+        finally:
+            gate.opened.set()
+    result = wait_job(flow.client, flow.base, job)
+    assert seen and result["status"] == ("canceled" if how in ("cancel", "swallowed") else "error"), result
+    if how == "edit":
+        assert result["statusCode"] == 409 and not flow.published()
+        return
+    assert flow.published() == [old["renderId"]]
+    assert flow.client.get(url).content == kept
+
+
+def test_corrupt_pdf_makes_a_finished_job_stale(flow):
+    job = flow.start().json()["jobId"]
+    done = wait_job(flow.client, flow.base, job)["result"]
+    assert flow.poll(job)["status"] == "done"
+    (flow.cache / done["renderId"] / "modern.pdf").write_bytes(b"%PDF-damaged")
+    assert flow.poll(job)["statusCode"] == 409
+    assert flow.client.get(flow.base + "/render-pdf/jobs").json()["job"]["stale"] is True

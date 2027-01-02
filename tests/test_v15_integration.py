@@ -16,7 +16,7 @@ from tests.test_pdf_contracts import _create_and_fill, _mock_ai_provider
     ("seminar", 9, "performance"), ("seminar", 9, "performance-background"),
     ("seminar", 9, "performance-restored"), ("seminar", 9, "performance-review"),
 ])
-def test_default_pipeline_plans_reviews_and_renders(client, monkeypatch, kind, total, variant):
+def test_default_pipeline_plans_reviews_and_renders(client, monkeypatch, kind, total, variant, request=None):
     rebuild = variant == "formula"
     expanded = variant == "expanded"
     offered = []
@@ -166,6 +166,8 @@ def test_default_pipeline_plans_reviews_and_renders(client, monkeypatch, kind, t
     monkeypatch.setattr(research_ledger, "build", research)
     if expanded:
         from portal.pdf_engine import research_expansion
+
+        request.getfixturevalue("offline_research")
 
         async def unrelated(client, queries, topic):
             return [dict(doi="10.1234/other", url="https://doi.org/10.1234/other", title="Unrelated work",

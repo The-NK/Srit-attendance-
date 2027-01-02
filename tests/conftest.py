@@ -10,6 +10,10 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from tests import egress_guard  # noqa: E402
+
+egress_guard.install()  # Before any portal import or test collection.
+
 from portal.ai_provider import is_provider_key_variable  # noqa: E402
 
 PROVIDER_KEY_VARIABLES = (
@@ -22,6 +26,25 @@ for _name in PROVIDER_KEY_VARIABLES:
     os.environ.pop(_name, None)
 # Each test states its own paid-provider policy.
 os.environ.pop("SRIT_ALLOW_PAID_PROVIDERS", None)
+for _name in ("SRIT_MAX_PHYSICAL_ATTEMPTS", "SRIT_ATTEMPT_LEDGER", "SRIT_MAX_RESEARCH_REQUESTS"):
+    os.environ.pop(_name, None)
+
+
+@pytest.hookimpl(wrapper=True)
+def pytest_runtest_teardown(item):
+    try:
+        return (yield)
+    finally:
+        attempts = egress_guard.drain()
+        if attempts:
+            pytest.fail("Blocked outbound network access: " + ", ".join(sorted(set(attempts))), pytrace=False)
+
+
+def pytest_sessionfinish(session, exitstatus):
+    attempts = egress_guard.drain()
+    if attempts:
+        print("Blocked outbound network access outside a test: " + ", ".join(sorted(set(attempts))))
+        session.exitstatus = pytest.ExitCode.TESTS_FAILED
 
 
 @pytest.fixture(scope="session")
@@ -95,3 +118,31 @@ def author_headers():
         "X-Admin-Key": "test-author-secret-2026",
         "Origin": "http://localhost:8000",
     }
+
+
+@pytest.fixture()
+def offline_research(monkeypatch):
+    """Answer scholarly lookups locally. Append Crossref-shaped works to the returned list to serve them."""
+    import httpx
+
+    works = []
+
+    def answer(transport, request):
+        host, path = request.url.host, request.url.path
+        if host == "api.crossref.org":
+            if path == "/works":
+                return httpx.Response(200, json={"message": {"items": list(works)}}, request=request)
+            return httpx.Response(404, json={}, request=request)
+        if host == "api.openalex.org":
+            return httpx.Response(200, json={"results": []}, request=request)
+        if host == "www.ebi.ac.uk":
+            return httpx.Response(200, json={"resultList": {"result": []}}, request=request)
+        egress_guard._record("request", host)
+        raise httpx.ConnectError("Unexpected research host", request=request)
+
+    async def answer_async(transport, request):
+        return answer(transport, request)
+
+    monkeypatch.setattr(httpx.HTTPTransport, "handle_request", answer)
+    monkeypatch.setattr(httpx.AsyncHTTPTransport, "handle_async_request", answer_async)
+    return works
