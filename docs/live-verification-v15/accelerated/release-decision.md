@@ -3,9 +3,16 @@
 **Verdict: NOT READY.** Do not merge or deploy without explicit owner approval. `render.yaml` has `autoDeploy: true`.
 
 - Branch: `cursor/srit-recovery-speed-universe-98a1`, draft PR #7 against `main`.
-- Application revision: `e773b9c96eaf728d0b522db82afa9452f0748ed4`. Later commits on this branch add documentation and one test tolerance only. The final head and its hosted CI run are recorded on PR #7.
+- Application revision: `aa0f606c4d0c8e171025f820afdff2a9b9545502`. Later commits on this branch add documentation only. The final head and its hosted CI run are recorded on PR #7.
 - Source: hotfix `1c2e6082789ec3ebb65d36289430545ec68af6f2`, which descends from `b7f5892e1afc4c3e4e83b6e31fcb54da88a6c715`.
 - Environment: Windows, Python 3.12, pytest 9.2.0, Node 22. Live runs used `SRIT_ALLOW_PAID_PROVIDERS=0` and `SRIT_REQUIRE_CAPABLE_MODELS=1`.
+
+## Reliability and speed closure (`aa0f606`)
+
+- `reliability-closure.md`: one definition of verified analysis across gates and repairs, repair of damaged checkpoints with a one-time fresh start, detection of recurring defects, and fewer repeated review calls.
+- The captured failed report completes offline in all three styles with stand-in model answers.
+- Expected 9-page budget: 22 calls clean, 32 with one repair round, 56 with heavy repair. These are estimates.
+- Offline: pytest 1931 passed, 69 subtests; Node 35 passed. One 9-page live check is scheduled after the quota reset.
 
 ## Scheduled live gate (`233ec03`) and corrections (`e773b9c`)
 

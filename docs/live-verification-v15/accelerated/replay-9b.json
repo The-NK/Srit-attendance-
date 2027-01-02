@@ -1,0 +1,135 @@
+{
+ "revision": "aa0f606c4d0c8e171025f820afdff2a9b9545502",
+ "runs": [
+  {
+   "offlineReplay": true,
+   "mode": "resume",
+   "capturedCommit": "233ec036922173172232e485d61a0c990667cbe9",
+   "missingBefore": [
+    0
+   ],
+   "figuresBefore": 3,
+   "preflight": "",
+   "exportsVerified": true,
+   "status": 200,
+   "standInCalls": {
+    "entailment": 1,
+    "review": 2,
+    "technical": 2,
+    "coherence": 2
+   },
+   "sectionsReplayed": 9,
+   "sectionsStandIn": 1,
+   "reviewRounds": [
+    5,
+    5
+   ],
+   "figuresAfter": 3,
+   "figureInventoryKept": true,
+   "unreferencedFigures": [],
+   "missingAfter": [],
+   "protectedBlocks": 4,
+   "dependentSections": [
+    "7.1 Results",
+    "7.2 Benefits",
+    "9. Conclusion"
+   ],
+   "integrityIssues": [],
+   "review": {
+    "status": "passed",
+    "reviewedSections": 10,
+    "totalSections": 10
+   },
+   "styles": {
+    "modern": {
+     "ok": true,
+     "pages": 9,
+     "figuresPrinted": 3,
+     "resultsPrinted": true,
+     "docx": true
+    },
+    "classic": {
+     "ok": true,
+     "pages": 9,
+     "figuresPrinted": 3,
+     "resultsPrinted": true,
+     "docx": true
+    },
+    "original": {
+     "ok": true,
+     "pages": 9,
+     "figuresPrinted": 3,
+     "resultsPrinted": true,
+     "docx": true
+    }
+   }
+  },
+  {
+   "offlineReplay": true,
+   "mode": "cold",
+   "capturedCommit": "233ec036922173172232e485d61a0c990667cbe9",
+   "missingBefore": [
+    0
+   ],
+   "figuresBefore": 3,
+   "preflight": "",
+   "exportsVerified": true,
+   "status": 200,
+   "standInCalls": {
+    "entailment": 1,
+    "substance": 2,
+    "review": 3,
+    "technical": 3,
+    "coherence": 3,
+    "rewrite": 3,
+    "repair": 1
+   },
+   "sectionsReplayed": 0,
+   "sectionsStandIn": 14,
+   "reviewRounds": [
+    5,
+    5,
+    4
+   ],
+   "figuresAfter": 3,
+   "figureInventoryKept": true,
+   "unreferencedFigures": [],
+   "missingAfter": [],
+   "protectedBlocks": 4,
+   "dependentSections": [
+    "7.1 Results",
+    "7.2 Benefits",
+    "9. Conclusion"
+   ],
+   "integrityIssues": [],
+   "review": {
+    "status": "passed",
+    "reviewedSections": 10,
+    "totalSections": 10
+   },
+   "styles": {
+    "modern": {
+     "ok": true,
+     "pages": 9,
+     "figuresPrinted": 3,
+     "resultsPrinted": true,
+     "docx": true
+    },
+    "classic": {
+     "ok": true,
+     "pages": 9,
+     "figuresPrinted": 3,
+     "resultsPrinted": true,
+     "docx": true
+    },
+    "original": {
+     "ok": true,
+     "pages": 9,
+     "figuresPrinted": 3,
+     "resultsPrinted": true,
+     "docx": true
+    }
+   }
+  }
+ ]
+}

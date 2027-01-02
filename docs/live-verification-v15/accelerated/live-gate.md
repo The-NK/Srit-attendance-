@@ -41,6 +41,6 @@ Correction in `e773b9c`: a complete paragraph that exactly matches one recompute
 
 **F6 (major). The reviewer reported existing figures as missing.** Six findings said Figure 2 or 3 did not exist, although the figure was in the same section. The reviewer saw unnumbered blocks. Correction in `e773b9c`: the review request lists every figure by printed number. Whether this stops the false findings needs a live run.
 
-**F7 (open). Recovery continued on an unrecoverable defect.** The same missing-analysis finding survived all three passes. Each pass had a different failure signature, so the stop for repeated unchanged failures did not apply. Checkpoints saved before `e773b9c` with an altered paragraph cannot be repaired by resuming.
+**F7 (addressed offline in `aa0f606`, see `reliability-closure.md`). Recovery continued on an unrecoverable defect.** The same missing-analysis finding survived all three passes. Each pass had a different failure signature, so the stop for repeated unchanged failures did not apply. Checkpoints saved before `e773b9c` with an altered paragraph cannot be repaired by resuming.
 
 **F8 (open). Capacity.** One 9-page job exhausted the daily `gemini-3-flash` quota of all six keys. 31 sentences were removed during repair. Some of that cost came from F5 and F6, but the cost of a clean run is unknown.

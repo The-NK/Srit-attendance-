@@ -1,3 +1,11 @@
+# SRIT V15.1 — Reliability and speed closure (2027-01-02)
+
+**Verdict: NOT READY.** Do not merge or deploy without owner approval. Application revision `aa0f606c4d0c8e171025f820afdff2a9b9545502` on `cursor/srit-recovery-speed-universe-98a1`, draft PR #7.
+
+Unified verified-analysis rules, repaired damaged checkpoints, stopped recurring failures and cut repeated review calls. The captured failed report completes in an offline replay. pytest 1931 passed, Node 35. One 9-page live check is scheduled after the quota reset. Details: `docs/live-verification-v15/accelerated/reliability-closure.md`. Rollback reference: `b7f5892e1afc4c3e4e83b6e31fcb54da88a6c715`.
+
+---
+
 # SRIT V15.1 — Scheduled live gate (2027-01-02)
 
 **Verdict: NOT READY.** Do not merge or deploy without owner approval. Application revision `e773b9c96eaf728d0b522db82afa9452f0748ed4` on `cursor/srit-recovery-speed-universe-98a1`, draft PR #7.
