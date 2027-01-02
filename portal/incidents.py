@@ -59,6 +59,9 @@ AI_UNAVAILABLE AI_UPSTREAM_ERROR
 """)
 CATEGORIES = frozenset({"recoverable", "retryable", "invalid-input", "unauthorized", "permanently blocked", "none"})
 CLASSES = _words("transport quota invalid_response academic rendering other")
+CAUSES = _words("invalid_generation missing_evidence repairable_layout renderer_crash code_defect "
+                "reviewer_inconsistency malformed_output transport provider_quota local_budget invalid_input "
+                "storage cancellation unknown")
 DISPOSITIONS = _words("saved recoverable canceled superseded withheld none")
 ACTIONS = _words("generate rerender word-export other")
 MODES = _words("background direct other")
@@ -115,6 +118,7 @@ _SCHEMA = {
     "attempt": _ord,
     "retry": _ord,
     "class": _enum(CLASSES),
+    "cause": _enum(CAUSES, "unknown"),
     "code": safe_code,
     "providerCode": safe_code,
     "provider": _enum(PROVIDERS),
@@ -598,8 +602,9 @@ def attempt(line):
 
 @_active
 def failure(line, code, exc, kind, upstream="", budget=None, progressed=None, seen=None, remaining=None,
-            backoff=None, limit=2):
+            backoff=None, limit=2, state=None):
     from .pdf_engine.recovery_budget import signature
+    from .pdf_engine.recovery_engine import cause
 
     line.kind = kind
     line.by_class[kind] = line.by_class.get(kind, 0) + 1
@@ -615,7 +620,7 @@ def failure(line, code, exc, kind, upstream="", budget=None, progressed=None, se
     line.add("failure", verdict="failed", attempt=line.passes, code=code, providerCode=upstream or None,
              signature="seen" if seen > 1 else "new", occurrences=seen, progressed=progressed,
              budgetRemaining=remaining, retriesRemaining=max(0, limit - line.retries), backoffRemaining=backoff,
-             **{"class": kind}, **_compare(line, exc))
+             cause=cause(code, exc, state), **{"class": kind}, **_compare(line, exc))
 
 
 @_active
@@ -712,7 +717,8 @@ def finish(line, metrics=None, exc=None, cancelled=False, code=None):
                 if line.kind == "other":
                     line.kind = kind
                 line.add("failure", verdict="failed", attempt=line.passes, code=code,
-                         providerCode=upstream or None, **{"class": line.kind}, **_compare(line, exc))
+                         providerCode=upstream or None, cause=recovery_engine.cause(code, exc),
+                         **{"class": line.kind}, **_compare(line, exc))
             ref = getattr(exc, "safe_reference", None)
             if isinstance(ref, str) and _REFERENCE.fullmatch(ref):
                 line.reference = ref

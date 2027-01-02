@@ -1,5 +1,7 @@
 """Recognise the same defect when its wording, numbers or block identifiers change."""
 
+import hashlib
+import json
 import re
 
 from portal.claim_checks import concept_tokens
@@ -64,6 +66,40 @@ def _terms(text):
     return set(concept_tokens(re.sub(r"\d+", " ", _IDS.sub(" ", str(text or "")))))
 
 
+_NEGATION = re.compile(r"\b(?:not|no|never|none|neither|nor|without|cannot)\b|n['’]t\b", re.I)
+_QUANTITY = re.compile(r"(?:(?<![\w.)])([-−+]))?\d+(?:\.\d+)?\s*(%|°\s*[CFK]?|[A-Za-zµμ]+(?:/[A-Za-z]+)?)?")
+_UNIT = re.compile(r"^(?:%|°.*|[kKmMgGµμunpM]?(?:m|s|g|W|Wh|J|V|A|Hz|Pa|N|L|l|B|b|mol|bar|eV|cal)|"
+                   r"ms|min|h|hr|hrs|kg|km|cm|mm|rpm|dB|bps|K|C|F)$")
+
+
+def meaning(text):
+    """Polarity, signs and units: what a paraphrase of the same claim keeps."""
+    text = re.sub(r"\[\s*\d+(?:\s*[,–-]\s*\d+)*\s*\]|\b(?:page|block|paragraph|section|attempt|pass)\s+\d+\b",
+                  " ", str(text or ""), flags=re.I)
+    signs, units = set(), set()
+    for sign, unit in _QUANTITY.findall(text):
+        if sign in ("-", "−"):
+            signs.add("-")
+        if unit and all(_UNIT.match(part) for part in unit.split("/")):
+            units.add(unit.replace(" ", ""))
+    return [bool(_NEGATION.search(text)), sorted(signs), sorted(units)]
+
+
+def _conflicts(a, b):
+    (na, sa, ua), (nb, sb, ub) = meaning(a), meaning(b)
+    return na != nb or sa != sb or bool(ua and ub and not set(ua) & set(ub))
+
+
+def fingerprint(location, claim, evidence, invariant, unit=""):
+    """Identity of one defect: where, which claim, on what evidence, against which rule, in which unit."""
+    from .recovery_budget import normalize
+
+    basis = evidence if not isinstance(evidence, str) else " ".join(evidence.split())
+    raw = json.dumps([section_key(location), normalize(claim), basis, str(invariant).casefold().strip(),
+                      str(unit).strip()], sort_keys=True, ensure_ascii=False, default=str)
+    return hashlib.sha256(raw.encode()).hexdigest()[:20]
+
+
 def similar(a, b, threshold=0.6):
     x, y = _terms(a), _terms(b)
     return bool(x and y) and len(x & y) / min(len(x), len(y)) >= threshold
@@ -76,7 +112,10 @@ def same(a, b):
         return False
     if ka in GLOBAL or a.get("block") == b.get("block"):
         return True
-    return similar(a.get("evidence"), b.get("evidence")) or similar(a.get("message"), b.get("message"))
+    x, y = a.get("evidence"), b.get("evidence")
+    if x and y and _conflicts(x, y):
+        return False
+    return similar(x, y) or similar(a.get("message"), b.get("message"))
 
 
 def recurring(findings, earlier):

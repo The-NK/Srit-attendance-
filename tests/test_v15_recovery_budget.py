@@ -87,6 +87,7 @@ def test_corrupt_or_expired_ledger_is_ignored(store, monkeypatch):
     assert not budget.exhausted()
     monkeypatch.undo()
     budget.path.write_text("{torn")
+    budget.path.with_name(recovery_budget.MIRROR).write_text("{torn")  # Both copies lost.
     assert not budget.exhausted()
 
 

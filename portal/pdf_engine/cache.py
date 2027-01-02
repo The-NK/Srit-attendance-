@@ -74,6 +74,8 @@ def store_rendered_variants(
     report_title: str,
     binaries: dict[str, bytes],
     snapshot: Optional[dict[str, Any]] = None,
+    expected_pages: Optional[int] = None,
+    guard=None,
 ) -> dict[str, Any]:
     """Persist all 3 immutable PDF binaries under one owner-scoped renderId."""
     with _cache_lock:
@@ -101,6 +103,8 @@ def store_rendered_variants(
                 raise ValueError(f"Page count mismatch across styles: {page_counts}")
 
             total_pages = next(iter(counts_set))
+            if expected_pages is not None and total_pages != expected_pages:
+                raise ValueError(f"Expected {expected_pages} pages, rendered {total_pages}.")
             now = int(time.time())
             snapshot_hash = None
             if snapshot is not None:
@@ -121,11 +125,16 @@ def store_rendered_variants(
                 "createdAt": now,
                 "expiresAt": now + DEFAULT_TTL_SECONDS,
             }
+            meta["pdfSha256"] = {style: hashlib.sha256(data).hexdigest() for style, data in binaries.items()}
             if snapshot_hash:
                 meta["contentSha256"] = snapshot_hash
-                meta["pdfSha256"] = {style: hashlib.sha256(data).hexdigest() for style, data in binaries.items()}
             (target_dir / "meta.json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
-            target_dir.rename(PDF_CACHE_DIR / render_id)
+            # `guard` raises when the publisher was cancelled or replaced while files were written.
+            if guard is None:
+                target_dir.rename(PDF_CACHE_DIR / render_id)
+            else:
+                with guard():
+                    target_dir.rename(PDF_CACHE_DIR / render_id)
 
         # Invalidate any older renders for this exact owner + draft so stale downloads cannot linger
         for entry in PDF_CACHE_DIR.iterdir():
@@ -178,10 +187,16 @@ def load_verified_render(
     pdf_file = target_dir / f"{style}.pdf"
     if not meta_file.exists() or not pdf_file.exists():
         raise FileNotFoundError("Rendered PDF not found or expired.")
-    meta = json.loads(meta_file.read_text(encoding="utf-8"))
+    try:
+        meta = json.loads(meta_file.read_text(encoding="utf-8"))
+        if not isinstance(meta, dict) or not isinstance(meta.get("pdfSha256", {}), dict):
+            raise ValueError("Invalid render metadata.")
+        expires = int(meta.get("expiresAt", 0))
+    except (ValueError, TypeError, RecursionError):
+        raise FileNotFoundError("Rendered PDF not found or expired.") from None
     if meta.get("ownerId") != owner_id or meta.get("draftId") != draft_id:
         raise PermissionError("Access denied.")
-    if int(meta.get("expiresAt", 0)) < int(time.time()):
+    if expires < int(time.time()):
         shutil.rmtree(target_dir, ignore_errors=True)
         raise FileNotFoundError("Rendered PDF expired. Please re-render.")
     if expected_revision_hash and meta.get("revisionHash") != expected_revision_hash:
@@ -220,5 +235,21 @@ def get_or_rasterize_page_png(
         if cached.startswith(b"\x89PNG\r\n\x1a\n") and cached.rstrip().endswith(b"IEND\xaeB`\x82"):
             return cached
     png_bytes = rasterize_pdf_page(pdf_file.read_bytes(), page_num_1based - 1, scale=scale)
-    png_path.write_bytes(png_bytes)
+    from portal.reliability import atomic_write
+
+    atomic_write(png_path, png_bytes)
     return png_bytes
+
+
+def available(render_id) -> bool:
+    """Whether a published render can still be downloaded."""
+    try:
+        meta = json.loads((PDF_CACHE_DIR / Path(str(render_id)).name / "meta.json").read_text(encoding="utf-8"))
+        return int(meta.get("expiresAt", 0)) >= int(time.time())
+    except (OSError, ValueError, TypeError, AttributeError):
+        return False
+
+
+def withdraw(render_id) -> None:
+    with _cache_lock:
+        shutil.rmtree(PDF_CACHE_DIR / Path(str(render_id)).name, ignore_errors=True)
