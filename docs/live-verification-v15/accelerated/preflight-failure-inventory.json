@@ -10,10 +10,10 @@
  },
  "summary": {
   "codes": 43,
-  "producerSites": 86,
-  "exceptionClasses": 26,
+  "producerSites": 87,
+  "exceptionClasses": 27,
   "httpSites": 139,
-  "raiseSites": 845,
+  "raiseSites": 857,
   "retryLoops": 20,
   "unmapped": 0,
   "codesWithoutNamedTest": [
@@ -23,7 +23,6 @@
    "AI_ERROR",
    "AI_QUEUE_BUSY",
    "AI_QUEUE_TIMEOUT",
-   "AI_UPSTREAM_ERROR",
    "AUTH_RATE_LIMIT",
    "CONNECTION_FAILED",
    "DATABASE_UNAVAILABLE",
@@ -123,7 +122,7 @@
    "retryCost": "none in job",
    "durableOutcome": "checkpoint kept",
    "producers": [
-    "portal/ai_provider.py:1159 _generate_json"
+    "portal/ai_provider.py:1209 _generate_json"
    ],
    "consumers": [
     "portal/ai_provider.py",
@@ -151,8 +150,8 @@
    "retryCost": "none in job",
    "durableOutcome": "checkpoint kept",
    "producers": [
-    "portal/providers.py:495 ProviderBudget.check_before_call",
-    "portal/providers.py:502 ProviderBudget.check_before_call"
+    "portal/providers.py:500 ProviderBudget.check_before_call",
+    "portal/providers.py:507 ProviderBudget.check_before_call"
    ],
    "consumers": [
     "portal/ai_provider.py",
@@ -162,10 +161,10 @@
    "note": "",
    "regressions": [
     "tests/test_multi_provider_adapters.py::test_budget_cap_blocks_upstream_call",
-    "tests/test_v15_critical_path.py::test_outage_stops_a_batch_and_marks_the_same_exception_type",
-    "tests/test_v15_openrouter_free.py::test_budget_and_adapter"
+    "tests/test_v15_attempt_cap.py::test_threads_at_99_cannot_reach_101",
+    "tests/test_v15_attempt_cap.py::test_unusable_configuration_fails_closed"
    ],
-   "regressionCount": 10
+   "regressionCount": 15
   },
   {
    "code": "AI_CIRCUIT_OPEN",
@@ -185,7 +184,7 @@
    "retryCost": "none in job",
    "durableOutcome": "checkpoint kept",
    "producers": [
-    "portal/ai_provider.py:609 _call_openai_resilient"
+    "portal/ai_provider.py:618 _call_openai_resilient"
    ],
    "consumers": [
     "portal/ai_provider.py"
@@ -265,11 +264,11 @@
    "retryCost": "none in job",
    "durableOutcome": "checkpoint kept",
    "producers": [
-    "portal/ai_provider.py:1138 _generate_json",
-    "portal/ai_provider.py:1187 _generate_json",
-    "portal/ai_provider.py:1203 _generate_json",
-    "portal/ai_provider.py:1252 _generate_json",
-    "portal/ai_provider.py:1269 _generate_json",
+    "portal/ai_provider.py:1188 _generate_json",
+    "portal/ai_provider.py:1237 _generate_json",
+    "portal/ai_provider.py:1253 _generate_json",
+    "portal/ai_provider.py:1308 _generate_json",
+    "portal/ai_provider.py:1325 _generate_json",
     "portal/openrouter_free.py:88 <module>"
    ],
    "consumers": [
@@ -303,16 +302,17 @@
    "retryCost": "none in job",
    "durableOutcome": "checkpoint kept, budget charged",
    "producers": [
-    "portal/ai_provider.py:1127 _generate_json",
-    "portal/ai_provider.py:1180 _generate_json",
-    "portal/ai_provider.py:1244 _generate_json",
-    "portal/ai_provider.py:1289 _generate_json",
-    "portal/ai_provider.py:1503 validate_academic_sections_output",
-    "portal/ai_provider.py:1507 validate_academic_sections_output",
-    "portal/ai_provider.py:1511 validate_academic_sections_output",
-    "portal/ai_provider.py:1520 validate_academic_sections_output",
-    "portal/ai_provider.py:1878 answer_academic_question",
-    "portal/ai_provider.py:1893 answer_academic_question",
+    "portal/ai_provider.py:1177 _generate_json",
+    "portal/ai_provider.py:1230 _generate_json",
+    "portal/ai_provider.py:1294 _generate_json",
+    "portal/ai_provider.py:1302 _generate_json",
+    "portal/ai_provider.py:1343 _generate_json",
+    "portal/ai_provider.py:1557 validate_academic_sections_output",
+    "portal/ai_provider.py:1561 validate_academic_sections_output",
+    "portal/ai_provider.py:1565 validate_academic_sections_output",
+    "portal/ai_provider.py:1574 validate_academic_sections_output",
+    "portal/ai_provider.py:1932 answer_academic_question",
+    "portal/ai_provider.py:1947 answer_academic_question",
     "portal/openrouter_free.py:91 <module>"
    ],
    "consumers": [
@@ -326,10 +326,10 @@
    "note": "",
    "regressions": [
     "tests/test_json_recovery.py::test_exhaustion_no_raw_error",
-    "tests/test_v15_claim_hotfix.py::test_provider_block_keeps_research_and_private_details",
-    "tests/test_v15_critical_path.py::test_unusable_answer_is_retried_and_stays_an_academic_failure"
+    "tests/test_v15_adapter_faults.py::test_content_fault",
+    "tests/test_v15_claim_hotfix.py::test_provider_block_keeps_research_and_private_details"
    ],
-   "regressionCount": 11
+   "regressionCount": 12
   },
   {
    "code": "AI_KEY_MISSING",
@@ -350,9 +350,9 @@
    "durableOutcome": "checkpoint kept",
    "producers": [
     "portal/routes_assignments.py:2693 _render_impl",
-    "portal/ai_provider.py:1052 _generate_json",
-    "portal/ai_provider.py:1323 _grounded",
-    "portal/ai_provider.py:1696 answer_academic_question"
+    "portal/ai_provider.py:1102 _generate_json",
+    "portal/ai_provider.py:1377 _grounded",
+    "portal/ai_provider.py:1750 answer_academic_question"
    ],
    "consumers": [
     "portal/ai_provider.py",
@@ -384,7 +384,7 @@
    "retryCost": "none in job",
    "durableOutcome": "checkpoint kept",
    "producers": [
-    "portal/ai_provider.py:1296 _generate_json",
+    "portal/ai_provider.py:1350 _generate_json",
     "portal/openrouter_free.py:90 <module>"
    ],
    "consumers": [
@@ -394,10 +394,11 @@
    ],
    "note": "",
    "regressions": [
+    "tests/test_v15_adapter_faults.py::test_transport_fault",
     "tests/test_v15_preflight_recovery.py::test_true_cause_survives_nesting",
     "tests/test_v15_preflight_recovery.py::test_fine_grained_causes"
    ],
-   "regressionCount": 2
+   "regressionCount": 4
   },
   {
    "code": "AI_PERMISSION",
@@ -417,9 +418,9 @@
    "retryCost": "none in job",
    "durableOutcome": "checkpoint kept",
    "producers": [
-    "portal/ai_provider.py:1048 _generate_json",
-    "portal/ai_provider.py:1156 _generate_json",
-    "portal/providers.py:392 require_authorized",
+    "portal/ai_provider.py:1098 _generate_json",
+    "portal/ai_provider.py:1206 _generate_json",
+    "portal/providers.py:396 require_authorized",
     "portal/openrouter_free.py:92 <module>"
    ],
    "consumers": [
@@ -452,7 +453,7 @@
    "retryCost": "none in job",
    "durableOutcome": "checkpoint kept",
    "producers": [
-    "portal/ai_provider.py:1068 _generate_json"
+    "portal/ai_provider.py:1118 _generate_json"
    ],
    "consumers": [
     "portal/ai_provider.py"
@@ -504,11 +505,11 @@
    "retryCost": "none in job",
    "durableOutcome": "checkpoint kept",
    "producers": [
-    "portal/ai_provider.py:1097 _generate_json",
-    "portal/ai_provider.py:1138 _generate_json",
-    "portal/ai_provider.py:1153 _generate_json",
-    "portal/ai_provider.py:1196 _generate_json",
-    "portal/ai_provider.py:1263 _generate_json",
+    "portal/ai_provider.py:1147 _generate_json",
+    "portal/ai_provider.py:1188 _generate_json",
+    "portal/ai_provider.py:1203 _generate_json",
+    "portal/ai_provider.py:1246 _generate_json",
+    "portal/ai_provider.py:1319 _generate_json",
     "portal/openrouter_free.py:87 <module>"
    ],
    "consumers": [
@@ -520,10 +521,10 @@
    "note": "",
    "regressions": [
     "tests/test_router_capacity.py::test_shared_provider_call_reports_exhausted_capacity_without_more_calls",
-    "tests/test_v15_claim_hotfix.py::test_provider_block_keeps_research_and_private_details",
-    "tests/test_v15_critical_path.py::test_outage_stops_a_batch_and_marks_the_same_exception_type"
+    "tests/test_v15_adapter_faults.py::test_quota_fault",
+    "tests/test_v15_claim_hotfix.py::test_provider_block_keeps_research_and_private_details"
    ],
-   "regressionCount": 22
+   "regressionCount": 26
   },
   {
    "code": "AI_TIMEOUT",
@@ -543,16 +544,16 @@
    "retryCost": "none in job",
    "durableOutcome": "checkpoint kept",
    "producers": [
-    "portal/ai_provider.py:1028 _call_llm_json",
-    "portal/ai_provider.py:1036 _call_llm_json",
-    "portal/ai_provider.py:1115 _generate_json",
-    "portal/ai_provider.py:1133 _generate_json",
-    "portal/ai_provider.py:1293 _generate_json",
-    "portal/ai_provider.py:1898 answer_academic_question",
-    "portal/ai_provider.py:1931 answer_academic_question",
+    "portal/ai_provider.py:1074 _call_llm_json",
+    "portal/ai_provider.py:1084 _call_llm_json",
+    "portal/ai_provider.py:1165 _generate_json",
+    "portal/ai_provider.py:1183 _generate_json",
+    "portal/ai_provider.py:1347 _generate_json",
+    "portal/ai_provider.py:1952 answer_academic_question",
+    "portal/ai_provider.py:1985 answer_academic_question",
     "portal/model_health.py:72 outage",
     "portal/openrouter_free.py:89 <module>",
-    "portal/pdf_engine/academic_plan.py:1100 create"
+    "portal/pdf_engine/academic_plan.py:1159 create"
    ],
    "consumers": [
     "portal/ai_provider.py",
@@ -565,9 +566,9 @@
    "regressions": [
     "tests/test_resume_router.py::test_deadline",
     "tests/test_v15_claim_hotfix.py::test_provider_block_keeps_research_and_private_details",
-    "tests/test_v15_openrouter_free.py::test_timeout_is_bounded"
+    "tests/test_v15_deadline_edges.py::test_sole_model_uses_only_the_remainder"
    ],
-   "regressionCount": 12
+   "regressionCount": 16
   },
   {
    "code": "AI_UNAVAILABLE",
@@ -587,8 +588,8 @@
    "retryCost": "none in job",
    "durableOutcome": "checkpoint kept",
    "producers": [
-    "portal/ai_provider.py:1162 _generate_json",
-    "portal/ai_provider.py:1903 answer_academic_question",
+    "portal/ai_provider.py:1212 _generate_json",
+    "portal/ai_provider.py:1957 answer_academic_question",
     "portal/openrouter_free.py:93 <module>"
    ],
    "consumers": [
@@ -602,7 +603,7 @@
     "tests/test_assistant_reliability.py::test_official_notice_fallback_and_admin_permissions",
     "tests/test_ppt_reliability.py::test_regeneration_failure_preserves_original"
    ],
-   "regressionCount": 13
+   "regressionCount": 15
   },
   {
    "code": "AI_UPSTREAM_ERROR",
@@ -622,15 +623,18 @@
    "retryCost": "none in job",
    "durableOutcome": "checkpoint kept",
    "producers": [
-    "portal/ai_provider.py:1209 _generate_json",
-    "portal/ai_provider.py:1274 _generate_json"
+    "portal/ai_provider.py:1259 _generate_json",
+    "portal/ai_provider.py:1330 _generate_json"
    ],
    "consumers": [
     "portal/ai_provider.py"
    ],
    "note": "",
-   "regressions": [],
-   "regressionCount": 0
+   "regressions": [
+    "tests/test_v15_adapter_faults.py::test_unavailable_model",
+    "tests/test_v15_provider_policy.py::test_adapter_and_network_logs_are_redacted"
+   ],
+   "regressionCount": 2
   },
   {
    "code": "AUTH_RATE_LIMIT",
@@ -1410,12 +1414,22 @@
     "tests/test_assistant_reliability.py::test_official_notice_fallback_and_admin_permissions"
    ]
   },
+  "_Ambiguous": {
+   "file": "portal/ai_provider.py",
+   "bases": [
+    "ValueError"
+   ],
+   "line": 1031,
+   "publicCode": "PROVIDER_RESPONSE_INVALID",
+   "note": "",
+   "regressions": []
+  },
   "RecoverableAcademicError": {
    "file": "portal/pdf_engine/academic_plan.py",
    "bases": [
     "ValueError"
    ],
-   "line": 193,
+   "line": 219,
    "publicCode": "ACADEMIC_VERIFICATION_INCOMPLETE",
    "note": "",
    "regressions": [
@@ -1429,10 +1443,11 @@
    "bases": [
     "ValueError"
    ],
-   "line": 197,
+   "line": 223,
    "publicCode": "GENERATED_CODE_REPAIR_INCOMPLETE",
    "note": "",
    "regressions": [
+    "tests/test_v15_code_alignment.py::test_oversized_example_also_reports_misalignment",
     "tests/test_v15_code_boundaries.py::test_validate_routes_defects_to_code_repair",
     "tests/test_v15_generation_recovery.py::test_no_truncation_or_skipping_execution"
    ]
@@ -1442,7 +1457,7 @@
    "bases": [
     "RecoverableAcademicError"
    ],
-   "line": 201,
+   "line": 227,
    "publicCode": "GENERATED_CODE_REPAIR_INCOMPLETE",
    "note": "",
    "regressions": [
@@ -1552,7 +1567,7 @@
    "bases": [
     "ValueError"
    ],
-   "line": 4245,
+   "line": 4255,
    "publicCode": "ACADEMIC_VERIFICATION_INCOMPLETE",
    "note": "",
    "regressions": [
@@ -1566,7 +1581,7 @@
    "bases": [
     "ValueError"
    ],
-   "line": 188,
+   "line": 192,
    "publicCode": "ACADEMIC_VERIFICATION_INCOMPLETE",
    "note": "",
    "regressions": [
@@ -1580,7 +1595,7 @@
    "bases": [
     "ValueError"
    ],
-   "line": 196,
+   "line": 200,
    "publicCode": "MEASUREMENT_EVIDENCE_REQUIRED",
    "note": "",
    "regressions": [
@@ -1594,11 +1609,12 @@
    "bases": [
     "ValueError"
    ],
-   "line": 204,
+   "line": 208,
    "publicCode": "MEASUREMENT_EVIDENCE_REQUIRED",
    "note": "",
    "regressions": [
-    "tests/test_v15_claim_hotfix.py::test_single_sentence_rebuild_does_not_keep_fake_evidence"
+    "tests/test_v15_claim_hotfix.py::test_single_sentence_rebuild_does_not_keep_fake_evidence",
+    "tests/test_v15_preflight_mutations.py::test_user_observation_stays_attributed_and_invented_one_fails"
    ]
   },
   "Withdrawn": {
@@ -1713,7 +1729,7 @@
   {
    "file": "portal/ai_provider.py",
    "symbol": "answer_academic_question",
-   "line": 1935,
+   "line": 1989,
    "expression": "error.code"
   },
   {
@@ -1729,8 +1745,9 @@
   },
   "portal/ai_provider.py": {
    "AIProviderError": 18,
-   "ValueError": 9,
-   "JSONDecodeError": 1
+   "ValueError": 10,
+   "JSONDecodeError": 1,
+   "_Ambiguous": 2
   },
   "portal/auth.py": {
    "HTTPException": 6,
@@ -1745,8 +1762,14 @@
   "portal/diagram_renderer.py": {
    "ValueError": 2
   },
+  "portal/gemini_router.py": {
+   "TimeoutError": 2
+  },
   "portal/layout_engine.py": {
    "RuntimeError": 1
+  },
+  "portal/model_health.py": {
+   "TimeoutError": 2
   },
   "portal/models.py": {
    "HTTPException": 14
@@ -1758,7 +1781,7 @@
    "ValueError": 40
   },
   "portal/pdf_engine/academic_plan.py": {
-   "ValueError": 17,
+   "ValueError": 19,
    "CodeIssue": 8,
    "RecoverableAcademicError": 4,
    "": 1,
@@ -1783,6 +1806,9 @@
    "ValueError": 3,
    "CancelledError": 1,
    "InvalidRender": 1
+  },
+  "portal/pdf_engine/circular_checks.py": {
+   "ValueError": 2
   },
   "portal/pdf_engine/claim_recovery.py": {
    "ValueError": 3
@@ -1891,7 +1917,7 @@
   },
   "portal/providers.py": {
    "AIProviderError": 3,
-   "ValueError": 5
+   "ValueError": 6
   },
   "portal/reliability.py": {
    "ReliabilityError": 2,
@@ -2937,31 +2963,31 @@
   {
    "file": "portal/ai_provider.py",
    "symbol": "_openai_attempts",
-   "line": 645,
+   "line": 654,
    "bound": "range(max(1, retry_rounds))"
   },
   {
    "file": "portal/ai_provider.py",
    "symbol": "answer_academic_question",
-   "line": 1821,
+   "line": 1875,
    "bound": "range(max_attempts)"
   },
   {
    "file": "portal/providers.py",
    "symbol": "ProviderAdapter.complete_json",
-   "line": 616,
+   "line": 634,
    "bound": "range(max(1, retry_rounds))"
   },
   {
    "file": "portal/pdf_engine/academic_plan.py",
    "symbol": "create",
-   "line": 942,
+   "line": 994,
    "bound": "range(3)"
   },
   {
    "file": "portal/pdf_engine/academic_plan.py",
    "symbol": "repair_saved_code",
-   "line": 1235,
+   "line": 1294,
    "bound": "range(3)"
   },
   {
@@ -2979,31 +3005,31 @@
   {
    "file": "portal/pdf_engine/independent_review.py",
    "symbol": "review_sections.review_batch.run",
-   "line": 2841,
+   "line": 2851,
    "bound": "range(3)"
   },
   {
    "file": "portal/pdf_engine/independent_review.py",
    "symbol": "_enforce.fit",
-   "line": 5580,
+   "line": 5604,
    "bound": "range(5)"
   },
   {
    "file": "portal/pdf_engine/independent_review.py",
    "symbol": "_enforce",
-   "line": 5834,
+   "line": 5865,
    "bound": "range(max_repairs + 1)"
   },
   {
    "file": "portal/pdf_engine/independent_review.py",
    "symbol": "_enforce",
-   "line": 5957,
+   "line": 5988,
    "bound": "range(2)"
   },
   {
    "file": "portal/pdf_engine/paragraph_repair.py",
    "symbol": "rewrite",
-   "line": 1461,
+   "line": 1467,
    "bound": "range(attempts)"
   },
   {
@@ -3015,41 +3041,42 @@
   {
    "file": "portal/pdf_engine/planner.py",
    "symbol": "_provider_call",
-   "line": 1304,
+   "line": 1307,
    "bound": "range(10 if patient else 5)"
   },
   {
    "file": "portal/pdf_engine/planner.py",
    "symbol": "repair_density_async",
-   "line": 4341,
+   "line": 4357,
    "bound": "range(2)"
   }
  ],
  "handlers": {
-  "ValueError": 95,
-  "Exception": 85,
+  "ValueError": 97,
+  "Exception": 91,
   "(ValueError, asyncio.TimeoutError)": 23,
   "(ValueError, TypeError, KeyError, ArithmeticError)": 19,
-  "(TypeError, ValueError)": 15,
+  "(TypeError, ValueError)": 16,
   "asyncio.CancelledError": 11,
-  "SyntaxError": 10,
+  "SyntaxError": 11,
+  "(ValueError, RecursionError)": 10,
+  "(SyntaxError, ValueError, RecursionError)": 10,
   "OSError": 9,
   "_ERRORS": 9,
   "_Endless": 8,
   "RecoverableAcademicError": 8,
   "HTTPException": 7,
   "asyncio.TimeoutError": 7,
-  "(ValueError, RecursionError)": 7,
-  "(SyntaxError, ValueError, RecursionError)": 7,
   "(httpx.HTTPError, ValueError, KeyError, TypeError, asyncio.TimeoutError)": 7,
   "PermissionError": 5,
   "FileNotFoundError": 5,
   "BaseException": 5,
   "(ValueError, TypeError, RecursionError)": 5,
   "json.JSONDecodeError": 5,
+  "AIProviderError": 5,
   "PerformanceEvidenceError": 4,
   "httpx.HTTPError": 4,
-  "AIProviderError": 4,
+  "InvalidOperation": 4,
   "(ValueError, TypeError, KeyError)": 4,
   "SparseLayout": 4,
   "(httpx.HTTPError, TimeoutError, asyncio.TimeoutError)": 3,
@@ -3063,7 +3090,6 @@
   "(httpx.HTTPError, asyncio.TimeoutError)": 2,
   "(ValueError, KeyError, IndexError, TypeError, AttributeError, RecursionError)": 2,
   "(ValueError, TypeError, AttributeError)": 2,
-  "InvalidOperation": 2,
   "sqlite3.IntegrityError": 2,
   "(SyntaxError, ValueError)": 2
  },

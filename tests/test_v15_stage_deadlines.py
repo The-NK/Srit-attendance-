@@ -1,4 +1,4 @@
-"""Per-stage deadlines, health-aware model choice and bounded source screening, on a scaled clock."""
+"""Per-stage deadlines, health-aware model choice and bounded source screening, on a virtual clock."""
 
 import asyncio
 import json
@@ -11,6 +11,7 @@ from portal import ai_provider as ai, gemini_router as gr, job_metrics, model_he
 from portal import openrouter_free as free, stage_budget
 from portal.pdf_engine import academic_plan, planner, research_expansion as rx, review_speed
 from tests import test_v15_research_expansion as research
+from tests.provider_wire import VirtualLoop
 from tests.test_v15_openrouter_free import REAL_CLIENT, err as or_err, up  # noqa: F401
 from tests.test_v15_quota_routing import CAPABLE, GATEWAYS, KEYS, err, generated, isolated  # noqa: F401
 
@@ -30,7 +31,28 @@ def strict(monkeypatch, isolated):  # noqa: F811
 
 @pytest.fixture
 def fast(monkeypatch):
-    monkeypatch.setattr(mh, "SCALE", 0.02)
+    """Run every asyncio.run in the test on one virtual clock, at the production deadlines.
+
+    A shrunken real clock left the third Gemini model about 0.2 s and the free fallback about the
+    same, because fixed margins such as the 0.25 s hand-over were never scaled. A short stall of a
+    loaded machine then changed the route. Here time moves only while the loop is waiting.
+    """
+    loop = VirtualLoop()
+    asyncio.set_event_loop(loop)
+    monkeypatch.setattr(time, "monotonic", loop.time)
+
+    def run(coro, **_):
+        try:
+            return loop.run_until_complete(coro)
+        finally:
+            pending = asyncio.all_tasks(loop)
+            for task in pending:
+                task.cancel()
+            loop.run_until_complete(asyncio.gather(*pending, return_exceptions=True))
+    monkeypatch.setattr(asyncio, "run", run)
+    yield loop
+    loop.close()
+    asyncio.set_event_loop(None)
 
 
 async def wait(seconds):
@@ -262,13 +284,13 @@ def test_spent_window_sends_nothing(monkeypatch):
 def test_stalled_screen_stops_expansion(fast):
     async def call(prompt, payload):
         if prompt == rx.SCREEN_PROMPT:
-            await asyncio.sleep(30)
+            await wait(1500)
         return await research.model(prompt, payload)
     began = time.monotonic()
     with pytest.raises(ValueError) as caught:
         research.expand(call)
     assert review_speed.outage(caught.value) and caught.value.provider_code == "AI_TIMEOUT"
-    assert time.monotonic() - began < 10
+    assert time.monotonic() - began < 500  # Well before the stalled screen would answer.
 
 
 def test_raw_timeout_is_an_outage():

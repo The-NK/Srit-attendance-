@@ -1236,9 +1236,12 @@ def _diagram_kind_for(k: str, idx: int, group: Any) -> str:
     return "flow"
 
 
+def _call_key(instruction, payload, search=False):
+    return "call:" + digest((instruction, payload)) + ":" + digest(("search" if search else "json", instruction))
+
+
 async def _cached_call(instruction, payload, search=False):
-    key = "call:" + digest((instruction, payload)) + ":" + digest(("search" if search else "json", instruction))
-    return await stage(key, provider_call, instruction, payload, search)
+    return await stage(_call_key(instruction, payload, search), provider_call, instruction, payload, search)
 
 
 def _provider_outage(exc):
@@ -2433,6 +2436,8 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
         if requirement not in requirements:
             requirements.append(requirement)
     layout = section_plan(k, total)
+    from . import attempt_need
+
     prewriting = None
     analysis = None
     analysis_text = ""
@@ -2445,7 +2450,8 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
             (raw, supplied_notes, k, total, research_record, academic_plan.PROMPT, d.get("sdgs"))
         )
         prewriting = await stage(
-            plan_key, academic_plan.create, d, layout, subject_contract, research_record, provider_call,
+            plan_key, academic_plan.create, d, layout, subject_contract, research_record,
+            attempt_need.planning_call(provider_call, len(layout)),
             MINI_TOPICS, seed[k].get("sections", []), planning_chapters,
         )
         stale_issue = academic_plan.saved_plan_issue(prewriting, raw, subject_contract.get("disciplines", []))
@@ -2732,6 +2738,7 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
         # Checkpoint only a complete, verified outline, never either raw provider reply.
         step2_prompt = prompt
         for s2_try in range(2):
+            attempt_need.ahead(len(layout), subject_contract.get("academicVersion") == 15)
             cand = await provider_call(step2_prompt, payload)
             if isinstance(cand, list) and len(cand) == 1 and isinstance(cand[0], dict):
                 cand = cand[0]
@@ -3332,6 +3339,11 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
         return ordered
 
     section_key = digest((instruction, page_payload))
+    attempt_need.writing(
+        ((f"sections[{b[0]['pageId']}]:{section_key}",
+          _call_key(instruction, dict(page_payload, pages=b, allPagesOverview=all_pages_overview))) for b in batches),
+        subject_contract.get("academicVersion") == 15,
+    )
     batch_results = await asyncio.gather(*(
         stage(f"sections[{b[0]['pageId']}]:{section_key}", _run_batch, b) for b in batches
     ))
