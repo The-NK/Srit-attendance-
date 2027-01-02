@@ -153,6 +153,23 @@ def test_nearby_reversals_stay_refused(quote, claim):
     assert conflict(claim, quote)
 
 
+@pytest.mark.parametrize("passage", [
+    "The limiter reduces latency and improves the reliability of the gateway.",
+    "The limiter improves reliability and reduces latency.",
+])
+def test_a_loss_in_a_neighbouring_clause_does_not_doubt_the_quality(passage):
+    assert entailment.unsupported_addition("The limiter keeps the gateway reliable [1].", passage) == ""
+
+
+@pytest.mark.parametrize("passage", [
+    "The limiter does not reduce latency and improve the reliability of the gateway.",
+    "The limiter reduces latency and reliability of the gateway.",
+    "The limiter improves throughput and reduces the reliability of the gateway.",
+])
+def test_a_loss_that_reaches_the_quality_still_doubts_it(passage):
+    assert entailment.unsupported_addition("The limiter keeps the gateway reliable [1].", passage) == "reliable"
+
+
 def test_mathematical_letters_do_not_make_a_passage_foreign():
     passage = "Let " + " ".join(["\U0001d465\U0001d466\U0001d467"] * 8) + " be the inputs."
     assert entailment.unsupported_addition("The inputs must be positive.", passage) == "must"

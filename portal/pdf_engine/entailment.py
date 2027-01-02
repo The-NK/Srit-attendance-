@@ -321,6 +321,15 @@ def _same_fact(token, text):
         before = re.split(r"[.;:!?]", text[:match.start()])[-1]
         before = " ".join(before.split()[-6:])
         after = " ".join(re.split(r"[.;:!?]", text[match.end():])[0].split()[:4])
+        # "reduces latency and improves reliability": a loss in a neighbouring clause is about something else.
+        joint = r"\b(?:and|while|whilst|but|whereas)\s+"
+        own = re.split(joint, before)[-1]
+        if _GAINED.match(own) and not re.search(r"\b(?:not|never|cannot|whether|if|may|might|could|would|should)\b"
+                                                r"|n't\b", before):
+            before = own
+        parts = re.split(joint, after, maxsplit=1)
+        if len(parts) == 2 and re.match(r"(?:reduc|decreas|lower|cut|limit)\w*\s+\w", parts[1]):
+            after = parts[0]
         if _DOUBTED.search(before) or _DOUBTED.search(after):
             continue
         # Naming a quality as a topic does not assert that anything has it.
