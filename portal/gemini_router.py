@@ -1,4 +1,4 @@
-import asyncio, calendar, copy, hashlib, logging, math, re, time
+import asyncio, calendar, contextvars, copy, hashlib, logging, math, re, time
 from dataclasses import dataclass
 from email.utils import parsedate_to_datetime
 import httpx
@@ -74,6 +74,12 @@ MAX_KEY_SWITCHES = 4
 # How long report stages prefer another model of the same class after repeated timeouts or failures.
 STRAIN_WINDOW = 900
 RETIRED_TTL = 86400
+# Longest wait for one model while another model of its class is still untried in this request.
+ATTEMPT_CAP = 40.0
+MIN_CAP = 15.0
+# A deadline cancellation after this long counts as a timeout of the model.
+SLOW_CANCEL = 20.0
+deadline = contextvars.ContextVar("gemini_deadline", default=None)
 
 
 def _error_details(response):
@@ -430,7 +436,8 @@ class Router:
                 )
             return (1 if mismatch else 0, 1 if deferred else 0, MODELS.index(model))
 
-        for model in sorted(models, key=priority):
+        order = sorted(models, key=priority)
+        for position, model in enumerate(order):
             h = self.health[model]
             if h.probing or h.cooldown_until > time.monotonic():
                 continue
@@ -448,6 +455,7 @@ class Router:
             probe = not h.healthy
             h.probing = probe
             payload = tune(model, body)
+            cap = None
             continue_to_next = False
             delay = None
             try:
@@ -456,10 +464,23 @@ class Router:
                 while attempt < 2:
                     attempt += 1
                     began = time.monotonic()
+                    cap = None
+                    end = deadline.get()
+                    if tier is not None and end is not None and not body.get("tools") and (model not in self.served or self.timeouts.get(model)) and any(
+                        model_tiers.is_light(m) == model_tiers.is_light(model)
+                        and not self.health[m].probing and self.health[m].cooldown_until <= began
+                        and self.ready_keys(m, keys, began) for m in order[position + 1:]
+                    ):
+                        limit = min(ATTEMPT_CAP, max(end - began, 0) * 0.55)
+                        # Leave room for a real second attempt, and never cut short requests.
+                        if limit >= MIN_CAP:
+                            cap = limit
                     try:
-                        r = await post(base, model, key, payload)
+                        r = await (post(base, model, key, payload) if cap is None
+                                   else asyncio.wait_for(post(base, model, key, payload), cap))
                     except (httpx.HTTPError, TimeoutError, asyncio.CancelledError) as exc:
-                        if isinstance(exc, (httpx.TimeoutException, TimeoutError)):
+                        if isinstance(exc, (httpx.TimeoutException, TimeoutError)) or (
+                                isinstance(exc, asyncio.CancelledError) and time.monotonic() - began >= SLOW_CANCEL):
                             self.timeouts[model] = [*self.timeouts.get(model, ())[-3:], time.monotonic()]
                         model_tiers.record(model, False, time.monotonic() - began)
                         raise
@@ -555,6 +576,8 @@ class Router:
             # Quota rejections and retired models should not prevent trying the
             # remaining supported models. The outer request deadline still applies.
             response = last[0]
+            if response is None and cap is not None and tier is not None and model_tiers.strict():
+                count -= 1  # A capped wait must not use up the attempts of the remaining models.
             if response is not None and (
                 response.status_code in (404, 429)
                 or (response.status_code == 503 and not body.get("tools"))

@@ -8,6 +8,7 @@ import re
 STALE = "review refers to a different candidate snapshot"
 UNBOUND = "statement ID is not bound to this candidate snapshot"
 UNRESOLVED = "unresolved review items were not corrected"
+CONFLICT = "failed review has no critical or major finding"
 
 _TAGGED = re.compile(r"(\d+\.\d+#\d+)\s*@\s*([0-9A-Za-z]+)")
 _POSITIONAL = re.compile(r"\d+\.\d+")
@@ -162,6 +163,7 @@ class PartialReview:
         self.verdict = "pass"
         self.assessment = ""
         self.counter = 0
+        self.conflict = None  # the failed verdict that named no blocking finding
 
     def _add_pending(self, kind, reason, item, optional=False):
         mark = _mark(item)
@@ -224,6 +226,9 @@ class PartialReview:
     def absorb(self, row, retry_quotes):
         """Fold one response into this state and return the merged row for validation."""
         row = dict(row)
+        stated = row.get("verdict")
+        explained = isinstance(row.get("assessment"), str) and len(row["assessment"].strip()) >= 8
+        listed = isinstance(row.get("findings"), list)
         if row.get("verdict") not in ("pass", "fail"):
             row["verdict"] = self.verdict
         if not (isinstance(row.get("assessment"), str) and len(row["assessment"].strip()) >= 8):
@@ -269,11 +274,28 @@ class PartialReview:
         self._settle("finding", fresh, older)
 
         self.assessment = row["assessment"]
-        # A failed verdict with no finding at all stays failed, so validation still refuses it.
-        self.verdict = "fail" if "fail" in (self.verdict, row["verdict"]) else "pass"
+        if self.conflict is not None:
+            # The reviewer was shown its contradiction and asked to settle it.
+            if stated == "pass" and explained and listed:
+                self.verdict, self.conflict = "pass", None
+            elif stated == "fail":
+                # Insisting on failure makes the named defects blocking, so they are repaired.
+                self.findings = [(dict(raw, severity="major"), dict(rec, severity="major"))
+                                 if rec.get("severity") == "minor" and str(raw.get("severity")) == "minor"
+                                 else (raw, rec) for raw, rec in self.findings]
+                self.verdict = "fail"
+        else:
+            # A failed verdict with no finding at all stays failed, so validation still refuses it.
+            self.verdict = "fail" if "fail" in (self.verdict, row["verdict"]) else "pass"
         return dict(row, verdict=self.verdict, assessment=self.assessment,
                     claims=[copy.deepcopy(c) for c, _, _ in self.claims + self.requote],
                     findings=[copy.deepcopy(f) for f, _ in self.findings])
+
+    def ask_verdict(self):
+        """Mark a failed verdict without a blocking finding for the next attempt to settle."""
+        if self.conflict is None:
+            self.conflict = dict(verdict="fail", assessment=self.assessment[:400],
+                                 findings=[_short(rec) for _, rec in self.findings])
 
     def error(self):
         required = [p for p in self.pending if not p["optional"]]
@@ -286,7 +308,9 @@ class PartialReview:
                  for p in self.pending]
         items += [dict(id=f"q{i}", kind="claim", problem="quote is not an exact excerpt from the cited passage",
                        previous=_short(raw)) for i, (raw, _, _) in enumerate(self.requote, 1)]
+        asked = dict(conflictingVerdict=self.conflict) if self.conflict is not None else {}
         return dict(
+            asked,
             keptClaims=[dict(block=r.get("block"), citation=r.get("citation"), claim=str(r.get("claim"))[:120])
                         for _, _, r in self.claims],
             keptFindings=len(self.findings),

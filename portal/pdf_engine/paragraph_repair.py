@@ -852,6 +852,12 @@ async def substance_findings(plan, d, call, protected, analysis, only=None):
 
 # ---------------------------------------------------------------- repair
 
+_ORPHANED_VALUE = re.compile(
+    r"\b(?:this|that|these|those|such(?: a| an)?)\s+(?:same\s+)?(?:value|figure|number|level|rate|amount|result|"
+    r"finding|ratio|percentage|quantity|threshold|range|effect|phenomenon|behaviou?r|observation|relationship|"
+    r"adjustment|trade-off|mechanism)s?\b", re.I)
+
+
 def mend(original, text):
     """After sentences were deleted, remove followers that depended on a deleted sentence."""
     old, new = sentences(original), sentences(text)
@@ -867,6 +873,7 @@ def mend(original, text):
                      r"As a result|However|Instead|Similarly|Conversely|The latter|The former)\b", sentence)
             and not _SELF_CONTAINED.match(sentence)
             or dangling_reference(kept + [sentence], len(kept))
+            or _ORPHANED_VALUE.search(sentence)
         )
         (dropped if dependent else kept).append(sentence)
     if not dropped or len(" ".join(kept).split()) < 12:

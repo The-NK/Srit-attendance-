@@ -2161,6 +2161,14 @@ def review_retry_prompt(error=""):
     if review_integrity.STALE in error or review_integrity.UNBOUND in error:
         prompt += ("\nCopy the supplied snapshot value into the top-level snapshot field and copy each "
                    "statement ID in full from this request's statementIndex.")
+    if review_integrity.CONFLICT in error:
+        prompt += (
+            "\nretry.conflictingVerdict holds your earlier failed verdict for this section, which named no "
+            "critical or major finding. Settle it with an explicit verdict, assessment and findings list. "
+            "If the section has a substantive defect, return verdict fail and a major finding that states it. "
+            "If only minor issues remain, return verdict pass; the minor findings stay recorded. "
+            "Repeating fail with only minor findings treats those findings as major."
+        )
     if _NO_CLAIM in error:
         prompt += (
             "\nAn empty claims list is not a review. For every section named above, return at least one "
@@ -2633,7 +2641,9 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
             )
             if verdict == "fail" and not blocking and not downgraded_summary_rep and not (entailment.active() and any(
                     _REPEATED_CITATION.search(f["message"]) for f in findings)):
-                raise ValueError("failed review has no critical or major finding")
+                from .review_integrity import CONFLICT
+
+                raise ValueError(CONFLICT)
             accepted[sid] = dict(
                 verdict="fail" if blocking else "pass",
                 assessment=assessment[:700],
@@ -2834,12 +2844,18 @@ async def review_sections(plan, d, call, selected=None):
                 for message in errors:
                     sid, _, reason = message.partition(": ")
                     review = ((answer or {}).get("reviews") or {}).get(sid) if isinstance(answer, dict) else None
+                    conflict = reason == review_integrity.CONFLICT
+                    if conflict and sid in partial:
+                        grew = grew or partial[sid].conflict is None
+                        partial[sid].ask_verdict()
                     if sid in partial or sid not in remaining or not review_integrity.PartialReview.usable(review):
                         continue
                     state = _partial_review(sid, remaining[sid], sources, d, analysis, interpretive)
                     row = state.absorb(review, attempt < 2)
-                    if state.claims or state.findings or state.requote or state.pending:
-                        grew = grew or bool(state.claims and reason.startswith("citation review missing"))
+                    if conflict:
+                        state.ask_verdict()
+                    if state.claims or state.findings or state.requote or state.pending or conflict:
+                        grew = grew or conflict or bool(state.claims and reason.startswith("citation review missing"))
                         partial[sid], merged[sid] = state, row
                 accepted.update(valid)
                 if job is not None:
@@ -4693,6 +4709,31 @@ def _replacement_for_heading(plan, heading, sources):
     return text if len(text.split()) >= 12 else ""
 
 
+def withdraw_rows(table, findings):
+    """Remove the body rows of a table that findings reject. Returns (table, removed rows) or (None, []).
+
+    Every finding must name exactly one row, and at least two body rows must remain.
+    """
+    rows = table.get("rows") if isinstance(table, dict) else None
+    if not isinstance(rows, list) or not findings:
+        return None, []
+    texts = [" | ".join(map(str, r)) for r in rows]
+    drop = set()
+    for finding in findings:
+        proof = _norm(finding.get("evidence")).strip(" .|")
+        if not _removable(finding) or len(proof) < 8:
+            return None, []
+        hits = [i for i, t in enumerate(texts) if i and (_norm(t) == proof or proof in _norm(t))]
+        exact = [i for i in hits if _norm(texts[i]) == proof]
+        hits = exact or hits
+        if len(hits) != 1:
+            return None, []
+        drop.add(hits[0])
+    if len(rows) - 1 - len(drop) < 2:
+        return None, []
+    return dict(table, rows=[r for i, r in enumerate(rows) if i not in drop]), [texts[i] for i in sorted(drop)]
+
+
 def clear_removable_defects(plan, findings, sources, protected):
     """Withdraw sentences the reviewer already rejected, and drop a paragraph that is only that defect."""
     by_block = {}
@@ -4708,6 +4749,15 @@ def clear_removable_defects(plan, findings, sources, protected):
         except ValueError:
             continue
         current = group[index]
+        if current and current[0] == "table" and paragraph_repair.active(
+                evidence.trusted(plan.get("evidenceContract"))):
+            others = [f for f in findings if str(f.get("block") or "") == block]
+            trimmed, gone = withdraw_rows(_content(current), others)
+            if trimmed:
+                group[index] = ("table", trimmed["rows"], *current[2:])
+                withdrawn.extend(gone)
+                changed = True
+            continue
         if not current or current[0] != "p":
             continue
         text = str(current[1])
@@ -4720,6 +4770,9 @@ def clear_removable_defects(plan, findings, sources, protected):
                 changed = True
                 current = group[index]
         left, gone = withdraw_unrepaired(text, by_block[block], sources)
+        if gone and paragraph_repair.active(evidence.trusted(plan.get("evidenceContract"))):
+            left, orphans = paragraph_repair.mend(text, left)
+            gone = gone + orphans
         if gone and len(left.split()) >= 12:
             group[index] = ("p", left, *current[2:])
             withdrawn.extend(gone)
@@ -5628,7 +5681,7 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                     reviews = await pausing(review_ahead(working))
                 else:
                     protected = protected_blocks(working, analysis)
-                    reviews = {**reviews, **await pausing(review_ahead(working, recheck, whole="changed"))}
+                    reviews = await recheck_sections(working, reviews, recheck)
                 local = deterministic(working, d, sources, analysis)
                 technical = await pausing(technical_now(working))
                 if recheck is not None:
@@ -5703,7 +5756,7 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                     examined = judged_digests
                     now_digests = digests(working)
                     only = unexamined(now_digests)
-                    reviews = {**reviews, **await pausing(review_ahead(working, recheck, whole="changed"))}
+                    reviews = await recheck_sections(working, reviews, recheck)
                     local = deterministic(working, d, sources, analysis)
                     technical = await pausing(technical_now(working))
                     substance = kept_findings(working, open_before, now_digests)
@@ -5735,6 +5788,9 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                     working["independentReview"] = copy.deepcopy(result)
                     return working, result
                 history[-1]["findings"] = copy.deepcopy(findings)
+                if recheck is not None and set(reviews) == set(inventory):
+                    # The next pass reviews what this cleanup changed and what is still open.
+                    carry(working, reviews, set(recheck) | {f["sectionId"] for f in blocking if f["sectionId"] in inventory})
             break
 
         failed_drafts.add(content_digest(working))
@@ -5834,6 +5890,15 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
         settled = {}
         # A defect that survived an earlier correction gets a different remedy.
         recurring = {f["block"] for f in again if f["block"] in targets}
+        if coherent:
+            for key, rows in targets.items():
+                table = repair_payload["blocks"][key]
+                if isinstance(table, dict) and "rows" in table and (key in recurring or attempt == max_repairs - 1):
+                    trimmed, gone = withdraw_rows(table, rows)
+                    if trimmed:
+                        settled[key] = trimmed
+                        history[-1].setdefault("withdrawnRows", []).extend(gone)
+                        removed.extend(gone)
         if grounded:
             # The last attempt withdraws flagged sentences instead of writing new claims that
             # would have no further chance of correction.
