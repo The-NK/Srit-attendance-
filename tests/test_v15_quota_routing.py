@@ -184,7 +184,8 @@ def test_refusal_backoff_is_capped():
     router = caps.SearchRouter(Router())
     router.refusals[router.project(KEYS[0])] = 50
     direct(router, KEYS[:1], lambda m, k: err(429, BARE))
-    assert router.status(KEYS[:1])[1] <= caps.REFUSAL_STEPS[-1]
+    # Adding and subtracting a clock reading can leave a rounding error.
+    assert router.status(KEYS[:1])[1] <= caps.REFUSAL_STEPS[-1] + 1e-6
 
 
 def test_proven_key_gets_only_a_short_model_pause():
