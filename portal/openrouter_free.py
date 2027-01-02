@@ -30,7 +30,7 @@ from decimal import Decimal, InvalidOperation
 
 import httpx
 
-from portal import capabilities, job_metrics, model_tiers
+from portal import capabilities, job_metrics, model_health, model_tiers
 
 logger = logging.getLogger("srit-portal.openrouter")
 
@@ -386,6 +386,7 @@ class FreeRouter:
         self.catalog_state = "not-loaded"
         self.cool: dict[str, tuple[float, str]] = {}   # model, "key:<fp>" or "*" -> (until, reason)
         self.strikes: dict[str, int] = {}
+        self.tracker = model_health.Tracker()
         self.flying: dict[str, int] = {}
         self.window: deque = deque()
         self.daily_left = None
@@ -700,13 +701,19 @@ class FreeRouter:
                 break
             # Spread concurrent requests over comparably ranked models.
             best = pool[0]
-            model = min((m for m in pool if m.tier == best.tier and best.rank(stage) - m.rank(stage) <= 5),
-                        key=lambda m: self.flying.get(m.id, 0))
+            near = [m for m in pool if m.tier == best.tier and best.rank(stage) - m.rank(stage) <= 5]
+            staged = model_tiers.current.get() is not None
+            levels = self.tracker.levels([m.id for m in near]) if staged else {}
+            model = min(near, key=lambda m: (levels.get(m.id, 0), self.flying.get(m.id, 0)))
             providers.BUDGET.check_before_call()
             per_try = min(left(), model_tiers.budget()[0] if model_tiers.current.get() else
                           (55.0 if tier == model_tiers.CAPABLE else 25.0))
             if len(pool) > 1 and attempts + 1 < max_attempts:
-                per_try = min(per_try, max(left() * 0.6, min(left(), 20.0)))
+                per_try = min(per_try, max(left() * 0.6, min(left(), model_health.scaled(20.0))))
+                if staged:
+                    # Free hosted models run slower than Gemini, so they get a wider attempt.
+                    wider = model_health.deadlines(stage, tier != model_tiers.CAPABLE)[0] * 1.5
+                    per_try = min(per_try, max(wider, model_health.scaled(20.0)))
             body = self.request(model, system, user, stage, tier)
             began = time.monotonic()
             reserved = False
@@ -734,6 +741,7 @@ class FreeRouter:
                 out.sent += 1
                 tried.add(model.id)
                 self._strike(model.id, "timeout")
+                self.tracker.timeout(model.id)
                 model_tiers.record(model.id, False, time.monotonic() - began)
                 continue
             except httpx.HTTPError:
@@ -773,12 +781,14 @@ class FreeRouter:
                     out.failure, out.reason = "invalid", "invalid-output"
                     tried.add(model.id)
                     self._strike(model.id, "invalid-output")
+                    self.tracker.failure(model.id)
                     model_tiers.record(model.id, False, time.monotonic() - began)
                     continue
                 with self.lock:
                     self.strikes.pop(model.id, None)
                     self.last = model.id
                 self._count("ok")
+                self.tracker.success(model.id, stage, time.monotonic() - began)
                 model_tiers.record(model.id, True, time.monotonic() - began)
                 out.model, out.failure, out.reason = model.id, "", ""
                 return out
@@ -812,7 +822,9 @@ class FreeRouter:
             elif code in (408, 504):
                 out.failure, out.reason = "timeout", "timeout"
                 self._strike(model.id, "timeout")
+                self.tracker.timeout(model.id)
             elif code >= 500:
+                self.tracker.failure(model.id)
                 out.failure, out.reason = "busy", "overloaded"
                 self._strike(model.id, "overloaded", 20.0)
             else:

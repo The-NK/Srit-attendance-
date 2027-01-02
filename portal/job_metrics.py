@@ -16,6 +16,7 @@ import httpx
 
 _active = contextvars.ContextVar("job_metrics", default=None)
 _stage = contextvars.ContextVar("job_metrics_stage", default=None)
+_limit = contextvars.ContextVar("job_metrics_limit", default=None)
 
 MAX_STAGES = 64
 UNSTAGED = "unstaged"
@@ -217,6 +218,16 @@ def event(name):
         metrics._events[name] = metrics._events.get(name, 0) + 1
 
 
+@contextmanager
+def limited(seconds):
+    """Mark requests inside as cancelled by their own time limit."""
+    token = _limit.set(time.monotonic() + seconds * 0.9)
+    try:
+        yield
+    finally:
+        _limit.reset(token)
+
+
 async def measure(send, *, search=False, provider=None):
     """Await one physical request and count its outcome."""
     if _active.get() is None:
@@ -226,7 +237,9 @@ async def measure(send, *, search=False, provider=None):
     try:
         response = await send()
     except BaseException as exc:
-        record_call(exc, search=search, seconds=time.monotonic() - began, stage=name, provider=provider)
+        limit = _limit.get()
+        expired = limit is not None and isinstance(exc, asyncio.CancelledError) and time.monotonic() >= limit
+        record_call("timeout" if expired else exc, search=search, seconds=time.monotonic() - began, stage=name, provider=provider)
         raise
     record_call(getattr(response, "status_code", None), search=search, seconds=time.monotonic() - began,
                 stage=name, provider=provider)

@@ -21,7 +21,7 @@ import httpx
 
 from . import background_sources as background
 from . import research_ledger as ledger
-from portal import job_metrics
+from portal import job_metrics, model_health, stage_budget
 
 from .research import (_centuries, _stem, canonical_topic, clean_text, fallback_phrases, grounding_blocked,
                        terms)
@@ -881,6 +881,38 @@ async def _ask(call, prompt, payload, valid):
     return None
 
 
+def _screen_window():
+    return model_health.Window(model_health.scaled(stage_budget.SCREEN_TOTAL))
+
+
+async def _screen(call, payload, valid, window=None):
+    """Ask for screening verdicts inside a shared time window. Running out of time is a provider outage."""
+    window = window or _screen_window()
+    expired = "Source screening timed out. Your saved work is kept; retry to continue."
+    if window.remaining() < model_health.least_useful():
+        raise model_health.outage(expired)
+
+    async def bounded(prompt, body):
+        try:
+            return await call(prompt, body)
+        except (TimeoutError, asyncio.TimeoutError):
+            raise model_health.outage(expired) from None
+
+    # A short grace lets the provider report its own timeout first.
+    grace = model_health.scaled(1.0)
+    with window.running():
+        try:
+            return await model_health.bounded(_ask(bounded, SCREEN_PROMPT, payload, valid),
+                                              window.remaining() + grace)
+        except (TimeoutError, asyncio.TimeoutError):
+            from . import recovery_engine
+
+            observed = recovery_engine.current.get()
+            if observed is not None:
+                observed.failed("AI_TIMEOUT", "source-screen")
+            raise model_health.outage(expired) from None
+
+
 def _identity(work):
     """Keys under which two records name the same work: its DOI or address and its title."""
     keys = set()
@@ -1031,14 +1063,16 @@ async def expand(d, record, disciplines, call, client=None, rejected=()):
                                  year=e.get("year"), venue=e["registry"], cited=0, type=e["type"], entry=e))
 
         central = ""
+        window = _screen_window()
 
         async def screen(pool=pool):
             ids = {c["id"] for c in pool}
-            return await _ask(call, SCREEN_PROMPT, dict(topic=topic, course=str(d.get("course") or ""), candidates=[
+            return await _screen(call, dict(topic=topic, course=str(d.get("course") or ""), candidates=[
                 dict(id=c["id"], title=c["title"], venue=c["venue"], year=c["year"], text=_cut(c["abstract"], 900))
                 for c in pool], **({"central": central} if central else {})),
                 lambda a: isinstance(a.get("results"), list) and len(
-                    ids & {str(r.get("id")) for r in a["results"] if isinstance(r, dict)}) >= len(ids) * 0.8)
+                    ids & {str(r.get("id")) for r in a["results"] if isinstance(r, dict)}) >= len(ids) * 0.8,
+                window)
 
         async def statistics():
             if not need["qualitative"]:
@@ -1249,7 +1283,7 @@ async def adoption_issue(plan, contract, d, call):
             if e.get("passage") and e.get("doi") and not _is_user(e, d.get("userRefs"))]
     if rows:
         ids = {str(e["citation"]) for e in rows}
-        answer = await _ask(call, SCREEN_PROMPT, dict(topic=topic, course=str(d.get("course") or ""), candidates=[
+        answer = await _screen(call, dict(topic=topic, course=str(d.get("course") or ""), candidates=[
             dict(id=str(e["citation"]), title=e.get("title"), venue=e.get("venue") or "", year=e.get("year"),
                  text=_cut(e["passage"], 650)) for e in rows]),
             lambda a: isinstance(a.get("results"), list) and ids <= {

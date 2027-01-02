@@ -144,7 +144,6 @@ def test_sensitivity_stays_inside_physical_bounds():
 def test_slow_unproven_model_yields_to_the_next(monkeypatch):
     monkeypatch.setenv("SRIT_REQUIRE_CAPABLE_MODELS", "1")
     monkeypatch.setattr(gr, "ATTEMPT_CAP", 0.05)
-    monkeypatch.setattr(gr, "MIN_CAP", 0.01)
     router, calls = gr.Router(), []
 
     async def post(base, model, key, body):

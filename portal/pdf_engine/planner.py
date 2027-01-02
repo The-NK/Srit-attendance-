@@ -1329,7 +1329,7 @@ async def _provider_call(instruction: str, payload: Any, search: bool = False, t
                     if earliest > 0:
                         delay = max(delay, earliest + 0.25)
                 # Daily quotas and permission problems should fail promptly.
-                if waited + delay > 240:
+                if waited + delay > 240 or not model_tiers.model_health.may_retry(delay):
                     raise
                 from . import recovery_engine
 

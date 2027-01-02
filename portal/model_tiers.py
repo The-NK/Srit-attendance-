@@ -10,7 +10,7 @@ import re
 import threading
 from contextlib import contextmanager
 
-from . import job_metrics
+from . import job_metrics, model_health, stage_budget
 
 CAPABLE = "capable"
 LIGHT = "light"
@@ -91,6 +91,11 @@ def scope(instruction):
             return
         token = current.set(route)
         try:
+            if route[0] == "source-screen":
+                # Every retry of one screening request shares this window.
+                with model_health.Window(model_health.scaled(stage_budget.SCREEN_REQUEST)).running():
+                    yield route
+                return
             yield route
         finally:
             current.reset(token)
@@ -107,8 +112,19 @@ def reasoned():
 
 
 def budget():
-    """(per-attempt read timeout, total budget) in seconds for the active stage."""
-    return (55.0, 120.0) if tier() == CAPABLE else (25.0, 60.0)
+    """(read timeout, total budget) in seconds for the active stage."""
+    route = current.get()
+    if not route:
+        return (25.0, 60.0)
+    light = route[1] != CAPABLE
+    attempt, call, _ = model_health.deadlines(route[0], light)
+    # The transport limit sits above the enforced attempt deadline, which the router applies.
+    return max(attempt, model_health.scaled(25.0 if light else 55.0)), call
+
+
+def stage():
+    route = current.get()
+    return route[0] if route else None
 
 
 def record(model, ok, seconds):

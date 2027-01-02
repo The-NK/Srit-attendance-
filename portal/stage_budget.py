@@ -59,6 +59,42 @@ def limits(pages=BASE_PAGES):
             for stage, (calls, seconds, grows) in BUDGET.items()}
 
 
+# Slowest ordinary successful call per stage, in seconds, from live 9-page runs. Planning allows the
+# ~60 s that long plans take. Two 27-31 s source screens came from a model that hung on its next call,
+# so they do not set the source-screen figure. Analysis repair allows for longer code repairs, and
+# stages without measurements are assumed to need up to 25 s.
+MEASURED = {
+    "classification": 1, "research-plan": 1, "indicator-choice": 2, "source-screen": 10,
+    "planning": 60, "analysis-check": 7, "analysis-repair": 20, "outline": 5, "writing": 8,
+    "claim-recovery": 2, "entailment-check": 27, "review": 26, "technical-check": 12,
+    "coherence-check": 2, "substance-review": 2, "repair": 4, "page-balance": 2,
+}
+# Stages whose calls are known to be short enough for a tighter attempt than their budget suggests.
+_ATTEMPT = {"source-screen": 20, "outline": 20}
+_CALL = {"source-screen": 70}
+MAX_CALL = 120
+# Wall seconds for every retry of one source-screen request, and for all screening in one expansion.
+SCREEN_REQUEST = 100
+SCREEN_TOTAL = 120
+
+
+def deadlines(stage, light=False):
+    """(attempt, call, reserve) seconds for one model request of a stage.
+
+    `attempt` bounds one model while another can still answer, `call` bounds the whole request and
+    `reserve` is the time kept back for the next model. Stages outside the table keep the widest limits.
+    """
+    if stage not in BUDGET:
+        return (25.0, 60.0, 10.0) if light else (55.0, float(MAX_CALL), 15.0)
+    _, seconds, _ = BUDGET[stage]
+    floor, ceiling, longest = (10, 20, 60) if light else (15, 65, MAX_CALL)
+    attempt = _ATTEMPT.get(stage) or max(min(max(seconds * 0.75, floor), 40), MEASURED.get(stage, 25) * 1.1)
+    attempt = float(round(min(attempt, ceiling)))
+    reserve = float(min(20, max(8, round(attempt * 0.5))))
+    call = _CALL.get(stage) or max(seconds, attempt * 2 + reserve)
+    return attempt, float(min(call, longest)), reserve
+
+
 def _ok(row):
     return int(((row or {}).get("calls") or {}).get("byStatus", {}).get("ok", 0))
 

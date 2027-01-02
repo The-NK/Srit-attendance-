@@ -120,7 +120,7 @@ _loop_semaphores: "weakref.WeakKeyDictionary[asyncio.AbstractEventLoop, asyncio.
 TRANSIENT_STATUS_CODES = frozenset({429, 500, 502, 503, 504})
 
 DEFAULT_GEMINI_MODEL = "gemini-helium"
-from . import capabilities, job_metrics, model_tiers, openrouter_free
+from . import capabilities, job_metrics, model_health, model_tiers, openrouter_free
 from .gemini_router import Router, MODELS, fingerprint as _router_fp
 GEMINI_FALLBACK_MODELS = MODELS
 router = Router()
@@ -562,7 +562,11 @@ async def _call_gemini_resilient(
     limit = min(total_budget, model_tiers.budget()[1])
     from .gemini_router import deadline
 
-    token = deadline.set(time.monotonic() + limit)
+    end = time.monotonic() + limit
+    state = model_health.current_request()
+    if state is not None:
+        end = min(end, state["end"])  # Time spent queueing has already been used.
+    token = deadline.set(end)
     try:
         return await asyncio.wait_for(
             router.run(_order_keys_round_robin(keys), gateways, body, post, _with_fast_thinking_config,
@@ -1017,8 +1021,17 @@ def _valid_gemini_object(response):
 
 
 async def _call_llm_json(system_prompt: str, user_prompt: str, timeout: float = 60.0):
+    limit = min(timeout, model_tiers.budget()[1])
+    left = model_health.window_left()
+    if left is not None:
+        if left <= 0:
+            raise AIProviderError("AI generation timed out.", "AI_TIMEOUT", 504)
+        limit = min(limit, left)
     try:
-        return await asyncio.wait_for(_generate_json(system_prompt, user_prompt, timeout), min(timeout, model_tiers.budget()[1]))
+        if model_tiers.stage() is None:
+            return await asyncio.wait_for(_generate_json(system_prompt, user_prompt, timeout), limit)
+        with model_health.request(time.monotonic() + limit):
+            return await asyncio.wait_for(_generate_json(system_prompt, user_prompt, timeout), limit)
     except asyncio.TimeoutError:
         raise AIProviderError("AI generation timed out.", "AI_TIMEOUT", 504) from None
 
@@ -1061,6 +1074,10 @@ async def _generate_json(system_prompt: str, user_prompt: str, timeout: float = 
     read_limit, cap = model_tiers.budget()
     total_budget = min(cap, float(timeout))
     began = time.monotonic()
+    state = model_health.current_request()
+    stage = model_tiers.stage() if state is not None else None
+    if stage is not None:
+        total_budget = max(0.0, min(total_budget, state["end"] - began))
     try:
         async with httpx.AsyncClient(timeout=httpx.Timeout(read_limit, connect=5)) as client:
             providers_order = list(status.get("providerChain") or [provider])
@@ -1089,9 +1106,11 @@ async def _generate_json(system_prompt: str, user_prompt: str, timeout: float = 
                     }
                     if fallback_wait == 0:
                         # Keep part of the deadline for the free fallback.
+                        share = total_budget * 0.6 if stage is None else model_health.primary_share(
+                            stage, total_budget, model_tiers.tier() == model_tiers.LIGHT)
                         try:
                             resp, used_gw, used_model, used_key = await _call_gemini_resilient(
-                                client, body, total_budget=total_budget * 0.6)
+                                client, body, total_budget=share)
                         except (asyncio.TimeoutError, httpx.HTTPError):
                             last_error = AIProviderError("AI generation timed out.", "AI_TIMEOUT", 504)
                             reserved = True
@@ -1110,6 +1129,10 @@ async def _generate_json(system_prompt: str, user_prompt: str, timeout: float = 
                                 "AI_INVALID_SCHEMA", 502,
                             )
                             continue
+                    if resp is None and stage is not None and state["timeouts"]:
+                        last_error = AIProviderError("AI generation timed out.", "AI_TIMEOUT", 504)
+                        reserved = fallback_wait == 0
+                        continue
                     if resp is None:
                         keys = _get_gemini_api_keys()
                         last_error = AIProviderError(
@@ -1194,7 +1217,8 @@ async def _generate_json(system_prompt: str, user_prompt: str, timeout: float = 
                     if outcome.answer is not None:
                         return outcome.answer
                     spare = total_budget - (time.monotonic() - began) - 0.25
-                    if reserved and spare >= _SPARE_MIN and time.monotonic() - began >= total_budget * 0.5 and router.wait_seconds(_get_gemini_api_keys()) == 0 \
+                    least = _SPARE_MIN if stage is None else model_health.scaled(_SPARE_MIN)
+                    if reserved and spare >= least and time.monotonic() - began >= total_budget * 0.5 and router.wait_seconds(_get_gemini_api_keys()) == 0 \
                             and router.eligible(_get_gemini_api_keys()):
                         # The fallback refused at once, so Gemini gets back the time kept for it.
                         try:

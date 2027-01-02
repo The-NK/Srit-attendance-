@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from email.utils import parsedate_to_datetime
 import httpx
 
-from . import model_tiers
+from . import job_metrics, model_health, model_tiers
 
 log = logging.getLogger("srit-portal.ai")
 MODELS = (
@@ -74,9 +74,8 @@ MAX_KEY_SWITCHES = 4
 # How long report stages prefer another model of the same class after repeated timeouts or failures.
 STRAIN_WINDOW = 900
 RETIRED_TTL = 86400
-# Longest wait for one model while another model of its class is still untried in this request.
-ATTEMPT_CAP = 40.0
-MIN_CAP = 15.0
+# Ceiling on any stage's attempt deadline while another model of its class is still untried.
+ATTEMPT_CAP = 65.0
 # A deadline cancellation after this long counts as a timeout of the model.
 SLOW_CANCEL = 20.0
 deadline = contextvars.ContextVar("gemini_deadline", default=None)
@@ -191,6 +190,7 @@ class Router:
         self.timeouts = {}
         self.served = set()
         self.retired = {}
+        self.tracker = model_health.Tracker()
 
     def retire(self, model):
         """Drop a model the provider reports as gone, including from later discovery results."""
@@ -381,6 +381,16 @@ class Router:
         from .providers import authorized_gateways
 
         gateways = authorized_gateways(gateways)
+        if model_tiers.tier() is not None and deadline.get() is None and not body.get("tools"):
+            limit = model_tiers.budget()[1]
+            token = deadline.set(time.monotonic() + limit)
+            try:
+                return await asyncio.wait_for(self._serve(keys, gateways, body, post, tune, validate), limit)
+            finally:
+                deadline.reset(token)
+        return await self._serve(keys, gateways, body, post, tune, validate)
+
+    async def _serve(self, keys, gateways, body, post, tune, validate):
         tried = self.eligible(keys)
         result = await self._run(keys, gateways, body, post, tune, validate=validate)
         response = result[0]
@@ -422,6 +432,15 @@ class Router:
         now = time.monotonic()
         tier = model_tiers.tier()
         models = self.eligible(keys)
+        stage = model_tiers.stage() if not body.get("tools") else None
+        levels = {}
+        if stage is not None:
+            usable = [m for m in sorted(models, key=MODELS.index) if not self.health[m].probing
+                      and self.health[m].cooldown_until <= now and self.ready_keys(m, keys, now)]
+            for light_class in (False, True):
+                peers = [m for m in usable if model_tiers.is_light(m) == light_class]
+                levels.update(self.tracker.levels(peers, now, advance=True))
+        stalls = 0
 
         def priority(model):
             # Avoid immediately returning to a model that recently failed while
@@ -445,7 +464,10 @@ class Router:
                     and not self.strained(m, now) and self.ready_keys(m, keys, now)
                     for m in models
                 )
-            return (1 if mismatch else 0, 1 if deferred else 0, MODELS.index(model))
+            level = levels.get(model, 0)
+            if deferred and level >= 0:
+                level = max(level, model_health.POOR)
+            return (1 if mismatch else 0, level, MODELS.index(model))
 
         order = sorted(models, key=priority)
         for position, model in enumerate(order):
@@ -477,30 +499,46 @@ class Router:
                     began = time.monotonic()
                     cap = None
                     end = deadline.get()
-                    if tier is not None and end is not None and not body.get("tools") and (model not in self.served or self.timeouts.get(model)) and any(
+                    # Every model, proven or not, leaves time for the next one of its class.
+                    if stage is not None and end is not None and (count < 3 or model_tiers.strict()) and any(
                         model_tiers.is_light(m) == model_tiers.is_light(model)
                         and not self.health[m].probing and self.health[m].cooldown_until <= began
                         and self.ready_keys(m, keys, began) for m in order[position + 1:]
                     ):
-                        limit = min(ATTEMPT_CAP, max(end - began, 0) * 0.55)
-                        # Leave room for a real second attempt, and never cut short requests.
-                        if limit >= MIN_CAP:
-                            cap = limit
+                        cap = model_health.attempt(stage, end - began, True, tier == model_tiers.LIGHT, stalls)
+                        if cap is not None:
+                            cap = min(cap, ATTEMPT_CAP)
                     try:
-                        r = await (post(base, model, key, payload) if cap is None
-                                   else asyncio.wait_for(post(base, model, key, payload), cap))
+                        if cap is None:
+                            r = await post(base, model, key, payload)
+                        else:
+                            # Metrics count the cancellation this limit causes as a timeout.
+                            with job_metrics.limited(cap):
+                                r = await asyncio.wait_for(post(base, model, key, payload), cap)
                     except (httpx.HTTPError, TimeoutError, asyncio.CancelledError) as exc:
+                        took = time.monotonic() - began
+                        slow = SLOW_CANCEL if stage is None else min(
+                            SLOW_CANCEL, model_health.deadlines(stage, tier == model_tiers.LIGHT)[2])
                         if isinstance(exc, (httpx.TimeoutException, TimeoutError)) or (
-                                isinstance(exc, asyncio.CancelledError) and time.monotonic() - began >= SLOW_CANCEL):
+                                isinstance(exc, asyncio.CancelledError) and took >= slow):
                             self.timeouts[model] = [*self.timeouts.get(model, ())[-3:], time.monotonic()]
-                        model_tiers.record(model, False, time.monotonic() - began)
+                            if stage is not None:
+                                self.tracker.timeout(model)
+                                model_health.note_timeout()
+                                stalls += 1
+                        elif stage is not None and not isinstance(exc, asyncio.CancelledError):
+                            self.tracker.failure(model)
+                        model_tiers.record(model, False, took)
                         raise
-                    model_tiers.record(model, r.status_code == 200, time.monotonic() - began)
+                    took = time.monotonic() - began
+                    model_tiers.record(model, r.status_code == 200, took)
                     last = (r, gw, model, key)
                     code = r.status_code
                     if code == 200:
                         if validate is not None and not validate(r):
                             log.warning("Incomplete structured response from %s", model)
+                            if stage is not None:
+                                self.tracker.failure(model)
                             # A single bad completion is request-specific. Try the next
                             # model without cooling down healthy models for other jobs.
                             if not probe:
@@ -508,6 +546,8 @@ class Router:
                             break
                         self.health[model] = Health(last_success_at=time.monotonic())
                         self.served.add(model)
+                        if stage is not None:
+                            self.tracker.success(model, stage, took)
                         self.recent_failures.pop(model, None)
                         self.gateway = (gw, base)
                         return last
@@ -545,6 +585,10 @@ class Router:
                         if self.key_ready_at(model, key) > time.monotonic():
                             key = next(iter(self.ready_keys(model, ready, time.monotonic())), key)
                         continue
+                    if stage is not None and code in (408, 504):
+                        self.tracker.timeout(model)
+                    elif stage is not None and code >= 500:
+                        self.tracker.failure(model)
                     if key_specific(r):
                         self.pause_key(model, key, r, single_gateway=len(gateways) == 1)
                         switches += 1
