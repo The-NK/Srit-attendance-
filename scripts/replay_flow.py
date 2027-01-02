@@ -511,8 +511,9 @@ class Author:
 
 class Flow:
     def __init__(self, client, adapter, ledger, topic=content.TOPIC, notes="", course="Computer Science",
-                 branch="CSE", pages=9):
+                 branch="CSE", pages=9, kind="caseStudy", form=None):
         self.client, self.adapter, self.ledger = client, adapter, ledger
+        self.kind, self.form = kind, form or {}
         self.topic, self.notes, self.course, self.branch, self.pages = topic, notes, course, branch, pages
         self.events, self.flags, self.submissions = [], [], 0
         self.inject = None      # callable(plan, build_number) -> plan
@@ -610,9 +611,9 @@ class Flow:
             yield self
 
     def draft(self):
-        did = self.client.post("/api/tools/assignments/drafts", json={"reportType": "caseStudy"}).json()["id"]
+        did = self.client.post("/api/tools/assignments/drafts", json={"reportType": self.kind}).json()["id"]
         form = dict(FORM, topicInput=self.topic, title=self.topic, notes=self.notes, totalPages=self.pages,
-                    courseTitle=self.course, branchCode=self.branch)
+                    courseTitle=self.course, branchCode=self.branch, **self.form)
         r = self.client.put(f"/api/tools/assignments/drafts/{did}", json=form)
         assert r.status_code == 200, r.text
         self.did, self.base = did, f"/api/tools/assignments/drafts/{did}"

@@ -217,3 +217,16 @@ The model estimates the fraction of incoming requests that complete successfully
 
 def research():
     return json.loads((FIXTURES / "preflight_replay_research.json").read_text(encoding="utf-8"))
+
+
+def sized_names():
+    from scripts import replay_content_sizes
+
+    return list(replay_content_sizes.SIZES)
+
+
+def sized(name):
+    """Content authored for another report size; see scripts/replay_content_sizes.py."""
+    from scripts import replay_content_sizes
+
+    return replay_content_sizes.load(name)

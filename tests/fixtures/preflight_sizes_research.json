@@ -1,0 +1,497 @@
+{
+ "case6": {
+  "origin": "docs/live-verification-v15/run44/b02-powerfactor-response.json.gz",
+  "ledger": {
+   "sources": [
+    [
+     "Sepia Putri et al. (2025). Enhancing Power Quality through Power Factor Correction Using Shunt Capacitor Banks: A Case Study at 150 kV Pauh Limo Substation.",
+     "https://doi.org/10.62447/seajaet.v2i2.70"
+    ],
+    [
+     "Mohamad, Abd El-gawad, Ramadan (2016). Power Factor Improvement for Pumping Stations using Capacitor Banks.",
+     "https://doi.org/10.1515/ijeeps-2016-0082"
+    ]
+   ],
+   "reading": "Source [1] abstract excerpt: The increasing penetration of inductive loads in power systems often results in low power factor, excessive reactive power demand, and voltage instability, which degrade overall system efficiency. Simulation results show that the existing system operated with a power factor as low as 0.78, below the national standard of 0.85. Furthermore, transmission losses were reduced, enhancing both technical efficiency and power quality. Source [2] abstract excerpt: As three-phase induction motors are the main prime mover of pumping stations and considered the most widely used electrical motors due to their reliability, ease of maintenance. Energy will be saved when power factor is improved. The correction is achieved by the addition of capacitor banks in parallel with the connected motor circuits and can be applied to the starter, applied at the switchboard or the distribution panel.",
+   "entries": [
+    {
+     "citation": 1,
+     "url": "https://doi.org/10.62447/seajaet.v2i2.70",
+     "title": "Enhancing Power Quality through Power Factor Correction Using Shunt Capacitor Banks: A Case Study at 150 kV Pauh Limo Substation",
+     "authors": [
+      "Sepia Putri",
+      "Dewi",
+      "Putra",
+      "Erhaneli"
+     ],
+     "year": 2025,
+     "doi": "10.62447/seajaet.v2i2.70",
+     "metadataStatus": "verified",
+     "evidenceScope": "abstract only",
+     "passage": "The increasing penetration of inductive loads in power systems often results in low power factor, excessive reactive power demand, and voltage instability, which degrade overall system efficiency. Simulation results show that the existing system operated with a power factor as low as 0.78, below the national standard of 0.85. Furthermore, transmission losses were reduced, enhancing both technical efficiency and power quality.",
+     "issues": [],
+     "type": "journal-article",
+     "venue": "The South East Asian Journal of Advance Engineering and Technology",
+     "registry": "Crossref",
+     "relevance": 0.714,
+     "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+     "fit": "core"
+    },
+    {
+     "citation": 2,
+     "url": "https://doi.org/10.1515/ijeeps-2016-0082",
+     "title": "Power Factor Improvement for Pumping Stations using Capacitor Banks",
+     "authors": [
+      "Mohamad",
+      "Abd El-gawad",
+      "Ramadan"
+     ],
+     "year": 2016,
+     "doi": "10.1515/ijeeps-2016-0082",
+     "metadataStatus": "verified",
+     "evidenceScope": "abstract only",
+     "passage": "As three-phase induction motors are the main prime mover of pumping stations and considered the most widely used electrical motors due to their reliability, ease of maintenance. Energy will be saved when power factor is improved. The correction is achieved by the addition of capacitor banks in parallel with the connected motor circuits and can be applied to the starter, applied at the switchboard or the distribution panel.",
+     "issues": [],
+     "type": "journal-article",
+     "venue": "International Journal of Emerging Electric Power Systems",
+     "registry": "Crossref",
+     "relevance": 0.714,
+     "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+     "fit": "core"
+    }
+   ],
+   "excluded": [],
+   "limitations": [],
+   "archiveCheck": 2,
+   "officialRank": 1,
+   "expansion": 5,
+   "queries": [
+    "power factor correction capacitor bank"
+   ],
+   "centralPrinciple": "Shunt capacitors supply reactive power and raise the power factor",
+   "evidenceBudget": {
+    "sources": 3,
+    "words": 650,
+    "minimum": 1,
+    "qualitative": false,
+    "retrievedWords": 129,
+    "status": "partial"
+   }
+  }
+ },
+ "mini12": {
+  "origin": "docs/live-verification-v15/run44/b08-spring-response.json.gz",
+  "ledger": {
+   "sources": [
+    [
+     "Tilahun, Velmurugan (2020). An Numerical Investigation of Open Coil Helical Compression Spring Using Different Alloys Materials for Light Duty Vehicle.",
+     "https://doi.org/10.1088/1757-899x/988/1/012085"
+    ],
+    [
+     "Patil, Karunasagar, Shah (2016). Comparative Study of Helical Compression Suspension Spring for Different Materials.",
+     "https://doi.org/10.51983/ajeat-2016.5.2.803"
+    ],
+    [
+     "Lidia Bohun, Едуард Плешаков, S. G. Shvachko (2020). Failure analysis of a motor vehicle suspension helical spring.",
+     "https://doi.org/10.23939/ujmems2020.01.072"
+    ]
+   ],
+   "reading": "Source [1] abstract excerpt: The main purposes of automobile open coil suspension systems are to isolate the chassis of the vehicle and the passenger from shocks and vibrations caused by irregularities of the road surface. Finite Element Analysis of open coil helical spring has been carried out. From ANSYS results the maximum shear stress of Chrome Silicon alloy steel spring is less compared to Chrome Vanadium and Hard Drawn alloy steel spring. Source [2] abstract excerpt: One of the major problems faced by automobile industries in few decades is the fuel efficiency which is related to the weight of the vehicle. The composite materials used are E-glass/Epoxy and Carbon fiber/Epoxy. Spring analysis is done with FEA and results are compared with steel spring. The springs are manufactured and the experimental deflections are also measured. The study shows that the weight reduction achieved with composite spring. Source [3] abstract excerpt: The fracture of the spring occurred on the middle coil, which operates under conditions of more severe stress in comparison with other coils. Instead, extensive areas of exfoliation of the protective coating were found. The metallographic analysis revealed selective corrosion in the form of pitting damage in places of exfoliation of the protective coating. Their local exfoliation causes subsequent corrosion damage to the spring, which stimulates its fatigue fracture.",
+   "entries": [
+    {
+     "citation": 1,
+     "url": "https://doi.org/10.1088/1757-899x/988/1/012085",
+     "title": "An Numerical Investigation of Open Coil Helical Compression Spring Using Different Alloys Materials for Light Duty Vehicle",
+     "authors": [
+      "Tilahun",
+      "Velmurugan"
+     ],
+     "year": 2020,
+     "doi": "10.1088/1757-899x/988/1/012085",
+     "metadataStatus": "verified",
+     "evidenceScope": "abstract only",
+     "passage": "The main purposes of automobile open coil suspension systems are to isolate the chassis of the vehicle and the passenger from shocks and vibrations caused by irregularities of the road surface. Finite Element Analysis of open coil helical spring has been carried out. From ANSYS results the maximum shear stress of Chrome Silicon alloy steel spring is less compared to Chrome Vanadium and Hard Drawn alloy steel spring.",
+     "issues": [],
+     "type": "journal-article",
+     "venue": "IOP Conference Series: Materials Science and Engineering",
+     "registry": "Crossref",
+     "relevance": 1.0,
+     "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+     "fit": "core"
+    },
+    {
+     "citation": 2,
+     "url": "https://doi.org/10.51983/ajeat-2016.5.2.803",
+     "title": "Comparative Study of Helical Compression Suspension Spring for Different Materials",
+     "authors": [
+      "Patil",
+      "Karunasagar",
+      "Shah"
+     ],
+     "year": 2016,
+     "doi": "10.51983/ajeat-2016.5.2.803",
+     "metadataStatus": "verified",
+     "evidenceScope": "abstract only",
+     "passage": "One of the major problems faced by automobile industries in few decades is the fuel efficiency which is related to the weight of the vehicle. The composite materials used are E-glass/Epoxy and Carbon fiber/Epoxy. Spring analysis is done with FEA and results are compared with steel spring. The springs are manufactured and the experimental deflections are also measured. The study shows that the weight reduction achieved with composite spring.",
+     "issues": [],
+     "type": "journal-article",
+     "venue": "Asian Journal of Engineering and Applied Technology",
+     "registry": "Crossref",
+     "relevance": 1.0,
+     "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+     "fit": "core"
+    },
+    {
+     "citation": 3,
+     "url": "https://doi.org/10.23939/ujmems2020.01.072",
+     "title": "Failure analysis of a motor vehicle suspension helical spring",
+     "authors": [
+      "Lidia Bohun",
+      "Едуард Плешаков",
+      "S. G. Shvachko"
+     ],
+     "year": 2020,
+     "doi": "10.23939/ujmems2020.01.072",
+     "metadataStatus": "verified",
+     "evidenceScope": "abstract only",
+     "passage": "The fracture of the spring occurred on the middle coil, which operates under conditions of more severe stress in comparison with other coils. Instead, extensive areas of exfoliation of the protective coating were found. The metallographic analysis revealed selective corrosion in the form of pitting damage in places of exfoliation of the protective coating. Their local exfoliation causes subsequent corrosion damage to the spring, which stimulates its fatigue fracture.",
+     "issues": [],
+     "type": "article",
+     "venue": "Ukrainian Journal of Mechanical Engineering and Materials Science",
+     "registry": "OpenAlex",
+     "relevance": 0.667,
+     "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+     "fit": "core"
+    }
+   ],
+   "excluded": [],
+   "limitations": [],
+   "archiveCheck": 2,
+   "officialRank": 1,
+   "expansion": 5,
+   "queries": [
+    "helical compression spring suspension"
+   ],
+   "centralPrinciple": "Torsional shear stress and deflection of a helical spring",
+   "evidenceBudget": {
+    "sources": 4,
+    "words": 600,
+    "minimum": 3,
+    "qualitative": false,
+    "retrievedWords": 206,
+    "status": "partial"
+   }
+  }
+ },
+ "mini17": {
+  "origin": "live9c capture (expanded and initial research ledgers)",
+  "ledger": {
+   "sources": [
+    [
+     "Wells, Sharifian (2024). Design of short Venturi flow meters for incompressible and isothermal flow applications.",
+     "https://doi.org/10.1016/j.heliyon.2024.e29311"
+    ],
+    [
+     "Khan, Jain, Anbu Kumar (2022). Optimization of convergent angle of the Venturi meter for best coefficient of discharge.",
+     "https://doi.org/10.2166/ws.2022.381"
+    ],
+    [
+     "Jorissen (1951). Discharge Measurements by Means of Venturi Tubes.",
+     "https://doi.org/10.1115/1.4016266"
+    ],
+    [
+     "Atesmen (2019). Venturi Meter.",
+     "https://doi.org/10.1115/1.861ate_ch6"
+    ]
+   ],
+   "reading": "Source [1] abstract excerpt: The Venturi flow meter offers a range of measurement options for liquids, gas, steam, and slurries in piped systems. The main criteria for assessing Venturi performance include permanent pressure loss, discharge coefficient, relative pressure loss coefficient, and measurement accuracy. However, the extended length of Venturis, relative to other flow rate measuring instruments, can present limitations in some applications. Furthermore, the manufacturing of shorter Venturis requires less material and energy. The design of a Venturi follows standardised guidelines to minimise head loss, prevent reverse flow, and ensure high measurement accuracy. As the flow accelerates, the boundary layer becomes thinner, bringing the fluid flow closer to the internal wall of the Venturi. Source [2] abstract excerpt: After thorough research from the existing literature, it was determined that the convergent angle (CA) of a standard Venturi meter has not been optimized yet. More than 50 models were created and run in ANSYS FLUENT, which was used as a CFD tool. Another aspect explored in this research is the relationship between Reynolds number and coefficient of discharge. This is done with the integration of ANSYS FLUENT and laboratory results. The results of this study yield a definite value of CA for each β. Source [3] abstract excerpt: An attempt is made to present a comprehensive idea of the actual stage of development of the method of flow measurement by means of Venturi tubes. Both the nozzle-type and the Herschel-type Venturi are discussed from the viewpoints of discharge coefficient and pressure losses. The conclusions point out the need of further research and the necessity of an international standardization. Source [4] abstract excerpt: A Venturi meter is a gage to measure the volume flow rate of a fluid in a pipe. Venturi meters have been used for water and waste water volume flow rate measurements for centuries. These gages use a converging and diverging nozzle connected in-line to a pipe. It is also assumed that the flow is steady, non-viscous, and irrotational.",
+   "entries": [
+    {
+     "citation": 1,
+     "url": "https://doi.org/10.1016/j.heliyon.2024.e29311",
+     "title": "Design of short Venturi flow meters for incompressible and isothermal flow applications",
+     "authors": [
+      "Wells",
+      "Sharifian"
+     ],
+     "year": 2024,
+     "doi": "10.1016/j.heliyon.2024.e29311",
+     "metadataStatus": "verified",
+     "evidenceScope": "abstract and open-access full-text excerpts",
+     "passage": "The Venturi flow meter offers a range of measurement options for liquids, gas, steam, and slurries in piped systems. The main criteria for assessing Venturi performance include permanent pressure loss, discharge coefficient, relative pressure loss coefficient, and measurement accuracy. However, the extended length of Venturis, relative to other flow rate measuring instruments, can present limitations in some applications. Furthermore, the manufacturing of shorter Venturis requires less material and energy. The design of a Venturi follows standardised guidelines to minimise head loss, prevent reverse flow, and ensure high measurement accuracy. As the flow accelerates, the boundary layer becomes thinner, bringing the fluid flow closer to the internal wall of the Venturi.",
+     "issues": [],
+     "type": "journal-article",
+     "venue": "Heliyon",
+     "registry": "Crossref",
+     "relevance": 1.0,
+     "limitation": "Use only the statements established by the supplied passage.",
+     "fit": "core"
+    },
+    {
+     "citation": 2,
+     "url": "https://doi.org/10.2166/ws.2022.381",
+     "title": "Optimization of convergent angle of the Venturi meter for best coefficient of discharge",
+     "authors": [
+      "Khan",
+      "Jain",
+      "Anbu Kumar"
+     ],
+     "year": 2022,
+     "doi": "10.2166/ws.2022.381",
+     "metadataStatus": "verified",
+     "evidenceScope": "abstract only",
+     "passage": "After thorough research from the existing literature, it was determined that the convergent angle (CA) of a standard Venturi meter has not been optimized yet. More than 50 models were created and run in ANSYS FLUENT, which was used as a CFD tool. Another aspect explored in this research is the relationship between Reynolds number and coefficient of discharge. This is done with the integration of ANSYS FLUENT and laboratory results. The results of this study yield a definite value of CA for each β.",
+     "issues": [],
+     "type": "journal-article",
+     "venue": "Water Supply",
+     "registry": "Crossref",
+     "relevance": 1.0,
+     "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+     "fit": "core"
+    },
+    {
+     "citation": 3,
+     "url": "https://doi.org/10.1115/1.4016266",
+     "title": "Discharge Measurements by Means of Venturi Tubes",
+     "authors": [
+      "Jorissen"
+     ],
+     "year": 1951,
+     "doi": "10.1115/1.4016266",
+     "metadataStatus": "verified",
+     "evidenceScope": "abstract only",
+     "passage": "An attempt is made to present a comprehensive idea of the actual stage of development of the method of flow measurement by means of Venturi tubes. Both the nozzle-type and the Herschel-type Venturi are discussed from the viewpoints of discharge coefficient and pressure losses. The conclusions point out the need of further research and the necessity of an international standardization.",
+     "issues": [],
+     "type": "journal-article",
+     "venue": "Journal of Fluids Engineering",
+     "registry": "Crossref",
+     "relevance": 0.75,
+     "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+     "fit": "core"
+    },
+    {
+     "citation": 4,
+     "url": "https://doi.org/10.1115/1.861ate_ch6",
+     "title": "Venturi Meter",
+     "authors": [
+      "Atesmen"
+     ],
+     "year": 2019,
+     "doi": "10.1115/1.861ate_ch6",
+     "metadataStatus": "verified",
+     "evidenceScope": "abstract only",
+     "passage": "A Venturi meter is a gage to measure the volume flow rate of a fluid in a pipe. Venturi meters have been used for water and waste water volume flow rate measurements for centuries. These gages use a converging and diverging nozzle connected in-line to a pipe. It is also assumed that the flow is steady, non-viscous, and irrotational.",
+     "issues": [],
+     "type": "book-chapter",
+     "venue": "Case Studies in Fluid Mechanics with Sensitivities to Governing Variables",
+     "registry": "Crossref",
+     "relevance": 1.0,
+     "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+     "fit": "core"
+    }
+   ],
+   "excluded": [],
+   "limitations": [],
+   "archiveCheck": 2,
+   "officialRank": 1,
+   "expansion": 5,
+   "queries": [
+    "Venturi meter flow measurement"
+   ],
+   "centralPrinciple": "Bernoulli's equation and continuity relating differential pressure to flow rate",
+   "evidenceBudget": {
+    "sources": 5,
+    "words": 1170,
+    "minimum": 3,
+    "qualitative": false,
+    "retrievedWords": 314,
+    "status": "partial"
+   }
+  }
+ },
+ "mini24": {
+  "origin": "docs/live-verification-v15/run42/b22-refrigeration-response.json.gz",
+  "ledger": {
+   "sources": [
+    [
+     "Yari, Sirousazar (2007). Performance analysis of the ejector-vapour compression refrigeration cycle.",
+     "https://doi.org/10.1243/09576509jpe484"
+    ],
+    [
+     "Khan, Mishra (2021). Performance comparison of the solar-driven supercritical organic Rankine cycle coupled with the vapour-compression refrigeration cycle.",
+     "https://doi.org/10.1093/ce/zkab028"
+    ],
+    [
+     "Nasution, Siregar, Bukit (2020). Modelling a simple-vapour compression refrigeration cycle for Fish-Storage boxes.",
+     "https://doi.org/10.1088/1742-6596/1542/1/012066"
+    ]
+   ],
+   "reading": "Source [1] abstract excerpt: In the current paper, a new configuration of the ejector-vapour compression refrigeration cycle was presented, which uses an internal heat exchanger and intercooler to enhance the performance of the cycle. The theoretical analysis on the performance characteristics was carried out for this new cycle based on the first and second laws of thermodynamics. The effects of the evaporative and condenser temperatures on the coefficient of performance (COP), second law efficiency, exergy destruction rate and entrainment ratio were investigated. The exergy analysis is employed in order to identify the amounts and locations of the irreversibility within the cycles. Source [2] abstract excerpt: In this study, a parametric analysis was performed of a supercritical organic Rankine cycle driven by solar parabolic trough collectors (PTCs) coupled with a vapour-compression refrigeration cycle simultaneously for cooling and power production. Thermal efficiency, exergy efficiency, exergy destruction and the coefficient of performance of the cogeneration system were considered to be performance parameters. A computer program was developed in engineering equation-solver software for analysis. It was concluded that it was necessary to design the PTCs carefully in order to achieve better cogeneration performance. Source [3] abstract excerpt: In this paper, a computerized modelling of a simple single-stage vapour compression refrigeration cycle has been carried out. The aim is to find a cycle performance that is suitable for fish preservation applications. The simulation was completed using the CoolPack software on two different refrigerants and analysed at various condensation temperatures. The results of this study inform the comparison of cycle performance including heat rejection rate, cooling capacity, COP, and pressure-enthalpy diagram. The main conclusion is that both types of refrigerant that are simulated can produce high COP which is useful for handling the cooling load that is later available.",
+   "entries": [
+    {
+     "citation": 1,
+     "url": "https://doi.org/10.1243/09576509jpe484",
+     "title": "Performance analysis of the ejector-vapour compression refrigeration cycle",
+     "authors": [
+      "Yari",
+      "Sirousazar"
+     ],
+     "year": 2007,
+     "doi": "10.1243/09576509jpe484",
+     "metadataStatus": "verified",
+     "evidenceScope": "abstract only",
+     "passage": "In the current paper, a new configuration of the ejector-vapour compression refrigeration cycle was presented, which uses an internal heat exchanger and intercooler to enhance the performance of the cycle. The theoretical analysis on the performance characteristics was carried out for this new cycle based on the first and second laws of thermodynamics. The effects of the evaporative and condenser temperatures on the coefficient of performance (COP), second law efficiency, exergy destruction rate and entrainment ratio were investigated. The exergy analysis is employed in order to identify the amounts and locations of the irreversibility within the cycles.",
+     "issues": [],
+     "type": "journal-article",
+     "venue": "Proceedings of the Institution of Mechanical Engineers, Part A: Journal of Power and Energy",
+     "registry": "Crossref",
+     "relevance": 1.0,
+     "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+     "fit": "core"
+    },
+    {
+     "citation": 2,
+     "url": "https://doi.org/10.1093/ce/zkab028",
+     "title": "Performance comparison of the solar-driven supercritical organic Rankine cycle coupled with the vapour-compression refrigeration cycle",
+     "authors": [
+      "Khan",
+      "Mishra"
+     ],
+     "year": 2021,
+     "doi": "10.1093/ce/zkab028",
+     "metadataStatus": "verified",
+     "evidenceScope": "abstract only",
+     "passage": "In this study, a parametric analysis was performed of a supercritical organic Rankine cycle driven by solar parabolic trough collectors (PTCs) coupled with a vapour-compression refrigeration cycle simultaneously for cooling and power production. Thermal efficiency, exergy efficiency, exergy destruction and the coefficient of performance of the cogeneration system were considered to be performance parameters. A computer program was developed in engineering equation-solver software for analysis. It was concluded that it was necessary to design the PTCs carefully in order to achieve better cogeneration performance.",
+     "issues": [],
+     "type": "journal-article",
+     "venue": "Clean Energy",
+     "registry": "Crossref",
+     "relevance": 1.0,
+     "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+     "fit": "core"
+    },
+    {
+     "citation": 3,
+     "url": "https://doi.org/10.1088/1742-6596/1542/1/012066",
+     "title": "Modelling a simple-vapour compression refrigeration cycle for Fish-Storage boxes",
+     "authors": [
+      "Nasution",
+      "Siregar",
+      "Bukit"
+     ],
+     "year": 2020,
+     "doi": "10.1088/1742-6596/1542/1/012066",
+     "metadataStatus": "verified",
+     "evidenceScope": "abstract only",
+     "passage": "In this paper, a computerized modelling of a simple single-stage vapour compression refrigeration cycle has been carried out. The aim is to find a cycle performance that is suitable for fish preservation applications. The simulation was completed using the CoolPack software on two different refrigerants and analysed at various condensation temperatures. The results of this study inform the comparison of cycle performance including heat rejection rate, cooling capacity, COP, and pressure-enthalpy diagram. The main conclusion is that both types of refrigerant that are simulated can produce high COP which is useful for handling the cooling load that is later available.",
+     "issues": [],
+     "type": "journal-article",
+     "venue": "Journal of Physics: Conference Series",
+     "registry": "Crossref",
+     "relevance": 1.0,
+     "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+     "fit": "core"
+    }
+   ],
+   "excluded": [],
+   "limitations": [],
+   "archiveCheck": 2,
+   "officialRank": 1,
+   "expansion": 5,
+   "queries": [
+    "vapour compression refrigeration cycle"
+   ],
+   "centralPrinciple": "Coefficient of performance from steady-flow energy balances",
+   "evidenceBudget": {
+    "sources": 5,
+    "words": 1600,
+    "minimum": 3,
+    "qualitative": false,
+    "retrievedWords": 281,
+    "status": "partial"
+   }
+  }
+ },
+ "case18": {
+  "origin": "docs/live-verification-v15/run43/b14-rooftop-solar-response.json.gz",
+  "ledger": {
+   "sources": [
+    [
+     "salifu, Gyamfi, Peprah (2026). Techno-economic Assessment and Investment Conditions for a Hybrid Small Hydropower–rooftop Solar Photovoltaic System in Ghana.",
+     "https://doi.org/10.2139/ssrn.6988651"
+    ],
+    [
+     "Kozlovas et al. (2023). Assessment of Technical and Economic Potential of Urban Rooftop Solar Photovoltaic Systems in Lithuania.",
+     "https://doi.org/10.3390/en16145410"
+    ]
+   ],
+   "reading": "Source [1] abstract excerpt: Attaining Sustainable Development Goal 7 (SDG7) requires reliable and affordable electricity, yet Sub-Saharan Africa continues to face persistent challenges of access, cost and supply reliability. This study investigates when and under what conditions an integrated small hydropower–solar photovoltaic (SHP–PV) hybrid system is the preferred investment over standalone rooftop PV, using Asantekrom in Ghana’s Tano River Basin as a planning-level case study. The study contributes a documented, site-specific comparative framework that quantifies when hybridisation adds value, providing evidence-based guidance for policy and investment decisions in Ghana’s electricity sector. Source [2] abstract excerpt: This paper aimed at assessing the technical and economic potential of using rooftop solar photovoltaic (PV) systems in Lithuanian urban areas to support energy and climate policy formation and its implementation in the country. Furthermore, energy generated by solar PV could be consumed locally with little supplied to the distribution grid, resulting in no or a limited need for expensive investments in infrastructure. In addition, locating an EV charger on the premises of COM or PUB buildings could improve the localized consumption of solar energy. Thus, rooftop solar PV systems in urban Lithuanian areas are preferable.",
+   "entries": [
+    {
+     "citation": 1,
+     "url": "https://doi.org/10.2139/ssrn.6988651",
+     "title": "Techno-economic Assessment and Investment Conditions for a Hybrid Small Hydropower–rooftop Solar Photovoltaic System in Ghana",
+     "authors": [
+      "salifu",
+      "Gyamfi",
+      "Peprah"
+     ],
+     "year": 2026,
+     "doi": "10.2139/ssrn.6988651",
+     "metadataStatus": "verified",
+     "evidenceScope": "abstract only",
+     "passage": "Attaining Sustainable Development Goal 7 (SDG7) requires reliable and affordable electricity, yet Sub-Saharan Africa continues to face persistent challenges of access, cost and supply reliability. This study investigates when and under what conditions an integrated small hydropower–solar photovoltaic (SHP–PV) hybrid system is the preferred investment over standalone rooftop PV, using Asantekrom in Ghana’s Tano River Basin as a planning-level case study. The study contributes a documented, site-specific comparative framework that quantifies when hybridisation adds value, providing evidence-based guidance for policy and investment decisions in Ghana’s electricity sector.",
+     "issues": [],
+     "type": "posted-content",
+     "venue": "",
+     "registry": "Crossref",
+     "relevance": 0.692,
+     "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+     "fit": "core"
+    },
+    {
+     "citation": 2,
+     "url": "https://doi.org/10.3390/en16145410",
+     "title": "Assessment of Technical and Economic Potential of Urban Rooftop Solar Photovoltaic Systems in Lithuania",
+     "authors": [
+      "Kozlovas",
+      "Gudzius",
+      "Ciurlionis",
+      "Jonaitis",
+      "Konstantinaviciute",
+      "Bobinaite"
+     ],
+     "year": 2023,
+     "doi": "10.3390/en16145410",
+     "metadataStatus": "verified",
+     "evidenceScope": "abstract only",
+     "passage": "This paper aimed at assessing the technical and economic potential of using rooftop solar photovoltaic (PV) systems in Lithuanian urban areas to support energy and climate policy formation and its implementation in the country. Furthermore, energy generated by solar PV could be consumed locally with little supplied to the distribution grid, resulting in no or a limited need for expensive investments in infrastructure. In addition, locating an EV charger on the premises of COM or PUB buildings could improve the localized consumption of solar energy. Thus, rooftop solar PV systems in urban Lithuanian areas are preferable.",
+     "issues": [],
+     "type": "journal-article",
+     "venue": "Energies",
+     "registry": "Crossref",
+     "relevance": 0.615,
+     "limitation": "Only the abstract is available. Do not infer methods, measurements or findings absent from it.",
+     "fit": "core"
+    }
+   ],
+   "excluded": [],
+   "limitations": [],
+   "archiveCheck": 2,
+   "officialRank": 1,
+   "expansion": 5,
+   "queries": [
+    "rooftop solar photovoltaic energy yield"
+   ],
+   "centralPrinciple": "Photovoltaic energy yield from rated capacity, insolation and performance ratio",
+   "evidenceBudget": {
+    "sources": 3,
+    "words": 1600,
+    "minimum": 1,
+    "qualitative": false,
+    "retrievedWords": 183,
+    "status": "partial"
+   }
+  }
+ }
+}
