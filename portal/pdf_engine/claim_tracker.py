@@ -21,7 +21,6 @@ _active = contextvars.ContextVar("claim_tracker", default=None)
 _REFERS = re.compile(r"\b(?:fig(?:ure)?s?|diagram|chart|graph|table|illustration)\b", re.I)
 _GLOBAL_BASIS = ("computed", "user-supplied")
 logger = logging.getLogger(__name__)
-_SAME = object()
 
 
 def approved(plan):
@@ -34,21 +33,28 @@ def approved(plan):
     return trusted
 
 
-def _safe(default):
-    def wrap(fn):
-        def run(self, *args, **kwargs):
-            fallback = args[0] if default is _SAME else copy.copy(default)
-            if self.broken:
-                return fallback
-            try:
-                return fn(self, *args, **kwargs)
-            except (ValueError, TypeError, KeyError, IndexError, AttributeError, ArithmeticError):
-                # Without a map the review falls back to its stricter, unmapped behaviour.
-                logger.exception("Claim map unavailable")
-                self.broken = True
-                return fallback
-        return run
-    return wrap
+def _failed(exc):
+    from .academic_plan import RecoverableAcademicError
+
+    logger.error("Claim map unavailable", exc_info=exc)
+    return RecoverableAcademicError(
+        "The record of the evidence behind this report could not be completed, so the report was not approved. "
+        "Your work is saved; retry to continue.")
+
+
+def _safe(fn):
+    """Retry once without earlier state, then withhold approval. No report is approved unmapped."""
+    def run(self, *args, **kwargs):
+        try:
+            return fn(self, *args, **kwargs)
+        except Exception:
+            logger.warning("Claim map step %s failed; retrying without earlier state", fn.__name__, exc_info=True)
+        self.saved, self.previous, self.structure = {}, None, None
+        try:
+            return fn(self, *args, **kwargs)
+        except Exception as exc:
+            raise _failed(exc) from exc
+    return run
 
 
 @contextmanager
@@ -61,7 +67,10 @@ def scope():
 
 
 def start(plan, d, contract, sources, analysis, ledger, job):
-    tracker = Tracker(plan, d, contract, sources, analysis, ledger, job)
+    try:
+        tracker = Tracker(plan, d, contract, sources, analysis, ledger, job)
+    except Exception as exc:
+        raise _failed(exc) from exc
     _active.set(tracker)
     return tracker
 
@@ -70,6 +79,12 @@ def reused(sid, inventory):
     """A saved passing review for an unchanged section that no changed dependency touches."""
     tracker = _active.get()
     return tracker.reuse(sid, inventory) if tracker is not None else None
+
+
+def dependents_of(key):
+    """What a rewrite of one paragraph should know about the claims elsewhere that rest on it."""
+    tracker = _active.get()
+    return dict(tracker.resting.get(key) or {}) if tracker is not None else {}
 
 
 def forced():
@@ -87,7 +102,8 @@ class Tracker:
         from . import independent_review as ir
 
         self.ir, self.d, self.contract, self.sources, self.analysis = ir, d, contract, sources, analysis
-        self.ledger, self.job, self.broken = ledger, job, False
+        self.ledger, self.job = ledger, job
+        self.resting = {}
         saved = job.get(SAVED) if job is not None else None
         self.saved = saved if isinstance(saved, dict) and isinstance(saved.get("map"), dict) else {}
         self.previous = self.saved.get("map") or approved(plan)
@@ -125,7 +141,7 @@ class Tracker:
         return self._build(plan, previous=previous)
 
     # ------------------------------------------------------------ across runs
-    @_safe(None)
+    @_safe
     def reuse(self, sid, inventory):
         saved, section = self.saved, inventory.get(sid)
         if not saved or section is None or sid in self.forced or saved.get("frame") != self.frame:
@@ -169,7 +185,7 @@ class Tracker:
             self.structure = self._shape(self.plan, self.saved.get("shape"))
         return self.structure
 
-    @_safe(None)
+    @_safe
     def begin(self, plan):
         self.plan = plan
         shape = self.saved.get("shape")
@@ -186,7 +202,7 @@ class Tracker:
                                invalidated=lost[:80], reused=len(after["claims"]) - len(lost), **extra))
         del self.trace[:-8]
 
-    @_safe(set())
+    @_safe
     def reread(self, plan, after):
         """Unchanged sections holding a claim whose support a repair altered."""
         if self.map is None or plan is None:
@@ -205,7 +221,7 @@ class Tracker:
         self._note("repair", before, now, reread=sorted(hit))
         return hit
 
-    @_safe(_SAME)
+    @_safe
     def stale(self, only):
         """Blocks whose earlier whole-report check no longer holds."""
         if only is None or not self.forced or self.plan is None:
@@ -213,20 +229,32 @@ class Tracker:
         inventory = self.ir.sections(self.plan, self.d["kind"])
         return set(only) | {k for sid in self.forced if sid in inventory for k in inventory[sid]["blocks"]}
 
-    @_safe({})
+    @_safe
     def repair(self, targets, protected, allowed, payload, history):
         """Tell the repair which claims rest on what it edits, and let it correct them."""
         if self.map is None:
             return {}
         claims, deps = self.map["claims"], self.map["dependencies"]
         edited = [c for c, r in claims.items() if r["location"] in targets]
-        resting = {}
+        resting, seen = {}, {}
         for k, row in deps.items():
             if row.get("location") in targets:
                 for c in claim_map.dependents(self.map, k):
                     where = claims[c]["location"]
                     if where not in targets and where not in protected:
                         resting.setdefault(where, []).append(c)
+                        seen.setdefault(row["location"], []).append(claims[c]["text"])
+        # A figure or table that the edited paragraph describes depends on that description.
+        for c in edited:
+            for u in claims[c]["dependsOn"]:
+                if deps[u]["kind"] in ("figure", "table") and deps[u]["location"] not in targets:
+                    seen.setdefault(claims[c]["location"], []).append(
+                        f"This paragraph refers to {deps[u]['label']}; keep that reference.")
+        self.resting = {k: dict(dependentClaims=dict(
+            statements=list(dict.fromkeys(v))[:6],
+            guidance="These statements elsewhere in the report, or this paragraph's own references, rely on "
+                     "what it says. Keep any value or reference they rely on unless a listed problem concerns it."))
+            for k, v in seen.items()}
         history["claims"] = dict(edited=edited[:60], dependents=sorted(c for v in resting.values() for c in v)[:60])
         inventory = self.ir.sections(self.plan, self.d["kind"])
         blocks = {k: v for s in inventory.values() for k, v in s["blocks"].items()}
@@ -236,7 +264,7 @@ class Tracker:
             payload["dependentClaims"] = extra
         return extra
 
-    @_safe(None)
+    @_safe
     def record(self, plan, reviews, local, technical, protected):
         findings = [(f, "deterministic") for f in self.ir._blocking(local)]
         findings += [(f, "technical_check") for f in self.ir._blocking(technical)]
@@ -255,13 +283,13 @@ class Tracker:
 
     def approve(self, plan, result):
         """Attach the signed map to the approved plan. Returns the result for the caller."""
-        if self.broken or self.map is None:
-            return result
+        if self.map is None:
+            raise _failed(ValueError("No claim map was recorded."))
         claims = self.map["claims"]
         for row in claims.values():
             row["status"] = "approved"
         body = json.loads(json.dumps(dict(
-            purpose="claim-map", version=VERSION, contentHash=result["contentHash"],
+            purpose="claim-map", version=VERSION, contentHash=result["contentHash"], kind=self.d.get("kind"),
             evidence=(plan.get("evidenceContract") or {}).get("signature"),
             claims=claims, dependencies=self.map["dependencies"], trace=self.trace,
             reusedSections=sorted(self.reused)), default=str))

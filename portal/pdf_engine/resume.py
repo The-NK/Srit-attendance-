@@ -48,6 +48,9 @@ async def main():
             reports, *_ = _render_binaries_sync(
                 data, plan, ["modern", "classic", "original"], {}
             )
+            from .paired_export import stamp_pdfs
+
+            reports = stamp_pdfs(plan, reports)
             args.output.mkdir(parents=True, exist_ok=True)
             for style, content in reports.items():
                 from portal.reliability import atomic_write
