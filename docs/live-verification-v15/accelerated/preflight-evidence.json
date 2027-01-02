@@ -1,0 +1,6369 @@
+{
+ "candidate": "33496940908a222144961528f4dbd22381151f60",
+ "environment": "Windows Server 2022, 4 CPUs, 16 GB, unbounded; Python 3.12.10, pytest 9.2.0, Node 22.24.0; no provider credentials",
+ "liveCalls": 0,
+ "suites": [
+  {
+   "name": "pytest",
+   "command": "python -m pytest -q -p no:cacheprovider --tb=short tests/ --junitxml=<out>/pytest.xml",
+   "exit": 0,
+   "seconds": 479.8,
+   "result": "3903 passed, 1 warning, 69 subtests passed in 477.08s (0:07:57)"
+  },
+  {
+   "name": "unittest",
+   "command": "python -m unittest discover -s tests -t .",
+   "exit": 0,
+   "seconds": 37.4,
+   "result": "Ran 179 tests in 31.496s"
+  },
+  {
+   "name": "node",
+   "command": "node --test tests/assignment_preview.test.js tests/draft_recovery.test.js tests/notes_assistant_ui.test.js tests/pocket_universe.test.js",
+   "exit": 0,
+   "seconds": 8.1,
+   "result": "# pass 40"
+  },
+  {
+   "name": "nodecheck",
+   "command": "node -e const fs=require('fs'),cp=require('child_process');for(const f of fs.readdirSync('static/tools').filter(f=>f.endsWith('.js')))cp.execFileSync(process.execPath,['--check','static/tools/'+f],{stdio:'inherit'});",
+   "exit": 0,
+   "seconds": 0.4,
+   "result": "ok"
+  },
+  {
+   "name": "diffcheck",
+   "command": "git -c core.whitespace=cr-at-eol diff --check 3f0d5c1 HEAD",
+   "exit": 0,
+   "seconds": 0.1,
+   "result": "ok"
+  },
+  {
+   "name": "reports",
+   "command": "python scripts/verify_assignment_pdfs.py --cases all <out>/reports",
+   "exit": 0,
+   "seconds": 148.4,
+   "result": "Cases passed: 14/14"
+  },
+  {
+   "name": "tools",
+   "command": "python scripts/verify_student_tools.py <out>/tools",
+   "exit": 0,
+   "seconds": 2.6,
+   "result": "4 passed"
+  },
+  {
+   "name": "f1",
+   "command": "python -m pytest -q -p no:cacheprovider --tb=short tests/test_v15_code_recovery.py tests/test_v15_code_boundaries.py",
+   "exit": 0,
+   "seconds": 3.9,
+   "result": "52 passed, 1 warning in 2.57s"
+  },
+  {
+   "name": "f2",
+   "command": "python -m pytest -q -p no:cacheprovider --tb=short tests/test_v15_failure_replay.py tests/test_v15_recovery_engine.py tests/test_v15_resumed_review.py tests/test_v15_saved_plan_recheck.py",
+   "exit": 0,
+   "seconds": 8.9,
+   "result": "49 passed, 1 warning in 7.08s"
+  },
+  {
+   "name": "f3",
+   "command": "python -m pytest -q -p no:cacheprovider --tb=short tests/test_v15_stage_deadlines.py tests/test_v15_recovery_budget.py tests/test_v15_quota_routing.py tests/test_v15_openrouter_free.py tests/test_v15_paid_routes.py",
+   "exit": 0,
+   "seconds": 9.1,
+   "result": "255 passed, 1 warning in 7.38s"
+  },
+  {
+   "name": "f4",
+   "command": "python -m pytest -q -p no:cacheprovider --tb=short tests/test_v15_direct_support.py tests/test_v15_diagram_accuracy.py tests/test_v15_review_integrity.py tests/test_v15_tied_evidence.py tests/test_v15_incidents.py",
+   "exit": 0,
+   "seconds": 7.6,
+   "result": "164 passed, 1 warning in 6.02s"
+  },
+  {
+   "name": "replay",
+   "command": "python scripts/replay_anchors.py --out <out>/replay.json --captures <live9c> <live9d> <live9e>",
+   "exit": 0,
+   "seconds": 237.0,
+   "result": "30/30 reconstructed passed; 3 recorded attempts diverged"
+  },
+  {
+   "name": "matrix",
+   "command": "python scripts/preflight_report_matrix.py <out>/matrix",
+   "exit": 0,
+   "seconds": 183.5,
+   "result": "{'INCONCLUSIVE': 18, 'VERIFIED_OFFLINE': 27} 183.0s blocked: []"
+  }
+ ],
+ "testIdentities": {
+  "baseline": 2427,
+  "candidate": 3903,
+  "removed": []
+ },
+ "hostedCI": {
+  "url": "https://github.com/The-NK/Srit-attendance-/actions/runs/53308280470",
+  "event": "pull_request",
+  "headSha": "33496940908a222144961528f4dbd22381151f60",
+  "conclusion": "success",
+  "jobs": [
+   {
+    "name": "reports",
+    "conclusion": "success",
+    "checkedOut": "11b3e1650095e14a24a69e7798b4c55197c2651e",
+    "merge": "Merge 33496940908a222144961528f4dbd22381151f60 into b7f5892e1afc4c3e4e83b6e31fcb54da88a6c715",
+    "parents": [
+     "b7f5892e1afc4c3e4e83b6e31fcb54da88a6c715",
+     "33496940908a222144961528f4dbd22381151f60"
+    ],
+    "sameTreeAsHead": true,
+    "results": [
+     "Cases passed: 14/14"
+    ]
+   },
+   {
+    "name": "tests (ubuntu-latest)",
+    "conclusion": "success",
+    "checkedOut": "11b3e1650095e14a24a69e7798b4c55197c2651e",
+    "merge": "Merge 33496940908a222144961528f4dbd22381151f60 into b7f5892e1afc4c3e4e83b6e31fcb54da88a6c715",
+    "parents": [
+     "b7f5892e1afc4c3e4e83b6e31fcb54da88a6c715",
+     "33496940908a222144961528f4dbd22381151f60"
+    ],
+    "sameTreeAsHead": true,
+    "results": [
+     "3903 passed, 1 warning, 69 subtests passed in 400.66s",
+     "# pass 40"
+    ]
+   },
+   {
+    "name": "tests (windows-latest)",
+    "conclusion": "success",
+    "checkedOut": "11b3e1650095e14a24a69e7798b4c55197c2651e",
+    "merge": "Merge 33496940908a222144961528f4dbd22381151f60 into b7f5892e1afc4c3e4e83b6e31fcb54da88a6c715",
+    "parents": [
+     "b7f5892e1afc4c3e4e83b6e31fcb54da88a6c715",
+     "33496940908a222144961528f4dbd22381151f60"
+    ],
+    "sameTreeAsHead": true,
+    "results": [
+     "3903 passed, 1 warning, 69 subtests passed in 555.52s",
+     "# pass 40"
+    ]
+   }
+  ]
+ },
+ "strictStyles9": {
+  "modern": {
+   "pages": 9,
+   "docxTables": 6,
+   "docxImages": 4,
+   "calls": 19,
+   "seconds": 6.05,
+   "pdfSha256": "104da45229a9302c90e219a422c1e7108684708c8b366c095d4ffe53c8b1fba7",
+   "docxSha256": "c33293329ec0663d3ebc0a2dff9725037d5201c059bd47ea2fd4d709676ba3da",
+   "review": "passed"
+  },
+  "classic": {
+   "pages": 9,
+   "docxTables": 6,
+   "docxImages": 4,
+   "calls": 19,
+   "seconds": 5.66,
+   "pdfSha256": "a3ac086db6a4374d7b3b9b6d8d0432bc03d81b3c2e10ea0335230e97087d9c9c",
+   "docxSha256": "c164b2a74b286d78d19bac95f5c9d18bae4fbfb9525b86ab1e70a9099934bcfc",
+   "review": "passed"
+  },
+  "original": {
+   "pages": 9,
+   "docxTables": 6,
+   "docxImages": 4,
+   "calls": 19,
+   "seconds": 5.61,
+   "pdfSha256": "7ec66257093dc505e19b71e6ac3282ed50b6267d19b64d4c08fe12fe2b476a14",
+   "docxSha256": "598722da51d1347ca92dd9a11e74084aa0390eaf66da4655dd01b8ee12d4a1f7",
+   "review": "passed"
+  }
+ },
+ "performance": {
+  "baseline": "3f0d5c170e0fc08da56311ff56ca4f2dbc0770ae",
+  "profile": {
+   "base": {
+    "median": {
+     "startup": 0.015,
+     "research": 0.016,
+     "planning": 0.188,
+     "writing": 0.031,
+     "verification": 0.438,
+     "rendering": 1.437,
+     "layout-repair": 1.141,
+     "review": 1.312,
+     "publishing": 0.25
+    },
+    "submit": [
+     4.953,
+     4.906,
+     4.812
+    ],
+    "download": [
+     0.362,
+     0.4,
+     0.373
+    ],
+    "calls": 19
+   },
+   "cand": {
+    "median": {
+     "startup": 0.0,
+     "research": 0.032,
+     "planning": 0.218,
+     "writing": 0.032,
+     "verification": 0.437,
+     "rendering": 1.438,
+     "layout-repair": 1.156,
+     "review": 1.344,
+     "publishing": 1.203
+    },
+    "submit": [
+     6.015,
+     6.015,
+     5.86
+    ],
+    "download": [
+     0.138,
+     0.138,
+     0.14
+    ],
+    "calls": 19
+   }
+  },
+  "bench": {
+   "base": {
+    "http-sample-9": {
+     "wall": [
+      1.645,
+      1.679,
+      1.816,
+      1.704,
+      1.626,
+      1.731
+     ],
+     "cpu": [
+      1.594,
+      1.609,
+      1.656,
+      1.656,
+      1.609,
+      1.641
+     ],
+     "peak": 4.6
+    },
+    "reexport-9": {
+     "wall": [
+      0.51,
+      0.532,
+      0.514,
+      0.526,
+      0.577,
+      0.52
+     ],
+     "cpu": [
+      0.5,
+      0.531,
+      0.5,
+      0.531,
+      0.578,
+      0.516
+     ],
+     "peak": 2.9
+    },
+    "http-sample-17": {
+     "wall": [
+      3.037,
+      2.928,
+      2.899,
+      3.308,
+      3.102,
+      2.929
+     ],
+     "cpu": [
+      2.938,
+      2.859,
+      2.781,
+      3.234,
+      3.031,
+      2.875
+     ],
+     "peak": 5.2
+    },
+    "reexport-17": {
+     "wall": [
+      0.874,
+      0.86,
+      0.86,
+      0.861,
+      0.886,
+      0.863
+     ],
+     "cpu": [
+      0.875,
+      0.875,
+      0.844,
+      0.859,
+      0.891,
+      0.859
+     ],
+     "peak": 3.3
+    },
+    "http-sample-24": {
+     "wall": [
+      3.738,
+      3.742,
+      3.815,
+      3.837,
+      3.789,
+      3.641
+     ],
+     "cpu": [
+      3.672,
+      3.703,
+      3.719,
+      3.781,
+      3.688,
+      3.547
+     ],
+     "peak": 5.7
+    },
+    "reexport-24": {
+     "wall": [
+      1.419,
+      1.41,
+      1.38,
+      1.396,
+      1.37,
+      1.497
+     ],
+     "cpu": [
+      1.375,
+      1.422,
+      1.375,
+      1.391,
+      1.391,
+      1.484
+     ],
+     "peak": 3.2
+    },
+    "synthetic-ai-6": {
+     "wall": [
+      3.401,
+      2.781,
+      3.005,
+      3.273,
+      2.86,
+      2.914
+     ],
+     "cpu": [
+      3.297,
+      2.672,
+      2.734,
+      3.109,
+      2.625,
+      2.75
+     ],
+     "peak": 8.1
+    }
+   },
+   "cand": {
+    "http-sample-9": {
+     "wall": [
+      1.659,
+      1.719,
+      1.679,
+      1.64,
+      1.656,
+      1.692
+     ],
+     "cpu": [
+      1.609,
+      1.688,
+      1.594,
+      1.578,
+      1.594,
+      1.594
+     ],
+     "peak": 4.6
+    },
+    "reexport-9": {
+     "wall": [
+      0.508,
+      0.511,
+      0.521,
+      0.516,
+      0.508,
+      0.527
+     ],
+     "cpu": [
+      0.5,
+      0.531,
+      0.516,
+      0.516,
+      0.5,
+      0.531
+     ],
+     "peak": 2.9
+    },
+    "http-sample-17": {
+     "wall": [
+      2.954,
+      2.901,
+      2.872,
+      3.08,
+      3.009,
+      2.951
+     ],
+     "cpu": [
+      2.859,
+      2.875,
+      2.719,
+      3.016,
+      2.875,
+      2.859
+     ],
+     "peak": 5.2
+    },
+    "reexport-17": {
+     "wall": [
+      0.859,
+      0.859,
+      0.858,
+      0.881,
+      0.972,
+      0.866
+     ],
+     "cpu": [
+      0.859,
+      0.859,
+      0.859,
+      0.859,
+      0.969,
+      0.891
+     ],
+     "peak": 3.3
+    },
+    "http-sample-24": {
+     "wall": [
+      3.68,
+      3.756,
+      3.672,
+      3.765,
+      3.869,
+      3.932
+     ],
+     "cpu": [
+      3.625,
+      3.656,
+      3.641,
+      3.672,
+      3.766,
+      3.891
+     ],
+     "peak": 5.7
+    },
+    "reexport-24": {
+     "wall": [
+      1.386,
+      1.393,
+      1.383,
+      1.373,
+      1.381,
+      1.373
+     ],
+     "cpu": [
+      1.391,
+      1.391,
+      1.375,
+      1.359,
+      1.391,
+      1.375
+     ],
+     "peak": 3.2
+    },
+    "synthetic-ai-6": {
+     "wall": [
+      3.821,
+      3.552,
+      3.614,
+      3.876,
+      3.565,
+      3.555
+     ],
+     "cpu": [
+      3.656,
+      3.422,
+      3.297,
+      3.672,
+      3.391,
+      3.344
+     ],
+     "peak": 13.2
+    }
+   }
+  }
+ },
+ "sparseRecount": {
+  "artifacts": 42,
+  "pages": 498,
+  "buckets": {
+   "non-body": 177,
+   "88-95": 228,
+   "85-88": 43,
+   "<85": 38,
+   ">95": 12
+  },
+  "below85": 38,
+  "states": {
+   "retained": 38,
+   "resolved": 5
+  },
+  "rows": [
+   {
+    "artifact": "detailed-notes-classic",
+    "page": 2,
+    "state": "retained",
+    "fill": 84.48,
+    "recorded": 84.48,
+    "bands": 58.36,
+    "gap": 41.9,
+    "cause": "fixture gives the opening page 3 paragraphs (13 lines) and moves its table to page 3; renderer already at its loosest spacing (18 pt leading); classic measures 0.55 percentage points below modern from taller 730 pt audit frame"
+   },
+   {
+    "artifact": "detailed-notes-classic",
+    "page": 5,
+    "state": "retained",
+    "fill": 83.39,
+    "recorded": 83.39,
+    "bands": 47.26,
+    "gap": 34.7,
+    "cause": "fixture notes paragraph lifted the page just past the 76% gate so the fixture fitter added nothing (same page in humanities got a figure); renderer already at its loosest spacing (20 pt leading); classic measures 0.53 percentage points below modern from taller 730 pt audit frame"
+   },
+   {
+    "artifact": "detailed-notes-modern",
+    "page": 5,
+    "state": "retained",
+    "fill": 83.92,
+    "recorded": 83.92,
+    "bands": 48.75,
+    "gap": 25.0,
+    "cause": "fixture notes paragraph lifted the page just past the 76% gate so the fixture fitter added nothing (same page in humanities got a figure); renderer already at its loosest spacing (20 pt leading)"
+   },
+   {
+    "artifact": "detailed-notes-original",
+    "page": 2,
+    "state": "retained",
+    "fill": 82.6,
+    "recorded": 82.6,
+    "bands": 58.22,
+    "gap": 29.1,
+    "cause": "fixture gives the opening page 3 paragraphs (13 lines) and moves its table to page 3; renderer already at its loosest spacing (18 pt leading); original measures 2.43 percentage points below modern from compact heading and table offset (7.6 pt) plus 730 pt frame"
+   },
+   {
+    "artifact": "detailed-notes-original",
+    "page": 5,
+    "state": "retained",
+    "fill": 82.05,
+    "recorded": 82.05,
+    "bands": 47.12,
+    "gap": 26.0,
+    "cause": "fixture notes paragraph lifted the page just past the 76% gate so the fixture fitter added nothing (same page in humanities got a figure); renderer already at its loosest spacing (20 pt leading); original measures 1.87 percentage points below modern from compact heading block (3.6 pt) plus 730 pt frame"
+   },
+   {
+    "artifact": "experiment-classic",
+    "page": 2,
+    "state": "retained",
+    "fill": 84.48,
+    "recorded": 84.48,
+    "bands": 58.36,
+    "gap": 41.9,
+    "cause": "fixture gives the opening page 3 paragraphs (13 lines) and moves its table to page 3; renderer already at its loosest spacing (18 pt leading); classic measures 0.55 percentage points below modern from taller 730 pt audit frame"
+   },
+   {
+    "artifact": "experiment-classic",
+    "page": 7,
+    "state": "retained",
+    "fill": 84.24,
+    "recorded": 84.24,
+    "bands": 53.78,
+    "gap": 34.7,
+    "cause": "round-robin fixture split gives this page 1 extra sentence and 1 review row (earlier pages get 2); fixture fitter stopped after one generic figure; renderer already at its loosest spacing (20 pt leading); classic measures 0.55 percentage points below modern from taller 730 pt audit frame"
+   },
+   {
+    "artifact": "experiment-classic",
+    "page": 8,
+    "state": "retained",
+    "fill": 84.24,
+    "recorded": 84.24,
+    "bands": 53.78,
+    "gap": 34.7,
+    "cause": "round-robin fixture split gives this page 1 extra sentence and 1 review row (earlier pages get 2); fixture fitter stopped after one generic figure; renderer already at its loosest spacing (20 pt leading); classic measures 0.55 percentage points below modern from taller 730 pt audit frame"
+   },
+   {
+    "artifact": "experiment-modern",
+    "page": 7,
+    "state": "retained",
+    "fill": 84.79,
+    "recorded": 84.79,
+    "bands": 55.38,
+    "gap": 25.0,
+    "cause": "round-robin fixture split gives this page 1 extra sentence and 1 review row (earlier pages get 2); fixture fitter stopped after one generic figure; renderer already at its loosest spacing (20 pt leading)"
+   },
+   {
+    "artifact": "experiment-modern",
+    "page": 8,
+    "state": "retained",
+    "fill": 84.79,
+    "recorded": 84.79,
+    "bands": 55.38,
+    "gap": 25.0,
+    "cause": "round-robin fixture split gives this page 1 extra sentence and 1 review row (earlier pages get 2); fixture fitter stopped after one generic figure; renderer already at its loosest spacing (20 pt leading)"
+   },
+   {
+    "artifact": "experiment-original",
+    "page": 2,
+    "state": "retained",
+    "fill": 82.6,
+    "recorded": 82.6,
+    "bands": 58.22,
+    "gap": 29.1,
+    "cause": "fixture gives the opening page 3 paragraphs (13 lines) and moves its table to page 3; renderer already at its loosest spacing (18 pt leading); original measures 2.43 percentage points below modern from compact heading and table offset (7.6 pt) plus 730 pt frame"
+   },
+   {
+    "artifact": "experiment-original",
+    "page": 7,
+    "state": "retained",
+    "fill": 82.91,
+    "recorded": 82.91,
+    "bands": 53.64,
+    "gap": 26.0,
+    "cause": "round-robin fixture split gives this page 1 extra sentence and 1 review row (earlier pages get 2); fixture fitter stopped after one generic figure; renderer already at its loosest spacing (20 pt leading); original measures 1.88 percentage points below modern from compact heading block (3.6 pt) plus 730 pt frame"
+   },
+   {
+    "artifact": "experiment-original",
+    "page": 8,
+    "state": "retained",
+    "fill": 82.91,
+    "recorded": 82.91,
+    "bands": 53.64,
+    "gap": 26.0,
+    "cause": "round-robin fixture split gives this page 1 extra sentence and 1 review row (earlier pages get 2); fixture fitter stopped after one generic figure; renderer already at its loosest spacing (20 pt leading); original measures 1.88 percentage points below modern from compact heading block (3.6 pt) plus 730 pt frame"
+   },
+   {
+    "artifact": "mathematics-classic",
+    "page": 2,
+    "state": "retained",
+    "fill": 82.7,
+    "recorded": 82.7,
+    "bands": 56.58,
+    "gap": 41.9,
+    "cause": "fixture gives the opening page 3 paragraphs (13 lines) and moves its table to page 3; renderer already at its loosest spacing (18 pt leading); classic measures 0.52 percentage points below modern from taller 730 pt audit frame"
+   },
+   {
+    "artifact": "mathematics-classic",
+    "page": 4,
+    "state": "retained",
+    "fill": 84.09,
+    "recorded": 84.09,
+    "bands": 52.74,
+    "gap": 34.7,
+    "cause": "fixture fitter moved the concepts table here from the overflowing page 3; the result passed the gate without further content; renderer already at its loosest spacing (20 pt leading); classic measures 0.55 percentage points below modern from taller 730 pt audit frame"
+   },
+   {
+    "artifact": "mathematics-classic",
+    "page": 8,
+    "state": "resolved",
+    "fill": 86.98,
+    "recorded": 86.98,
+    "bands": null,
+    "gap": null,
+    "cause": "round-robin fixture split gives this page 1 extra sentence and 1 review row (earlier pages get 2); fixture fitter stopped after one generic figure; renderer already at its loosest spacing (20 pt leading); classic measures 0.55 percentage points below modern from taller 730 pt audit frame"
+   },
+   {
+    "artifact": "mathematics-modern",
+    "page": 2,
+    "state": "retained",
+    "fill": 83.22,
+    "recorded": 83.22,
+    "bands": 58.22,
+    "gap": 30.7,
+    "cause": "fixture gives the opening page 3 paragraphs (13 lines) and moves its table to page 3; renderer already at its loosest spacing (18 pt leading)"
+   },
+   {
+    "artifact": "mathematics-modern",
+    "page": 4,
+    "state": "retained",
+    "fill": 84.64,
+    "recorded": 84.64,
+    "bands": 54.32,
+    "gap": 25.0,
+    "cause": "fixture fitter moved the concepts table here from the overflowing page 3; the result passed the gate without further content; renderer already at its loosest spacing (20 pt leading)"
+   },
+   {
+    "artifact": "mathematics-modern",
+    "page": 8,
+    "state": "resolved",
+    "fill": 87.57,
+    "recorded": 87.57,
+    "bands": null,
+    "gap": null,
+    "cause": "round-robin fixture split gives this page 1 extra sentence and 1 review row (earlier pages get 2); fixture fitter stopped after one generic figure; renderer already at its loosest spacing (20 pt leading)"
+   },
+   {
+    "artifact": "mathematics-original",
+    "page": 2,
+    "state": "retained",
+    "fill": 80.82,
+    "recorded": 80.82,
+    "bands": 56.44,
+    "gap": 29.1,
+    "cause": "fixture gives the opening page 3 paragraphs (13 lines) and moves its table to page 3; renderer already at its loosest spacing (18 pt leading); original measures 2.40 percentage points below modern from compact heading and table offset (7.6 pt) plus 730 pt frame"
+   },
+   {
+    "artifact": "mathematics-original",
+    "page": 4,
+    "state": "retained",
+    "fill": 82.76,
+    "recorded": 82.76,
+    "bands": 52.6,
+    "gap": 26.0,
+    "cause": "fixture fitter moved the concepts table here from the overflowing page 3; the result passed the gate without further content; renderer already at its loosest spacing (20 pt leading); original measures 1.88 percentage points below modern from compact heading block (3.6 pt) plus 730 pt frame"
+   },
+   {
+    "artifact": "mathematics-original",
+    "page": 8,
+    "state": "resolved",
+    "fill": 85.65,
+    "recorded": 85.65,
+    "bands": null,
+    "gap": null,
+    "cause": "round-robin fixture split gives this page 1 extra sentence and 1 review row (earlier pages get 2); fixture fitter stopped after one generic figure; renderer already at its loosest spacing (20 pt leading); original measures 1.88 percentage points below modern from compact heading block (3.6 pt) plus 730 pt frame"
+   },
+   {
+    "artifact": "motor-classic",
+    "page": 15,
+    "state": "resolved",
+    "fill": 86.56,
+    "recorded": 86.56,
+    "bands": null,
+    "gap": null,
+    "cause": "fixture equations go only to the first 3 pages; round-robin fixture split gives this page 1 extra sentence and 1 review row (earlier pages get 2); fixture fitter stopped after one generic figure; renderer already at its loosest spacing (20 pt leading); classic measures 3.22 percentage points below modern from compact heading block (13.1 pt) plus 730 pt frame"
+   },
+   {
+    "artifact": "motor-original",
+    "page": 15,
+    "state": "resolved",
+    "fill": 85.22,
+    "recorded": 85.22,
+    "bands": null,
+    "gap": null,
+    "cause": "fixture equations go only to the first 3 pages; round-robin fixture split gives this page 1 extra sentence and 1 review row (earlier pages get 2); fixture fitter stopped after one generic figure; renderer already at its loosest spacing (20 pt leading); original measures 4.56 percentage points below modern from compact heading block (22.8 pt) plus 730 pt frame"
+   },
+   {
+    "artifact": "normalization-classic",
+    "page": 2,
+    "state": "retained",
+    "fill": 82.7,
+    "recorded": 82.7,
+    "bands": 56.58,
+    "gap": 41.9,
+    "cause": "fixture gives the opening page 3 paragraphs (13 lines) and moves its table to page 3; renderer already at its loosest spacing (18 pt leading); classic measures 0.52 percentage points below modern from taller 730 pt audit frame"
+   },
+   {
+    "artifact": "normalization-classic",
+    "page": 4,
+    "state": "retained",
+    "fill": 81.55,
+    "recorded": 81.55,
+    "bands": 49.81,
+    "gap": 34.7,
+    "cause": "fixture page holds 3 paragraphs, a 3-line code block and a 2-row table; it passed the 76% gate so the fixture fitter added nothing; renderer already at its loosest spacing (20 pt leading); classic measures 0.50 percentage points below modern from taller 730 pt audit frame"
+   },
+   {
+    "artifact": "normalization-modern",
+    "page": 2,
+    "state": "retained",
+    "fill": 83.22,
+    "recorded": 83.22,
+    "bands": 58.22,
+    "gap": 30.7,
+    "cause": "fixture gives the opening page 3 paragraphs (13 lines) and moves its table to page 3; renderer already at its loosest spacing (18 pt leading)"
+   },
+   {
+    "artifact": "normalization-modern",
+    "page": 4,
+    "state": "retained",
+    "fill": 82.05,
+    "recorded": 82.05,
+    "bands": 51.34,
+    "gap": 25.0,
+    "cause": "fixture page holds 3 paragraphs, a 3-line code block and a 2-row table; it passed the 76% gate so the fixture fitter added nothing; renderer already at its loosest spacing (20 pt leading)"
+   },
+   {
+    "artifact": "normalization-original",
+    "page": 2,
+    "state": "retained",
+    "fill": 80.82,
+    "recorded": 80.82,
+    "bands": 56.44,
+    "gap": 29.1,
+    "cause": "fixture gives the opening page 3 paragraphs (13 lines) and moves its table to page 3; renderer already at its loosest spacing (18 pt leading); original measures 2.40 percentage points below modern from compact heading and table offset (7.6 pt) plus 730 pt frame"
+   },
+   {
+    "artifact": "normalization-original",
+    "page": 4,
+    "state": "retained",
+    "fill": 80.22,
+    "recorded": 80.22,
+    "bands": 49.67,
+    "gap": 26.0,
+    "cause": "fixture page holds 3 paragraphs, a 3-line code block and a 2-row table; it passed the 76% gate so the fixture fitter added nothing; renderer already at its loosest spacing (20 pt leading); original measures 1.83 percentage points below modern from compact heading block (3.6 pt) plus 730 pt frame"
+   },
+   {
+    "artifact": "normalization-original",
+    "page": 8,
+    "state": "retained",
+    "fill": 83.87,
+    "recorded": 83.87,
+    "bands": 53.51,
+    "gap": 26.0,
+    "cause": "round-robin fixture split gives this page 1 extra sentence and 1 review row (earlier pages get 2); fixture fitter stopped after one generic figure; renderer already at its loosest spacing (20 pt leading); original measures 1.89 percentage points below modern from compact heading block (3.6 pt) plus 730 pt frame"
+   },
+   {
+    "artifact": "truss-classic",
+    "page": 12,
+    "state": "retained",
+    "fill": 84.74,
+    "recorded": 84.74,
+    "bands": 46.03,
+    "gap": 36.5,
+    "cause": "fixture page holds 3 paragraphs, 1 equation and a 2-row table; it passed the gate so the fixture fitter added nothing; renderer already at its loosest spacing (20 pt leading); classic measures 3.24 percentage points below modern from compact heading block (13.1 pt) plus 730 pt frame"
+   },
+   {
+    "artifact": "truss-classic",
+    "page": 14,
+    "state": "retained",
+    "fill": 84.26,
+    "recorded": 84.26,
+    "bands": 45.75,
+    "gap": 36.5,
+    "cause": "fixture page holds 3 paragraphs, 1 equation and a 2-row table; it passed the gate so the fixture fitter added nothing; renderer already at its loosest spacing (20 pt leading); classic measures 3.72 percentage points below modern from compact heading block (16.6 pt) plus 730 pt frame"
+   },
+   {
+    "artifact": "truss-classic",
+    "page": 16,
+    "state": "retained",
+    "fill": 79.67,
+    "recorded": 79.67,
+    "bands": 45.89,
+    "gap": 36.3,
+    "cause": "fixture equations go only to the first 6 of 8 pages; 3 paragraphs and a 2-row table passed the 76% gate so the fixture fitter added nothing; renderer already at its loosest spacing (20 pt leading); classic measures 3.16 percentage points below modern from compact heading block (13.1 pt) plus 730 pt frame"
+   },
+   {
+    "artifact": "truss-detailed-classic",
+    "page": 14,
+    "state": "retained",
+    "fill": 84.26,
+    "recorded": 84.26,
+    "bands": 45.75,
+    "gap": 36.5,
+    "cause": "fixture page holds 3 paragraphs, 1 equation and a 2-row table; it passed the gate so the fixture fitter added nothing; renderer already at its loosest spacing (20 pt leading); classic measures 3.72 percentage points below modern from compact heading block (16.6 pt) plus 730 pt frame"
+   },
+   {
+    "artifact": "truss-detailed-classic",
+    "page": 16,
+    "state": "retained",
+    "fill": 79.67,
+    "recorded": 79.67,
+    "bands": 45.89,
+    "gap": 36.3,
+    "cause": "fixture equations go only to the first 6 of 8 pages; 3 paragraphs and a 2-row table passed the 76% gate so the fixture fitter added nothing; renderer already at its loosest spacing (20 pt leading); classic measures 3.16 percentage points below modern from compact heading block (13.1 pt) plus 730 pt frame"
+   },
+   {
+    "artifact": "truss-detailed-modern",
+    "page": 16,
+    "state": "retained",
+    "fill": 82.83,
+    "recorded": 82.83,
+    "bands": 48.61,
+    "gap": 25.1,
+    "cause": "fixture equations go only to the first 6 of 8 pages; 3 paragraphs and a 2-row table passed the 76% gate so the fixture fitter added nothing; renderer already at its loosest spacing (20 pt leading)"
+   },
+   {
+    "artifact": "truss-detailed-original",
+    "page": 14,
+    "state": "retained",
+    "fill": 83.41,
+    "recorded": 83.41,
+    "bands": 45.89,
+    "gap": 36.5,
+    "cause": "fixture page holds 3 paragraphs, 1 equation and a 2-row table; it passed the gate so the fixture fitter added nothing; renderer already at its loosest spacing (20 pt leading); original measures 4.57 percentage points below modern from compact heading block (22.8 pt) plus 730 pt frame"
+   },
+   {
+    "artifact": "truss-detailed-original",
+    "page": 16,
+    "state": "retained",
+    "fill": 78.34,
+    "recorded": 78.34,
+    "bands": 45.75,
+    "gap": 27.5,
+    "cause": "fixture equations go only to the first 6 of 8 pages; 3 paragraphs and a 2-row table passed the 76% gate so the fixture fitter added nothing; renderer already at its loosest spacing (20 pt leading); original measures 4.49 percentage points below modern from compact heading block (22.8 pt) plus 730 pt frame"
+   },
+   {
+    "artifact": "truss-modern",
+    "page": 16,
+    "state": "retained",
+    "fill": 82.83,
+    "recorded": 82.83,
+    "bands": 48.61,
+    "gap": 25.1,
+    "cause": "fixture equations go only to the first 6 of 8 pages; 3 paragraphs and a 2-row table passed the 76% gate so the fixture fitter added nothing; renderer already at its loosest spacing (20 pt leading)"
+   },
+   {
+    "artifact": "truss-original",
+    "page": 12,
+    "state": "retained",
+    "fill": 83.41,
+    "recorded": 83.41,
+    "bands": 45.89,
+    "gap": 36.5,
+    "cause": "fixture page holds 3 paragraphs, 1 equation and a 2-row table; it passed the gate so the fixture fitter added nothing; renderer already at its loosest spacing (20 pt leading); original measures 4.57 percentage points below modern from compact heading block (22.8 pt) plus 730 pt frame"
+   },
+   {
+    "artifact": "truss-original",
+    "page": 14,
+    "state": "retained",
+    "fill": 83.41,
+    "recorded": 83.41,
+    "bands": 45.89,
+    "gap": 36.5,
+    "cause": "fixture page holds 3 paragraphs, 1 equation and a 2-row table; it passed the gate so the fixture fitter added nothing; renderer already at its loosest spacing (20 pt leading); original measures 4.57 percentage points below modern from compact heading block (22.8 pt) plus 730 pt frame"
+   },
+   {
+    "artifact": "truss-original",
+    "page": 16,
+    "state": "retained",
+    "fill": 78.34,
+    "recorded": 78.34,
+    "bands": 45.75,
+    "gap": 27.5,
+    "cause": "fixture equations go only to the first 6 of 8 pages; 3 paragraphs and a 2-row table passed the 76% gate so the fixture fitter added nothing; renderer already at its loosest spacing (20 pt leading); original measures 4.49 percentage points below modern from compact heading block (22.8 pt) plus 730 pt frame"
+   }
+  ]
+ },
+ "security": {
+  "pipAudit": {
+   "requirements": {
+    "pillow 13.0.0": [
+     "CVE-2026-137940 (no fix)"
+    ]
+   },
+   "venvOnly": {
+    "pip 25.0.1": [
+     "PYSEC-2026-1795",
+     "PYSEC-2026-1796",
+     "PYSEC-2026-196",
+     "PYSEC-2026-2875",
+     "PYSEC-2026-2876",
+     "PYSEC-2026-3721"
+    ]
+   }
+  },
+  "bandit": {
+   "totals": {
+    "CONFIDENCE.HIGH": 42,
+    "CONFIDENCE.LOW": 3,
+    "CONFIDENCE.MEDIUM": 5,
+    "CONFIDENCE.UNDEFINED": 0,
+    "SEVERITY.HIGH": 0,
+    "SEVERITY.LOW": 44,
+    "SEVERITY.MEDIUM": 6,
+    "SEVERITY.UNDEFINED": 0,
+    "loc": 60917,
+    "nosec": 0,
+    "skipped_tests": 0
+   },
+   "findings": [
+    [
+     "B110",
+     "LOW",
+     "main.py",
+     1063
+    ],
+    [
+     "B110",
+     "LOW",
+     "main.py",
+     1072
+    ],
+    [
+     "B608",
+     "MEDIUM",
+     "portal/account_security.py",
+     216
+    ],
+    [
+     "B608",
+     "MEDIUM",
+     "portal/account_security.py",
+     275
+    ],
+    [
+     "B311",
+     "LOW",
+     "portal/ai_provider.py",
+     364
+    ],
+    [
+     "B608",
+     "MEDIUM",
+     "portal/attempt_ledger.py",
+     78
+    ],
+    [
+     "B404",
+     "LOW",
+     "portal/diagram_renderer.py",
+     3
+    ],
+    [
+     "B607",
+     "LOW",
+     "portal/diagram_renderer.py",
+     34
+    ],
+    [
+     "B603",
+     "LOW",
+     "portal/diagram_renderer.py",
+     34
+    ],
+    [
+     "B110",
+     "LOW",
+     "portal/diagram_renderer.py",
+     37
+    ],
+    [
+     "B110",
+     "LOW",
+     "portal/diagram_renderer.py",
+     47
+    ],
+    [
+     "B110",
+     "LOW",
+     "portal/docx_builder.py",
+     478
+    ],
+    [
+     "B101",
+     "LOW",
+     "portal/docx_builder.py",
+     809
+    ],
+    [
+     "B110",
+     "LOW",
+     "portal/incidents.py",
+     368
+    ],
+    [
+     "B110",
+     "LOW",
+     "portal/job_metrics.py",
+     209
+    ],
+    [
+     "B404",
+     "LOW",
+     "portal/layout_engine.py",
+     6
+    ],
+    [
+     "B603",
+     "LOW",
+     "portal/layout_engine.py",
+     40
+    ],
+    [
+     "B603",
+     "LOW",
+     "portal/layout_engine.py",
+     81
+    ],
+    [
+     "B607",
+     "LOW",
+     "portal/layout_engine.py",
+     151
+    ],
+    [
+     "B603",
+     "LOW",
+     "portal/layout_engine.py",
+     151
+    ],
+    [
+     "B105",
+     "LOW",
+     "portal/pdf_engine/analysis_chain.py",
+     60
+    ],
+    [
+     "B112",
+     "LOW",
+     "portal/pdf_engine/analysis_chain.py",
+     121
+    ],
+    [
+     "B110",
+     "LOW",
+     "portal/pdf_engine/analysis_chain.py",
+     161
+    ],
+    [
+     "B112",
+     "LOW",
+     "portal/pdf_engine/analysis_chain.py",
+     167
+    ],
+    [
+     "B112",
+     "LOW",
+     "portal/pdf_engine/analysis_chain.py",
+     551
+    ],
+    [
+     "B112",
+     "LOW",
+     "portal/pdf_engine/analysis_chain.py",
+     1952
+    ],
+    [
+     "B112",
+     "LOW",
+     "portal/pdf_engine/analysis_chain.py",
+     2014
+    ],
+    [
+     "B110",
+     "LOW",
+     "portal/pdf_engine/cache.py",
+     61
+    ],
+    [
+     "B110",
+     "LOW",
+     "portal/pdf_engine/cache.py",
+     187
+    ],
+    [
+     "B112",
+     "LOW",
+     "portal/pdf_engine/circular_checks.py",
+     168
+    ],
+    [
+     "B112",
+     "LOW",
+     "portal/pdf_engine/code_boundaries.py",
+     640
+    ],
+    [
+     "B112",
+     "LOW",
+     "portal/pdf_engine/code_boundaries.py",
+     737
+    ],
+    [
+     "B112",
+     "LOW",
+     "portal/pdf_engine/code_recovery.py",
+     162
+    ],
+    [
+     "B608",
+     "MEDIUM",
+     "portal/pdf_engine/database_demo.py",
+     100
+    ],
+    [
+     "B112",
+     "LOW",
+     "portal/pdf_engine/equation_check.py",
+     415
+    ],
+    [
+     "B101",
+     "LOW",
+     "portal/pdf_engine/graphics.py",
+     1127
+    ],
+    [
+     "B101",
+     "LOW",
+     "portal/pdf_engine/graphics.py",
+     1148
+    ],
+    [
+     "B608",
+     "MEDIUM",
+     "portal/pdf_engine/independent_review.py",
+     2220
+    ],
+    [
+     "B608",
+     "MEDIUM",
+     "portal/pdf_engine/independent_review.py",
+     2221
+    ],
+    [
+     "B110",
+     "LOW",
+     "portal/pdf_engine/planner.py",
+     2345
+    ],
+    [
+     "B101",
+     "LOW",
+     "portal/pdf_engine/planner.py",
+     3616
+    ],
+    [
+     "B105",
+     "LOW",
+     "portal/pdf_engine/planner.py",
+     4036
+    ],
+    [
+     "B112",
+     "LOW",
+     "portal/pdf_engine/provenance.py",
+     391
+    ],
+    [
+     "B406",
+     "LOW",
+     "portal/pdf_engine/report.py",
+     12
+    ],
+    [
+     "B110",
+     "LOW",
+     "portal/pdf_engine/report.py",
+     169
+    ],
+    [
+     "B311",
+     "LOW",
+     "portal/reliability.py",
+     278
+    ],
+    [
+     "B101",
+     "LOW",
+     "portal/routes_assignments.py",
+     549
+    ],
+    [
+     "B110",
+     "LOW",
+     "portal/routes_assignments.py",
+     1764
+    ],
+    [
+     "B110",
+     "LOW",
+     "portal/routes_assignments.py",
+     1791
+    ],
+    [
+     "B110",
+     "LOW",
+     "portal/routes_assignments.py",
+     2171
+    ]
+   ]
+  },
+  "history": {
+   "commits": 542,
+   "blobs": 3364,
+   "exactProviderKeys": 34,
+   "exactHits": 0,
+   "patternHits": "one synthetic test value in tests/test_tools_full.py",
+   "measuredAt": "6bbc894; commits since then were checked against configured key values"
+  }
+ },
+ "earlierRevision": {
+  "measuredAt": "f1031c2/6bbc894 (renderers and frontend unchanged since)",
+  "office": {
+   "renderer": "LibreOffice 26.2.7.3 headless, Windows",
+   "results": {
+    "DOC-01-synthetic-ai": {
+     "pdf": 12,
+     "docx": 13,
+     "textRecall": 0.962,
+     "minPageRecall": 0.074,
+     "weakPages": [
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "blank": [],
+     "edge": [],
+     "fonts": [
+      "Calibri",
+      "Calibri-Bold",
+      "Calibri-Italic"
+     ]
+    },
+    "DOC-16-synthetic-ai": {
+     "pdf": 12,
+     "docx": 13,
+     "textRecall": 0.964,
+     "minPageRecall": 0.028,
+     "weakPages": [
+      1,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "blank": [],
+     "edge": [],
+     "fonts": [
+      "Calibri-Bold",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT"
+     ]
+    },
+    "DOC-31-synthetic-ai": {
+     "pdf": 12,
+     "docx": 13,
+     "textRecall": 0.961,
+     "minPageRecall": 0.028,
+     "weakPages": [
+      1,
+      3,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "blank": [],
+     "edge": [],
+     "fonts": [
+      "Calibri-Bold",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT"
+     ]
+    },
+    "DOC-03-reexport": {
+     "pdf": 24,
+     "docx": 25,
+     "textRecall": 0.979,
+     "minPageRecall": 0.11,
+     "weakPages": [
+      23,
+      24
+     ],
+     "blank": [],
+     "edge": [],
+     "fonts": [
+      "Calibri",
+      "Calibri-Bold",
+      "Calibri-Italic",
+      "Consolas",
+      "OpenSymbol",
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT"
+     ]
+    },
+    "DOC-18-reexport": {
+     "pdf": 24,
+     "docx": 25,
+     "textRecall": 0.981,
+     "minPageRecall": 0.044,
+     "weakPages": [
+      1,
+      23,
+      24
+     ],
+     "blank": [],
+     "edge": [],
+     "fonts": [
+      "Calibri-Bold",
+      "Consolas",
+      "OpenSymbol",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT"
+     ]
+    },
+    "DOC-33-reexport": {
+     "pdf": 24,
+     "docx": 25,
+     "textRecall": 0.98,
+     "minPageRecall": 0.044,
+     "weakPages": [
+      1,
+      3,
+      23,
+      24
+     ],
+     "blank": [],
+     "edge": [],
+     "fonts": [
+      "Calibri-Bold",
+      "Consolas",
+      "OpenSymbol",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT"
+     ]
+    },
+    "DOC-04-sample": {
+     "pdf": 12,
+     "docx": 13,
+     "textRecall": 0.975,
+     "minPageRecall": 0.094,
+     "weakPages": [
+      1,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "blank": [],
+     "edge": [],
+     "fonts": [
+      "Calibri",
+      "Calibri-Bold",
+      "Calibri-Italic",
+      "OpenSymbol",
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT"
+     ]
+    },
+    "DOC-19-sample": {
+     "pdf": 12,
+     "docx": 13,
+     "textRecall": 0.977,
+     "minPageRecall": 0.031,
+     "weakPages": [
+      1,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "blank": [],
+     "edge": [],
+     "fonts": [
+      "Calibri-Bold",
+      "OpenSymbol",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT"
+     ]
+    },
+    "DOC-34-sample": {
+     "pdf": 12,
+     "docx": 13,
+     "textRecall": 0.971,
+     "minPageRecall": 0.031,
+     "weakPages": [
+      1,
+      3,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "blank": [],
+     "edge": [],
+     "fonts": [
+      "Calibri-Bold",
+      "OpenSymbol",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT"
+     ]
+    },
+    "DOC-05-sample": {
+     "pdf": 17,
+     "docx": 17,
+     "textRecall": 0.969,
+     "minPageRecall": 0.754,
+     "weakPages": [
+      1,
+      8
+     ],
+     "blank": [],
+     "edge": [],
+     "fonts": [
+      "Calibri",
+      "Calibri-Bold",
+      "Calibri-Italic",
+      "OpenSymbol",
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT"
+     ]
+    },
+    "DOC-20-sample": {
+     "pdf": 17,
+     "docx": 17,
+     "textRecall": 0.972,
+     "minPageRecall": 0.591,
+     "weakPages": [
+      1,
+      8
+     ],
+     "blank": [],
+     "edge": [],
+     "fonts": [
+      "Calibri-Bold",
+      "OpenSymbol",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT"
+     ]
+    },
+    "DOC-35-sample": {
+     "pdf": 17,
+     "docx": 17,
+     "textRecall": 0.968,
+     "minPageRecall": 0.591,
+     "weakPages": [
+      1,
+      3,
+      8
+     ],
+     "blank": [],
+     "edge": [],
+     "fonts": [
+      "Calibri-Bold",
+      "OpenSymbol",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT"
+     ]
+    },
+    "DOC-07-synthetic-ai": {
+     "pdf": 9,
+     "docx": 9,
+     "textRecall": 0.962,
+     "minPageRecall": 0.627,
+     "weakPages": [
+      1
+     ],
+     "blank": [],
+     "edge": [],
+     "fonts": [
+      "Calibri",
+      "Calibri-Bold",
+      "Calibri-Italic"
+     ]
+    },
+    "DOC-22-synthetic-ai": {
+     "pdf": 9,
+     "docx": 9,
+     "textRecall": 0.959,
+     "minPageRecall": 0.391,
+     "weakPages": [
+      1
+     ],
+     "blank": [],
+     "edge": [],
+     "fonts": [
+      "Calibri-Bold",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT"
+     ]
+    },
+    "DOC-37-synthetic-ai": {
+     "pdf": 9,
+     "docx": 9,
+     "textRecall": 0.964,
+     "minPageRecall": 0.429,
+     "weakPages": [
+      1
+     ],
+     "blank": [],
+     "edge": [],
+     "fonts": [
+      "Calibri-Bold",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT"
+     ]
+    },
+    "DOC-08-reexport": {
+     "pdf": 18,
+     "docx": 18,
+     "textRecall": 0.984,
+     "minPageRecall": 0.661,
+     "weakPages": [
+      1
+     ],
+     "blank": [],
+     "edge": [],
+     "fonts": [
+      "Calibri",
+      "Calibri-Bold",
+      "Calibri-Italic",
+      "Consolas",
+      "OpenSymbol",
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT"
+     ]
+    },
+    "DOC-23-reexport": {
+     "pdf": 18,
+     "docx": 18,
+     "textRecall": 0.984,
+     "minPageRecall": 0.435,
+     "weakPages": [
+      1
+     ],
+     "blank": [],
+     "edge": [],
+     "fonts": [
+      "Calibri-Bold",
+      "Consolas",
+      "OpenSymbol",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT"
+     ]
+    },
+    "DOC-38-reexport": {
+     "pdf": 18,
+     "docx": 18,
+     "textRecall": 0.986,
+     "minPageRecall": 0.489,
+     "weakPages": [
+      1
+     ],
+     "blank": [],
+     "edge": [],
+     "fonts": [
+      "Calibri-Bold",
+      "Consolas",
+      "OpenSymbol",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT"
+     ]
+    },
+    "DOC-09-sample": {
+     "pdf": 6,
+     "docx": 6,
+     "textRecall": 0.949,
+     "minPageRecall": 0.642,
+     "weakPages": [
+      1
+     ],
+     "blank": [],
+     "edge": [],
+     "fonts": [
+      "Calibri",
+      "Calibri-Bold",
+      "Calibri-Italic",
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT"
+     ]
+    },
+    "DOC-24-sample": {
+     "pdf": 6,
+     "docx": 6,
+     "textRecall": 0.937,
+     "minPageRecall": 0.409,
+     "weakPages": [
+      1
+     ],
+     "blank": [],
+     "edge": [],
+     "fonts": [
+      "Calibri-Bold",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT"
+     ]
+    },
+    "DOC-39-sample": {
+     "pdf": 6,
+     "docx": 6,
+     "textRecall": 0.95,
+     "minPageRecall": 0.455,
+     "weakPages": [
+      1
+     ],
+     "blank": [],
+     "edge": [],
+     "fonts": [
+      "Calibri-Bold",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT"
+     ]
+    },
+    "DOC-10-sample": {
+     "pdf": 11,
+     "docx": 11,
+     "textRecall": 0.949,
+     "minPageRecall": 0.642,
+     "weakPages": [
+      1
+     ],
+     "blank": [],
+     "edge": [],
+     "fonts": [
+      "Calibri",
+      "Calibri-Bold",
+      "Calibri-Italic",
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT"
+     ]
+    },
+    "DOC-25-sample": {
+     "pdf": 11,
+     "docx": 11,
+     "textRecall": 0.945,
+     "minPageRecall": 0.409,
+     "weakPages": [
+      1
+     ],
+     "blank": [],
+     "edge": [],
+     "fonts": [
+      "Calibri-Bold",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT"
+     ]
+    },
+    "DOC-40-sample": {
+     "pdf": 11,
+     "docx": 11,
+     "textRecall": 0.951,
+     "minPageRecall": 0.455,
+     "weakPages": [
+      1
+     ],
+     "blank": [],
+     "edge": [],
+     "fonts": [
+      "Calibri-Bold",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT"
+     ]
+    },
+    "DOC-11-sample": {
+     "pdf": 9,
+     "docx": 9,
+     "textRecall": 0.955,
+     "minPageRecall": 0.655,
+     "weakPages": [
+      1
+     ],
+     "blank": [],
+     "edge": [],
+     "fonts": [
+      "Calibri",
+      "Calibri-Bold",
+      "Calibri-Italic",
+      "OpenSymbol",
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT"
+     ]
+    },
+    "DOC-26-sample": {
+     "pdf": 9,
+     "docx": 9,
+     "textRecall": 0.949,
+     "minPageRecall": 0.426,
+     "weakPages": [
+      1
+     ],
+     "blank": [],
+     "edge": [],
+     "fonts": [
+      "Calibri-Bold",
+      "OpenSymbol",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT"
+     ]
+    },
+    "DOC-41-sample": {
+     "pdf": 9,
+     "docx": 9,
+     "textRecall": 0.951,
+     "minPageRecall": 0.448,
+     "weakPages": [
+      1
+     ],
+     "blank": [],
+     "edge": [],
+     "fonts": [
+      "Calibri-Bold",
+      "OpenSymbol",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT"
+     ]
+    },
+    "DOC-14-sample": {
+     "pdf": 11,
+     "docx": 11,
+     "textRecall": 0.954,
+     "minPageRecall": 0.655,
+     "weakPages": [
+      1
+     ],
+     "blank": [],
+     "edge": [],
+     "fonts": [
+      "Calibri",
+      "Calibri-Bold",
+      "Calibri-Italic",
+      "OpenSymbol",
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT"
+     ]
+    },
+    "DOC-29-sample": {
+     "pdf": 11,
+     "docx": 11,
+     "textRecall": 0.949,
+     "minPageRecall": 0.426,
+     "weakPages": [
+      1
+     ],
+     "blank": [],
+     "edge": [],
+     "fonts": [
+      "Calibri-Bold",
+      "OpenSymbol",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT"
+     ]
+    },
+    "DOC-44-sample": {
+     "pdf": 11,
+     "docx": 11,
+     "textRecall": 0.951,
+     "minPageRecall": 0.448,
+     "weakPages": [
+      1
+     ],
+     "blank": [],
+     "edge": [],
+     "fonts": [
+      "Calibri-Bold",
+      "OpenSymbol",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT"
+     ]
+    },
+    "DOC-15-sample": {
+     "pdf": 13,
+     "docx": 13,
+     "textRecall": 0.954,
+     "minPageRecall": 0.655,
+     "weakPages": [
+      1
+     ],
+     "blank": [],
+     "edge": [],
+     "fonts": [
+      "Calibri",
+      "Calibri-Bold",
+      "Calibri-Italic",
+      "OpenSymbol",
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT"
+     ]
+    },
+    "DOC-30-sample": {
+     "pdf": 13,
+     "docx": 13,
+     "textRecall": 0.95,
+     "minPageRecall": 0.426,
+     "weakPages": [
+      1
+     ],
+     "blank": [],
+     "edge": [],
+     "fonts": [
+      "Calibri-Bold",
+      "OpenSymbol",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT"
+     ]
+    },
+    "DOC-45-sample": {
+     "pdf": 13,
+     "docx": 13,
+     "textRecall": 0.952,
+     "minPageRecall": 0.448,
+     "weakPages": [
+      1
+     ],
+     "blank": [],
+     "edge": [],
+     "fonts": [
+      "Calibri-Bold",
+      "OpenSymbol",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT"
+     ]
+    },
+    "DOC-14-synthetic-ai": {
+     "pdf": 11,
+     "docx": 11,
+     "textRecall": 0.985,
+     "minPageRecall": 0.642,
+     "weakPages": [
+      1
+     ],
+     "blank": [],
+     "edge": [],
+     "fonts": [
+      "Calibri",
+      "Calibri-Bold",
+      "Calibri-Italic"
+     ]
+    },
+    "DOC-29-synthetic-ai": {
+     "pdf": 11,
+     "docx": 11,
+     "textRecall": 0.983,
+     "minPageRecall": 0.409,
+     "weakPages": [
+      1
+     ],
+     "blank": [],
+     "edge": [],
+     "fonts": [
+      "Calibri-Bold",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT"
+     ]
+    },
+    "DOC-44-synthetic-ai": {
+     "pdf": 11,
+     "docx": 11,
+     "textRecall": 0.984,
+     "minPageRecall": 0.429,
+     "weakPages": [
+      1
+     ],
+     "blank": [],
+     "edge": [],
+     "fonts": [
+      "Calibri-Bold",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT"
+     ]
+    },
+    "long-title-modern": {
+     "pdf": 13,
+     "docx": 13,
+     "textRecall": 0.973,
+     "minPageRecall": 0.527,
+     "weakPages": [
+      8
+     ],
+     "blank": [],
+     "edge": [],
+     "fonts": [
+      "Calibri",
+      "Calibri-Bold",
+      "Calibri-Italic",
+      "OpenSymbol",
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT"
+     ]
+    },
+    "long-title-classic": {
+     "pdf": 13,
+     "docx": 13,
+     "textRecall": 0.977,
+     "minPageRecall": 0.402,
+     "weakPages": [
+      1,
+      8
+     ],
+     "blank": [],
+     "edge": [],
+     "fonts": [
+      "Calibri-Bold",
+      "OpenSymbol",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT"
+     ]
+    },
+    "long-title-original": {
+     "pdf": 13,
+     "docx": 13,
+     "textRecall": 0.972,
+     "minPageRecall": 0.402,
+     "weakPages": [
+      1,
+      8
+     ],
+     "blank": [],
+     "edge": [],
+     "fonts": [
+      "Calibri-Bold",
+      "OpenSymbol",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT"
+     ]
+    },
+    "accented-name-modern": {
+     "pdf": 6,
+     "docx": 6,
+     "textRecall": 0.949,
+     "minPageRecall": 0.642,
+     "weakPages": [
+      1
+     ],
+     "blank": [],
+     "edge": [],
+     "fonts": [
+      "Calibri",
+      "Calibri-Bold",
+      "Calibri-Italic",
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT"
+     ]
+    }
+   }
+  },
+  "browser": {
+   "browser": "Chromium 161 headless via Playwright",
+   "main": {
+    "desktop": {
+     "terrarium drag rotates": true,
+     "gravity drag launches": true,
+     "scene fits viewport": true,
+     "close returns button": true,
+     "open scene removed": true,
+     "open Pdf download": true,
+     "open Docx download": true,
+     "open no horizontal overflow": true,
+     "late request held": true,
+     "late load mounts nothing": true,
+     "late scene removed": true,
+     "late Pdf download": true,
+     "late Docx download": true,
+     "late no horizontal overflow": true,
+     "failed load note": true,
+     "failed scene removed": true,
+     "failed Pdf download": true,
+     "failed Docx download": true,
+     "failed no horizontal overflow": true,
+     "no page errors or 5xx": true
+    },
+    "mobile": {
+     "terrarium drag rotates": true,
+     "gravity drag launches": true,
+     "scene fits viewport": true,
+     "close returns button": true,
+     "open scene removed": true,
+     "open Pdf download": true,
+     "open Docx download": true,
+     "open no horizontal overflow": true,
+     "late request held": true,
+     "late load mounts nothing": true,
+     "late scene removed": true,
+     "late Pdf download": true,
+     "late Docx download": true,
+     "late no horizontal overflow": true,
+     "failed load note": true,
+     "failed scene removed": true,
+     "failed Pdf download": true,
+     "failed Docx download": true,
+     "failed no horizontal overflow": true,
+     "no page errors or 5xx": true
+    }
+   },
+   "extra": {
+    "desktop": {
+     "off scene not loaded before open": true,
+     "on scene not loaded before open": true,
+     "keyboard rotates": true,
+     "completion mid-drag keeps focus": true,
+     "middrag scene removed": true,
+     "middrag Pdf download": true,
+     "middrag Docx download": true,
+     "middrag no horizontal overflow": true,
+     "cost off/on": true,
+     "reduced motion starts paused": true,
+     "no page errors or 5xx": true
+    },
+    "mobile": {
+     "off scene not loaded before open": true,
+     "on scene not loaded before open": true,
+     "keyboard rotates": true,
+     "completion mid-drag keeps focus": true,
+     "middrag scene removed": true,
+     "middrag Pdf download": true,
+     "middrag Docx download": true,
+     "middrag no horizontal overflow": true,
+     "cost off/on": true,
+     "reduced motion starts paused": true,
+     "no page errors or 5xx": true
+    }
+   }
+  },
+  "sparseSample": {
+   "moves": {
+    "mini-12": 0,
+    "mini-13": 0,
+    "mini-14": 0,
+    "mini-15": 0,
+    "mini-16": 0,
+    "mini-17": 0,
+    "caseStudy-6": 0,
+    "caseStudy-7": 0,
+    "caseStudy-8": 0,
+    "caseStudy-9": 0,
+    "caseStudy-10": 0,
+    "caseStudy-11": 0,
+    "seminar-9": 0
+   },
+   "rows": [
+    {
+     "kind": "mini",
+     "pages": 12,
+     "style": "modern",
+     "page": 8,
+     "name": "Introduction",
+     "fill": 90.92,
+     "lead": 15.4,
+     "gap": 7,
+     "load": 478,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "triangle"
+     ],
+     "words": 193
+    },
+    {
+     "kind": "mini",
+     "pages": 12,
+     "style": "modern",
+     "page": 9,
+     "name": "Literature Review",
+     "fill": 91.59,
+     "lead": 14.8,
+     "gap": 6,
+     "load": 500,
+     "first": "h",
+     "last": "fig",
+     "figs": [
+      "wave"
+     ],
+     "words": 201
+    },
+    {
+     "kind": "mini",
+     "pages": 12,
+     "style": "modern",
+     "page": 10,
+     "name": "Trigonometric Models in Engineering",
+     "fill": 90.73,
+     "lead": 16.5,
+     "gap": 9.5,
+     "load": 524,
+     "first": "h",
+     "last": "p",
+     "figs": [],
+     "words": 282
+    },
+    {
+     "kind": "mini",
+     "pages": 12,
+     "style": "modern",
+     "page": 11,
+     "name": "Operation and Analysis",
+     "fill": 91.85,
+     "lead": 14.8,
+     "gap": 6,
+     "load": 502,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "tower"
+     ],
+     "words": 167
+    },
+    {
+     "kind": "mini",
+     "pages": 12,
+     "style": "modern",
+     "page": 12,
+     "name": "Conclusion",
+     "fill": 90.81,
+     "lead": 19.0,
+     "gap": 15,
+     "load": 310,
+     "first": "p",
+     "last": "ref",
+     "figs": [],
+     "words": 238
+    },
+    {
+     "kind": "mini",
+     "pages": 12,
+     "style": "classic",
+     "page": 8,
+     "name": "Introduction",
+     "fill": 92.76,
+     "lead": 16.5,
+     "gap": 9.5,
+     "load": 478,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "triangle"
+     ],
+     "words": 193
+    },
+    {
+     "kind": "mini",
+     "pages": 12,
+     "style": "classic",
+     "page": 9,
+     "name": "Literature Review",
+     "fill": 90.76,
+     "lead": 15.4,
+     "gap": 7,
+     "load": 500,
+     "first": "h",
+     "last": "fig",
+     "figs": [
+      "wave"
+     ],
+     "words": 201
+    },
+    {
+     "kind": "mini",
+     "pages": 12,
+     "style": "classic",
+     "page": 10,
+     "name": "Trigonometric Models in Engineering",
+     "fill": 90.66,
+     "lead": 17.0,
+     "gap": 11,
+     "load": 524,
+     "first": "h",
+     "last": "p",
+     "figs": [],
+     "words": 282
+    },
+    {
+     "kind": "mini",
+     "pages": 12,
+     "style": "classic",
+     "page": 11,
+     "name": "Operation and Analysis",
+     "fill": 90.82,
+     "lead": 15.4,
+     "gap": 7,
+     "load": 502,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "tower"
+     ],
+     "words": 167
+    },
+    {
+     "kind": "mini",
+     "pages": 12,
+     "style": "classic",
+     "page": 12,
+     "name": "Conclusion",
+     "fill": 92.41,
+     "lead": 19.4,
+     "gap": 16,
+     "load": 310,
+     "first": "p",
+     "last": "ref",
+     "figs": [],
+     "words": 238
+    },
+    {
+     "kind": "mini",
+     "pages": 12,
+     "style": "original",
+     "page": 8,
+     "name": "Introduction",
+     "fill": 91.42,
+     "lead": 16.5,
+     "gap": 9.5,
+     "load": 478,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "triangle"
+     ],
+     "words": 193
+    },
+    {
+     "kind": "mini",
+     "pages": 12,
+     "style": "original",
+     "page": 9,
+     "name": "Literature Review",
+     "fill": 91.89,
+     "lead": 16.0,
+     "gap": 8,
+     "load": 500,
+     "first": "h",
+     "last": "fig",
+     "figs": [
+      "wave"
+     ],
+     "words": 201
+    },
+    {
+     "kind": "mini",
+     "pages": 12,
+     "style": "original",
+     "page": 10,
+     "name": "Trigonometric Models in Engineering",
+     "fill": 93.01,
+     "lead": 17.5,
+     "gap": 12.5,
+     "load": 524,
+     "first": "h",
+     "last": "p",
+     "figs": [],
+     "words": 282
+    },
+    {
+     "kind": "mini",
+     "pages": 12,
+     "style": "original",
+     "page": 11,
+     "name": "Operation and Analysis",
+     "fill": 91.76,
+     "lead": 16.0,
+     "gap": 8,
+     "load": 502,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "tower"
+     ],
+     "words": 167
+    },
+    {
+     "kind": "mini",
+     "pages": 12,
+     "style": "original",
+     "page": 12,
+     "name": "Conclusion",
+     "fill": 91.07,
+     "lead": 19.4,
+     "gap": 16,
+     "load": 310,
+     "first": "p",
+     "last": "ref",
+     "figs": [],
+     "words": 238
+    },
+    {
+     "kind": "mini",
+     "pages": 13,
+     "style": "modern",
+     "page": 9,
+     "name": "Introduction",
+     "fill": 90.92,
+     "lead": 15.4,
+     "gap": 7,
+     "load": 478,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "triangle"
+     ],
+     "words": 193
+    },
+    {
+     "kind": "mini",
+     "pages": 13,
+     "style": "modern",
+     "page": 10,
+     "name": "Literature Review",
+     "fill": 91.59,
+     "lead": 14.8,
+     "gap": 6,
+     "load": 500,
+     "first": "h",
+     "last": "fig",
+     "figs": [
+      "wave"
+     ],
+     "words": 201
+    },
+    {
+     "kind": "mini",
+     "pages": 13,
+     "style": "modern",
+     "page": 11,
+     "name": "Trigonometric Models in Engineering",
+     "fill": 90.73,
+     "lead": 16.5,
+     "gap": 9.5,
+     "load": 524,
+     "first": "h",
+     "last": "p",
+     "figs": [],
+     "words": 282
+    },
+    {
+     "kind": "mini",
+     "pages": 13,
+     "style": "modern",
+     "page": 12,
+     "name": "Operation and Analysis",
+     "fill": 91.85,
+     "lead": 14.8,
+     "gap": 6,
+     "load": 502,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "tower"
+     ],
+     "words": 167
+    },
+    {
+     "kind": "mini",
+     "pages": 13,
+     "style": "modern",
+     "page": 13,
+     "name": "Conclusion",
+     "fill": 90.81,
+     "lead": 19.0,
+     "gap": 15,
+     "load": 310,
+     "first": "p",
+     "last": "ref",
+     "figs": [],
+     "words": 238
+    },
+    {
+     "kind": "mini",
+     "pages": 13,
+     "style": "classic",
+     "page": 9,
+     "name": "Introduction",
+     "fill": 92.76,
+     "lead": 16.5,
+     "gap": 9.5,
+     "load": 478,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "triangle"
+     ],
+     "words": 193
+    },
+    {
+     "kind": "mini",
+     "pages": 13,
+     "style": "classic",
+     "page": 10,
+     "name": "Literature Review",
+     "fill": 90.76,
+     "lead": 15.4,
+     "gap": 7,
+     "load": 500,
+     "first": "h",
+     "last": "fig",
+     "figs": [
+      "wave"
+     ],
+     "words": 201
+    },
+    {
+     "kind": "mini",
+     "pages": 13,
+     "style": "classic",
+     "page": 11,
+     "name": "Trigonometric Models in Engineering",
+     "fill": 90.66,
+     "lead": 17.0,
+     "gap": 11,
+     "load": 524,
+     "first": "h",
+     "last": "p",
+     "figs": [],
+     "words": 282
+    },
+    {
+     "kind": "mini",
+     "pages": 13,
+     "style": "classic",
+     "page": 12,
+     "name": "Operation and Analysis",
+     "fill": 90.82,
+     "lead": 15.4,
+     "gap": 7,
+     "load": 502,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "tower"
+     ],
+     "words": 167
+    },
+    {
+     "kind": "mini",
+     "pages": 13,
+     "style": "classic",
+     "page": 13,
+     "name": "Conclusion",
+     "fill": 92.41,
+     "lead": 19.4,
+     "gap": 16,
+     "load": 310,
+     "first": "p",
+     "last": "ref",
+     "figs": [],
+     "words": 238
+    },
+    {
+     "kind": "mini",
+     "pages": 13,
+     "style": "original",
+     "page": 9,
+     "name": "Introduction",
+     "fill": 91.42,
+     "lead": 16.5,
+     "gap": 9.5,
+     "load": 478,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "triangle"
+     ],
+     "words": 193
+    },
+    {
+     "kind": "mini",
+     "pages": 13,
+     "style": "original",
+     "page": 10,
+     "name": "Literature Review",
+     "fill": 91.89,
+     "lead": 16.0,
+     "gap": 8,
+     "load": 500,
+     "first": "h",
+     "last": "fig",
+     "figs": [
+      "wave"
+     ],
+     "words": 201
+    },
+    {
+     "kind": "mini",
+     "pages": 13,
+     "style": "original",
+     "page": 11,
+     "name": "Trigonometric Models in Engineering",
+     "fill": 93.01,
+     "lead": 17.5,
+     "gap": 12.5,
+     "load": 524,
+     "first": "h",
+     "last": "p",
+     "figs": [],
+     "words": 282
+    },
+    {
+     "kind": "mini",
+     "pages": 13,
+     "style": "original",
+     "page": 12,
+     "name": "Operation and Analysis",
+     "fill": 91.76,
+     "lead": 16.0,
+     "gap": 8,
+     "load": 502,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "tower"
+     ],
+     "words": 167
+    },
+    {
+     "kind": "mini",
+     "pages": 13,
+     "style": "original",
+     "page": 13,
+     "name": "Conclusion",
+     "fill": 91.07,
+     "lead": 19.4,
+     "gap": 16,
+     "load": 310,
+     "first": "p",
+     "last": "ref",
+     "figs": [],
+     "words": 238
+    },
+    {
+     "kind": "mini",
+     "pages": 14,
+     "style": "modern",
+     "page": 9,
+     "name": "Introduction",
+     "fill": 90.92,
+     "lead": 15.4,
+     "gap": 7,
+     "load": 478,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "triangle"
+     ],
+     "words": 193
+    },
+    {
+     "kind": "mini",
+     "pages": 14,
+     "style": "modern",
+     "page": 10,
+     "name": "Literature Review",
+     "fill": 91.59,
+     "lead": 14.8,
+     "gap": 6,
+     "load": 500,
+     "first": "h",
+     "last": "fig",
+     "figs": [
+      "wave"
+     ],
+     "words": 201
+    },
+    {
+     "kind": "mini",
+     "pages": 14,
+     "style": "modern",
+     "page": 11,
+     "name": "Trigonometric Models in Engineering",
+     "fill": 90.73,
+     "lead": 16.5,
+     "gap": 9.5,
+     "load": 524,
+     "first": "h",
+     "last": "p",
+     "figs": [],
+     "words": 282
+    },
+    {
+     "kind": "mini",
+     "pages": 14,
+     "style": "modern",
+     "page": 12,
+     "name": "Operation and Analysis",
+     "fill": 91.14,
+     "lead": 18.5,
+     "gap": 14.5,
+     "load": 418,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "tower"
+     ],
+     "words": 137
+    },
+    {
+     "kind": "mini",
+     "pages": 14,
+     "style": "modern",
+     "page": 13,
+     "name": "Operation and Analysis",
+     "fill": 90.71,
+     "lead": 19.0,
+     "gap": 15,
+     "load": 412,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "sensitivity"
+     ],
+     "words": 193
+    },
+    {
+     "kind": "mini",
+     "pages": 14,
+     "style": "modern",
+     "page": 14,
+     "name": "Conclusion",
+     "fill": 90.81,
+     "lead": 19.0,
+     "gap": 15,
+     "load": 310,
+     "first": "p",
+     "last": "ref",
+     "figs": [],
+     "words": 238
+    },
+    {
+     "kind": "mini",
+     "pages": 14,
+     "style": "classic",
+     "page": 9,
+     "name": "Introduction",
+     "fill": 92.76,
+     "lead": 16.5,
+     "gap": 9.5,
+     "load": 478,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "triangle"
+     ],
+     "words": 193
+    },
+    {
+     "kind": "mini",
+     "pages": 14,
+     "style": "classic",
+     "page": 10,
+     "name": "Literature Review",
+     "fill": 90.76,
+     "lead": 15.4,
+     "gap": 7,
+     "load": 500,
+     "first": "h",
+     "last": "fig",
+     "figs": [
+      "wave"
+     ],
+     "words": 201
+    },
+    {
+     "kind": "mini",
+     "pages": 14,
+     "style": "classic",
+     "page": 11,
+     "name": "Trigonometric Models in Engineering",
+     "fill": 90.66,
+     "lead": 17.0,
+     "gap": 11,
+     "load": 524,
+     "first": "h",
+     "last": "p",
+     "figs": [],
+     "words": 282
+    },
+    {
+     "kind": "mini",
+     "pages": 14,
+     "style": "classic",
+     "page": 12,
+     "name": "Operation and Analysis",
+     "fill": 92.03,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 418,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "tower"
+     ],
+     "words": 137
+    },
+    {
+     "kind": "mini",
+     "pages": 14,
+     "style": "classic",
+     "page": 13,
+     "name": "Operation and Analysis",
+     "fill": 90.83,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 412,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "sensitivity"
+     ],
+     "words": 193
+    },
+    {
+     "kind": "mini",
+     "pages": 14,
+     "style": "classic",
+     "page": 14,
+     "name": "Conclusion",
+     "fill": 92.41,
+     "lead": 19.4,
+     "gap": 16,
+     "load": 310,
+     "first": "p",
+     "last": "ref",
+     "figs": [],
+     "words": 238
+    },
+    {
+     "kind": "mini",
+     "pages": 14,
+     "style": "original",
+     "page": 9,
+     "name": "Introduction",
+     "fill": 91.42,
+     "lead": 16.5,
+     "gap": 9.5,
+     "load": 478,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "triangle"
+     ],
+     "words": 193
+    },
+    {
+     "kind": "mini",
+     "pages": 14,
+     "style": "original",
+     "page": 10,
+     "name": "Literature Review",
+     "fill": 91.89,
+     "lead": 16.0,
+     "gap": 8,
+     "load": 500,
+     "first": "h",
+     "last": "fig",
+     "figs": [
+      "wave"
+     ],
+     "words": 201
+    },
+    {
+     "kind": "mini",
+     "pages": 14,
+     "style": "original",
+     "page": 11,
+     "name": "Trigonometric Models in Engineering",
+     "fill": 93.01,
+     "lead": 17.5,
+     "gap": 12.5,
+     "load": 524,
+     "first": "h",
+     "last": "p",
+     "figs": [],
+     "words": 282
+    },
+    {
+     "kind": "mini",
+     "pages": 14,
+     "style": "original",
+     "page": 12,
+     "name": "Operation and Analysis",
+     "fill": 90.7,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 418,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "tower"
+     ],
+     "words": 137
+    },
+    {
+     "kind": "mini",
+     "pages": 14,
+     "style": "original",
+     "page": 13,
+     "name": "Operation and Analysis",
+     "fill": 89.49,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 412,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "sensitivity"
+     ],
+     "words": 193
+    },
+    {
+     "kind": "mini",
+     "pages": 14,
+     "style": "original",
+     "page": 14,
+     "name": "Conclusion",
+     "fill": 91.07,
+     "lead": 19.4,
+     "gap": 16,
+     "load": 310,
+     "first": "p",
+     "last": "ref",
+     "figs": [],
+     "words": 238
+    },
+    {
+     "kind": "mini",
+     "pages": 15,
+     "style": "modern",
+     "page": 9,
+     "name": "Introduction",
+     "fill": 90.92,
+     "lead": 15.4,
+     "gap": 7,
+     "load": 478,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "triangle"
+     ],
+     "words": 193
+    },
+    {
+     "kind": "mini",
+     "pages": 15,
+     "style": "modern",
+     "page": 10,
+     "name": "Literature Review",
+     "fill": 91.59,
+     "lead": 14.8,
+     "gap": 6,
+     "load": 500,
+     "first": "h",
+     "last": "fig",
+     "figs": [
+      "wave"
+     ],
+     "words": 201
+    },
+    {
+     "kind": "mini",
+     "pages": 15,
+     "style": "modern",
+     "page": 11,
+     "name": "Trigonometric Models in Engineering",
+     "fill": 87.48,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 417,
+     "first": "h",
+     "last": "p",
+     "figs": [],
+     "words": 162
+    },
+    {
+     "kind": "mini",
+     "pages": 15,
+     "style": "modern",
+     "page": 12,
+     "name": "Trigonometric Models in Engineering",
+     "fill": 91.74,
+     "lead": 18.0,
+     "gap": 14,
+     "load": 430,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "period"
+     ],
+     "words": 163
+    },
+    {
+     "kind": "mini",
+     "pages": 15,
+     "style": "modern",
+     "page": 13,
+     "name": "Operation and Analysis",
+     "fill": 91.14,
+     "lead": 18.5,
+     "gap": 14.5,
+     "load": 418,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "tower"
+     ],
+     "words": 137
+    },
+    {
+     "kind": "mini",
+     "pages": 15,
+     "style": "modern",
+     "page": 14,
+     "name": "Operation and Analysis",
+     "fill": 90.71,
+     "lead": 19.0,
+     "gap": 15,
+     "load": 412,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "sensitivity"
+     ],
+     "words": 193
+    },
+    {
+     "kind": "mini",
+     "pages": 15,
+     "style": "modern",
+     "page": 15,
+     "name": "Conclusion",
+     "fill": 90.81,
+     "lead": 19.0,
+     "gap": 15,
+     "load": 310,
+     "first": "p",
+     "last": "ref",
+     "figs": [],
+     "words": 238
+    },
+    {
+     "kind": "mini",
+     "pages": 15,
+     "style": "classic",
+     "page": 9,
+     "name": "Introduction",
+     "fill": 92.76,
+     "lead": 16.5,
+     "gap": 9.5,
+     "load": 478,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "triangle"
+     ],
+     "words": 193
+    },
+    {
+     "kind": "mini",
+     "pages": 15,
+     "style": "classic",
+     "page": 10,
+     "name": "Literature Review",
+     "fill": 90.76,
+     "lead": 15.4,
+     "gap": 7,
+     "load": 500,
+     "first": "h",
+     "last": "fig",
+     "figs": [
+      "wave"
+     ],
+     "words": 201
+    },
+    {
+     "kind": "mini",
+     "pages": 15,
+     "style": "classic",
+     "page": 11,
+     "name": "Trigonometric Models in Engineering",
+     "fill": 84.01,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 417,
+     "first": "h",
+     "last": "p",
+     "figs": [],
+     "words": 162
+    },
+    {
+     "kind": "mini",
+     "pages": 15,
+     "style": "classic",
+     "page": 12,
+     "name": "Trigonometric Models in Engineering",
+     "fill": 91.36,
+     "lead": 18.5,
+     "gap": 14.5,
+     "load": 430,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "period"
+     ],
+     "words": 163
+    },
+    {
+     "kind": "mini",
+     "pages": 15,
+     "style": "classic",
+     "page": 13,
+     "name": "Operation and Analysis",
+     "fill": 92.03,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 418,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "tower"
+     ],
+     "words": 137
+    },
+    {
+     "kind": "mini",
+     "pages": 15,
+     "style": "classic",
+     "page": 14,
+     "name": "Operation and Analysis",
+     "fill": 90.83,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 412,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "sensitivity"
+     ],
+     "words": 193
+    },
+    {
+     "kind": "mini",
+     "pages": 15,
+     "style": "classic",
+     "page": 15,
+     "name": "Conclusion",
+     "fill": 92.41,
+     "lead": 19.4,
+     "gap": 16,
+     "load": 310,
+     "first": "p",
+     "last": "ref",
+     "figs": [],
+     "words": 238
+    },
+    {
+     "kind": "mini",
+     "pages": 15,
+     "style": "original",
+     "page": 9,
+     "name": "Introduction",
+     "fill": 91.42,
+     "lead": 16.5,
+     "gap": 9.5,
+     "load": 478,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "triangle"
+     ],
+     "words": 193
+    },
+    {
+     "kind": "mini",
+     "pages": 15,
+     "style": "original",
+     "page": 10,
+     "name": "Literature Review",
+     "fill": 91.89,
+     "lead": 16.0,
+     "gap": 8,
+     "load": 500,
+     "first": "h",
+     "last": "fig",
+     "figs": [
+      "wave"
+     ],
+     "words": 201
+    },
+    {
+     "kind": "mini",
+     "pages": 15,
+     "style": "original",
+     "page": 11,
+     "name": "Trigonometric Models in Engineering",
+     "fill": 82.92,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 417,
+     "first": "h",
+     "last": "p",
+     "figs": [],
+     "words": 162
+    },
+    {
+     "kind": "mini",
+     "pages": 15,
+     "style": "original",
+     "page": 12,
+     "name": "Trigonometric Models in Engineering",
+     "fill": 90.5,
+     "lead": 19.4,
+     "gap": 16,
+     "load": 430,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "period"
+     ],
+     "words": 163
+    },
+    {
+     "kind": "mini",
+     "pages": 15,
+     "style": "original",
+     "page": 13,
+     "name": "Operation and Analysis",
+     "fill": 90.7,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 418,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "tower"
+     ],
+     "words": 137
+    },
+    {
+     "kind": "mini",
+     "pages": 15,
+     "style": "original",
+     "page": 14,
+     "name": "Operation and Analysis",
+     "fill": 89.49,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 412,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "sensitivity"
+     ],
+     "words": 193
+    },
+    {
+     "kind": "mini",
+     "pages": 15,
+     "style": "original",
+     "page": 15,
+     "name": "Conclusion",
+     "fill": 91.07,
+     "lead": 19.4,
+     "gap": 16,
+     "load": 310,
+     "first": "p",
+     "last": "ref",
+     "figs": [],
+     "words": 238
+    },
+    {
+     "kind": "mini",
+     "pages": 16,
+     "style": "modern",
+     "page": 9,
+     "name": "Introduction",
+     "fill": 91.3,
+     "lead": 19.4,
+     "gap": 16,
+     "load": 393,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "triangle"
+     ],
+     "words": 148
+    },
+    {
+     "kind": "mini",
+     "pages": 16,
+     "style": "modern",
+     "page": 10,
+     "name": "Introduction",
+     "fill": 83.09,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 387,
+     "first": "h",
+     "last": "p",
+     "figs": [],
+     "words": 120
+    },
+    {
+     "kind": "mini",
+     "pages": 16,
+     "style": "modern",
+     "page": 11,
+     "name": "Literature Review",
+     "fill": 91.59,
+     "lead": 14.8,
+     "gap": 6,
+     "load": 500,
+     "first": "h",
+     "last": "fig",
+     "figs": [
+      "wave"
+     ],
+     "words": 201
+    },
+    {
+     "kind": "mini",
+     "pages": 16,
+     "style": "modern",
+     "page": 12,
+     "name": "Trigonometric Models in Engineering",
+     "fill": 87.48,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 417,
+     "first": "h",
+     "last": "p",
+     "figs": [],
+     "words": 162
+    },
+    {
+     "kind": "mini",
+     "pages": 16,
+     "style": "modern",
+     "page": 13,
+     "name": "Trigonometric Models in Engineering",
+     "fill": 91.74,
+     "lead": 18.0,
+     "gap": 14,
+     "load": 430,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "period"
+     ],
+     "words": 163
+    },
+    {
+     "kind": "mini",
+     "pages": 16,
+     "style": "modern",
+     "page": 14,
+     "name": "Operation and Analysis",
+     "fill": 91.14,
+     "lead": 18.5,
+     "gap": 14.5,
+     "load": 418,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "tower"
+     ],
+     "words": 137
+    },
+    {
+     "kind": "mini",
+     "pages": 16,
+     "style": "modern",
+     "page": 15,
+     "name": "Operation and Analysis",
+     "fill": 90.71,
+     "lead": 19.0,
+     "gap": 15,
+     "load": 412,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "sensitivity"
+     ],
+     "words": 193
+    },
+    {
+     "kind": "mini",
+     "pages": 16,
+     "style": "modern",
+     "page": 16,
+     "name": "Conclusion",
+     "fill": 90.81,
+     "lead": 19.0,
+     "gap": 15,
+     "load": 310,
+     "first": "p",
+     "last": "ref",
+     "figs": [],
+     "words": 238
+    },
+    {
+     "kind": "mini",
+     "pages": 16,
+     "style": "classic",
+     "page": 9,
+     "name": "Introduction",
+     "fill": 89.71,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 393,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "triangle"
+     ],
+     "words": 148
+    },
+    {
+     "kind": "mini",
+     "pages": 16,
+     "style": "classic",
+     "page": 10,
+     "name": "Introduction",
+     "fill": 79.93,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 387,
+     "first": "h",
+     "last": "p",
+     "figs": [],
+     "words": 120
+    },
+    {
+     "kind": "mini",
+     "pages": 16,
+     "style": "classic",
+     "page": 11,
+     "name": "Literature Review",
+     "fill": 90.76,
+     "lead": 15.4,
+     "gap": 7,
+     "load": 500,
+     "first": "h",
+     "last": "fig",
+     "figs": [
+      "wave"
+     ],
+     "words": 201
+    },
+    {
+     "kind": "mini",
+     "pages": 16,
+     "style": "classic",
+     "page": 12,
+     "name": "Trigonometric Models in Engineering",
+     "fill": 84.01,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 417,
+     "first": "h",
+     "last": "p",
+     "figs": [],
+     "words": 162
+    },
+    {
+     "kind": "mini",
+     "pages": 16,
+     "style": "classic",
+     "page": 13,
+     "name": "Trigonometric Models in Engineering",
+     "fill": 91.36,
+     "lead": 18.5,
+     "gap": 14.5,
+     "load": 430,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "period"
+     ],
+     "words": 163
+    },
+    {
+     "kind": "mini",
+     "pages": 16,
+     "style": "classic",
+     "page": 14,
+     "name": "Operation and Analysis",
+     "fill": 92.03,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 418,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "tower"
+     ],
+     "words": 137
+    },
+    {
+     "kind": "mini",
+     "pages": 16,
+     "style": "classic",
+     "page": 15,
+     "name": "Operation and Analysis",
+     "fill": 90.83,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 412,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "sensitivity"
+     ],
+     "words": 193
+    },
+    {
+     "kind": "mini",
+     "pages": 16,
+     "style": "classic",
+     "page": 16,
+     "name": "Conclusion",
+     "fill": 92.41,
+     "lead": 19.4,
+     "gap": 16,
+     "load": 310,
+     "first": "p",
+     "last": "ref",
+     "figs": [],
+     "words": 238
+    },
+    {
+     "kind": "mini",
+     "pages": 16,
+     "style": "original",
+     "page": 9,
+     "name": "Introduction",
+     "fill": 88.37,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 393,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "triangle"
+     ],
+     "words": 148
+    },
+    {
+     "kind": "mini",
+     "pages": 16,
+     "style": "original",
+     "page": 10,
+     "name": "Introduction",
+     "fill": 78.59,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 387,
+     "first": "h",
+     "last": "p",
+     "figs": [],
+     "words": 120
+    },
+    {
+     "kind": "mini",
+     "pages": 16,
+     "style": "original",
+     "page": 11,
+     "name": "Literature Review",
+     "fill": 91.89,
+     "lead": 16.0,
+     "gap": 8,
+     "load": 500,
+     "first": "h",
+     "last": "fig",
+     "figs": [
+      "wave"
+     ],
+     "words": 201
+    },
+    {
+     "kind": "mini",
+     "pages": 16,
+     "style": "original",
+     "page": 12,
+     "name": "Trigonometric Models in Engineering",
+     "fill": 82.92,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 417,
+     "first": "h",
+     "last": "p",
+     "figs": [],
+     "words": 162
+    },
+    {
+     "kind": "mini",
+     "pages": 16,
+     "style": "original",
+     "page": 13,
+     "name": "Trigonometric Models in Engineering",
+     "fill": 90.5,
+     "lead": 19.4,
+     "gap": 16,
+     "load": 430,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "period"
+     ],
+     "words": 163
+    },
+    {
+     "kind": "mini",
+     "pages": 16,
+     "style": "original",
+     "page": 14,
+     "name": "Operation and Analysis",
+     "fill": 90.7,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 418,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "tower"
+     ],
+     "words": 137
+    },
+    {
+     "kind": "mini",
+     "pages": 16,
+     "style": "original",
+     "page": 15,
+     "name": "Operation and Analysis",
+     "fill": 89.49,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 412,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "sensitivity"
+     ],
+     "words": 193
+    },
+    {
+     "kind": "mini",
+     "pages": 16,
+     "style": "original",
+     "page": 16,
+     "name": "Conclusion",
+     "fill": 91.07,
+     "lead": 19.4,
+     "gap": 16,
+     "load": 310,
+     "first": "p",
+     "last": "ref",
+     "figs": [],
+     "words": 238
+    },
+    {
+     "kind": "mini",
+     "pages": 17,
+     "style": "modern",
+     "page": 9,
+     "name": "Introduction",
+     "fill": 91.3,
+     "lead": 19.4,
+     "gap": 16,
+     "load": 393,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "triangle"
+     ],
+     "words": 148
+    },
+    {
+     "kind": "mini",
+     "pages": 17,
+     "style": "modern",
+     "page": 10,
+     "name": "Introduction",
+     "fill": 83.09,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 387,
+     "first": "h",
+     "last": "p",
+     "figs": [],
+     "words": 120
+    },
+    {
+     "kind": "mini",
+     "pages": 17,
+     "style": "modern",
+     "page": 11,
+     "name": "Literature Review",
+     "fill": 87.87,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 366,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "circle"
+     ],
+     "words": 157
+    },
+    {
+     "kind": "mini",
+     "pages": 17,
+     "style": "modern",
+     "page": 12,
+     "name": "Literature Review",
+     "fill": 90.24,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 387,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "wave"
+     ],
+     "words": 142
+    },
+    {
+     "kind": "mini",
+     "pages": 17,
+     "style": "modern",
+     "page": 13,
+     "name": "Trigonometric Models in Engineering",
+     "fill": 87.48,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 417,
+     "first": "h",
+     "last": "p",
+     "figs": [],
+     "words": 162
+    },
+    {
+     "kind": "mini",
+     "pages": 17,
+     "style": "modern",
+     "page": 14,
+     "name": "Trigonometric Models in Engineering",
+     "fill": 91.74,
+     "lead": 18.0,
+     "gap": 14,
+     "load": 430,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "period"
+     ],
+     "words": 163
+    },
+    {
+     "kind": "mini",
+     "pages": 17,
+     "style": "modern",
+     "page": 15,
+     "name": "Operation and Analysis",
+     "fill": 91.14,
+     "lead": 18.5,
+     "gap": 14.5,
+     "load": 418,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "tower"
+     ],
+     "words": 137
+    },
+    {
+     "kind": "mini",
+     "pages": 17,
+     "style": "modern",
+     "page": 16,
+     "name": "Operation and Analysis",
+     "fill": 90.71,
+     "lead": 19.0,
+     "gap": 15,
+     "load": 412,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "sensitivity"
+     ],
+     "words": 193
+    },
+    {
+     "kind": "mini",
+     "pages": 17,
+     "style": "modern",
+     "page": 17,
+     "name": "Conclusion",
+     "fill": 90.81,
+     "lead": 19.0,
+     "gap": 15,
+     "load": 310,
+     "first": "p",
+     "last": "ref",
+     "figs": [],
+     "words": 238
+    },
+    {
+     "kind": "mini",
+     "pages": 17,
+     "style": "classic",
+     "page": 9,
+     "name": "Introduction",
+     "fill": 89.71,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 393,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "triangle"
+     ],
+     "words": 148
+    },
+    {
+     "kind": "mini",
+     "pages": 17,
+     "style": "classic",
+     "page": 10,
+     "name": "Introduction",
+     "fill": 79.93,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 387,
+     "first": "h",
+     "last": "p",
+     "figs": [],
+     "words": 120
+    },
+    {
+     "kind": "mini",
+     "pages": 17,
+     "style": "classic",
+     "page": 11,
+     "name": "Literature Review",
+     "fill": 84.64,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 366,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "circle"
+     ],
+     "words": 157
+    },
+    {
+     "kind": "mini",
+     "pages": 17,
+     "style": "classic",
+     "page": 12,
+     "name": "Literature Review",
+     "fill": 86.97,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 387,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "wave"
+     ],
+     "words": 142
+    },
+    {
+     "kind": "mini",
+     "pages": 17,
+     "style": "classic",
+     "page": 13,
+     "name": "Trigonometric Models in Engineering",
+     "fill": 84.01,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 417,
+     "first": "h",
+     "last": "p",
+     "figs": [],
+     "words": 162
+    },
+    {
+     "kind": "mini",
+     "pages": 17,
+     "style": "classic",
+     "page": 14,
+     "name": "Trigonometric Models in Engineering",
+     "fill": 91.36,
+     "lead": 18.5,
+     "gap": 14.5,
+     "load": 430,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "period"
+     ],
+     "words": 163
+    },
+    {
+     "kind": "mini",
+     "pages": 17,
+     "style": "classic",
+     "page": 15,
+     "name": "Operation and Analysis",
+     "fill": 92.03,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 418,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "tower"
+     ],
+     "words": 137
+    },
+    {
+     "kind": "mini",
+     "pages": 17,
+     "style": "classic",
+     "page": 16,
+     "name": "Operation and Analysis",
+     "fill": 90.83,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 412,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "sensitivity"
+     ],
+     "words": 193
+    },
+    {
+     "kind": "mini",
+     "pages": 17,
+     "style": "classic",
+     "page": 17,
+     "name": "Conclusion",
+     "fill": 92.41,
+     "lead": 19.4,
+     "gap": 16,
+     "load": 310,
+     "first": "p",
+     "last": "ref",
+     "figs": [],
+     "words": 238
+    },
+    {
+     "kind": "mini",
+     "pages": 17,
+     "style": "original",
+     "page": 9,
+     "name": "Introduction",
+     "fill": 88.37,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 393,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "triangle"
+     ],
+     "words": 148
+    },
+    {
+     "kind": "mini",
+     "pages": 17,
+     "style": "original",
+     "page": 10,
+     "name": "Introduction",
+     "fill": 78.59,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 387,
+     "first": "h",
+     "last": "p",
+     "figs": [],
+     "words": 120
+    },
+    {
+     "kind": "mini",
+     "pages": 17,
+     "style": "original",
+     "page": 11,
+     "name": "Literature Review",
+     "fill": 83.3,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 366,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "circle"
+     ],
+     "words": 157
+    },
+    {
+     "kind": "mini",
+     "pages": 17,
+     "style": "original",
+     "page": 12,
+     "name": "Literature Review",
+     "fill": 85.63,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 387,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "wave"
+     ],
+     "words": 142
+    },
+    {
+     "kind": "mini",
+     "pages": 17,
+     "style": "original",
+     "page": 13,
+     "name": "Trigonometric Models in Engineering",
+     "fill": 82.92,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 417,
+     "first": "h",
+     "last": "p",
+     "figs": [],
+     "words": 162
+    },
+    {
+     "kind": "mini",
+     "pages": 17,
+     "style": "original",
+     "page": 14,
+     "name": "Trigonometric Models in Engineering",
+     "fill": 90.5,
+     "lead": 19.4,
+     "gap": 16,
+     "load": 430,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "period"
+     ],
+     "words": 163
+    },
+    {
+     "kind": "mini",
+     "pages": 17,
+     "style": "original",
+     "page": 15,
+     "name": "Operation and Analysis",
+     "fill": 90.7,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 418,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "tower"
+     ],
+     "words": 137
+    },
+    {
+     "kind": "mini",
+     "pages": 17,
+     "style": "original",
+     "page": 16,
+     "name": "Operation and Analysis",
+     "fill": 89.49,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 412,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "sensitivity"
+     ],
+     "words": 193
+    },
+    {
+     "kind": "mini",
+     "pages": 17,
+     "style": "original",
+     "page": 17,
+     "name": "Conclusion",
+     "fill": 91.07,
+     "lead": 19.4,
+     "gap": 16,
+     "load": 310,
+     "first": "p",
+     "last": "ref",
+     "figs": [],
+     "words": 238
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 6,
+     "style": "modern",
+     "page": 2,
+     "name": "1. Introduction",
+     "fill": 92.07,
+     "lead": 16.5,
+     "gap": 8,
+     "load": 304,
+     "first": "p",
+     "last": "p",
+     "figs": [],
+     "words": 254
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 6,
+     "style": "modern",
+     "page": 3,
+     "name": "2. Background",
+     "fill": 84.52,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 395,
+     "first": "p",
+     "last": "p",
+     "figs": [],
+     "words": 154
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 6,
+     "style": "modern",
+     "page": 4,
+     "name": "6. Methodology",
+     "fill": 89.06,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 354,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "flow"
+     ],
+     "words": 153
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 6,
+     "style": "modern",
+     "page": 5,
+     "name": "7. Results & Benefits",
+     "fill": 92.43,
+     "lead": 18.0,
+     "gap": 14,
+     "load": 452,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "sensitivity"
+     ],
+     "words": 110
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 6,
+     "style": "classic",
+     "page": 2,
+     "name": "1. Introduction",
+     "fill": 93.12,
+     "lead": 17,
+     "gap": 9,
+     "load": 304,
+     "first": "p",
+     "last": "p",
+     "figs": [],
+     "words": 254
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 6,
+     "style": "classic",
+     "page": 3,
+     "name": "2. Background",
+     "fill": 83.98,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 395,
+     "first": "p",
+     "last": "p",
+     "figs": [],
+     "words": 154
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 6,
+     "style": "classic",
+     "page": 4,
+     "name": "6. Methodology",
+     "fill": 88.44,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 354,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "flow"
+     ],
+     "words": 153
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 6,
+     "style": "classic",
+     "page": 5,
+     "name": "7. Results & Benefits",
+     "fill": 91.76,
+     "lead": 18.0,
+     "gap": 14,
+     "load": 452,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "sensitivity"
+     ],
+     "words": 110
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 6,
+     "style": "original",
+     "page": 2,
+     "name": "1. Introduction",
+     "fill": 94.66,
+     "lead": 18,
+     "gap": 11,
+     "load": 304,
+     "first": "p",
+     "last": "p",
+     "figs": [],
+     "words": 254
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 6,
+     "style": "original",
+     "page": 3,
+     "name": "2. Background",
+     "fill": 82.64,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 395,
+     "first": "p",
+     "last": "p",
+     "figs": [],
+     "words": 154
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 6,
+     "style": "original",
+     "page": 4,
+     "name": "6. Methodology",
+     "fill": 87.11,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 354,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "flow"
+     ],
+     "words": 153
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 6,
+     "style": "original",
+     "page": 5,
+     "name": "7. Results & Benefits",
+     "fill": 91.39,
+     "lead": 18.5,
+     "gap": 14.5,
+     "load": 452,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "sensitivity"
+     ],
+     "words": 110
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 7,
+     "style": "modern",
+     "page": 2,
+     "name": "1. Introduction",
+     "fill": 92.07,
+     "lead": 16.5,
+     "gap": 8,
+     "load": 304,
+     "first": "p",
+     "last": "p",
+     "figs": [],
+     "words": 254
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 7,
+     "style": "modern",
+     "page": 3,
+     "name": "2. Background",
+     "fill": 92.47,
+     "lead": 18.5,
+     "gap": 14.5,
+     "load": 435,
+     "first": "p",
+     "last": "table",
+     "figs": [
+      "triangle"
+     ],
+     "words": 123
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 7,
+     "style": "modern",
+     "page": 4,
+     "name": "4. Objective",
+     "fill": 90.87,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 345,
+     "first": "p",
+     "last": "eq",
+     "figs": [
+      "flow"
+     ],
+     "words": 110
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 7,
+     "style": "modern",
+     "page": 5,
+     "name": "7. Results & Benefits",
+     "fill": 81.75,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 372,
+     "first": "h",
+     "last": "table",
+     "figs": [
+      "sensitivity"
+     ],
+     "words": 66
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 7,
+     "style": "modern",
+     "page": 6,
+     "name": "8. Challenges & Solutions",
+     "fill": 83.42,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 407,
+     "first": "table",
+     "last": "p",
+     "figs": [],
+     "words": 200
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 7,
+     "style": "classic",
+     "page": 2,
+     "name": "1. Introduction",
+     "fill": 93.12,
+     "lead": 17,
+     "gap": 9,
+     "load": 304,
+     "first": "p",
+     "last": "p",
+     "figs": [],
+     "words": 254
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 7,
+     "style": "classic",
+     "page": 3,
+     "name": "2. Background",
+     "fill": 91.8,
+     "lead": 18.5,
+     "gap": 14.5,
+     "load": 435,
+     "first": "p",
+     "last": "table",
+     "figs": [
+      "triangle"
+     ],
+     "words": 123
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 7,
+     "style": "classic",
+     "page": 4,
+     "name": "4. Objective",
+     "fill": 88.5,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 345,
+     "first": "p",
+     "last": "eq",
+     "figs": [
+      "flow"
+     ],
+     "words": 110
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 7,
+     "style": "classic",
+     "page": 5,
+     "name": "7. Results & Benefits",
+     "fill": 81.26,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 372,
+     "first": "h",
+     "last": "table",
+     "figs": [
+      "sensitivity"
+     ],
+     "words": 66
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 7,
+     "style": "classic",
+     "page": 6,
+     "name": "8. Challenges & Solutions",
+     "fill": 82.9,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 407,
+     "first": "table",
+     "last": "p",
+     "figs": [],
+     "words": 200
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 7,
+     "style": "original",
+     "page": 2,
+     "name": "1. Introduction",
+     "fill": 94.66,
+     "lead": 18,
+     "gap": 11,
+     "load": 304,
+     "first": "p",
+     "last": "p",
+     "figs": [],
+     "words": 254
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 7,
+     "style": "original",
+     "page": 3,
+     "name": "2. Background",
+     "fill": 91.48,
+     "lead": 19.0,
+     "gap": 15,
+     "load": 435,
+     "first": "p",
+     "last": "table",
+     "figs": [
+      "triangle"
+     ],
+     "words": 123
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 7,
+     "style": "original",
+     "page": 4,
+     "name": "4. Objective",
+     "fill": 87.16,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 345,
+     "first": "p",
+     "last": "eq",
+     "figs": [
+      "flow"
+     ],
+     "words": 110
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 7,
+     "style": "original",
+     "page": 5,
+     "name": "7. Results & Benefits",
+     "fill": 79.92,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 372,
+     "first": "h",
+     "last": "table",
+     "figs": [
+      "sensitivity"
+     ],
+     "words": 66
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 7,
+     "style": "original",
+     "page": 6,
+     "name": "8. Challenges & Solutions",
+     "fill": 81.56,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 407,
+     "first": "table",
+     "last": "p",
+     "figs": [],
+     "words": 200
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 8,
+     "style": "modern",
+     "page": 2,
+     "name": "1. Introduction",
+     "fill": 92.07,
+     "lead": 16.5,
+     "gap": 8,
+     "load": 304,
+     "first": "p",
+     "last": "p",
+     "figs": [],
+     "words": 254
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 8,
+     "style": "modern",
+     "page": 3,
+     "name": "2. Background",
+     "fill": 92.47,
+     "lead": 18.5,
+     "gap": 14.5,
+     "load": 435,
+     "first": "p",
+     "last": "table",
+     "figs": [
+      "triangle"
+     ],
+     "words": 123
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 8,
+     "style": "modern",
+     "page": 4,
+     "name": "4. Objective",
+     "fill": 91.22,
+     "lead": 18.5,
+     "gap": 14.5,
+     "load": 427,
+     "first": "p",
+     "last": "p",
+     "figs": [],
+     "words": 299
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 8,
+     "style": "modern",
+     "page": 5,
+     "name": "6. Methodology",
+     "fill": 89.06,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 354,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "flow"
+     ],
+     "words": 153
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 8,
+     "style": "modern",
+     "page": 6,
+     "name": "7. Results & Benefits",
+     "fill": 81.75,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 372,
+     "first": "h",
+     "last": "table",
+     "figs": [
+      "sensitivity"
+     ],
+     "words": 66
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 8,
+     "style": "modern",
+     "page": 7,
+     "name": "8. Challenges & Solutions",
+     "fill": 83.42,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 407,
+     "first": "table",
+     "last": "p",
+     "figs": [],
+     "words": 200
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 8,
+     "style": "classic",
+     "page": 2,
+     "name": "1. Introduction",
+     "fill": 93.12,
+     "lead": 17,
+     "gap": 9,
+     "load": 304,
+     "first": "p",
+     "last": "p",
+     "figs": [],
+     "words": 254
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 8,
+     "style": "classic",
+     "page": 3,
+     "name": "2. Background",
+     "fill": 91.8,
+     "lead": 18.5,
+     "gap": 14.5,
+     "load": 435,
+     "first": "p",
+     "last": "table",
+     "figs": [
+      "triangle"
+     ],
+     "words": 123
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 8,
+     "style": "classic",
+     "page": 4,
+     "name": "4. Objective",
+     "fill": 90.57,
+     "lead": 18.5,
+     "gap": 14.5,
+     "load": 427,
+     "first": "p",
+     "last": "p",
+     "figs": [],
+     "words": 299
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 8,
+     "style": "classic",
+     "page": 5,
+     "name": "6. Methodology",
+     "fill": 88.44,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 354,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "flow"
+     ],
+     "words": 153
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 8,
+     "style": "classic",
+     "page": 6,
+     "name": "7. Results & Benefits",
+     "fill": 81.26,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 372,
+     "first": "h",
+     "last": "table",
+     "figs": [
+      "sensitivity"
+     ],
+     "words": 66
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 8,
+     "style": "classic",
+     "page": 7,
+     "name": "8. Challenges & Solutions",
+     "fill": 82.9,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 407,
+     "first": "table",
+     "last": "p",
+     "figs": [],
+     "words": 200
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 8,
+     "style": "original",
+     "page": 2,
+     "name": "1. Introduction",
+     "fill": 94.66,
+     "lead": 18,
+     "gap": 11,
+     "load": 304,
+     "first": "p",
+     "last": "p",
+     "figs": [],
+     "words": 254
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 8,
+     "style": "original",
+     "page": 3,
+     "name": "2. Background",
+     "fill": 91.48,
+     "lead": 19.0,
+     "gap": 15,
+     "load": 435,
+     "first": "p",
+     "last": "table",
+     "figs": [
+      "triangle"
+     ],
+     "words": 123
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 8,
+     "style": "original",
+     "page": 4,
+     "name": "4. Objective",
+     "fill": 91.35,
+     "lead": 19.0,
+     "gap": 15,
+     "load": 427,
+     "first": "p",
+     "last": "p",
+     "figs": [],
+     "words": 299
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 8,
+     "style": "original",
+     "page": 5,
+     "name": "6. Methodology",
+     "fill": 87.11,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 354,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "flow"
+     ],
+     "words": 153
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 8,
+     "style": "original",
+     "page": 6,
+     "name": "7. Results & Benefits",
+     "fill": 79.92,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 372,
+     "first": "h",
+     "last": "table",
+     "figs": [
+      "sensitivity"
+     ],
+     "words": 66
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 8,
+     "style": "original",
+     "page": 7,
+     "name": "8. Challenges & Solutions",
+     "fill": 81.56,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 407,
+     "first": "table",
+     "last": "p",
+     "figs": [],
+     "words": 200
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 9,
+     "style": "modern",
+     "page": 2,
+     "name": "1. Introduction",
+     "fill": 92.07,
+     "lead": 16.5,
+     "gap": 8,
+     "load": 298,
+     "first": "p",
+     "last": "p",
+     "figs": [],
+     "words": 248
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 9,
+     "style": "modern",
+     "page": 3,
+     "name": "2. Background",
+     "fill": 91.83,
+     "lead": 19.0,
+     "gap": 15,
+     "load": 414,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "triangle"
+     ],
+     "words": 239
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 9,
+     "style": "modern",
+     "page": 4,
+     "name": "3. Case study overview",
+     "fill": 91.97,
+     "lead": 17.5,
+     "gap": 12.5,
+     "load": 454,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "survey_tower"
+     ],
+     "words": 154
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 9,
+     "style": "modern",
+     "page": 5,
+     "name": "4. Objective",
+     "fill": 92.92,
+     "lead": 16.5,
+     "gap": 9.5,
+     "load": 517,
+     "first": "p",
+     "last": "table",
+     "figs": [],
+     "words": 272
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 9,
+     "style": "modern",
+     "page": 6,
+     "name": "6. Methodology",
+     "fill": 91.27,
+     "lead": 18.0,
+     "gap": 14,
+     "load": 428,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "survey_method"
+     ],
+     "words": 217
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 9,
+     "style": "modern",
+     "page": 7,
+     "name": "7. Results & Benefits",
+     "fill": 91.76,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 428,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "sensitivity"
+     ],
+     "words": 112
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 9,
+     "style": "modern",
+     "page": 8,
+     "name": "8. Challenges & Solutions",
+     "fill": 91.28,
+     "lead": 17.5,
+     "gap": 12.5,
+     "load": 479,
+     "first": "table",
+     "last": "p",
+     "figs": [],
+     "words": 262
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 9,
+     "style": "classic",
+     "page": 2,
+     "name": "1. Introduction",
+     "fill": 93.12,
+     "lead": 17,
+     "gap": 9,
+     "load": 298,
+     "first": "p",
+     "last": "p",
+     "figs": [],
+     "words": 248
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 9,
+     "style": "classic",
+     "page": 3,
+     "name": "2. Background",
+     "fill": 91.17,
+     "lead": 19.0,
+     "gap": 15,
+     "load": 414,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "triangle"
+     ],
+     "words": 239
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 9,
+     "style": "classic",
+     "page": 4,
+     "name": "3. Case study overview",
+     "fill": 91.31,
+     "lead": 17.5,
+     "gap": 12.5,
+     "load": 454,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "survey_tower"
+     ],
+     "words": 154
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 9,
+     "style": "classic",
+     "page": 5,
+     "name": "4. Objective",
+     "fill": 92.25,
+     "lead": 16.5,
+     "gap": 9.5,
+     "load": 517,
+     "first": "p",
+     "last": "table",
+     "figs": [],
+     "words": 272
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 9,
+     "style": "classic",
+     "page": 6,
+     "name": "6. Methodology",
+     "fill": 92.06,
+     "lead": 18.5,
+     "gap": 14.5,
+     "load": 428,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "survey_method"
+     ],
+     "words": 217
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 9,
+     "style": "classic",
+     "page": 7,
+     "name": "7. Results & Benefits",
+     "fill": 91.1,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 428,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "sensitivity"
+     ],
+     "words": 112
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 9,
+     "style": "classic",
+     "page": 8,
+     "name": "8. Challenges & Solutions",
+     "fill": 90.63,
+     "lead": 17.5,
+     "gap": 12.5,
+     "load": 479,
+     "first": "table",
+     "last": "p",
+     "figs": [],
+     "words": 262
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 9,
+     "style": "original",
+     "page": 2,
+     "name": "1. Introduction",
+     "fill": 94.66,
+     "lead": 18,
+     "gap": 11,
+     "load": 298,
+     "first": "p",
+     "last": "p",
+     "figs": [],
+     "words": 248
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 9,
+     "style": "original",
+     "page": 3,
+     "name": "2. Background",
+     "fill": 91.45,
+     "lead": 19.4,
+     "gap": 16,
+     "load": 414,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "triangle"
+     ],
+     "words": 239
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 9,
+     "style": "original",
+     "page": 4,
+     "name": "3. Case study overview",
+     "fill": 91.75,
+     "lead": 18.0,
+     "gap": 14,
+     "load": 454,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "survey_tower"
+     ],
+     "words": 154
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 9,
+     "style": "original",
+     "page": 5,
+     "name": "4. Objective",
+     "fill": 90.91,
+     "lead": 16.5,
+     "gap": 9.5,
+     "load": 517,
+     "first": "p",
+     "last": "table",
+     "figs": [],
+     "words": 272
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 9,
+     "style": "original",
+     "page": 6,
+     "name": "6. Methodology",
+     "fill": 92.16,
+     "lead": 19.0,
+     "gap": 15,
+     "load": 428,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "survey_method"
+     ],
+     "words": 217
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 9,
+     "style": "original",
+     "page": 7,
+     "name": "7. Results & Benefits",
+     "fill": 89.77,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 428,
+     "first": "h",
+     "last": "p",
+     "figs": [
+      "sensitivity"
+     ],
+     "words": 112
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 9,
+     "style": "original",
+     "page": 8,
+     "name": "8. Challenges & Solutions",
+     "fill": 92.06,
+     "lead": 18.0,
+     "gap": 14,
+     "load": 479,
+     "first": "table",
+     "last": "p",
+     "figs": [],
+     "words": 262
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 10,
+     "style": "modern",
+     "page": 2,
+     "name": "1. Introduction",
+     "fill": 92.07,
+     "lead": 16.5,
+     "gap": 8,
+     "load": 304,
+     "first": "p",
+     "last": "p",
+     "figs": [],
+     "words": 254
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 10,
+     "style": "modern",
+     "page": 3,
+     "name": "2. Background",
+     "fill": 82.08,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 340,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "triangle"
+     ],
+     "words": 175
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 10,
+     "style": "modern",
+     "page": 4,
+     "name": "3. Case study overview",
+     "fill": 85.42,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 389,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "tower"
+     ],
+     "words": 99
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 10,
+     "style": "modern",
+     "page": 5,
+     "name": "4. Objective",
+     "fill": 91.22,
+     "lead": 18.5,
+     "gap": 14.5,
+     "load": 427,
+     "first": "p",
+     "last": "p",
+     "figs": [],
+     "words": 299
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 10,
+     "style": "modern",
+     "page": 6,
+     "name": "6. Methodology",
+     "fill": 89.06,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 354,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "flow"
+     ],
+     "words": 153
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 10,
+     "style": "modern",
+     "page": 7,
+     "name": "7. Results & Benefits",
+     "fill": 81.75,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 372,
+     "first": "h",
+     "last": "table",
+     "figs": [
+      "sensitivity"
+     ],
+     "words": 66
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 10,
+     "style": "modern",
+     "page": 8,
+     "name": "8. Challenges & Solutions",
+     "fill": 91.68,
+     "lead": 19.4,
+     "gap": 16,
+     "load": 391,
+     "first": "table",
+     "last": "p",
+     "figs": [
+      "flow"
+     ],
+     "words": 101
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 10,
+     "style": "modern",
+     "page": 9,
+     "name": "9. Conclusion",
+     "fill": 86.15,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 406,
+     "first": "p",
+     "last": "p",
+     "figs": [],
+     "words": 229
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 10,
+     "style": "classic",
+     "page": 2,
+     "name": "1. Introduction",
+     "fill": 93.12,
+     "lead": 17,
+     "gap": 9,
+     "load": 304,
+     "first": "p",
+     "last": "p",
+     "figs": [],
+     "words": 254
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 10,
+     "style": "classic",
+     "page": 3,
+     "name": "2. Background",
+     "fill": 81.58,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 340,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "triangle"
+     ],
+     "words": 175
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 10,
+     "style": "classic",
+     "page": 4,
+     "name": "3. Case study overview",
+     "fill": 84.87,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 389,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "tower"
+     ],
+     "words": 99
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 10,
+     "style": "classic",
+     "page": 5,
+     "name": "4. Objective",
+     "fill": 90.57,
+     "lead": 18.5,
+     "gap": 14.5,
+     "load": 427,
+     "first": "p",
+     "last": "p",
+     "figs": [],
+     "words": 299
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 10,
+     "style": "classic",
+     "page": 6,
+     "name": "6. Methodology",
+     "fill": 88.44,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 354,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "flow"
+     ],
+     "words": 153
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 10,
+     "style": "classic",
+     "page": 7,
+     "name": "7. Results & Benefits",
+     "fill": 81.26,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 372,
+     "first": "h",
+     "last": "table",
+     "figs": [
+      "sensitivity"
+     ],
+     "words": 66
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 10,
+     "style": "classic",
+     "page": 8,
+     "name": "8. Challenges & Solutions",
+     "fill": 91.02,
+     "lead": 19.4,
+     "gap": 16,
+     "load": 391,
+     "first": "table",
+     "last": "p",
+     "figs": [
+      "flow"
+     ],
+     "words": 101
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 10,
+     "style": "classic",
+     "page": 9,
+     "name": "9. Conclusion",
+     "fill": 85.58,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 406,
+     "first": "p",
+     "last": "p",
+     "figs": [],
+     "words": 229
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 10,
+     "style": "original",
+     "page": 2,
+     "name": "1. Introduction",
+     "fill": 94.66,
+     "lead": 18,
+     "gap": 11,
+     "load": 304,
+     "first": "p",
+     "last": "p",
+     "figs": [],
+     "words": 254
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 10,
+     "style": "original",
+     "page": 3,
+     "name": "2. Background",
+     "fill": 80.24,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 340,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "triangle"
+     ],
+     "words": 175
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 10,
+     "style": "original",
+     "page": 4,
+     "name": "3. Case study overview",
+     "fill": 83.53,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 389,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "tower"
+     ],
+     "words": 99
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 10,
+     "style": "original",
+     "page": 5,
+     "name": "4. Objective",
+     "fill": 91.35,
+     "lead": 19.0,
+     "gap": 15,
+     "load": 427,
+     "first": "p",
+     "last": "p",
+     "figs": [],
+     "words": 299
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 10,
+     "style": "original",
+     "page": 6,
+     "name": "6. Methodology",
+     "fill": 87.11,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 354,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "flow"
+     ],
+     "words": 153
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 10,
+     "style": "original",
+     "page": 7,
+     "name": "7. Results & Benefits",
+     "fill": 79.92,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 372,
+     "first": "h",
+     "last": "table",
+     "figs": [
+      "sensitivity"
+     ],
+     "words": 66
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 10,
+     "style": "original",
+     "page": 8,
+     "name": "8. Challenges & Solutions",
+     "fill": 90.81,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 391,
+     "first": "table",
+     "last": "p",
+     "figs": [
+      "flow"
+     ],
+     "words": 101
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 10,
+     "style": "original",
+     "page": 9,
+     "name": "9. Conclusion",
+     "fill": 84.24,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 406,
+     "first": "p",
+     "last": "p",
+     "figs": [],
+     "words": 229
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 11,
+     "style": "modern",
+     "page": 2,
+     "name": "1. Introduction",
+     "fill": 92.07,
+     "lead": 16.5,
+     "gap": 8,
+     "load": 304,
+     "first": "p",
+     "last": "p",
+     "figs": [],
+     "words": 254
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 11,
+     "style": "modern",
+     "page": 3,
+     "name": "2. Background",
+     "fill": 82.08,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 340,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "triangle"
+     ],
+     "words": 175
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 11,
+     "style": "modern",
+     "page": 4,
+     "name": "3. Case study overview",
+     "fill": 85.42,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 389,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "tower"
+     ],
+     "words": 99
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 11,
+     "style": "modern",
+     "page": 5,
+     "name": "4. Objective",
+     "fill": 89.06,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 338,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "flow"
+     ],
+     "words": 137
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 11,
+     "style": "modern",
+     "page": 6,
+     "name": "5. Scope",
+     "fill": 87.23,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 360,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "triangle"
+     ],
+     "words": 185
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 11,
+     "style": "modern",
+     "page": 7,
+     "name": "6. Methodology",
+     "fill": 89.06,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 354,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "flow"
+     ],
+     "words": 153
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 11,
+     "style": "modern",
+     "page": 8,
+     "name": "7. Results & Benefits",
+     "fill": 81.75,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 372,
+     "first": "h",
+     "last": "table",
+     "figs": [
+      "sensitivity"
+     ],
+     "words": 66
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 11,
+     "style": "modern",
+     "page": 9,
+     "name": "8. Challenges & Solutions",
+     "fill": 91.68,
+     "lead": 19.4,
+     "gap": 16,
+     "load": 391,
+     "first": "table",
+     "last": "p",
+     "figs": [
+      "flow"
+     ],
+     "words": 101
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 11,
+     "style": "modern",
+     "page": 10,
+     "name": "9. Conclusion",
+     "fill": 86.15,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 406,
+     "first": "p",
+     "last": "p",
+     "figs": [],
+     "words": 229
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 11,
+     "style": "classic",
+     "page": 2,
+     "name": "1. Introduction",
+     "fill": 93.12,
+     "lead": 17,
+     "gap": 9,
+     "load": 304,
+     "first": "p",
+     "last": "p",
+     "figs": [],
+     "words": 254
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 11,
+     "style": "classic",
+     "page": 3,
+     "name": "2. Background",
+     "fill": 81.58,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 340,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "triangle"
+     ],
+     "words": 175
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 11,
+     "style": "classic",
+     "page": 4,
+     "name": "3. Case study overview",
+     "fill": 84.87,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 389,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "tower"
+     ],
+     "words": 99
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 11,
+     "style": "classic",
+     "page": 5,
+     "name": "4. Objective",
+     "fill": 88.44,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 338,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "flow"
+     ],
+     "words": 137
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 11,
+     "style": "classic",
+     "page": 6,
+     "name": "5. Scope",
+     "fill": 86.65,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 360,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "triangle"
+     ],
+     "words": 185
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 11,
+     "style": "classic",
+     "page": 7,
+     "name": "6. Methodology",
+     "fill": 88.44,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 354,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "flow"
+     ],
+     "words": 153
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 11,
+     "style": "classic",
+     "page": 8,
+     "name": "7. Results & Benefits",
+     "fill": 81.26,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 372,
+     "first": "h",
+     "last": "table",
+     "figs": [
+      "sensitivity"
+     ],
+     "words": 66
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 11,
+     "style": "classic",
+     "page": 9,
+     "name": "8. Challenges & Solutions",
+     "fill": 91.02,
+     "lead": 19.4,
+     "gap": 16,
+     "load": 391,
+     "first": "table",
+     "last": "p",
+     "figs": [
+      "flow"
+     ],
+     "words": 101
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 11,
+     "style": "classic",
+     "page": 10,
+     "name": "9. Conclusion",
+     "fill": 85.58,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 406,
+     "first": "p",
+     "last": "p",
+     "figs": [],
+     "words": 229
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 11,
+     "style": "original",
+     "page": 2,
+     "name": "1. Introduction",
+     "fill": 94.66,
+     "lead": 18,
+     "gap": 11,
+     "load": 304,
+     "first": "p",
+     "last": "p",
+     "figs": [],
+     "words": 254
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 11,
+     "style": "original",
+     "page": 3,
+     "name": "2. Background",
+     "fill": 80.24,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 340,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "triangle"
+     ],
+     "words": 175
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 11,
+     "style": "original",
+     "page": 4,
+     "name": "3. Case study overview",
+     "fill": 83.53,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 389,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "tower"
+     ],
+     "words": 99
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 11,
+     "style": "original",
+     "page": 5,
+     "name": "4. Objective",
+     "fill": 87.11,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 338,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "flow"
+     ],
+     "words": 137
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 11,
+     "style": "original",
+     "page": 6,
+     "name": "5. Scope",
+     "fill": 85.31,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 360,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "triangle"
+     ],
+     "words": 185
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 11,
+     "style": "original",
+     "page": 7,
+     "name": "6. Methodology",
+     "fill": 87.11,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 354,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "flow"
+     ],
+     "words": 153
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 11,
+     "style": "original",
+     "page": 8,
+     "name": "7. Results & Benefits",
+     "fill": 79.92,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 372,
+     "first": "h",
+     "last": "table",
+     "figs": [
+      "sensitivity"
+     ],
+     "words": 66
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 11,
+     "style": "original",
+     "page": 9,
+     "name": "8. Challenges & Solutions",
+     "fill": 90.81,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 391,
+     "first": "table",
+     "last": "p",
+     "figs": [
+      "flow"
+     ],
+     "words": 101
+    },
+    {
+     "kind": "caseStudy",
+     "pages": 11,
+     "style": "original",
+     "page": 10,
+     "name": "9. Conclusion",
+     "fill": 84.24,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 406,
+     "first": "p",
+     "last": "p",
+     "figs": [],
+     "words": 229
+    },
+    {
+     "kind": "seminar",
+     "pages": 9,
+     "style": "modern",
+     "page": 2,
+     "name": "Summary of the Seminar",
+     "fill": 93.04,
+     "lead": 15.5,
+     "gap": 6,
+     "load": 237,
+     "first": "p",
+     "last": "p",
+     "figs": [],
+     "words": 197
+    },
+    {
+     "kind": "seminar",
+     "pages": 9,
+     "style": "modern",
+     "page": 3,
+     "name": "Overview",
+     "fill": 79.29,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 356,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "triangle"
+     ],
+     "words": 191
+    },
+    {
+     "kind": "seminar",
+     "pages": 9,
+     "style": "modern",
+     "page": 4,
+     "name": "Objectives",
+     "fill": 86.84,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 420,
+     "first": "p",
+     "last": "p",
+     "figs": [],
+     "words": 199
+    },
+    {
+     "kind": "seminar",
+     "pages": 9,
+     "style": "modern",
+     "page": 5,
+     "name": "Introduction",
+     "fill": 79.29,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 330,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "circle"
+     ],
+     "words": 165
+    },
+    {
+     "kind": "seminar",
+     "pages": 9,
+     "style": "modern",
+     "page": 6,
+     "name": "Advantages",
+     "fill": 89.18,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 398,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "tower"
+     ],
+     "words": 151
+    },
+    {
+     "kind": "seminar",
+     "pages": 9,
+     "style": "modern",
+     "page": 7,
+     "name": "Disadvantages",
+     "fill": 82.8,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 348,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "sensitivity"
+     ],
+     "words": 173
+    },
+    {
+     "kind": "seminar",
+     "pages": 9,
+     "style": "modern",
+     "page": 8,
+     "name": "Applications",
+     "fill": 92.27,
+     "lead": 16.0,
+     "gap": 8,
+     "load": 401,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "period"
+     ],
+     "words": 190
+    },
+    {
+     "kind": "seminar",
+     "pages": 9,
+     "style": "classic",
+     "page": 2,
+     "name": "Summary of the Seminar",
+     "fill": 94.14,
+     "lead": 15.5,
+     "gap": 6,
+     "load": 237,
+     "first": "p",
+     "last": "p",
+     "figs": [],
+     "words": 197
+    },
+    {
+     "kind": "seminar",
+     "pages": 9,
+     "style": "classic",
+     "page": 3,
+     "name": "Overview",
+     "fill": 78.84,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 356,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "triangle"
+     ],
+     "words": 191
+    },
+    {
+     "kind": "seminar",
+     "pages": 9,
+     "style": "classic",
+     "page": 4,
+     "name": "Objectives",
+     "fill": 86.27,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 420,
+     "first": "p",
+     "last": "p",
+     "figs": [],
+     "words": 199
+    },
+    {
+     "kind": "seminar",
+     "pages": 9,
+     "style": "classic",
+     "page": 5,
+     "name": "Introduction",
+     "fill": 78.84,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 330,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "circle"
+     ],
+     "words": 165
+    },
+    {
+     "kind": "seminar",
+     "pages": 9,
+     "style": "classic",
+     "page": 6,
+     "name": "Advantages",
+     "fill": 88.57,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 398,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "tower"
+     ],
+     "words": 151
+    },
+    {
+     "kind": "seminar",
+     "pages": 9,
+     "style": "classic",
+     "page": 7,
+     "name": "Disadvantages",
+     "fill": 82.29,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 348,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "sensitivity"
+     ],
+     "words": 173
+    },
+    {
+     "kind": "seminar",
+     "pages": 9,
+     "style": "classic",
+     "page": 8,
+     "name": "Applications",
+     "fill": 91.6,
+     "lead": 16.0,
+     "gap": 8,
+     "load": 401,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "period"
+     ],
+     "words": 190
+    },
+    {
+     "kind": "seminar",
+     "pages": 9,
+     "style": "original",
+     "page": 2,
+     "name": "Summary of the Seminar",
+     "fill": 94.86,
+     "lead": 16.5,
+     "gap": 8,
+     "load": 237,
+     "first": "p",
+     "last": "p",
+     "figs": [],
+     "words": 197
+    },
+    {
+     "kind": "seminar",
+     "pages": 9,
+     "style": "original",
+     "page": 3,
+     "name": "Overview",
+     "fill": 77.5,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 356,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "triangle"
+     ],
+     "words": 191
+    },
+    {
+     "kind": "seminar",
+     "pages": 9,
+     "style": "original",
+     "page": 4,
+     "name": "Objectives",
+     "fill": 84.93,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 420,
+     "first": "p",
+     "last": "p",
+     "figs": [],
+     "words": 199
+    },
+    {
+     "kind": "seminar",
+     "pages": 9,
+     "style": "original",
+     "page": 5,
+     "name": "Introduction",
+     "fill": 77.5,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 330,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "circle"
+     ],
+     "words": 165
+    },
+    {
+     "kind": "seminar",
+     "pages": 9,
+     "style": "original",
+     "page": 6,
+     "name": "Advantages",
+     "fill": 87.23,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 398,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "tower"
+     ],
+     "words": 151
+    },
+    {
+     "kind": "seminar",
+     "pages": 9,
+     "style": "original",
+     "page": 7,
+     "name": "Disadvantages",
+     "fill": 80.96,
+     "lead": 20.0,
+     "gap": 17,
+     "load": 348,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "sensitivity"
+     ],
+     "words": 173
+    },
+    {
+     "kind": "seminar",
+     "pages": 9,
+     "style": "original",
+     "page": 8,
+     "name": "Applications",
+     "fill": 92.59,
+     "lead": 16.5,
+     "gap": 9.5,
+     "load": 401,
+     "first": "p",
+     "last": "p",
+     "figs": [
+      "period"
+     ],
+     "words": 190
+    }
+   ]
+  }
+ }
+}

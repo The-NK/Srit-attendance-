@@ -3,9 +3,9 @@
   "runId": "live9f",
   "notBefore": "2027-01-03T08:00:00Z",
   "scheduledFor": "2027-01-03T08:10:00Z",
-  "revision": "00f51429acde1e5ac390e9a0532b5f2a19115b66",
-  "ci": "https://github.com/The-NK/Srit-attendance-/actions/runs/53294465813",
-  "supersedes": "ef4d12bc7c6b23c47fd2ef946bb63ad7c903dc32",
+  "revision": "33496940908a222144961528f4dbd22381151f60",
+  "ci": "https://github.com/The-NK/Srit-attendance-/actions/runs/53308280470",
+  "supersedes": "00f51429acde1e5ac390e9a0532b5f2a19115b66",
   "checkout": "pinned detached worktree",
   "submissions": 1,
   "scheduler": {
@@ -27,6 +27,23 @@
   ],
   "dispatch": {
     "state": "HOLD",
-    "reason": "Owner-directed preflight in progress; gates G01-G13 are not yet verified."
+    "reason": "Preflight did not pass. First unmet gate G02; also G04, G07, G08, G09, G10, G13.",
+    "candidate": "33496940908a222144961528f4dbd22381151f60",
+    "guardVersion": 1,
+    "gates": {
+      "G01": "VERIFIED_OFFLINE",
+      "G02": "INCONCLUSIVE",
+      "G03": "VERIFIED_OFFLINE",
+      "G04": "INCONCLUSIVE",
+      "G05": "VERIFIED_OFFLINE",
+      "G06": "VERIFIED_OFFLINE",
+      "G07": "INCONCLUSIVE",
+      "G08": "FAILED",
+      "G09": "INCONCLUSIVE",
+      "G10": "INCONCLUSIVE",
+      "G11": "VERIFIED_OFFLINE",
+      "G12": "VERIFIED_OFFLINE",
+      "G13": "BLOCKED_EXTERNAL"
+    }
   }
 }

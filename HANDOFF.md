@@ -1,3 +1,11 @@
+# SRIT V15.1 — Preflight result: live9f on HOLD (2027-01-02)
+
+**HOLD live9f. Do not dispatch and make no live calls.** The preflight of candidate `33496940908a222144961528f4dbd22381151f60` did not pass: G02, G04, G07, G08, G09, G10 and G13 are unmet. `scheduled-live-pin.json` now names this candidate, supersedes `00f5142` and keeps `dispatch.state` at HOLD. Keep the reservation unspent and create no replacement timer.
+
+Offline: pytest 3903 passed, Node 40, reports 14/14, 30/30 reconstructed replays. Hosted CI run 53308280470 passed. No live calls were made. Details: `docs/live-verification-v15/accelerated/preflight-summary.md`. Rollback reference: `b7f5892e1afc4c3e4e83b6e31fcb54da88a6c715`.
+
+---
+
 # SRIT V15.1 — Preflight in progress: live9f on HOLD (2027-01-02)
 
 **HOLD live9f.** The owner directed at 13:07 UTC on 2027-01-02, in agent `bc-49f3f482-fb99-49e1-b2e3-517825e1a7b6`, that the single scheduled test may run only after all preflight gates G01-G13 pass. This supersedes the earlier instruction to run `00f5142`. Keep the existing reservation, owner `bc-aada8aed-76ca-4523-93e2-8f1bf70798a1`, run ID and timer. Do not dispatch, and do not create another timer, unless a later entry here and `dispatch` in `scheduled-live-pin.json` both record that the preflight passed.

@@ -158,3 +158,7 @@ Triggers: unauthorized access, unsupported published claims, corrupt downloads, 
 2. If it succeeds and capacity remains, run one 17-page check.
 3. Check Pocket Universe with a real screen reader and a physical phone.
 4. Owner decision on durable storage.
+
+## Preflight addendum (2027-01-02)
+
+The gates above keep their original IDs and statuses. The separate preflight gates G01-G13 and their mapping are in `preflight-summary.md`. Candidate `33496940908a222144961528f4dbd22381151f60` is on HOLD, so the scheduled check `live9f` must not run. Original Gate 13 covers hosted CI only.
