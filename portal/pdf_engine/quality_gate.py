@@ -1708,6 +1708,12 @@ def _audit_plan_content(
         for blk in blocks:
             if not blk:
                 continue
+            if blk[0] == "code":
+                from .code_export_check import pdf_label_issue
+
+                lost = pdf_label_issue(blk, hay, _norm_key)
+                if lost:
+                    errors.append(f"Page {pno}: {lost}")
             if blk[0] == "table":
                 for row in blk[1]:
                     for cell in row:

@@ -242,6 +242,32 @@ def _slot(node):
     return None
 
 
+def _writes(stmt):
+    """(target, constant) pairs a top-level assignment writes directly."""
+    if not isinstance(stmt, ast.Assign) or len(stmt.targets) != 1:
+        return []
+    t, v = stmt.targets[0], stmt.value
+    pairs = list(zip(t.elts, v.elts)) if isinstance(t, ast.Tuple) and isinstance(v, ast.Tuple) \
+        and len(t.elts) == len(v.elts) else [(t, v)]
+    return [(x, y.value) for x, y in pairs if isinstance(y, ast.Constant) and type(y.value) is str]
+
+
+def _compared(fn):
+    """{parameter index: string constants that parameter is compared with}."""
+    params = [a.arg for a in fn.args.args]
+    out = {}
+    for n in ast.walk(fn):
+        if isinstance(n, ast.Compare):
+            sides = [n.left, *n.comparators]
+            words = {c.value for side in sides for c in (side.elts if isinstance(side, (ast.Tuple, ast.List, ast.Set))
+                                                         else [side])
+                     if isinstance(c, ast.Constant) and type(c.value) is str}
+            for side in sides:
+                if isinstance(side, ast.Name) and side.id in params and words:
+                    out.setdefault(params.index(side.id), set()).update(words)
+    return out
+
+
 @lru_cache(maxsize=256)
 def forced(source):
     """((from, to), ...) state changes that the test script writes directly into a state machine."""
@@ -265,23 +291,32 @@ def forced(source):
                         if isinstance(side, ast.Constant) and type(side.value) is str:
                             tested.add(("value", side.value))
         machine = {s for s in written if s in tested}
-        if not machine:
+        compared = {name: _compared(fn) for name, fn in defs.items()}
+        if not machine and not any(compared.values()):
             return ()
         interp, env, used, out = Interpreter(), {}, set(), []
+        carried = {}  # Variables that hold a state returned by a function and fed back into it.
         for stmt in tree.body:
-            if isinstance(stmt, ast.Assign) and len(stmt.targets) == 1 and isinstance(stmt.value, ast.Constant):
-                t, v = stmt.targets[0], stmt.value.value
+            for t, v in _writes(stmt):
+                before = None
                 if _slot(t) in machine and isinstance(t.value, ast.Name) and t.value.id in used \
-                        and type(v) is str and ("value", v) in tested:
+                        and ("value", v) in tested:
                     holder = env.get(t.value.id)
                     before = holder.get(_slot(t)) if isinstance(holder, dict) else None
-                    if type(before) is str and before != v:
-                        out.append((before, v))
+                elif isinstance(t, ast.Name) and v in carried.get(t.id, ()):
+                    before = env.get(t.id)
+                if type(before) is str and before != v:
+                    out.append((before, v))
             interp.block([stmt], env)
             for c in ast.walk(stmt):
                 if isinstance(c, ast.Call) and isinstance(c.func, ast.Name) and c.func.id in defs \
                         and not isinstance(stmt, ast.FunctionDef):
                     used |= {a.id for a in c.args if isinstance(a, ast.Name)}
+                    if isinstance(stmt, ast.Assign) and stmt.value is c:
+                        stored = {x.id for t in stmt.targets for x in ast.walk(t) if isinstance(x, ast.Name)}
+                        for i, words in compared[c.func.id].items():
+                            if i < len(c.args) and isinstance(c.args[i], ast.Name) and c.args[i].id in stored:
+                                carried.setdefault(c.args[i].id, set()).update(words)
         return tuple(dict.fromkeys(out))
     except Exception:
         return ()

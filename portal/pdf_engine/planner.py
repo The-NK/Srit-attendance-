@@ -2556,6 +2556,10 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
                 job = checkpoints.current.get()
                 if job is not None:
                     job.put(plan_key, prewriting)
+            elif (research_record.get("expansion") or 0) >= 4:
+                from .code_alignment import annotate
+
+                prewriting = dict(prewriting, code=annotate(dict(prewriting["code"]), prewriting.get("analysis")))
         from .content_recovery import selected_sdgs
 
         prewriting = dict(prewriting, selectedSdgs=selected_sdgs(d))

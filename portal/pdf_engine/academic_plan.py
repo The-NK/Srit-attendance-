@@ -578,7 +578,9 @@ def validate(answer, sections, entries, topic, disciplines, notes="", outline_on
             spec, result = analysis_chain.compact_chain(spec, limit=5)
         from .analysis_validity import issue as validity_issue
 
-        invalid = validity_issue(result) or circular
+        # The stored, possibly compacted specification is judged too, so a later recheck agrees.
+        invalid = validity_issue(result) or circular or (
+            circular_checks.issue(spec, result) if result["type"] == "chain" else "")
         if invalid:
             pending = answer.get("code") if "software" in disciplines else None
             hint = _alignment_hint(pending.get("source"), result) if isinstance(pending, dict) else ""
@@ -1186,9 +1188,13 @@ def saved_plan_issue(plan, topic, disciplines):
         and needs_comparison(topic, disciplines) and not analysis_chain.has_comparison(result)
     ):
         return COMPARISON_REQUIREMENT
+    from . import circular_checks
     from .analysis_validity import issue as validity_issue
 
-    return validity_issue(result)
+    found = validity_issue(result)
+    if not found and isinstance(spec, dict) and isinstance(result, dict) and result.get("type") == "chain":
+        found = circular_checks.issue(spec)
+    return found
 
 
 def screening_issue(plan):
