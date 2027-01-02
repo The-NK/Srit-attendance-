@@ -42,3 +42,31 @@ def test_malformed_review_statement_field_is_recovered():
     assert review["claims"][0] == {"block": "1.0", "statement": "1.0#2", "basis": "published"}
     with pytest.raises(ValueError):
         _parse_llm_json_lenient(text[:-8])
+
+def _resolve(claim, blocks=None, code=()):
+    blocks = blocks or {"2.1": "Heat crosses the wall by conduction. The wall has two layers."}
+    section = dict(id="s2.0", page=3, section="Analysis", chapter="Analysis", blocks=blocks, codeBlocks=list(code))
+    answer = {"reviews": {"s2.0": {
+        "verdict": "pass", "assessment": "The section states standard heat transfer.",
+        "claims": [dict({"basis": "foundational"}, **claim)], "findings": [],
+    }}}
+    return independent_review._validate_reviews(answer, {"s2.0": section}, {}, {}, None)
+
+
+def test_unambiguous_statement_references_resolve_to_exact_text():
+    one = {"2.1": "Heat crosses the wall by conduction."}
+    accepted, errors = _resolve({"block": "2.1", "statement": "2.1"}, one)
+    assert not errors and accepted["s2.0"]["claims"][0]["claim"] == one["2.1"]
+    accepted, errors = _resolve({"block": "2.1", "statement": "The wall has two layers."})
+    assert not errors and accepted["s2.0"]["claims"][0]["claim"] == "The wall has two layers."
+    code = {"2.1": "x = 2\nassert x == 2"}
+    accepted, errors = _resolve({"block": "2.1", "statement": "2.1#1", "basis": "computed"}, code, ["2.1"])
+    assert not errors and accepted["s2.0"]["claims"][0]["claim"] == code["2.1"]
+
+
+def test_ambiguous_or_foreign_statement_references_stay_rejected():
+    for claim in ({"block": "2.1", "statement": "2.1"}, {"block": "2.1", "statement": "2.1#9"},
+                  {"block": "2.1", "statement": "7.4"}, {"block": "2.1", "statement": "An invented sentence about walls."}):
+        accepted, errors = _resolve(claim)
+        assert not accepted and errors == ["s2.0: claim refers to an unknown report statement"]
+    assert "block#number" in independent_review.review_retry_prompt(errors[0])

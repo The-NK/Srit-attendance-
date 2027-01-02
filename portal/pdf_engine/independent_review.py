@@ -1948,7 +1948,41 @@ def _statement_index(section):
     return index
 
 
+def _resolve_statement(section, claim, block, text, sources):
+    """Map an unambiguous reviewer reference to exact report content, or return None."""
+    value = str(claim.get("statement")).strip()
+    index = _statement_index(section)
+    code = section.get("codeBlocks", [])
+    blocks = section["blocks"]
+    named = re.fullmatch(r"\[?(\d+\.\d+)(?:#\d+)?\]?", value)
+    if named:
+        target = named[1]
+        if target not in blocks or (block and block != target):
+            return None
+        if target in code:
+            # Code listings have no index entry; the whole listing is the only content meant.
+            return dict(block=target, text=blocks[target])
+        if "#" in value:
+            return None
+        entries = [e for e in index.values() if e["block"] == target]
+        citation = str(claim.get("citation") or "").strip("[] ")
+        if citation and len(entries) > 1:
+            entries = [e for e in entries if citation in citation_numbers(e["text"], sources)]
+        return entries[0] if len(entries) == 1 else None
+    for excerpt in (value, text):
+        if not isinstance(excerpt, str) or len(excerpt.split()) < 4:
+            continue
+        needle = _norm(excerpt)
+        exact = [e for e in index.values() if _norm(e["text"]) == needle]
+        if len(exact) == 1:
+            return exact[0]
+        if block in blocks and isinstance(blocks[block], str) and needle in _norm(blocks[block]):
+            return dict(block=block, text=excerpt)
+    return None
+
+
 _NO_CLAIM = "no claim was reviewed"
+_UNKNOWN_STATEMENT = "claim refers to an unknown report statement"
 _UNESTABLISHED = "The cited source passage does not establish this published claim."
 
 
@@ -2014,6 +2048,12 @@ def review_retry_prompt(error=""):
         "\nA citation quote must be a contiguous sentence copied from that source's passage. "
         "Do not copy the report sentence."
     )
+    if _UNKNOWN_STATEMENT in error:
+        prompt += (
+            "\nCopy each statement ID exactly as a key of that same section's statementIndex, in the form "
+            "block#number. A bare block ID, an ID from another section or an invented ID is invalid. "
+            "Blocks listed in codeBlocks have no statement IDs, so do not add claims for them."
+        )
     if _NO_CLAIM in error:
         prompt += (
             "\nAn empty claims list is not a review. For every section named above, return at least one "
@@ -2218,7 +2258,9 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
                 if claim.get("statement") not in (None, ""):
                     selected = _statement_index(section).get(str(claim["statement"]))
                     if selected is None:
-                        raise ValueError("claim refers to an unknown report statement")
+                        selected = _resolve_statement(section, claim, block, text, sources)
+                    if selected is None:
+                        raise ValueError(_UNKNOWN_STATEMENT)
                     block, text = selected["block"], selected["text"]
                 if block not in section["blocks"] or not isinstance(text, str) or not text.strip():
                     raise ValueError("claim does not identify its content")
