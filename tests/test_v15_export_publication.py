@@ -284,6 +284,22 @@ def test_missing_stored_photo_is_reported(client):
         assert "photo" in response.json()["detail"].lower()
         assert str(stored.parent) not in response.text
     stored.write_bytes(data)
+    from portal import routes_assignments as routes
+
+    assert len(routes._load_prepared_seminar_photos([{"storedPath": str(stored), "rotation": 90}])) == 1
+
+
+@pytest.mark.parametrize("payload", [b"not an image", b"\xff\xd8\xff\xe0" + b"0" * 64, None],
+                         ids=["text", "fake-header", "truncated"])
+def test_unreadable_photo_upload_is_a_client_error(client, payload):
+    if payload is None:
+        whole = _make_jpeg_with_fake_exif(600, 400, (30, 90, 180))
+        payload = whole[: len(whole) // 2]
+    did = _create_and_fill(client, "seminar")
+    base = f"/api/tools/assignments/drafts/{did}"
+    response = client.post(base + "/files", files={"file": ("a.jpg", payload, "image/jpeg")})
+    assert response.status_code == 400, response.text[:300]
+    assert client.get(base).json()["files"] == []
 
 
 @pytest.mark.parametrize("value", [12.5, "\u00b2", float("inf")])

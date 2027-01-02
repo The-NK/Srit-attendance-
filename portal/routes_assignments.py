@@ -1179,12 +1179,12 @@ def _load_prepared_seminar_photos(files: list[dict[str, Any]]) -> list[bytes]:
                 pic = ImageOps.exif_transpose(pic).convert("RGB")
         except (OSError, SyntaxError, ValueError, Image.DecompressionBombError):
             raise ValueError(lost) from None
-            if rot:
-                pic = pic.rotate(-rot, expand=True)
-            pic.thumbnail((1800, 1800))
-            buf = io.BytesIO()
-            pic.save(buf, "JPEG", quality=90)
-            photos.append(buf.getvalue())
+        if rot:
+            pic = pic.rotate(-rot, expand=True)
+        pic.thumbnail((1800, 1800))
+        buf = io.BytesIO()
+        pic.save(buf, "JPEG", quality=90)
+        photos.append(buf.getvalue())
     return photos
 
 
