@@ -733,7 +733,7 @@ def run_synthetic(client, kind, pages, photos=0, styles=STYLES):
     try:
         patcher.setattr(fixture, "_create_and_fill", with_photos)
         try:
-            fixture.test_default_pipeline_plans_reviews_and_renders(Capture(), patcher, kind, pages, "")
+            fixture.run_default_pipeline(Capture(), patcher, kind, pages, "")
         except AssertionError:
             # The fixture expects no exhibit pages; its earlier assertions still apply.
             if not (photos and "data" in seen):

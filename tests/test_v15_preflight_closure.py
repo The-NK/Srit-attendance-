@@ -289,7 +289,7 @@ def test_real_approval_survives_rerender(client, monkeypatch):
             seen.append((url, response.json()))
         return response
     monkeypatch.setattr(client, "post", spy)
-    integration.test_default_pipeline_plans_reviews_and_renders(client, monkeypatch, "caseStudy", 6, "")
+    integration.run_default_pipeline(client, monkeypatch, "caseStudy", 6, "")
     url, first = seen[0]
     again = post(url, json={"action": "rerender", "style": "modern"})
     assert again.status_code == 200, again.text
