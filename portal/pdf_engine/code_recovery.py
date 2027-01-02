@@ -14,6 +14,8 @@ import time
 
 
 LIMIT = 24
+FAR = 200  # Furthest probe, used only when the code names a larger bound and a counter is still moving.
+FAR_SECONDS = 0.4
 _STRONG = re.compile(r"\b(?:breaker|trip|tripped|trips|circuit|fail\w*|fault\w*|err|errs|errors?|lock|locked|"
                      r"lockout|unlock\w*|block\w*|ban|banned|retr(?:y|ies)|strikes?|health\w*|unhealthy|alarm\w*|"
                      r"quarantin\w*|isolat\w*|suspend\w*|degrad\w*|outage|reject\w*|violat\w*|recover\w*|"
@@ -94,6 +96,26 @@ def _guarded(node, slot):
     return bool(_STRONG.search(text))
 
 
+class _Path(tuple):
+    """Keys leading to a counter inside nested containers."""
+
+
+def _changed(old, new, path=()):
+    for k, v in (old.items() if isinstance(old, dict) else enumerate(old)):
+        if (k not in new) if isinstance(old, dict) else (k >= len(new)):
+            continue
+        w = new[k]
+        if type(v) in (int, float) and type(w) in (int, float) and w != v:
+            yield path + (k,), v
+        elif isinstance(v, (list, collections.deque)):
+            if v and isinstance(w, (list, collections.deque)) and all(isinstance(x, dict) for x in v) and len(v) == len(w) and len(path) < 3:
+                yield from _changed(v, w, path + (k,))
+            elif list(v) != list(w):
+                yield path + (k,), v
+        elif isinstance(v, dict) and isinstance(w, dict) and len(path) < 3:
+            yield from _changed(v, w, path + (k,))
+
+
 def _accumulators(before, after, slot):
     """Counters and histories that changed while the guard was tripping."""
     out = []
@@ -103,14 +125,45 @@ def _accumulators(before, after, slot):
             if list(old) != list(new):
                 out.append(((h, None), old))
             continue
-        for k, v in old.items():
-            if (h, k) == slot or k not in new:
-                continue
-            if type(v) in (int, float) and type(new[k]) in (int, float) and new[k] != v:
-                out.append(((h, k), v))
-            elif isinstance(v, (list, collections.deque)) and list(v) != list(new[k]):
-                out.append(((h, k), v))
+        for path, v in _changed(old, new):
+            if len(path) == 1:
+                if (h, path[0]) != slot:
+                    out.append(((h, path[0]), v))
+            else:
+                out.append(((h, _Path(path)), v))
     return out
+
+
+def _reach(first, node):
+    """How many events to try: LIMIT, or a little past the largest bound the guard can see."""
+    seen = [c.value for c in ast.walk(node) if isinstance(c, ast.Constant)]
+    stack = list(first["args"]) + list(first["env"].values())
+    while stack and len(seen) < 400:
+        v = stack.pop()
+        if isinstance(v, dict):
+            stack.extend(v.values())
+        elif isinstance(v, collections.deque) and v.maxlen:
+            seen.append(v.maxlen)
+        else:
+            seen.append(v)
+    top = max((v for v in seen if type(v) in (int, float) and LIMIT <= v <= FAR), default=0)
+    return min(int(top) + 2, FAR + 2) if top else LIMIT
+
+
+def _far_trip(world, i, event, slot, tick, reach, until):
+    """Continue a probe past LIMIT while some counter keeps moving."""
+    start, done = _get(world.holders, slot), LIMIT
+    while done < reach:
+        if time.monotonic() > until:
+            return 0
+        before, n = _snapshot(world), min(LIMIT, reach - done)
+        k = _trip(world, i, event, slot, tick, n)
+        if k:
+            return done + k
+        if _get(world.holders, slot) != start or not _accumulators(before, world.holders, slot):
+            return 0
+        done += n
+    return 0
 
 
 def _snapshot(world):
@@ -147,6 +200,7 @@ def _examine(first, group, node, runner, deadline):
         return None
     clock = _clock(first, group)
     tick = (clock[0], 0) if clock else None
+    reach, until = _reach(first, node), min(deadline, time.monotonic() + FAR_SECONDS)
     for i in range(len(first["args"])):
         events = _events(node, group, i)
         for event in events:
@@ -159,6 +213,8 @@ def _examine(first, group, node, runner, deadline):
                 before = _snapshot(world)
                 try:
                     k = _trip(world, i, event, slot, tick)
+                    if not k and reach > LIMIT and _accumulators(before, world.holders, slot):
+                        k = _far_trip(world, i, event, slot, tick, reach, until)
                 except Exception:
                     continue
                 if k < 2:
@@ -169,9 +225,9 @@ def _examine(first, group, node, runner, deadline):
                     continue
                 for way in _ways(node, start, tripped, clock, _forced(group, slot)):
                     world = _World(first, runner)
-                    _trip(world, i, event, slot, tick)
+                    _trip(world, i, event, slot, tick, k)
                     try:
-                        came = _recover(world, i, other, slot, start, way, tick)
+                        came = _recover(world, i, other, slot, start, way, tick, max(LIMIT, reach if k > LIMIT else 0))
                     except Exception:
                         came = None
                     if came is None:
@@ -209,12 +265,12 @@ def _ways(node, start, tripped, clock, forced=()):
                 yield ("force", c)
 
 
-def _recover(world, i, other, slot, start, way, tick):
+def _recover(world, i, other, slot, start, way, tick, limit=LIMIT):
     kind, arg = way
     holder, key = world.holders[slot[0]], slot[1]
     if kind == "force":
         holder[key] = arg
-    for n in range(LIMIT if kind == "direct" else 3):
+    for n in range(limit if kind == "direct" else 3):
         came = holder[key]
         world.step(i, other, arg if kind == "wait" else tick)
         if holder[key] == start:
@@ -240,6 +296,8 @@ def _holder_text(found, h):
 
 def _slot_text(found, slot):
     base = _holder_text(found, slot[0])
+    if isinstance(slot[1], _Path):
+        return base + "".join(f"[{k!r}]" for k in slot[1])
     return base if slot[1] is None else f"{base}[{slot[1]!r}]"
 
 

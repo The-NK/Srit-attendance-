@@ -277,13 +277,58 @@ def _harness(tree):
     return found
 
 
-def _mutation_issue(tree, harness, deadline):
-    for mode in (None, 0, 1):
-        mutant = _Mutant(harness, mode, deadline)
-        try:
-            mutant.block(tree.body, {})
-        except Exception:
-            # Any failure, including an exhausted budget, counts as the mutant being caught.
+def _caught(tree, harness, mode, deadline):
+    try:
+        _Mutant(harness, mode, deadline).block(tree.body, {})
+    except Exception:
+        # Any failure, including an exhausted budget, counts as the mutant being caught.
+        return True
+    return False
+
+
+def _presence_only(test):
+    """`x is not None` or `x != None`: a check that any wrong value passes."""
+    if isinstance(test, ast.Compare) and len(test.ops) == 1 and isinstance(test.ops[0], (ast.IsNot, ast.NotEq)):
+        return any(isinstance(s, ast.Constant) and s.value is None for s in (test.left, test.comparators[0]))
+    if isinstance(test, ast.UnaryOp) and isinstance(test.op, ast.Not) and isinstance(test.operand, ast.Compare):
+        inner = test.operand
+        return len(inner.ops) == 1 and isinstance(inner.ops[0], (ast.Is, ast.Eq)) and any(
+            isinstance(s, ast.Constant) and s.value is None for s in (inner.left, inner.comparators[0]))
+    if isinstance(test, ast.BoolOp) and isinstance(test.op, ast.And):
+        return all(_presence_only(v) for v in test.values)
+    return False
+
+
+def _may_be_absent(tree, harness, recorder):
+    """Whether a tested function can return nothing, which makes a presence check meaningful."""
+    if any(r is None for r in recorder.results) or any(c["mutated"] for c in recorder.calls):
+        return True
+    for fn in ast.walk(tree):
+        if not isinstance(fn, ast.FunctionDef) or fn.name in harness:
+            continue
+        if not isinstance(fn.body[-1], (ast.Return, ast.Raise)):
+            return True
+        for n in ast.walk(fn):
+            if isinstance(n, ast.Return) and (n.value is None or any(
+                    (isinstance(x, ast.Constant) and x.value is None)
+                    or (isinstance(x, ast.Call) and isinstance(x.func, ast.Attribute) and x.func.attr in ("get", "pop"))
+                    for x in ast.walk(n.value))):
+                return True
+    return False
+
+
+def _mutation_issue(tree, harness, deadline, recorder=None):
+    if _caught(tree, harness, None, deadline):
+        tests = [n.test for n in ast.walk(tree) if isinstance(n, ast.Assert)]
+        if recorder is not None and tests and all(map(_presence_only, tests)) \
+                and not _may_be_absent(tree, harness, recorder) \
+                and not any(_caught(tree, harness, mode, deadline) for mode in (0, 1)):
+            return (PREFIX + "the assertions only check that a result exists, and the function "
+                    "always returns one, so every assertion still passes when it returns a clearly wrong value. "
+                    "Assert the exact expected result of a call, for example `assert result == 7`.")
+        return ""
+    for mode in (0, 1):
+        if _caught(tree, harness, mode, deadline):
             return ""
     return (
         PREFIX + "every assertion still passes when each function body is replaced by one that does nothing "
@@ -757,7 +802,7 @@ def _check(code):
     recorder.block(tree.body, {})
     if not recorder.results:
         return ""
-    issue = _mutation_issue(tree, harness, deadline)
+    issue = _mutation_issue(tree, harness, deadline, recorder)
     if issue:
         return issue
     from . import code_recovery
