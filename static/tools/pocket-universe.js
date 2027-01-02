@@ -80,6 +80,8 @@
       win.cancelAnimationFrame(frame); win.cancelAnimationFrame(redraw);
       frame = redraw = 0;
       if (drag) { try { cv.releasePointerCapture(drag.id); } catch {} drag = null; }
+      // Park focus on root so the host can still tell it was inside.
+      if (doc.activeElement !== root && root.contains && root.contains(doc.activeElement)) { root.tabIndex = -1; root.focus({ preventScroll: true }); }
       for (const fn of cleanup.splice(0)) { try { fn(); } catch {} }
       for (const c of canvases) c.width = c.height = 0;
       bodies = []; trees = []; edges = []; history = []; challenge = game = null; sprites.clear();
@@ -105,7 +107,10 @@
     const button = (parent, label, fn) => {
       const b = el('button', label, parent, 'pu-btn');
       b.type = 'button';
-      b.onclick = guard(() => { const t0 = now(); fn(); if (alive && now() - t0 > 1000) stall(); });
+      b.onclick = guard(() => {
+        // WebKit leaves focus on the body after a click, which would strand Escape.
+        if (doc.activeElement && doc.activeElement === doc.body) b.focus({ preventScroll: true });
+        const t0 = now(); fn(); if (alive && now() - t0 > 1000) stall(); });
       return b;
     };
     const canvas = () => {

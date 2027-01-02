@@ -170,7 +170,11 @@ test('load, mount and draw failures leave the report flow working', async () => 
     const opening = h.$('universeOpen').onclick();
     if (kind === 'load') h.doc.head.children[0].onerror();
     await opening;
-    if (kind === 'draw') { h.stats.failDraw = true; h.stats.run(100); h.stats.run(200); }
+    if (kind === 'draw') {
+      h.$('universeRoot').children[0].focus();
+      h.stats.failDraw = true; h.stats.run(100); h.stats.run(200);
+      assert.equal(h.doc.activeElement, h.$('pdfEmptyTitle'));
+    }
     assert.match(h.$('universeNote').textContent, /unavailable/);
     assert.equal(h.$('universeRoot').children.length, 0);
     h.queue[0] = h.done;

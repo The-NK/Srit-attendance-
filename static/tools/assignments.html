@@ -33,7 +33,7 @@
       </div>
 
       <!-- Report Type Switcher -->
-      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;" role="tablist" aria-label="Report Type">
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;" role="group" aria-label="Report Type">
         <button type="button" data-rtype="mini" class="btn btn-primary" aria-pressed="true" onclick="AssignmentsApp.switchReportType('mini')">Mini Project</button>
         <button type="button" data-rtype="caseStudy" class="btn btn-secondary" aria-pressed="false" onclick="AssignmentsApp.switchReportType('caseStudy')">Case Study</button>
         <button type="button" data-rtype="seminar" class="btn btn-secondary" aria-pressed="false" onclick="AssignmentsApp.switchReportType('seminar')">Seminar Report</button>
@@ -509,7 +509,7 @@
             <button type="button" id="workedExampleBtn" class="btn btn-secondary btn-sm" onclick="AssignmentsApp.loadExample(true)">Try a worked example</button>
             <button type="button" id="tryExampleBtn" class="btn btn-secondary btn-sm" onclick="AssignmentsApp.loadExample()">Try the trigonometry example</button>
           </div>
-          <div id="pdfPagesWrap" class="pdf-pages-wrap hidden"></div>
+          <div id="pdfPagesWrap" class="pdf-pages-wrap hidden" tabindex="0" role="region" aria-label="Report pages"></div>
         </div>
       </article>
     </div>

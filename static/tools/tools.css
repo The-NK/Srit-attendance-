@@ -653,7 +653,7 @@ html.dark .mobile-sticky-bar {
 .site-footer {
   text-align: center;
   font-size: 0.78rem;
-  color: var(--ink-muted);
+  color: var(--ink-secondary);
   padding: 12px 0;
 }
 
