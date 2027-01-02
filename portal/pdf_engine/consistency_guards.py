@@ -105,6 +105,12 @@ def change_issue(sentence, context=""):
         diff = abs(b - a)
         rising = re.fullmatch(_RISE, word) is not None
         if rising != (b > a):
+            said = re.match(r"\w+", m[0])[0].casefold()
+            if said.startswith(("rose", "ris", "increas", "grew", "grow", "climb", "jump", "expand", "fell",
+                                "fall", "decreas", "declin", "drop", "shrank", "contract", "reduc")) and (
+                    said.startswith(("rose", "ris", "increas", "grew", "grow", "climb", "jump", "expand"))
+                    != (b > a)):
+                continue  # "The rupee fell from 60 to 75 per dollar": an inverted quotation.
             actual = "an increase" if b > a else "a decrease"
             return f"A change from {m['a']} to {m['b']} is {actual}, but the sentence calls it a {word}."
         points = "point" in unit
@@ -168,6 +174,18 @@ def _cell(value):
     return _dec(raw), raw, ((m["pre"] or "") + (m["post"] or "")).casefold()
 
 
+_PEOPLE = re.compile(r"\b(?:participants|respondents|students|households|users|employees|staff|workers|"
+                     r"patients|cases|samples|count|number)\b", re.I)
+
+
+def _net(total, cells, tol):
+    """Whether the total is the first rows less the rest, or the rest less the first."""
+    if total < 0 <= sum(cells):
+        return True
+    added = sum(cells)
+    return any(abs(abs(2 * sum(cells[:i]) - added) - abs(total)) <= tol for i in range(1, len(cells)))
+
+
 def total_issue(rows):
     """Recompute a final Total row over an additive column."""
     if not isinstance(rows, (list, tuple)) or len(rows) < 4 or not all(isinstance(r, (list, tuple)) for r in rows):
@@ -189,9 +207,12 @@ def total_issue(rows):
             continue
         added = sum(c[0] for c in cells)
         tol = sum(_slack(c[1]) for c in cells) + _slack(total[1])
-        if all("." not in c[1] for c in [*cells, total]) and not share and not _SCALED.search(name):
+        if all("." not in c[1] for c in [*cells, total]) and not share and not _SCALED.search(name) \
+                and not re.search(r"\(|\bin\s", name):
             tol = Decimal(0)
-        if total[0] < added and _OVERLAP.search(str(head[0])):
+        if abs(added - total[0]) > tol and _net(total[0], [c[0] for c in cells], tol):
+            continue  # A balance: receipts less payments.
+        if total[0] < added and (_OVERLAP.search(str(head[0])) or _PEOPLE.search(name)):
             continue  # One respondent may fall in several rows.
         if abs(added - total[0]) > tol:
             return f'The "{name}" column adds up to {_show(added)}, but its Total row shows {last[col]}.'
@@ -251,8 +272,9 @@ _HANDLING = re.compile(r"\b(?:sensors?|controllers?|feedback|set[ -]?points?|gat
 
 def observed_caption(caption, kind=""):
     m = _OBSERVED_CAPTION.search(caption)
-    if m and kind and not _CHART.search(str(kind)) and _HANDLING.search(caption) \
-            and re.search(r"data|values?|readings?", m[0], re.I):
+    if m and kind and not _CHART.search(str(kind)) and (
+            re.search(r"data|values?|readings?|measurements?|observations?|response", m[0], re.I)
+            or (_HANDLING.search(caption) and not re.search(r"ally", m[0], re.I))):
         return ""  # A diagram of how a system handles its own readings.
     return m[0] if m and not _CITE.search(caption) and not _NOT_OBSERVED.search(caption) else ""
 
@@ -260,10 +282,11 @@ def observed_caption(caption, kind=""):
 # ------------------------------------------------------------------ student data
 
 _ATTRIBUTED = re.compile(
-    r"\b(?:(?:the\s+)?(?:(?:student|student's|students'|user's|author's|my|our)(?:[- ](?:supplied|provided))?|"
+    r"\b(?:(?:the\s+)?(?:(?:student|student's|students'|user's|author's|my|our(?=\s+(?:field\s+|site\s+)?(?:notes?|measurements?|readings?)\b))(?:[- ](?:supplied|provided))?|"
     r"user[- ](?:supplied|provided)|user(?=\s+(?:field\s+|project\s+|site\s+|draft\s+)?notes?\b))|"
-    r"(?:the\s+)?(?:supplied|provided|given|submitted|draft))\s+(?:field\s+|project\s+|site\s+|draft\s+)?"
+    r"(?:the\s+)?(?:supplied|provided|submitted|draft))\s+(?:field\s+|project\s+|site\s+|draft\s+)?"
     r"(?:notes?|data(?:set)?|records?|readings?|measurements?|observations?|survey|log)\b"
+    r"(?!\s+(?:structures?|sets?|types?|points?|of\s+(?:the\s+)?literature|papers?|in\s+the\s+literature))"
     r"|\b(?:we|i)\s+(?:have\s+)?(?:measured|counted|surveyed|interviewed|recorded|collected)\b", re.I)
 _WORDNUM = re.compile(r"\b(?:two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|"
                       r"thirty|forty|fifty|sixty|seventy|eighty|ninety|"
@@ -287,8 +310,50 @@ def _figures(text):
 def _spelled(notes):
     """Notes with shorthand units written the way the conversion check reads them."""
     notes = re.sub(r"(\d)\s?[kK]\b", r"\1 thousand", notes)
+    notes = re.sub(r"(\d)\s?(?:lacs?|L)\b", r"\1 lakh", notes)
     notes = re.sub(r"(\d)\s?(?:lacs?|lacs)\b", r"\1 lakh", notes, flags=re.I)
+    notes = re.sub(r"(\d)[mM]\b|(\d)\s?(?:mn|mil)\b", lambda m: f"{m[1] or m[2]} million", notes)
+    notes = re.sub(r"(\d)\s?crs?\b", r"\1 crore", notes, flags=re.I)
+    notes = re.sub(r"(\d)\s?(?:gms?|grms?)\b", r"\1 g", notes)
+    notes = re.sub(r"(\d)\s?kgs\b", r"\1 kg", notes)
+    notes = re.sub(r"(\d)\s?kms\b", r"\1 km", notes)
+    notes = re.sub(r"(\d)\s?(?:ltrs?|lts?)\b", r"\1 L", notes)
     return re.sub(r"(\d)\s?s\b", r"\1 sec", notes)
+
+
+# Figures that name or date something: ordinals, clock times, codes, standards, fiscal years, ratios.
+_NAMING = re.compile(
+    r"\b\d+(?:st|nd|rd|th)\b|\b\d{1,2}[:.]\d{2}\s*(?:[ap]\.?m\b\.?|hrs?\b|h\b|hours\b)?|\b\d{1,2}\s*[ap]\.?m\b\.?|"
+    r"\b\d{4}\s*(?:hrs|hours)\b|\b[A-Za-z][\w]*[-‐]\d+\w*|\b(?:1[5-9]|20)\d\d\s*[-–/]\s*\d{2,4}\b|"
+    r"\b(?:[A-Z]{2,}[A-Za-z&]*|Class|Grade|Type|Phase|Room|Article|Rule|Act|Schedule|Version|Apollo|Boeing|"
+    r"Windows|Python|Form|Group of|No\.?|Model|Level|Tier|Zone|Ward)\s?-?\d+\b(?!\s+[a-z])|\b\d+:\d+\b|"
+    r"\b\d+(?:\.\d+)?\s*(?:°|degrees?\b|K\b|kelvin\b|per\s+(?:\d[\d,]*|cent|hundred|thousand|million|lakh))")
+
+
+def _plain(sentence):
+    text = re.sub(r"\b(?:FY\s?)?(?:1[5-9]|20)\d\d\s*[-–/]\s*\d{2,4}\b", " ", sentence)
+    text = re.sub(r"\b\d{1,2}:\d{2}(?::\d{2})?\s*(?:[ap]\.?m\b\.?)?", " ", text)
+    return _NAMING.sub(lambda m: m[0] if re.fullmatch(r"\d{1,2}\.\d{2}\s*", m[0]) else " ", text)
+
+
+def _converted(raw, sentence, notes):
+    """Whether a supplied figure restated in another unit or scale gives this one."""
+    target = _dec(raw)
+    mine = [q for q in claim_guards.quantities(sentence) if q["value"] == target]
+    for s in claim_guards.quantities(notes):
+        for q in mine:
+            if q["unit"] and s["unit"] and q["unit"][0] == s["unit"][0] \
+                    and claim_guards._magnitude(q) == claim_guards._magnitude(s):
+                return True
+            if not q["unit"] and not s["unit"] and (q["scale"] or s["scale"]) \
+                    and claim_guards._magnitude(q) == claim_guards._magnitude(s):
+                return True
+        # Units outside the conversion table: any power-of-ten rescaling may be a conversion.
+        if s["value"] and target and not s["unit"] and mine and not mine[0]["unit"]:
+            ratio = (target / s["value"]).normalize()
+            if ratio.as_tuple().digits == (1,) and ratio != 1:
+                return True
+    return False
 
 
 def invented_student_figure(sentence, notes, other=""):
@@ -299,11 +364,13 @@ def invented_student_figure(sentence, notes, other=""):
     if _WORDNUM.search(notes):
         return ""  # The notes may spell the figure out.
     known = set(_figures(notes)) | set(_figures(other))
-    notes = _spelled(notes)
-    for value, raw in _figures(sentence).items():
+    if not _figures(notes):
+        return ""  # Notes without figures give nothing to contradict.
+    notes = f"{notes} {_spelled(notes)}"
+    for value, raw in _figures(_plain(sentence)).items():
         if value in known or value <= 10 or re.fullmatch(r"(?:1[5-9]|20)\d\d", raw):
             continue
-        if claim_guards.converted(raw, sentence, f"{notes} {other}"):
+        if claim_guards.converted(raw, sentence, f"{notes} {other}") or _converted(raw, sentence, notes):
             continue
         return (f"The figure {raw} is attributed to the supplied notes, but the notes do not contain it. "
                 "Use the supplied figure or remove this one.")

@@ -10,6 +10,9 @@ _LABELLED = re.compile(r"\b(?:section|chapter|clause|figure|fig\.|table|equation
                        r"release|appendix|article|rule|step|objective|phase|sdg|goal|iso|ieee)\s*$", re.I)
 _SENTENCE = re.compile(r"((?<=[.!?;])\s+)")
 _FIELDS = ("researchQuestion", "objectives", "method", "limitations")
+_VAGUE = {"value", "values", "total", "overall", "effective", "average", "mean", "expected", "estimated",
+          "computed", "calculated", "resulting", "final", "number", "amount", "level", "rate", "ratio", "share",
+          "fraction", "percent", "percentage", "the", "of", "per", "and", "for", "in", "system", "model"}
 _FAMILY = re.compile(r"\b(?:(?:effective|overall|system|service|end-to-end)\s+)*(?:availability|uptime)\b", re.I)
 
 
@@ -42,6 +45,29 @@ def _cased(new, like):
     return (new[:1].upper() + new[1:]) if like[:1].isupper() else _lower(new)
 
 
+def _words(text):
+    return {w[:5] for w in re.findall(r"[a-z]{3,}", str(text).casefold())
+            if w not in _VAGUE}
+
+
+def _names(*rows):
+    """(distinctive words, symbols) by which a sentence may refer to a metric."""
+    words, symbols = set(), set()
+    for r in rows:
+        label = str(r.get("label") or r.get("meaning") or "")
+        words |= _words(label) or {w[:5] for w in re.findall(r"[a-z]{3,}", label.casefold())}
+        symbols.add(str(r.get("symbol") or ""))
+    return words, symbols - {""}
+
+
+def _refers(text, names):
+    words, symbols = names
+    seen = _words(text) | {w[:5] for w in re.findall(r"[a-z]{3,}", text.casefold())}
+    return bool(words & seen) or any(
+        re.search(rf"(?<![\w.]){re.escape(s)}\s*(?:=|≈|is\b|of\b|equals\b)|`{re.escape(s)}`", text)
+        or (len(s) > 2 and re.search(rf"\b{re.escape(s)}\b", text)) for s in symbols)
+
+
 class _Change:
     def __init__(self, old, new):
         self.labels, self.values, self.family = [], [], None
@@ -54,12 +80,12 @@ class _Change:
                 if _FAMILY.search(a) and not _FAMILY.search(b):
                     self.family = b
             if s["unit"] == t["unit"] and abs(s["value"] - t["value"]) > 1e-9 * max(abs(s["value"]), 1e-300):
-                self.values.append((s["value"], t["value"], s["unit"] in ("1", "")))
+                self.values.append((s["value"], t["value"], s["unit"] in ("1", ""), _names(s, t)))
         olds = {r["symbol"]: r for r in old["inputs"]}
         for r in new["inputs"]:
             o = olds.get(r["symbol"])
             if o and o["unit"] == r["unit"] and o["value"] != r["value"]:
-                self.values.append((o["value"], r["value"], False))
+                self.values.append((o["value"], r["value"], False, _names(o, r)))
 
     def __bool__(self):
         return bool(self.labels or self.values)
@@ -72,9 +98,13 @@ class _Change:
         half = 0.5 * 10 ** -digits + 1e-12
         if any(abs(shown - v) <= half or (pct and abs(shown - 100 * v) <= half) for v in self.keep):
             return m[0]
-        for old, new, share in self.values:
+        for old, new, share, names in self.values:
+            if not _refers(m.string, names):
+                continue
             if pct and share and abs(shown - 100 * old) <= half:
                 return f"{100 * new:.{digits}f}{pct}"
+            if pct and share and 0 < abs(old) <= 1:
+                continue  # 0.25% is not a share of 0.25.
             if abs(shown - old) <= half:
                 return f"{new:.{digits}f}{pct or ''}"
         return m[0]

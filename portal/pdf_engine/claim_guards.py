@@ -83,6 +83,8 @@ for _base in ("mm", "cm", "m", "km"):
             _UNITS[_form] = ("area" if _p == 2 else "volume",
                              _UNITS[_base][1] ** _p * (1000 if _p == 3 else 1))
 _UNITS["hrs"], _UNITS["secs"], _UNITS["mins"] = _UNITS["hr"], _UNITS["sec"], _UNITS["min"]
+for _short in ("hour", "day", "week", "gram", "volt", "watt"):
+    _UNITS[_short + "s"] = _UNITS[_short]
 
 _SCALE = {"thousand": 3, "lakh": 5, "lakhs": 5, "million": 6, "millions": 6, "mn": 6, "crore": 7, "crores": 7,
           "billion": 9, "billions": 9, "bn": 9, "trillion": 12}
@@ -163,6 +165,30 @@ def _denominators(text):
     return {_DENOM_VALUE.get(m["n"].casefold()) or _dec(m["n"].rstrip(",").replace(" ", "")) for m in _DENOM.finditer(text)} - {None}
 
 
+def _rates(text):
+    """(rate, relative slack) for each figure stated per some denominator."""
+    out = []
+    for m in _DENOM.finditer(text):
+        base = _DENOM_VALUE.get(m["n"].casefold()) or _dec(m["n"].rstrip(",").replace(" ", ""))
+        lead = re.split(r"[;]", text[:m.start()])[-1]
+        found = [f for f in re.finditer(_NUM, lead)]
+        if not base or not found:
+            continue
+        f = found[-1]
+        if len(lead[f.end():].split()) > 5:
+            continue
+        value = _dec(f["num"])
+        slack = Decimal("0.5") * Decimal(10) ** value.as_tuple().exponent
+        out.append((value / base, slack / base))
+    return out
+
+
+def _rescaled(claim, quote):
+    """'2 per 1,000' restates '200 per 100,000'."""
+    theirs = _rates(quote)
+    return any(abs(a - b) <= min(x, y) + max(x, y) / 1000 for a, x in _rates(claim) for b, y in theirs)
+
+
 def quantity_conflict(claim, quote):
     """Why a figure the claim shares with the quote means something else there."""
     claim, quote = _clean(claim), _clean(quote)
@@ -188,7 +214,7 @@ def quantity_conflict(claim, quote):
                 and not re.search(r"±|\+/-", claim + quote):
             return f"The claim changes the sign of {shown}; the source gives {same[0]['text']}."
     mine, theirs = _denominators(claim), _denominators(quote)
-    if mine and theirs and not mine & theirs:
+    if mine and theirs and not mine & theirs and not _rescaled(claim, quote):
         return (f"The claim uses a different denominator ({_DENOM.search(claim)[0]}) from the source "
                 f"({_DENOM.search(quote)[0]}).")
     return ""
@@ -216,6 +242,15 @@ _COUNT_NOUN = re.compile(r"\s*(?:rpm|psi|ppm|bps|kbps|mbps|bits?|bytes?|people|p
                          r"cycles|iterations|nodes|tokens|words|points|marks|rupees|dollars|euros)\b", re.I)
 
 
+_AFTER_YEAR = re.compile(
+    r"\s+(?:and|or|to|in|on|at|by|for|from|with|when|which|that|as|the|a|an|is|was|were|are|has|had|have|"
+    r"under|during|after|before|between|through|until|into|over|across|among|than|but|while|whereas|census|"
+    r"act|survey|crisis|recession|revolution|war|famine|earthquake|floods?|reforms?|elections?|policy|plan|"
+    r"constitution|treaty|levels?|figures?|data|values?|prices?|onwards?|itself|alone|also|\w+ed|\w+ly|shook|"
+    r"saw|led|brought|made|took|gave|began|became|left|struck|hit|swept|marked|remains?|marks?|shows?|"
+    r"stands?|represents?|killed|cost|set|put|cut|built|sent|won|lost|fell|rose|grew|came|went|held|kept)\b", re.I)
+
+
 def changed_year(claim, source):
     """A year in the claim that the source never mentions although it dates its own material."""
     claim = _clean(claim)
@@ -239,6 +274,11 @@ def changed_year(claim, source):
             continue
         if f"{year[0]},{year[1:]}" in passage or _COUNTED.search(claim[:m.start()]) \
                 or _COUNT_NOUN.match(claim[m.end():]):
+            continue
+        # "a force of 2000 cavalry": after "of" or "by", a following noun makes the figure a count.
+        if re.search(r"\b(?:of|by|around)\s+$", claim[:m.start()], re.I) and not re.search(
+                r"\byear\s+$", claim[:m.start()], re.I) and re.match(r"\s+[a-z]", claim[m.end():]) \
+                and not _AFTER_YEAR.match(claim[m.end():]):
             continue
         return f"The claim gives the year {year}, which the cited source does not mention (it mentions {min(known)})."
     return ""
@@ -316,6 +356,11 @@ def certainty(text):
     m = CERTAIN.search(text)
     if not m or DOUBT.search(text) or HEDGE.search(text.casefold()):
         return ""
+    if m[0].casefold().startswith("prov") and not (
+            re.match(r"\s+(?:that|conclusively|beyond)\b", text[m.end():], re.I)
+            or (re.search(r"\b(?:is|are|was|were|been|be)\s+$", text[:m.start()], re.I)
+                and re.match(r"\s*(?:[.;,]|$|by\b|in\b|to\s+(?!be\b))", text[m.end():], re.I))):
+        return ""  # "proved fatal", "proven reserves".
     if re.match(r"\s+(?:to be|useful|effective|beneficial|valuable|challenging|difficult|helpful|costly|promising|"
                 r"successful|inadequate|insufficient|problematic|elusive|popular|robust|reliable|instrumental|"
                 r"essential|critical|crucial|advantageous|superior|viable|feasible|unsuitable|ineffective)\b",
