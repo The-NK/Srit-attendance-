@@ -102,9 +102,11 @@ class StudentToolsReliabilityMiddleware:
             return message
 
         async def wrapped_send(message):
-            nonlocal status, response_started, buffered_start, category, sent_bytes
+            nonlocal status, response_started, buffered_start, category, sent_bytes, reference
             if message["type"] == "http.response.start":
                 status = message["status"]
+                if status >= 400 and current.reference:
+                    reference = current.reference
                 headers = MutableHeaders(scope=message)
                 headers["X-SRIT-Reference"] = reference
                 content_type = headers.get("content-type", "")
@@ -147,6 +149,9 @@ class StudentToolsReliabilityMiddleware:
                             error = {**failure.as_dict(), "reference": reference}
                         if unsafe_detail(detail) or (status == 500 and not isinstance(existing, dict)):
                             detail = f"{failure.message} {failure.action}".strip()
+                        # 4xx text is kept verbatim; the reference travels in error.reference and the header.
+                        if current.reference and status >= 500 and isinstance(detail, str) and reference not in detail:
+                            detail = f"{detail} Reference: {reference}."
                         category = error.get("category")
                         payload["detail"] = detail
                         payload["error"] = error
@@ -194,12 +199,15 @@ class StudentToolsReliabilityMiddleware:
                 exc = HTTPException(exc.status_code, exc.detail)
             failure = classify(exc)
             category = failure.kind.value
+            reference = current.reference or reference
             # Do not log request bodies, cookies, or exception text containing private data.
             logger.error("Student tool failure reference=%s tool=%s type=%s", reference, _tool(path), type(exc).__name__)
             if response_started:
                 raise
             status = failure.status
-            response = JSONResponse(_error_body(failure, reference), status_code=status, headers=_headers(reference))
+            shown = f"{failure.message} {failure.action} Reference: {reference}." if current.reference else None
+            response = JSONResponse(_error_body(failure, reference, shown), status_code=status,
+                                    headers=_headers(reference))
             await response(scope, receive, send)
         finally:
             metrics.request(_tool(path), status, time.monotonic() - started, bool(current.recovered), category)

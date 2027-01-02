@@ -141,6 +141,21 @@ class Budget:
             entry = _load(self.path).get(self.key)
         return entry["reference"] if entry and entry.get("exhausted") else None
 
+    def usage(self):
+        """(failures recorded, failures left before the tightest limit)."""
+        with _lock:
+            entry = _load(self.path).get(self.key)
+        if not entry:
+            return 0, MAX_UNCHANGED
+        history = entry["history"]
+        if entry.get("exhausted"):
+            return entry["total"], 0
+        left = MAX_TOTAL - entry["total"]
+        for row in history:
+            left = min(left, MAX_UNCHANGED - history.count(row),
+                       MAX_SAME_SIGNATURE - sum(1 for s, _ in history if s == row[0]))
+        return entry["total"], max(0, left)
+
     def record(self, sig, content, kind="academic", token=None):
         """Record one failure. Returns (occurrences of this signature, exhausted).
 

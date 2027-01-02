@@ -4,7 +4,7 @@ import asyncio, base64, contextvars, hashlib, json, os, tempfile, threading, uui
 from pathlib import Path
 from weakref import WeakValueDictionary
 from contextlib import contextmanager
-from portal import db
+from portal import db, incidents
 
 current = contextvars.ContextVar("pdf_job", default=None)
 # A cancelled executor can outlive its request. Only the latest scope may
@@ -85,6 +85,7 @@ class Job:
         self.lock = threading.RLock()
         self.pending = {}
         self.closed = False
+        self.opened, self.dropped, self.fenced = "fresh", 0, False
         with _writer_lock:
             _writers[self.path] = self
         self.stamp = self._stamp()
@@ -96,9 +97,16 @@ class Job:
                         and state.get("binding", self.binding) == self.binding
                         and isinstance(state["outputs"], dict)):
                     self.data = {k: v for k, v in state["outputs"].items() if _intact(v)}
-            except (FileNotFoundError, ValueError, KeyError, TypeError, AttributeError, RecursionError):
+                    self.opened, self.dropped = "resumed", len(state["outputs"]) - len(self.data)
+                else:
+                    self.opened = "rejected"
+            except FileNotFoundError:
                 pass
+            except (ValueError, KeyError, TypeError, AttributeError, RecursionError):
+                self.opened, self.dropped = "rejected", 1
         else:
+            if self.stamp is not None:
+                self.opened = "reset"
             self.save()
 
     def _stamp(self):
@@ -140,6 +148,9 @@ class Job:
                     if self.active():
                         os.replace(tmp, self.path)
                         self.stamp = self._stamp()
+                    elif not self.closed:
+                        self.fenced = True
+                        incidents.checkpoint("fenced")
             finally:
                 if tmp is not None:
                     tmp.unlink(missing_ok=True)
@@ -150,14 +161,17 @@ class Job:
             self.closed = True
             if owner:
                 self.path.unlink(missing_ok=True)
+                incidents.checkpoint("completed")
 
     def commit_repair(self, plan):
         # Research, independently validated sections and unrelated provider
         # results stay available. Render keys already depend on the whole plan.
         with self.lock:
-            self._commit("validated_plan", pack(plan), (
-                "independent-review-unresolved-v15", "independent-review-passed-v15",
-            ))
+            stale = ("independent-review-unresolved-v15", "independent-review-passed-v15")
+            dropped = sum(1 for key in stale if key in self.data)
+            self._commit("validated_plan", pack(plan), stale)
+        incidents.checkpoint("repaired", "validated_plan")
+        incidents.checkpoint("invalidated", stale[0], dropped, "repair-committed")
 
     def _commit(self, key, packed, discard=()):
         if self.closed:
@@ -169,7 +183,9 @@ class Job:
             self.save()
         except BaseException:
             self.data = previous
+            incidents.checkpoint("write-failed", key)
             raise
+        incidents.checkpoint("saved", key)
 
     def get(self, key):
         with self.lock:
@@ -190,6 +206,7 @@ class Job:
 @contextmanager
 def scope(job_id, inputs, force=False):
     token = current.set(Job(job_id, inputs, force))
+    incidents.opened(current.get())
     try:
         yield
     finally:
@@ -204,6 +221,7 @@ async def stage(key, fn, *args, **kwargs):
         return await fn(*args, **kwargs)
     async with job.pending.setdefault(key, asyncio.Lock()):
         value = job.get(key)
+        incidents.checkpoint("miss" if value is None else "hit", key)
         if value is not None:
             return value
         value = await fn(*args, **kwargs)
@@ -235,7 +253,9 @@ def render(fn, d, plan, template):
     key = "render_pdf:" + d["style"] + digest(plan) + ":" + renderer_fingerprint()
     value = job.get(key)
     if isinstance(value, bytes) and value.startswith(b"%PDF-"):
+        incidents.checkpoint("hit", key)
         return value
+    incidents.checkpoint("miss", key)
     rendered = fn(d, plan, template=template)
     with job.lock:
         # Renders from another engine revision can never be reused, and every save rewrites them.
@@ -244,6 +264,8 @@ def render(fn, d, plan, template):
         live = [k for k in renders if k.endswith(suffix)]
         for old in [k for k in renders if not k.endswith(suffix)] + live[:max(0, len(live) - 23)]:
             job.data.pop(old, None)
+        incidents.checkpoint("invalidated", key, len(renders) - len(live), "engine-revision")
+        incidents.checkpoint("invalidated", key, max(0, len(live) - 23), "render-eviction")
     # A malformed renderer response must never poison a retry.
     if not isinstance(rendered, bytes) or not rendered.startswith(b"%PDF-"):
         raise InvalidRender("The renderer returned an incomplete PDF.")
@@ -299,10 +321,13 @@ def diagram(fn):
         suffix = "]:" + renderer_fingerprint()
         key = "diagrams[" + digest((args, kwargs)) + suffix
         ops = job.get(key)
+        incidents.checkpoint("miss" if ops is None else "hit", key)
         if ops is None:
             with job.lock:
-                for old in [k for k in job.data if k.startswith("diagrams[") and not k.endswith(suffix)]:
+                stale = [k for k in job.data if k.startswith("diagrams[") and not k.endswith(suffix)]
+                for old in stale:
                     job.data.pop(old, None)
+            incidents.checkpoint("invalidated", key, len(stale), "engine-revision")
             recorder = Drawing(canvas)
             fn(recorder, *args, **kwargs)
             ops = job.put(key, recorder.ops)

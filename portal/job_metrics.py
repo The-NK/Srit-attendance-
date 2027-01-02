@@ -198,7 +198,15 @@ def record_call(status=200, *, kind=None, search=False, seconds=0.0, stage=None,
     seconds = float(seconds) if type(seconds) in (int, float) and 0 <= seconds < 1e7 else 0.0
     name = _label(stage) if stage is not None else (_stage.get() or UNSTAGED)
     provider = None if provider is None else (provider if provider in _PROVIDERS else "other")
-    metrics._record(name, kind, status_class(status), seconds, provider)
+    cls = status_class(status)
+    metrics._record(name, kind, cls, seconds, provider)
+    if cls != "ok":
+        try:
+            from . import incidents
+
+            incidents.provider_call(name, cls, seconds, provider)
+        except Exception:
+            pass
 
 
 def event(name):

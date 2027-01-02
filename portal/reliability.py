@@ -207,6 +207,7 @@ class RequestTrace:
     recovered: int = 0
     ai_calls: int = 0
     actor: Any = None
+    reference: Optional[str] = None
 
 
 trace: contextvars.ContextVar[Optional[RequestTrace]] = contextvars.ContextVar("srit_trace", default=None)
