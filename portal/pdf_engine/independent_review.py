@@ -5034,6 +5034,8 @@ def screen_repair(original, text, sources, topic, removed, elsewhere=(), analysi
     Returns the screened text and the dropped sentences. Nothing is dropped when too little
     of the paragraph would remain; the review then judges it.
     """
+    from . import guard_repair
+
     before = {_norm(s) for s in sentences(original)}
     kept, dropped = [], []
     for sentence in sentences(text):
@@ -5044,7 +5046,8 @@ def screen_repair(original, text, sources, topic, removed, elsewhere=(), analysi
         weak = bool(_claim_scope_issue(sentence, sources, False, analysis, topic)) or any(
             (sources.get(n) or {}).get("passage") and not supporting_passage_quote(sentence, sources[n], topic)
             for n in cited
-        ) or any(similarity(sentence, old) >= 0.75 for old in removed) or (
+        ) or any(similarity(sentence, old) >= 0.75 and not guard_repair.correction(sentence, old, sources)
+                 for old in removed) or (
             coherent and bool(paragraph_repair.sentence_issue(sentence, sources, analysis))
         ) or (
             len(concept_tokens(sentence)) >= 8 and any(similarity(sentence, old) >= 0.6 for old in elsewhere)
@@ -5518,6 +5521,11 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
         except verified_analysis.Unrecoverable:
             pass  # The deterministic finding below still withholds the report.
     retire_objectives(working)
+    from . import guard_repair
+    guarded = coherent and reliability.active()
+    if guarded and guard_repair.reorder(working):
+        baseline = _page_words(working)
+        layout_pending = layout_pending or rerender is not None
 
     paused = []
 
@@ -5641,10 +5649,17 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                     raise error
 
     protected = protected_blocks(working, analysis)
+    if guarded and guard_repair.settle(working, d, sources, analysis, protected):
+        protected = protected_blocks(working, analysis)
+        layout_pending = layout_pending or rerender is not None
+        save_draft([], layout_pending)
+
     def settle_citations(candidate):
         done = entailment.narrow_groups(candidate, sources, protected)
         if reliability.active():
             done = done + settle_diagrams(candidate, d, protected)
+        if guarded:
+            done = done + guard_repair.settle(candidate, d, sources, analysis, protected, shift=False)
         return done + (entailment.detach_standard(candidate, sources, protected) if analysis else [])
 
     if coherent and reliability.active():

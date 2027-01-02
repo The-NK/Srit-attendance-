@@ -19,7 +19,7 @@ sys.path.insert(0, str(ROOT))
 
 from portal.claim_checks import sentences  # noqa: E402
 from portal.pdf_engine import (analysis_chain, bibliography, claim_guards as cg, consistency_guards as kg,  # noqa: E402
-                               diagram_semantics as ds, entailment, evidence)
+                               diagram_semantics as ds, entailment, evidence, polarity_guards)
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 
@@ -64,7 +64,13 @@ def _mutations(claim, quote, src):
             "reduced": "increased", "reduce": "increase", "decreased": "increased", "decreases": "increases"}
     m = re.search(r"\b(" + "|".join(flip) + r")\b", claim)
     if m and not cg._TWIST.search(claim):
-        yield "direction", claim[:m.start()] + flip[m[1]] + claim[m.end():], lambda c: cg.reversed_direction(c, quote)
+        mutated = claim[:m.start()] + flip[m[1]] + claim[m.end():]
+        yield "direction", mutated, lambda c: cg.reversed_direction(c, quote)
+        if (cg._DOWN if flip[m[1]].startswith("inc") else cg._UP).search(quote):
+            yield "direction stated in quote", mutated, lambda c: cg.reversed_direction(c, quote)
+    m = re.search(r"\b(is|are|was|were|can|has|have)\s+(?=[a-z])", claim)
+    if m and not polarity_guards._ANY_NEG.search(claim):
+        yield "negation", claim[:m.end()] + "not " + claim[m.end():], lambda c: cg.flipped_negation(c, quote)
     for y in cg._YEAR.finditer(claim):
         if y[1] in str(src.get("passage")):
             yield "year", claim.replace(y[1], str(int(y[1]) - 7)), lambda c: cg.changed_year(c, src)
@@ -83,6 +89,31 @@ def _mutations(claim, quote, src):
     if m:
         yield "certainty", claim[:m.start()] + "definitely " + claim[m.end():], \
             lambda c: cg.inflated_certainty(c, quote)
+
+
+def judged_pairs(path):
+    """(claim, quote, supported) from a recorded logical.jsonl of entailment calls."""
+    for line in Path(path).read_text("utf8").splitlines():
+        row = json.loads(line)
+        if row.get("stage") != "entailment-check":
+            continue
+        load = lambda v: json.loads(v) if isinstance(v, str) else v  # noqa: E731
+        try:
+            payload, out = load(row.get("payload")), load(row.get("out"))
+        except ValueError:
+            continue
+        claims = {c["id"]: c for c in payload.get("claims") or []}
+        for r in (out or {}).get("results") or [] if isinstance(out, dict) else []:
+            c = claims.get(str(r.get("id")))
+            if not c:
+                continue
+            parts = list(payload["sources"][c["source"]]["sentences"].values())
+            if r.get("supported"):
+                quote = entailment._window(parts, r.get("evidence") or [], c["claim"])
+            else:  # A refused claim names no evidence; use the closest sentence.
+                quote = max(parts, key=lambda p: len(cg._stems(p) & cg._stems(c["claim"])), default="")
+            if quote:
+                yield c["claim"], quote, bool(r.get("supported"))
 
 
 def main(extra):
@@ -160,11 +191,25 @@ def main(extra):
                     n[f"killed {rule}"] += bool(check(mutated))
                 for rule, msg in (("quantity", cg.quantity_conflict(*pair)), ("year", cg.changed_year(pair[0], src)),
                                   ("direction", cg.reversed_direction(*pair)),
-                                  ("certainty", cg.inflated_certainty(*pair))):
+                                  ("certainty", cg.inflated_certainty(*pair)),
+                                  ("negation", cg.flipped_negation(*pair))):
                     if msg:
                         hit(rule, name, f"{msg} << {pair[0][:200]} || {pair[1][:240]}")
     for item in extra:
         p = Path(item)
+        if p.suffix == ".jsonl":
+            for claim, quote, ok in judged_pairs(p):
+                label = "live accepted" if ok else "live refused"
+                n[label] += 1
+                msg = cg.reversed_direction(claim, quote) or cg.flipped_negation(claim, quote)
+                if msg:
+                    hit(f"{label} polarity", p.parent.name, f"{msg} << {claim[:200]} || {quote[:240]}")
+                if ok:
+                    for rule, mutated, check in _mutations(claim, quote, {}):
+                        if rule in ("direction", "negation"):
+                            n[f"live mutants {rule}"] += 1
+                            n[f"live killed {rule}"] += bool(check(mutated))
+            continue
         for f in sorted(p.glob("*.docx")) if p.is_dir() else [p]:
             plan = docx_plan(f)
             n["rendered reports"] += 1
