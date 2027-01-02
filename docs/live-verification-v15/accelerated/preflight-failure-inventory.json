@@ -16,18 +16,10 @@
   "httpSites": 141,
   "raiseSites": 865,
   "retryLoops": 20,
-  "unmapped": 1,
+  "unmapped": 0,
   "codesWithoutNamedTest": []
  },
- "unmapped": [
-  {
-   "code": "_Ambiguous",
-   "why": "exception class without mapping",
-   "sites": [
-    "portal/ai_provider.py:1031"
-   ]
-  }
- ],
+ "unmapped": [],
  "codes": [
   {
    "code": "ACADEMIC_REVIEW_TIMEOUT",
@@ -1450,7 +1442,7 @@
    ],
    "line": 1031,
    "publicCode": "",
-   "note": "",
+   "note": "ValueError for conflicting or non-finite JSON in a provider reply; handled as malformed output.",
    "regressions": []
   },
   "RecoverableAcademicError": {

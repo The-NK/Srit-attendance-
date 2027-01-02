@@ -89,6 +89,7 @@ CLASSES = {
 }
 INTERNAL = {n: "Control flow caught inside its own module." for n in
             ("_Endless", "_Exhausted", "_Return", "_Break", "_Continue", "_Skip")}
+INTERNAL["_Ambiguous"] = "ValueError for conflicting or non-finite JSON in a provider reply; handled as malformed output."
 
 READ_BACK = [
     ("forged-approval", "portal/routes_assignments.py", "Client-supplied independentReview with a recomputed hash",
