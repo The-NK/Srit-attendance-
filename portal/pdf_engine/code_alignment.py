@@ -23,7 +23,7 @@ _ADVERSE = re.compile(r"\b(?:fail\w*|error\w*|fault\w*|timeout\w*|miss\w*|strike
 _TRIGGER = re.compile(r"\b(?:threshold|limit|max\w*|tolerat\w*|allowed|permitted|before|until|to\s+(?:open|trip|"
                       r"trigger|lock|block|ban)|trip\w*|trigger\w*|needed|required|cutoff|consecutive)\b", re.I)
 _NOT_TRIGGER = re.compile(r"\b(?:retr(?:y|ies)|nodes?|servers?|replicas?|components?|machines?|users?|clients?|"
-                          r"window|sample|observed|total|per\s+(?:second|minute|hour|day))\b", re.I)
+                          r"bits?|bytes?|parity|checksum|hamming|correct\w*|detect\w*|window|sample|observed|total|per\s+(?:second|minute|hour|day))\b", re.I)
 _BLOCKED = re.compile(r"block|reject|denied|deny|open|trip|lock|drop|refus|throttl|banned|limited|short", re.I)
 
 

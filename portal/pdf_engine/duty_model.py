@@ -28,6 +28,7 @@ _QUALITY = re.compile(
 _NOT_LEVEL = re.compile(
     r"\b(?:unavailability|change|gain|improvement|increase|decrease|reduction|difference|drop|loss|lost|target|"
     r"required|minimum|cost|budget|unsuccessful|failed|failure|blocked|rejected|per\s+(?:request|attempt|call|try)|"
+    r"per\s+(?:successful|completed|served|delivered)|"
     r"(?:while|when|during|within|given)\s+(?:the\s+)?(?:closed|up|open|operat\w*|active)|"
     r"water|nutrient|oxygen|nitrogen|solar|wind|fuel|land|drug|bio|spectrum|bandwidth|memory|energy|power|"
     r"data availability)\b", re.I)
@@ -80,7 +81,7 @@ def _rows(spec):
     if not isinstance(inputs, list) or not isinstance(steps, list):
         return [], []
     inputs = [r for r in inputs if isinstance(r, dict) and isinstance(r.get("symbol"), str)
-              and type(r.get("value")) in (int, float) and math.isfinite(r["value"])]
+              and type(r.get("value")) in (int, float) and abs(r["value"]) < 1e308 and math.isfinite(r["value"])]
     return inputs, [s for s in steps if isinstance(s, dict) and isinstance(s.get("symbol"), str)]
 
 
@@ -250,7 +251,11 @@ def _is_ratio(model, sym):
 
 _PROB = re.compile(r"\bprobabilit(?:y|ies)\b", re.I)
 _NOT_PROB = re.compile(r"\b(?:odds|log\w*|density|ratio|factor|scale|weight|multiplier|exponent|coefficient|"
-                       r"amplitude|inverse|reciprocal|per\s+unit|times|number|count|index|score|bits?)\b", re.I)
+                       r"amplitude|inverse|reciprocal|per\s+unit|times|number|count|index|score|bits?|"
+                       r"(?:change|difference|increase|decrease|reduction|gain|shift|delta)\s+(?:in|of|between)|"
+                       r"sample\s+size|size|trials|samples|draws|simulations|iterations|states|"
+                       r"probabilit(?:y|ies)\s+(?:distribution|density|matrix|matrices|table|mass|function|space|"
+                       r"experiment|plot|paper)|(?:in|as)\s+(?:a\s+)?percent(?:age)?)\b", re.I)
 
 
 def input_issue(spec):
@@ -300,12 +305,18 @@ _OVERCLAIM = re.compile(
     r"guaranteed)\s+(?:sla|service[ -]level)\b", re.I)
 _OTHER_POLICY = re.compile(r"\b(?:sliding|rolling|tumbling|moving)[ -]window|\bconsecutive\s+(?:fail\w*|error\w*)|"
                            r"\b(?:fail\w*|error\w*)\s+in\s+a\s+row\b", re.I)
-_NEGATED = re.compile(r"\b(?:not|no|never|without|rather\s+than|instead\s+of|unlike|ignor\w*|neither|nor)\b[^.;]*$",
+_NEGATED = re.compile(r"\b(?:not|no|never|without|rather\s+than|instead\s+of|unlike|ignor\w*|neither|nor|"
+                      r"(?:differ|diverg|deviat|depart|distinct|separate|apart|away)\w*\s+from|"
+                      r"as\s+opposed\s+to|exclud\w*)\b[^.;]*$",
                       re.I)
+_DISCLAIMED = re.compile(r"(?:\s+(?!(?:and|but|while|so|because|when|if)\b)\w+){0,2}?\s+(?:(?:is|are|was|were|need|do|does|will)\s+not|isn't|aren't|needn't|"
+                         r"(?:is|are|lies?|falls?|remains?)\s+(?:outside|beyond|out\s+of|ignored|excluded|omitted|"
+                         r"neglected))\b", re.I)
 
 
 def _claims(pattern, text):
-    return any(not _NEGATED.search(text[:m.start()]) for m in pattern.finditer(text))
+    return any(not _NEGATED.search(text[:m.start()]) and not _DISCLAIMED.match(text, m.end())
+               for m in pattern.finditer(text))
 
 
 def claim_issue(spec):

@@ -37,9 +37,9 @@ _TWIST = re.compile(r"\b(?:not|no|never|neither|nor|without|cannot|hardly|fail\w
                     r"avoid\w*|limit\w*|stop\w*|inhibit\w*|curb\w*|counter\w*|offset\w*|whether|if|unless|"
                     r"invers\w*|opposit\w*|revers\w*|remov\w*|loss|fewer|less|deficien\w*|depriv\w*|shortage|"
                     r"instead|rather|unlike|protect\w*|resist\w*|against|slow\w*|halt\w*|block\w*|suppress\w*|"
-                    r"mitigat\w*|eliminat\w*|risk of|need for|unlikely|difficult|hard to)\b|n't", re.I)
+                    r"disabl\w*|deactivat\w*|discontinu\w*|withdraw\w*|cessation|quitting|un(?:treated|protected|controlled|managed|filtered|shaded|covered|insulated|regulated|vaccinated|trained|secured|encrypted|cached)|mitigat\w*|eliminat\w*|risk of|need for|unlikely|difficult|hard to)\b|n't", re.I)
 _STOP_AFTER = re.compile(r"\b(?:by|through|via|due|with|from|after|before|during|under|across|among|between|"
-                         r"over|for|as|using|following|because|to|at|on|and|or|allowing|helping|making|causing|"
+                         r"over|for|as|along|using|following|because|to|at|on|and|or|allowing|helping|making|causing|"
                          r"in(?!\s*$))(?!\w)", re.I)
 _GENERIC = {"level", "rate", "rates", "amoun", "numbe", "overa", "total", "signi", "subst", "marke", "value",
             "effec", "avera", "mean", "furth", "great", "sligh", "notab", "consi", "study", "resul", "syste",
@@ -59,7 +59,7 @@ def _clauses(text):
 def _moves(text):
     """(direction, word, object stems, subject stems, clause) for each stated change."""
     out = []
-    for clause in _clauses(text):
+    for n, clause in enumerate(_clauses(text)):
         hits = list(_DIR.finditer(clause))
         for i, m in enumerate(hits):
             before = clause[hits[i - 1].end() if i else 0:m.start()]
@@ -68,28 +68,79 @@ def _moves(text):
             word = m[0].casefold()
             tail = re.sub(r"^\s*(?:(?:significantly|substantially|sharply|markedly|considerably|greatly|"
                           r"slightly|rapidly|steadily|further|overall)\s+)*(?:(?:in|of)\s+)?", "", after, flags=re.I)
-            obj = _stems(_STOP_AFTER.split(tail)[0])[:4]
+            phrase = _STOP_AFTER.split(tail)[0]
+            obj = _stems(phrase)[:4]
             subj = _stems(before)[-4:]
             passive = re.search(r"\b(?:is|are|was|were|be|been|being|has|have|had)\s+(?:\w+ly\s+)?$", before, re.I)
             intrans = word in ("rose", "rise", "rises", "risen", "rising", "grew", "grow", "grows", "grown",
                                "growing", "growth", "fell", "fall", "falls", "fallen", "falling")
             noun = re.match(r"\s*(?:in|of)\b", after, re.I)
+            about = phrase
             if noun:
                 target, cause = obj, subj
             elif passive or intrans or not obj:
-                target, cause = subj, obj
+                target, cause, about = subj, obj, before
             else:
                 target, cause = obj, subj
             if target:
                 near = " ".join(before.split()[-6:]) + " " + m[0] + " " + " ".join(
                     re.split(r"\band\b", after)[0].split()[:8])
-                out.append((1 if m["up"] else -1, m[0], set(target), set(cause), near))
+                out.append((1 if m["up"] else -1, m[0], set(target), set(cause), near, n, _head(about)))
     return out
 
 
 def _aligned(a, b):
     shared = a & b
     return bool(shared) and len(shared) / min(len(a), len(b)) >= 0.5
+
+
+_FILLER = {"the", "a", "an", "its", "their", "this", "these", "those", "that", "has", "have", "had", "is", "are",
+           "was", "were", "be", "been", "being", "will", "can", "could", "may", "might", "would", "should", "also",
+           "then", "further", "overall", "total", "level", "levels", "rate", "rates", "value", "values", "amount",
+           "amounts", "number", "degree", "extent", "magnitude", "significant", "substantial", "it", "they"}
+_SAME_HEAD = {"use": "usage", "usage": "usage", "consumption": "usage", "utilization": "usage",
+              "utilisation": "usage", "cost": "cost", "costs": "cost", "price": "cost", "prices": "cost",
+              "expense": "cost", "expenses": "cost", "expenditure": "cost", "expenditures": "cost",
+              "spending": "cost", "output": "output", "yield": "output", "yields": "output",
+              "production": "output", "productivity": "output", "deaths": "death", "mortality": "death",
+              "speed": "speed", "velocity": "speed", "emissions": "emission", "emission": "emission",
+              "emitted": "emission"}
+
+
+def _head(phrase):
+    """(modifier stems, head word) of a noun phrase such as 'fuel economy of trucks'."""
+    phrase = re.split(r"\b(?:of|in|into|among|along)\b", re.sub(r"^\s*(?:the\s+)?(?:\w+\s+)?(?:levels?|rates?|"
+                      r"amounts?|number|degree|extent|magnitude|effects?|impacts?|influence)\s+of\b", "", phrase, flags=re.I), flags=re.I)[0]
+    words = [w for w in re.findall(r"[a-z]+", phrase.casefold()) if w not in _FILLER and not w.endswith("ly")]
+    if len(words) < 2:
+        return set(), ""
+    return set(_stems(" ".join(words[:-1]))), _SAME_HEAD.get(words[-1], words[-1][:5])
+
+
+def _other_property(a, b):
+    """Two properties of one thing: 'fuel economy' against 'fuel consumption'."""
+    return bool(a[1] and b[1] and a[1] != b[1] and a[0] & b[0] and a[1] not in b[0] and b[1] not in a[0])
+
+
+def _background(cause, quote, n, target, said):
+    """The quote moves the target on its own and names the claim's agent in a later clause."""
+    if not re.fullmatch(r"(?:in|de)creas(?:e|es|ed)|rose|rises?|grew|grows?|fell|falls?|declin(?:e|es|ed)|drops?|"
+                        r"dropped", said, re.I):
+        return False
+    clauses = _clauses(quote)
+    own = cause - set(_stems(clauses[n])) - target
+    later = next((s[s.find(clauses[n]) + len(clauses[n]):] for s in sentences(quote) if clauses[n] in s), "")
+    return bool(own) and bool(own & set(_stems(later)))
+
+
+def restated(claim, quote):
+    """Whether opposite verbs in the two texts may describe different things."""
+    for d, _, target, cause, _, _, head in _moves(claim):
+        for e, said, other, agent, _, k, face in _moves(quote):
+            if d != e and (_other_property(head, face)
+                           or (not agent and _background(cause, quote, k, target, said))):
+                return True
+    return False
 
 
 def reversed_change(claim, quote):
@@ -100,20 +151,27 @@ def reversed_change(claim, quote):
     whole = set(_stems(claim))
     if len(whole & set(_stems(quote))) < 2:
         return ""
-    for d, word, target, cause, clause in mine:
+    for d, word, target, cause, clause, n, head in mine:
         if _TWIST.search(clause):
             continue
-        for e, said, other, agent, there in theirs:
+        for e, said, other, agent, there, k, face in theirs:
             if e == d or not _aligned(target, other) or _TWIST.search(there):
                 continue
             # The same thing moves the same way somewhere in the quote, or both ways in the claim.
-            if any(x == d and (t & target) for x, _, t, _, _ in theirs) or any(
-                    x == e and (t & target) for x, _, t, _, _ in mine):
+            if any(x == d and (t & target) for x, _, t, *_ in theirs) or any(
+                    x == e and (t & target) for x, _, t, *_ in mine):
                 continue
             if _SAME[d].search(there) or _SAME[e].search(clause):
                 continue
             # "A raises B" against "B lowers A" is a different relation.
             if cause & other or agent & target:
+                continue
+            # "Less A raises B" restates "more A lowers B".
+            if any(i == n and (t - target) and any(j == k and y != x and _aligned(t, u) and not u & target
+                                                   for y, _, u, _, _, j, _ in theirs)
+                   for x, _, t, _, _, i, _ in mine):
+                continue
+            if _other_property(head, face) or (not agent and _background(cause, quote, k, target, said)):
                 continue
             return (f"The claim states the opposite direction ('{word}') from the supporting sentences "
                     f"('{said}').")
@@ -155,6 +213,29 @@ def _root(verb):
     return v[:6]
 
 
+def _context(s, a, b):
+    """Subject, object and the condition that follows, as written."""
+    head = re.split(r"\b(?:that|because|since)\b", _BREAK.split(re.sub(r"\s*\([^)]{1,12}\)", "", s[:a]))[-1])[-1]
+    tail = re.sub(r"^\s*(?:by|to|in|on|for|with|as|from|of|at|that|into)\s+", "", _BREAK.split(s[b:])[0])
+    parts = _STOP_AFTER.split(tail, maxsplit=1)
+    return head, parts[0], parts[1] if len(parts) > 1 else ""
+
+
+def _contrast(a, b):
+    """Each side names something the other does not: 'viral infections' against 'bacterial infections'."""
+    for i, (x, y) in enumerate(zip(a, b)):
+        if i == 2:
+            x, y = (re.split(r"\b(?:and|or|to|using|via|by)\b", t)[0] for t in (x, y))
+        sx, sy = set(_stems(x)), set(_stems(y))
+        if max(len(sx), len(sy)) <= 3 and sx - sy and sy - sx and not (i == 2 and sx & sy):
+            return True
+        for u in re.findall(r"\b[A-Z]{2,}\b", x):
+            for v in re.findall(r"\b[A-Z]{2,}\b", y):
+                if u != v and (u.startswith(v) or v.startswith(u)):
+                    return True
+    return False
+
+
 def _around(s, a, b):
     head = re.sub(r"\s*\([^)]{1,12}\)", "", s[:a])
     head = re.split(r"\b(?:that|because|since)\b", _BREAK.split(head)[-1])[-1]
@@ -172,10 +253,10 @@ def _negations(text):
             if re.search(r"\b(?:not|never)\s+(?:only|just|merely|solely|simply|necessarily|always|fully|"
                          r"completely|entirely|significantly|statistically|well)\b", m[0], re.I):
                 continue
-            yield s, m[0], _root(verb), *_around(s, m.start(), m.end())
+            yield s, m[0], _root(verb), *_around(s, m.start(), m.end()), _context(s, m.start(), m.end())
 
 
-def _affirmed(text, root, subj, obj):
+def _affirmed(text, root, subj, obj, context):
     for s in sentences(text):
         if _ANY_NEG.search(s) or re.search(r"\b(?:whether|if|unless|until|why)\b", s, re.I):
             continue
@@ -189,6 +270,8 @@ def _affirmed(text, root, subj, obj):
                 continue
             if not obj and len(subj & a) < min(2, len(subj)):
                 continue
+            if _contrast(context, _context(s, m.start(), m.end())):
+                continue
             return m[0]
     return ""
 
@@ -196,12 +279,12 @@ def _affirmed(text, root, subj, obj):
 def flipped_negation(claim, quote):
     claim, quote = _CITE.sub(" ", str(claim)), str(quote)
     for negated, plain, side in ((claim, quote, "adds"), (quote, claim, "drops")):
-        for s, phrase, root, subj, obj in _negations(negated):
+        for s, phrase, root, subj, obj, context in _negations(negated):
             if not subj or _FRAME.search(s[:s.find(phrase)]):
                 continue
-            if any(r == root for _, _, r, _, _ in _negations(plain)):
+            if any(row[2] == root for row in _negations(plain)):
                 continue
-            said = _affirmed(plain, root, subj, obj)
+            said = _affirmed(plain, root, subj, obj, context)
             if said:
                 mine, theirs = (phrase, said) if side == "adds" else (said, phrase)
                 return (f"The claim reverses the negation of the supporting sentences ('{mine}' against "

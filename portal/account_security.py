@@ -217,6 +217,25 @@ def guest_work(request: Request):
     return JSONResponse({"counts": counts}, headers={"Cache-Control": "no-store"})
 
 
+def _carry_approvals(conn, guest, target):
+    """Rebind approvals sealed for the guest to the account that takes over the drafts."""
+    import json
+
+    from portal.pdf_engine import publication
+
+    for draft_id, raw in conn.execute(
+            "SELECT id, draft_json FROM assignment_drafts WHERE owner_id=?", (guest,)).fetchall():
+        try:
+            body = json.loads(raw)
+        except (TypeError, ValueError):
+            continue
+        plan = body.get("reportPlan") if isinstance(body, dict) else None
+        if isinstance(plan, dict) and publication.sealed(plan, guest, draft_id):
+            publication.seal(plan, None, target, draft_id)
+            conn.execute("UPDATE assignment_drafts SET draft_json=? WHERE id=?",
+                         (json.dumps(body, ensure_ascii=False), draft_id))
+
+
 @router.post("/guest-work")
 def transfer_guest_work(request: Request):
     actor = _signed_in(request)
@@ -244,6 +263,7 @@ def transfer_guest_work(request: Request):
             ).fetchone()
             if active:
                 raise HTTPException(409, "A guest presentation is still being processed. Wait for it to finish before transferring your work.")
+        _carry_approvals(conn, guest, target)
         for table, column in (
             ("assignment_drafts", "owner_id"),
             ("assignment_files", "owner_id"),

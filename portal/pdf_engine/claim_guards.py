@@ -155,12 +155,12 @@ def converted(token, claim, quote):
 _LOSS = re.compile(r"\b(?:decreas|declin|reduc|drop|fell|fall|loss|lost|lose|lower|less|fewer|cut|below|minus|"
                    r"negative|deficit|shrank|shrink|contract|down|sav|remov|dip|shortfall|debt|withdraw|under|"
                    r"sub-?zero|freez|smaller|worse|degrad|deteriorat|depreciat|outflow|deplet|erod|eros)\w*", re.I)
-_DENOM = re.compile(r"\bper\s+(?P<n>hundred|thousand|lakh|million|billion|\d[\d,]*)\b", re.I)
+_DENOM = re.compile(r"\bper\s+(?P<n>hundred|thousand|lakh|million|billion|\d{1,3}(?: 000)+\b|\d[\d,]*)\b", re.I)
 _DENOM_VALUE = {"hundred": 100, "thousand": 1000, "lakh": 100000, "million": 10 ** 6, "billion": 10 ** 9}
 
 
 def _denominators(text):
-    return {_DENOM_VALUE.get(m["n"].casefold()) or _dec(m["n"].rstrip(",")) for m in _DENOM.finditer(text)} - {None}
+    return {_DENOM_VALUE.get(m["n"].casefold()) or _dec(m["n"].rstrip(",").replace(" ", "")) for m in _DENOM.finditer(text)} - {None}
 
 
 def quantity_conflict(claim, quote):
@@ -199,7 +199,21 @@ def quantity_conflict(claim, quote):
 _YEAR = re.compile(r"(?<![\w.,$€£₹/-])(1[5-9]\d\d|20\d\d)(?![\d%]|[.,]\d|s\b)")
 _DATED = re.compile(r"\b(?:in|during|since|until|till|by|from|between|before|after|of|year|circa|around)\s+"
                     r"(?:the\s+year\s+|early\s+|late\s+|mid-?)?$", re.I)
-_SPAN = re.compile(r"(1[5-9]\d\d|20\d\d)\s*(?:[-–—/]|to|and|until|through)\s*(\d{2,4})")
+_MONTH = r"(?:(?:\d{1,2}(?:st|nd|rd|th)?\s+)?(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(?:\d{1,2},?\s+)?)"
+_SPAN = re.compile(r"(1[5-9]\d\d|20\d\d)\s*(?:[-–—/]|to|and|until|through)\s*(?:" + _MONTH + r"|(?:early|late|mid)[\s-]+)?"
+                   r"(\d{2,4})", re.I)
+# "a sample of 1500 households", "rose by 1800 rupees": a count that looks like a year.
+_COUNTED = re.compile(r"\b(?:sample|total|population|number|size|speed|length|key|count|sum|cost|price|value|"
+                      r"capacity|load|pressure|temperature|frequency|altitude|elevation|height|depth|distance|"
+                      r"weight|mass|volume|score|income|salary|budget|maximum|minimum|average|mean|limit|"
+                      r"threshold|cohort|group|set|fleet|workforce|enrol?lment|attendance)\s+of\s+$"
+                      r"|\b(?:rose|risen|rises?|increased?|increases|grew|grown|grows?|fell|fallen|falls?|"
+                      r"decreased?|decreases|declined?|declines|dropped|drops?|reduced?|reduces|changed?|"
+                      r"raised?|raises|lowered?|lowers|multiplied|divided|exceeded?|exceeds|offset)\s+by\s+$", re.I)
+_COUNT_NOUN = re.compile(r"\s*(?:rpm|psi|ppm|bps|kbps|mbps|bits?|bytes?|people|persons|participants|respondents|"
+                         r"students|households|patients|samples|records|users|employees|workers|units|items|"
+                         r"individuals|children|adults|women|men|cases|deaths|feet|miles|acres|calories|kcal|"
+                         r"cycles|iterations|nodes|tokens|words|points|marks|rupees|dollars|euros)\b", re.I)
 
 
 def changed_year(claim, source):
@@ -220,7 +234,11 @@ def changed_year(claim, source):
             continue
         if not _DATED.search(claim[:m.start()]) and not re.match(r"\s*[-–]\s*\d", claim[m.end():]):
             continue
-        if any(q["raw"] == year and (q["unit"] or q["scale"] or q["share"]) for q in quantities(claim)):
+        if any(q["raw"] == year and (q["unit"] or q["scale"] or q["share"] or q["currency"])
+               for q in quantities(claim)):
+            continue
+        if f"{year[0]},{year[1:]}" in passage or _COUNTED.search(claim[:m.start()]) \
+                or _COUNT_NOUN.match(claim[m.end():]):
             continue
         return f"The claim gives the year {year}, which the cited source does not mention (it mentions {min(known)})."
     return ""
@@ -243,7 +261,7 @@ _ANY_DOWN = re.compile(r"decreas|reduc|lower|low\b|less|fewer|fall|fell|declin|d
 _TWIST = re.compile(r"\b(?:not|no|never|neither|nor|without|cannot|hardly|rather than|instead|unlike|whereas|while|"
                     r"although|though|but|however|whether|if|prevent\w*|avoid\w*|limit\w*|stop\w*|inhibit\w*|"
                     r"curb\w*|counter\w*|offset\w*|lack\w*|absen\w*|fail\w*|remov\w*|loss|fewer|less|than|"
-                    r"invers\w*|opposit\w*|revers\w*|with(?:out)?draw\w*|deficien\w*|depriv\w*|shortage)\b|n't",
+                    r"disabl\w*|deactivat\w*|discontinu\w*|withdraw\w*|cessation|quitting|un(?:treated|protected|controlled|managed|filtered|shaded|covered|insulated|regulated|vaccinated|trained|secured|encrypted|cached)|invers\w*|opposit\w*|revers\w*|with(?:out)?draw\w*|deficien\w*|depriv\w*|shortage)\b|n't",
                     re.I)
 
 
@@ -275,7 +293,7 @@ def _reversed_whole(claim, quote):
         return ""
     mine = _stems(_DOWN.sub(" ", _UP.sub(" ", claim)))
     shared = mine & _stems(quote)
-    if len(shared) < 4 or len(shared) < 0.6 * len(mine):
+    if len(shared) < 4 or len(shared) < 0.6 * len(mine) or polarity_guards.restated(claim, quote):
         return ""
     return (f"The claim states the opposite direction ('{said[0]}') from the supporting sentences "
             f"('{stated[0]}').")

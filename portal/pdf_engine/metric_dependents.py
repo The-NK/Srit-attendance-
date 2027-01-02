@@ -5,7 +5,9 @@ import re
 
 from . import duty_model
 
-_NUM = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?)(\s?%)?(?![\w]|\.\d)")
+_NUM = re.compile(r"(?<![\w.,−])(?<![\s(=]-)(?<!^-)(\d+(?:\.\d+)?)(\s?%)?(?![\w]|\.\d|,\d)")
+_LABELLED = re.compile(r"\b(?:section|chapter|clause|figure|fig\.|table|equation|eq\.|version|python|java|"
+                       r"release|appendix|article|rule|step|objective|phase|sdg|goal|iso|ieee)\s*$", re.I)
 _SENTENCE = re.compile(r"((?<=[.!?;])\s+)")
 _FIELDS = ("researchQuestion", "objectives", "method", "limitations")
 _FAMILY = re.compile(r"\b(?:(?:effective|overall|system|service|end-to-end)\s+)*(?:availability|uptime)\b", re.I)
@@ -64,7 +66,7 @@ class _Change:
 
     def _number(self, m):
         text, pct = m[1], m[2]
-        if "." not in text:
+        if "." not in text or _LABELLED.search(m.string[:m.start()]):
             return m[0]  # Whole numbers are too common to attribute safely.
         shown, digits = float(text), len(text.split(".")[1])
         half = 0.5 * 10 ** -digits + 1e-12

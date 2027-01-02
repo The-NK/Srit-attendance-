@@ -53,7 +53,7 @@ def _case(old, new):
 def trim_change(sentence):
     """Drop the miscomputed change clause and keep the stated endpoints."""
     for m in kg._CHANGE.finditer(sentence):
-        if not kg.change_issue(sentence[m.start():]):
+        if not kg.change_issue(sentence[m.start():], sentence[:m.start()]):
             continue
         end = m.end("ub") if m["ub"] else m.end("b")
         rest = sentence[m.end():]

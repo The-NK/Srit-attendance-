@@ -236,8 +236,24 @@ _SURVEYING = re.compile(r"review|survey|summari[sz]e|describe|overview|map|docum
                         r"investigate|explore|understand|identify|assess|evaluate|study", re.I)
 
 
+_SURVEY_OF = re.compile(r"\s+(?:an?\s+|the\s+)?(?:[\w-]+\s+){0,3}?(?:overview|review|survey|summary|synthesis|"
+                        r"analysis|assessment|evaluation|investigation|study|comparison)\b", re.I)
+
+
+def _surveys(m):
+    verb, rest = (m[1] or m[2]).casefold(), m.string[m.end():]
+    while verb.endswith("ly"):
+        nxt = re.match(r"\s+(\w+)", rest)
+        if not nxt:
+            return False
+        verb, rest = nxt[1].casefold(), rest[nxt.end():]
+    if verb in ("provide", "give", "present", "offer", "conduct", "perform", "undertake", "carry", "do", "make"):
+        return bool(_SURVEY_OF.match(re.sub(r"^\s+out\b", "", rest)))
+    return bool(_SURVEYING.fullmatch(verb))
+
+
 def _aimed(quote):
-    return any(not _SURVEYING.fullmatch(m[1] or m[2]) for m in _AIMED.finditer(quote))
+    return any(not _surveys(m) for m in _AIMED.finditer(quote))
 
 
 _POSSIBLE = re.compile(r"\b(?:could|might|may|potentially|can be (?:used|applied|employed|adopted|implemented|"

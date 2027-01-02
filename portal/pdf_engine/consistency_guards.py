@@ -12,7 +12,7 @@ from portal.claim_checks import concept_tokens
 from . import claim_guards
 
 _CITE = re.compile(r"\[\d+(?:\s*,\s*\d+)*\]")
-_N = r"\d+(?:,\d{3})*(?:\.\d+)?"
+_N = r"(?:\d{1,2}(?:,\d{2})+,\d{3}|\d+(?:,\d{3})*)(?:\.\d+)?"
 
 
 def _dec(raw):
@@ -58,14 +58,31 @@ _CHANGE = re.compile(
     rf"(?P<w2>{_RISE}|{_FALL})\b)", re.I)
 _LOOSE = re.compile(r"\b(?:about|around|approximately|roughly|nearly|almost|over|more than|less than|some|"
                     r"annual\w*|per (?:year|annum|month|day)|each year|yearly|compound\w*|average|CAGR|real|"
-                    r"inflation|adjusted|cumulative)\b", re.I)
+                    r"inflation|adjusted|cumulative|"
+                    r"a (?:year|month|week|day|decade)|per (?:week|decade|quarter)|monthly|weekly|daily|quarterly|"
+                    r"rate)\b", re.I)
+_OF_WHAT = re.compile(r"\s+in\s+(?:(?:the|its|their|a|an|overall|total)\s+)*([A-Za-z][\w-]*(?:\s+[A-Za-z][\w-]*){0,2})")
+_PERIOD = re.compile(r"(?:value|size|amount|level|terms|volume|number|figure|magnitude|total|period|year|month|"
+                     r"week|day|decade|quarter|season|same|that|this|one|two|three|four|five|ten)\w*", re.I)
+
+
+def _elsewhere(sentence, m, context):
+    """Whether the stated change belongs to another quantity: 'speed rose ..., a 20% reduction in travel time'."""
+    named = _OF_WHAT.match(sentence, m.end())
+    if not named:
+        return False
+    words = re.split(r"\b(?:in|over|during|between|for|at|on|since|from|after|across|by|and)\b", named[1])[0].split()
+    if not words or bool(_PERIOD.fullmatch(words[0])) or words[0][0].isupper():
+        return False
+    subject = {w[:4] for w in re.findall(r"[a-z]{3,}", (context + sentence[:m.start()]).casefold())}
+    return bool(subject) and not any(w.casefold()[:4] in subject for w in words)
 
 
 def _is_pct(unit):
     return bool(unit) and unit.casefold() in ("%", "percent", "per cent")
 
 
-def change_issue(sentence):
+def change_issue(sentence, context=""):
     """Recompute 'from A to B, an increase of C%'."""
     for m in _CHANGE.finditer(sentence):
         ua, ub = (m["ua"] or "").strip(), (m["ub"] or "").strip()
@@ -75,7 +92,9 @@ def change_issue(sentence):
             continue
         if re.search(r"\b(?:thousand|million|billion|lakh|crore|trillion|hundred|and|or|in|by)\b", f"{ua} {ub}", re.I):
             continue
-        if _LOOSE.search(sentence[m.start():m.end() + 30]):
+        if _LOOSE.search(sentence[m.start():m.end() + 30]) or _elsewhere(sentence, m, context):
+            continue
+        if not ua and re.match(r"(?:k|m|mn|bn|cr)\b", sentence[m.end("b"):], re.I):
             continue
         a, b = _dec(m["a"]), _dec(m["b"])
         raw, unit = m["c1"] or m["c2"], (m["u1"] or m["u2"]).casefold()
@@ -111,7 +130,7 @@ def change_issue(sentence):
     return ""
 
 
-_TOTAL = re.compile(r"^(?:grand |overall |net )?total(?:\s*\(.*\))?:?$|^(?:sum|overall total)$", re.I)
+_TOTAL = re.compile(r"^(?:grand |overall )?total(?:\s*\(.*\))?:?$|^(?:sum|overall total)$", re.I)
 _CELL = re.compile(rf"^(?P<pre>[$€£₹]|Rs\.?|INR|USD)?\s*(?P<n>[-−]?{_N})\s*(?P<post>%|[A-Za-zµ°/³²^]{{1,12}})?$")
 _NOT_ADDITIVE = re.compile(
     r"\b(?:rate|ratio|average|avg|mean|median|mode|index|year|rank|id|no\.|s\.?\s?no|sl|serial|score|rating|price|"
@@ -129,7 +148,16 @@ _ADDITIVE = re.compile(r"\b(?:cost|costs|amount|budget|expenditure|expense|expen
                        r"emissions|consumption|share|percentage|proportion|weight|mass|volume|area|energy|"
                        r"frequency count|cases|users|employees|staff|workers)\b", re.I)
 _SUBTOTAL = re.compile(r"\b(?:sub-?total|total|of which|including|incl\.?|among|thereof|average|mean|overall|"
-                       r"cumulative|net|gross|tax|discount|contingency|overhead|less|minus|deduct\w*)\b", re.I)
+                       r"cumulative|net|gross|tax|discount|contingency|overhead|less|minus|deduct\w*|subsid\w*|rebate\w*|"
+                       r"refund\w*|grant|credit|waiver|concession|savings?|duplicates?|removed|excluded|exclusions?|"
+                       r"attrition|dropouts?|losses|loss|wastage|returns|withdrawals?|"
+                       r"outflows?|depreciation|gst|vat)\b", re.I)
+_ADJUSTED = re.compile(r"\b(?:incl\w*|excl\w*|with|without|after|before|plus|less|net|gross|tax\w*|gst|vat|"
+                       r"discount\w*|adjust\w*|rounded|approx\w*|unique|distinct|weighted|contingency)\b", re.I)
+_SCALED = re.compile(r"\b(?:thousands?|millions?|billions?|lakhs?|crores?|mn|bn|mt|gt|000s?)\b|'000", re.I)
+_OVERLAP = re.compile(r"\b(?:symptoms?|reasons?|barriers?|challenges?|comorbidit\w*|complications?|skills?|"
+                      r"languages?|platforms?|features?|risk factors?|side effects?|multiple|options?|channels?|"
+                      r"responses?|concerns?|motivations?|sources? of information|devices? used|activities)\b", re.I)
 
 
 def _cell(value):
@@ -147,7 +175,7 @@ def total_issue(rows):
     head, body, last = rows[0], rows[1:-1], rows[-1]
     if not last or not _TOTAL.match(str(last[0]).strip()) or any(len(r) != len(head) for r in rows):
         return ""
-    if any(_SUBTOTAL.search(str(r[0])) for r in body):
+    if _ADJUSTED.search(str(last[0])) or any(_SUBTOTAL.search(str(r[0])) for r in body):
         return ""
     for col in range(1, len(head)):
         name = str(head[col])
@@ -161,8 +189,10 @@ def total_issue(rows):
             continue
         added = sum(c[0] for c in cells)
         tol = sum(_slack(c[1]) for c in cells) + _slack(total[1])
-        if all("." not in c[1] for c in [*cells, total]) and not share:
+        if all("." not in c[1] for c in [*cells, total]) and not share and not _SCALED.search(name):
             tol = Decimal(0)
+        if total[0] < added and _OVERLAP.search(str(head[0])):
+            continue  # One respondent may fall in several rows.
         if abs(added - total[0]) > tol:
             return f'The "{name}" column adds up to {_show(added)}, but its Total row shows {last[col]}.'
     return ""
@@ -214,19 +244,29 @@ _CLOSING = re.compile(r"\b(?:conclusions?|concluding|abstract|summary|discussion
 _HANDLED = re.compile(r"\b(?:results|findings|benefits)\b", re.I)
 
 
-def observed_caption(caption):
+_CHART = re.compile(r"bar|line|scatter|pie|hist|plot|chart|area|box|radar|heat", re.I)
+_HANDLING = re.compile(r"\b(?:sensors?|controllers?|feedback|set[ -]?points?|gateways?|brokers?|actuators?|iot|"
+                       r"nodes?|servers?|transducers?|microcontrollers?|plc|scada|adc)\b", re.I)
+
+
+def observed_caption(caption, kind=""):
     m = _OBSERVED_CAPTION.search(caption)
+    if m and kind and not _CHART.search(str(kind)) and _HANDLING.search(caption) \
+            and re.search(r"data|values?|readings?", m[0], re.I):
+        return ""  # A diagram of how a system handles its own readings.
     return m[0] if m and not _CITE.search(caption) and not _NOT_OBSERVED.search(caption) else ""
 
 
 # ------------------------------------------------------------------ student data
 
 _ATTRIBUTED = re.compile(
-    r"\b(?:(?:the\s+)?(?:student|student's|students'|user|user's|author's|my|our)(?:[- ](?:supplied|provided))?|"
+    r"\b(?:(?:the\s+)?(?:(?:student|student's|students'|user's|author's|my|our)(?:[- ](?:supplied|provided))?|"
+    r"user[- ](?:supplied|provided)|user(?=\s+(?:field\s+|project\s+|site\s+|draft\s+)?notes?\b))|"
     r"(?:the\s+)?(?:supplied|provided|given|submitted|draft))\s+(?:field\s+|project\s+|site\s+|draft\s+)?"
     r"(?:notes?|data(?:set)?|records?|readings?|measurements?|observations?|survey|log)\b"
     r"|\b(?:we|i)\s+(?:have\s+)?(?:measured|counted|surveyed|interviewed|recorded|collected)\b", re.I)
-_WORDNUM = re.compile(r"\b(?:two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|forty|fifty|"
+_WORDNUM = re.compile(r"\b(?:two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|"
+                      r"thirty|forty|fifty|sixty|seventy|eighty|ninety|"
                       r"hundred|thousand|dozen|lakh|crore|million|billion)\b", re.I)
 _DERIVED = re.compile(r"=|×|\b(?:total|sum|average|mean|median|ratio|difference|calculat\w*|comput\w*|deriv\w*|"
                       r"result\w*|yield\w*|giv(?:es|ing)|correspond\w*|equivalent|approximately|about|around|"
@@ -244,6 +284,13 @@ def _figures(text):
     return out
 
 
+def _spelled(notes):
+    """Notes with shorthand units written the way the conversion check reads them."""
+    notes = re.sub(r"(\d)\s?[kK]\b", r"\1 thousand", notes)
+    notes = re.sub(r"(\d)\s?(?:lacs?|lacs)\b", r"\1 lakh", notes, flags=re.I)
+    return re.sub(r"(\d)\s?s\b", r"\1 sec", notes)
+
+
 def invented_student_figure(sentence, notes, other=""):
     """A count the sentence attributes to the student's notes that appears nowhere in them."""
     notes = str(notes or "")
@@ -252,6 +299,7 @@ def invented_student_figure(sentence, notes, other=""):
     if _WORDNUM.search(notes):
         return ""  # The notes may spell the figure out.
     known = set(_figures(notes)) | set(_figures(other))
+    notes = _spelled(notes)
     for value, raw in _figures(sentence).items():
         if value in known or value <= 10 or re.fullmatch(r"(?:1[5-9]|20)\d\d", raw):
             continue
@@ -359,7 +407,7 @@ def scan(plan, d, analysis=None, protected=(), known=""):
                     out.append((key, "arithmetic", issue, str(b[1])))
             elif kind == "fig" and len(b) > 2:
                 caption = str(b[2])
-                seen = observed_caption(caption)
+                seen = observed_caption(caption, b[1])
                 if seen and proposed:
                     out.append((key, "proposed work", f'This study is proposed and has no collected results, but '
                                 f'the caption presents "{seen}". Describe the planned work as planned.', caption))
