@@ -10,7 +10,9 @@ def checked_word(snapshot, style):
     from docx import Document
     from portal import report_docx
     from .code_export_check import docx_plan_issue
+    from . import claim_export, claim_export_check
 
+    mapping = claim_export_check.approved_map(snapshot.get("plan"))
     for attempt in range(2):
         try:
             data = report_docx.build(snapshot["input"], snapshot["plan"], snapshot["template"], style)
@@ -22,6 +24,9 @@ def checked_word(snapshot, style):
             lost = docx_plan_issue(Document(io.BytesIO(data)), snapshot["plan"], (snapshot["input"] or {}).get("kind"))
             if lost:
                 raise ValueError(lost)
+            if mapping is not None:
+                data = claim_export_check.require(
+                    claim_export.stamp_docx(data, claim_export.manifest(mapping)), "docx", mapping)
             return data
         except (zipfile.BadZipFile, TimeoutError):
             if attempt:
@@ -34,3 +39,16 @@ def prepare(snapshot, styles):
 
     encoded = json.dumps(pack(snapshot), ensure_ascii=False, separators=(",", ":"))
     return {style: checked_word(unpack(json.loads(encoded)), style) for style in styles}
+
+
+def pair(snapshot, binaries):
+    """(PDFs, Word documents) that both carry the approved claim map of this snapshot."""
+    from . import claim_export, claim_export_check
+
+    documents = prepare(snapshot, list(binaries))
+    mapping = claim_export_check.approved_map(snapshot.get("plan"))
+    if mapping is None:
+        return binaries, documents
+    text = claim_export.manifest(mapping)
+    return {style: claim_export_check.require(claim_export.stamp_pdf(data, text), "pdf", mapping)
+            for style, data in binaries.items()}, documents

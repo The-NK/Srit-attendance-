@@ -2861,8 +2861,8 @@ async def _render_impl(
         from .reliability import FailureKind, ReliabilityError
 
         try:
-            paired["documents"] = await run_render(
-                paired_export.prepare, {"input": d, "plan": plan, "template": pinned_tpl}, list(binaries))
+            binaries, paired["documents"] = await run_render(
+                paired_export.pair, {"input": d, "plan": plan, "template": pinned_tpl}, binaries)
         except HTTPException:
             raise
         except Exception as exc:
