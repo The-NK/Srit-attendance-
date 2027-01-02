@@ -821,7 +821,68 @@ def _graph_findings(view, caption, subject, method, prose):
                 live = rest
             found.append((f"Edge {_name(view, e)} closes a cycle in a strictly sequential flow. "
                           "Remove the backward edge.", fix))
+    if prose:
+        found += [(m, None) for m in _contradicted_edges(view, kept, prose)]
     return found
+
+
+_ONWARD = (r"(?:(?:(?:then|directly|subsequently|next|also|finally)\s+)?(?:feeds?|flows?|drains?|discharges?|empties|"
+           r"empty|passes|pass|leads?|goes|go|moves?|runs?|is fed|is passed|is sent|is forwarded|is routed|"
+           r"is delivered|is transferred|is pumped|are fed|are passed|are sent|are forwarded|are routed|"
+           r"are delivered|are transferred|are pumped)\s+(?:(?:in)?to|towards?)"
+           r"|(?:sends?|forwards?|delivers?|transmits?|transfers?|routes?|supplies|supply|pumps?|conveys?|"
+           r"carr(?:y|ies)|passes|pass|feeds?)\s+(?:[\w-]+\s+){1,3}?(?:in)?to)")
+_BACKWARD_WORDS = re.compile(r"\b(?:not|never|no|cannot|back|return\w*|respon\w*|repl\w*|acknowledg\w*|feedback|"
+                             r"request\w*|quer\w*|instead|rather|if|whether|both|bidirectional|two-way|from|"
+                             r"and|or|which|that|while|but)\b", re.I)
+_AMBIGUOUS_EDGE = re.compile(r"depend|requir|request|quer|pull|draw|receiv|read|fetch|import|inherit|use|consum|"
+                             r"belong|owned|part of|call|ask|subscrib|poll", re.I)
+
+
+def _phrase(label):
+    words = re.findall(r"[\w-]+", label)
+    return r"[\s-]+".join(map(re.escape, words)) if words and len(label) >= 4 else ""
+
+
+def _stated(src, dst, text):
+    a, b = _phrase(src), _phrase(dst)
+    if not a or not b:
+        return False
+    art = r"(?:(?:the|a|an|its|their)\s+)?"
+    for pat in (rf"\b{a}\s+{_ONWARD}\s+{art}{b}\b", rf"\bfrom\s+{art}{a}\s+(?:in)?to\s+{art}{b}\b"):
+        for m in re.finditer(pat, text, re.I):
+            middle = m[0]
+            middle = re.sub(rf"^(?:from\s+{art})?{a}", "", middle, flags=re.I)
+            middle = re.sub(rf"{b}$", "", middle, flags=re.I)
+            lead = text[max(0, m.start() - 25):m.start()]
+            if not _BACKWARD_WORDS.search(middle) and not _NEGATED.search(lead) \
+                    and not re.search(r"\b(?:back|return\w*|feedback)\b", lead, re.I):
+                return True
+    return False
+
+
+def _contradicted_edges(view, edges, prose):
+    """Edges drawn against the one direction the surrounding prose states."""
+    out = []
+    for e in edges:
+        if e["type"] in ("feedback", "relation", "dependency", "control") or e["a"] == e["b"] \
+                or _AMBIGUOUS_EDGE.search(e["label"]) or _reach(edges, e["b"], e["a"]):
+            continue
+        src, dst = view["nodes"][e["a"]], view["nodes"][e["b"]]
+        if _stated(dst, src, prose) and not _stated(src, dst, prose):
+            out.append(f'Edge {_name(view, e)} runs in the opposite direction from the text, which goes from '
+                       f'"{dst}" to "{src}". Reverse the edge or correct the text.')
+    return out
+
+
+def _single_break(edges, start, goal):
+    """The one edge whose reversal alone would open the stated path."""
+    hits = []
+    for e in edges:
+        flipped = [dict(k, a=k["b"], b=k["a"]) if k is e else k for k in edges]
+        if _reach(flipped, start, goal):
+            hits.append(e)
+    return hits[0] if len(hits) == 1 else None
 
 
 # ---------------------------------------------------------------- other kinds
@@ -977,6 +1038,11 @@ def _caption_findings(kind, data, caption):
             else:
                 fwd = [e for e in view["edges"] if e["type"] not in ("feedback", "relation")]
                 reversed_ = _reach(fwd, b, a) and not _reach(view["edges"], a, b)
+                broken = None if reversed_ or _reach(view["edges"], a, b) or len(fwd) < 2 \
+                    or len(fwd) != len(view["edges"]) or _NEGATED.search(cap) else _single_break(fwd, a, b)
+                if broken and not _AMBIGUOUS_EDGE.search(broken["label"]) and broken["type"] != "control":
+                    found.append((f'The caption runs from "{labels[a]}" to "{labels[b]}", but edge '
+                                  f'{_name(view, broken)} runs the other way.', None))
             if reversed_:
                 found.append((f'The caption runs from "{labels[a]}" to "{labels[b]}", but the figure runs the '
                               "other way.", None))

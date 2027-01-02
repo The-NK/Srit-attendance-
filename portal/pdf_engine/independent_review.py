@@ -1880,6 +1880,8 @@ def deterministic(plan, d, sources, analysis):
         findings.extend(f for f in section_integrity.findings(plan, inventory, fixed, kind)
                         if (f["block"], f["category"]) not in known)
         findings.extend(_artifact_findings(plan, d, inventory, fixed))
+        from . import consistency_guards
+        findings.extend(consistency_guards.findings(plan, d, inventory, analysis, fixed, all_evidence))
         for twin, first in bibliography.printed(evidence.references(plan), sources).items():
             section = list(inventory.values())[-1]
             findings.append(_finding(section, next(iter(section["blocks"])), "duplicate reference", "major",
@@ -2657,6 +2659,14 @@ def _validate_reviews(answer, requested, sources, d, analysis, interpretive=Fals
                 elif basis == "user-supplied" and not str(d.get("notes") or "").strip():
                     message = _reconcile_student_basis(record, analysis, section, interpretive)
                     if message:
+                        findings.append(_finding(section, block, "unsupported claim", "major", message, text))
+                elif basis == "user-supplied":
+                    from . import consistency_guards
+                    message = consistency_guards.invented_student_figure(
+                        text, d.get("notes"), f"{d.get('input') or ''} "
+                        + (analysis_chain.evidence_text(analysis) if analysis else ""))
+                    if message:
+                        record["supported"] = False
                         findings.append(_finding(section, block, "unsupported claim", "major", message, text))
                 if record in checked_claims:
                     # An identical evaluation adds nothing. A conflicting one is kept, so its finding stands.
