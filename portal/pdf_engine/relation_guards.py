@@ -624,7 +624,7 @@ def _other_cause(a, b, claim, quote):
 
 def restated(claim, quote):
     """Whether opposite verbs restate one relation: a converse, or 'reduced growth' as 'growth fell'."""
-    if converse(claim, quote):
+    if converse(claim, quote) or converse_comparison(claim, quote):
         return True
     if not re.search(r"\bgrowth\b", f"{claim} {quote}", re.I):
         return False
@@ -641,6 +641,8 @@ def converse(claim, quote):
 
 
 def reversed_direction(claim, quote):
+    if converse_comparison(claim, quote):
+        return ""
     claim, quote = _clean(claim), _clean(quote)
     mine, theirs = _moves(claim), _moves(quote)
     if not mine or not theirs:
@@ -1114,6 +1116,94 @@ def _cmp_sign(f1, p1, f2, p2):
     return {f1, f2} <= {"amount", "larger"} and not (p1 and p2 and not p1 & p2)
 
 
+_SIDE_END = re.compile(r",|\b(?:because|since|after|before|during|across|throughout|despite|following|"
+                       r"even|when|once|so|thus|hence|suggesting|indicating|which (?:suggests|indicates|means)|"
+                       r"and (?:also|this|that|the gap|they))\b", re.I)
+_VERSUS_ONLY = re.compile(r"\b(?:when\s+)?(?:compared\s+(?:with|to)|in\s+comparison\s+(?:with|to)|relative\s+to)\s+",
+                          re.I)
+_DEGREE_WORD = re.compile(r"\b(more|less|fewer|greater|higher|lower|larger|smaller|"
+                          + "|".join(sorted(_CMP, key=len, reverse=True)) + r")\b\s*((?:[\w-]+\s*){0,3})", re.I)
+_DENIED = re.compile(r"\b(?:not|no|never|neither|nor|hardly|cannot|rather|other)\s+(?:\w+\s+){0,3}$|n't", re.I)
+
+
+@lru_cache(maxsize=2048)
+def _full_comparisons(text):
+    """[(left, right, family, sign, property)] keeping the modifiers that tell two like things apart."""
+    out = []
+
+    def add(left, right, word, mid):
+        if _DENIED.search(left) or re.match(r"\s*(?:[\d$€£₹]|ever\b|expected\b|usual\b|before\b)", right):
+            return
+        fam, sign, prop = _degree(word, mid)
+        a, b = _set(_REPORT.sub("", left, count=1)), _set(_SIDE_END.split(right, maxsplit=1)[0])
+        if a - b and b - a:
+            out.append((a - b, b - a, fam, sign, _set(prop), f"{word} {mid}".strip()))
+
+    for s in sentences(text) or [text]:
+        for clause in re.split(r";|:|\b(?:whereas|while|whilst|but|although|though)\b", s, flags=re.I):
+            hits = list(_THAN.finditer(clause))
+            if len(hits) > 1:
+                continue
+            if hits:
+                m = hits[0]
+                add(clause[:m.start()], clause[m.end():], m["deg"] or m["adj"], m["mid"] or m["mid2"] or "")
+                continue
+            v = _VERSUS_ONLY.search(clause)
+            if not v:
+                continue
+            if _set(clause[:v.start()]):
+                body, other = clause[:v.start()], clause[v.end():]
+            else:
+                other, _, body = clause[v.end():].partition(",")
+            found = list(_DEGREE_WORD.finditer(body))
+            if len(found) == 1 and not _DENIED.search(body[:found[0].start()]):
+                d = found[0]
+                add(body[:d.start()] + " " + _SIDE_END.split(d[2])[0], other, d[1], _np(d[2]) if d[2] else "")
+    return tuple(out)
+
+
+def converse_comparison(claim, quote):
+    """Whether the claim states the quoted comparison from the other side: 'B is lower than A' for
+    'A is higher than B'."""
+    claim, quote = _clean(claim), _clean(quote)
+    if not _BASELINE.search(claim) or not _BASELINE.search(quote):
+        return False
+    turned = False
+    for a, b, f, s, p, _ in _full_comparisons(claim):
+        for c, d, g, r, q, _ in _full_comparisons(quote):
+            if not _cmp_sign(f, p, g, q):
+                continue
+            # The verb and the measured property sit on the left of both statements.
+            shared = (a & c) | p | q
+            a1, b1, c1, d1 = a - shared, b - shared, c - shared, d - shared
+            straight, crossed = len(a1 & c1) + len(b1 & d1), len(a1 & d1) + len(b1 & c1)
+            if not (straight or crossed):
+                continue
+            if crossed > straight and not straight and a1 & d1 and b1 & c1 and s != r:
+                turned = True
+            elif (crossed > straight) == (s == r) or crossed == straight:
+                return False
+    # Any other change stated in the claim is still judged.
+    return turned and all(m[0].casefold() in _CMP for m in _MOVE.finditer(claim))
+
+
+def _full_reversal(claim, quote):
+    """A reversed comparison between two like things told apart only by their modifiers."""
+    mine, theirs = _full_comparisons(claim), _full_comparisons(quote)
+    if len(mine) != 1 or len(theirs) != 1 or _HYPO.search(claim) or _NEGWORD.search(claim):
+        return ""
+    (a, b, f, s, p, w), (c, d, g, r, q, v) = mine[0], theirs[0]
+    if not _cmp_sign(f, p, g, q) or (p and not p & (q | c)) or (q and not q & (p | a)):
+        return ""
+    shared = (a & c) | p | q
+    a1, b1, c1, d1 = a - shared, b - shared, c - shared, d - shared
+    crossed = _same(a1, d1) and _same(b1, c1) and not b1 & d1
+    straight = _same(a, c) and _same(b, d) and not a & d and not b & c
+    if (crossed and s == r) or (straight and s != r):
+        return f"The claim reverses the comparison ('{w}') made in the supporting sentences ('{v}')."
+    return ""
+
+
 _BASELINE = re.compile(r"\b(?:than|compared\s+(?:with|to)|in\s+comparison\s+(?:with|to)|relative\s+to|versus|"
                        r"vs\.?|outperform(?:s|ed|ing)?|surpass(?:es|ed|ing)?|superior\s+to|inferior\s+to|"
                        r"exceed(?:s|ed|ing)?)\s+", re.I)
@@ -1160,7 +1250,8 @@ def _baselines(text):
 def reversed_comparison(claim, quote, passage=""):
     claim, quote = _clean(claim), _clean(quote)
     mine, theirs = _comparisons(claim), _comparisons(quote)
-    for a, b, f, s, p, at, bt, w in mine:
+    turned = converse_comparison(claim, quote)
+    for a, b, f, s, p, at, bt, w in mine if not turned else ():
         for c, d, g, r, q, ct, dt, v in theirs:
             if not _cmp_sign(f, p, g, q):
                 continue
@@ -1169,6 +1260,9 @@ def reversed_comparison(claim, quote, passage=""):
             if (straight and s != r) or (crossed and s == r):
                 return (f"The claim reverses the comparison ('{w.strip()}') made in the supporting sentences "
                         f"('{v.strip()}').")
+    found = "" if turned else _full_reversal(claim, quote)
+    if found:
+        return found
     whole = _clean(passage) or quote
     known = _set(whole) | _set(quote)
     for e, m in _baselines(claim):

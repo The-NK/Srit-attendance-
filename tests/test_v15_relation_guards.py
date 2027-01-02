@@ -58,6 +58,46 @@ def test_restated_conditions_pass(quote, claim):
     assert not conflict(claim, quote)
 
 
+# (quote, the same comparison from the other side, a genuine reversal)
+CONVERSE = [
+    ("Firms that exported paid higher average wages than firms that sold only domestically.",
+     "Average wages at firms selling only domestically were lower than those at exporting firms.",
+     "Average wages at firms selling only domestically were higher than those at exporting firms."),
+    ("Firms that exported paid higher average wages than firms that sold only domestically.",
+     "Firms that sold only domestically paid lower average wages than firms that exported.",
+     "Firms that exported paid lower average wages than firms that sold only domestically."),
+    ("Students who attended tutoring earned higher exam scores than students who studied alone.",
+     "Exam scores among students studying alone were lower than among students attending tutoring.",
+     "Students who studied alone earned higher exam scores than students who attended tutoring."),
+    ("Households with solar panels had lower electricity bills than households with diesel generators.",
+     "Electricity bills for households with diesel generators were higher than for households with solar panels.",
+     "Households with solar panels had higher electricity bills than households with diesel generators."),
+    ("Workers trained online showed lower error rates than workers trained in classrooms.",
+     "Workers trained in classrooms showed higher error rates than workers trained online.",
+     "Workers trained online showed higher error rates than workers trained in classrooms."),
+    ("Workers trained online showed lower error rates than workers trained in classrooms.",
+     "Compared with workers trained online, workers trained in classrooms showed higher error rates.",
+     "Workers trained in classrooms showed lower error rates than workers trained online."),
+    ("Plots receiving compost produced higher maize yields than plots receiving urea.",
+     "Maize yields on plots receiving urea were lower than on plots receiving compost.",
+     "Maize yields on plots receiving compost were lower than on plots receiving urea."),
+]
+
+
+@pytest.mark.parametrize("quote,good,bad", CONVERSE)
+def test_comparison_restated_from_the_other_side(quote, good, bad):
+    assert not conflict(good, quote)
+    assert guard_repair.guarded(conflict(bad, quote))
+
+
+def test_converse_comparison_does_not_excuse_another_change():
+    quote = ("Drip irrigation produced higher yields than furrow irrigation. "
+             "Mulching reduced evaporation losses from the topsoil.")
+    claim = ("Furrow irrigation produced lower yields than drip irrigation. "
+             "Mulching increased evaporation losses from the topsoil.")
+    assert "opposite direction" in conflict(claim, quote)
+
+
 def test_gallons_for_litres():
     assert "different unit" in conflict("The tank holds 450 gallons.", "The tank holds 450 litres.")
 
@@ -171,7 +211,7 @@ def test_omitted_checks_in_a_structured_answer_are_not_accepted():
 
 
 def test_batch_and_retry_limits_are_unchanged():
-    assert entailment.BATCH == 20 and entailment.GUARDS == "claim-guards-v5"
+    assert entailment.BATCH == 20 and entailment.GUARDS == "claim-guards-v6"
 
 
 def test_dimension_refusal_is_repaired_in_the_loop():
