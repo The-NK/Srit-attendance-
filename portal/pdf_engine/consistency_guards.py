@@ -8,7 +8,7 @@ conclusions stronger than their findings, and chapter order.
 import re
 from decimal import Decimal, InvalidOperation
 
-from portal.claim_checks import concept_tokens, sentences
+from portal.claim_checks import concept_tokens
 from . import claim_guards
 
 _CITE = re.compile(r"\[\d+(?:\s*,\s*\d+)*\]")
@@ -291,7 +291,7 @@ def overstated(sentence, body):
 
 
 def _title(name):
-    return re.sub(r"^\s*(?:chapter\s+)?(?:\d+|[IVXLC]+)?[.):]?\s*", "", str(name), flags=re.I).strip()
+    return re.sub(r"^\s*(?:(?:chapter\s+)?(?:\d+|[IVXLC]+)(?:[.):\-–]\s*|\s+))?", "", str(name), flags=re.I).strip()
 
 
 def order_issue(plan):
@@ -322,6 +322,7 @@ def order_issue(plan):
 def scan(plan, d, analysis=None, protected=(), known=""):
     """[(block key, category, message, evidence)] for one plan."""
     from . import evidence
+    from .paragraph_repair import sentences
 
     notes = str(d.get("notes") or "")
     request = f"{d.get('input') or ''} {notes}"
@@ -329,7 +330,7 @@ def scan(plan, d, analysis=None, protected=(), known=""):
     groups = list(evidence.blocks(plan))
     kinds = [b[0] for _, _, bl in groups for b in bl if b]
     figures = kinds.count("fig")
-    numbered = "photo_slot" not in kinds and not plan.get("units")
+    numbered = "photo_slot" not in kinds
     out, body, closing = [], [], []
     for g, chapter, blocks in groups:
         heading = chapter

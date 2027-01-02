@@ -11,6 +11,8 @@ from decimal import Decimal, InvalidOperation
 
 from portal.claim_checks import concept_tokens
 
+from . import polarity_guards
+
 _CITE = re.compile(r"\s*\[\d+(?:\s*,\s*\d+)*\]")
 _NUM = r"(?<![\w.,])(?P<sign>[-−–](?=\d))?(?P<num>\d+(?:,\d{2,3})*(?:\.\d+)?|\.\d+)(?!\d|,\d|\.\d)"
 
@@ -251,6 +253,16 @@ def _stems(text):
 
 def reversed_direction(claim, quote):
     """The same statement with its direction of change flipped."""
+    if _foreign(quote):
+        return ""
+    return _reversed_whole(claim, quote) or polarity_guards.reversed_change(claim, quote)
+
+
+def flipped_negation(claim, quote):
+    return "" if _foreign(quote) else polarity_guards.flipped_negation(claim, quote)
+
+
+def _reversed_whole(claim, quote):
     claim, quote = _clean(claim), _clean(quote)
     if _foreign(quote) or _TWIST.search(claim) or _TWIST.search(quote):
         return ""
@@ -309,4 +321,4 @@ def inflated_certainty(claim, quote):
 def conflict(claim, quote, source):
     """The first explicit conflict between an accepted claim and its source, or ''."""
     return (quantity_conflict(claim, quote) or changed_year(claim, source)
-            or reversed_direction(claim, quote) or inflated_certainty(claim, quote))
+            or reversed_direction(claim, quote) or flipped_negation(claim, quote) or inflated_certainty(claim, quote))

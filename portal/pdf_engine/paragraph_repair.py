@@ -1053,6 +1053,8 @@ def problems_in(original, text, sources, topic, analysis, removed, elsewhere, mu
     from .independent_review import (_PROSE_CITATION, _claim_scope_issue, _measurement_tokens, _norm, _source_issue,
                                      borrowed_voice, citation_numbers, supporting_passage_quote)
 
+    from . import guard_repair
+
     out = []
     before = {_norm(s) for s in sentences(original)}
     known = set(_measurement_tokens(original))
@@ -1098,7 +1100,9 @@ def problems_in(original, text, sources, topic, analysis, removed, elsewhere, mu
             out.append(f"Do not spell numbers out; keep existing figures in digits: {sentence[:140]}")
         elif not cited and set(_measurement_tokens(sentence)) - known:
             out.append(f"Add no new numbers to an uncited sentence: {sentence[:140]}")
-        elif _sentence_repeats(sentence, [*removed, *must_remove], jaccard=0.75, containment=0.7):
+        elif _sentence_repeats(sentence, [o for o in [*removed, *must_remove]
+                                          if not (cited and guard_repair.correction(sentence, o, sources))],
+                               jaccard=0.75, containment=0.7):
             out.append(f"This restores a removed statement: {sentence[:160]}")
         elif len(concept_tokens(sentence)) >= 8 and _sentence_repeats(sentence, elsewhere, jaccard=0.6, containment=0.7):
             out.append(f"This repeats another paragraph: {sentence[:160]}")
@@ -1219,8 +1223,9 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
     from .independent_review import (_CITED_AIM, _SUMMARY_SECTION, _flagged_sentence, _locate, _prose, _removable,
                                      citation_numbers, source_material)
 
-    from . import reliability, section_integrity
+    from . import guard_repair, reliability, section_integrity
 
+    known = guard_repair.known_evidence(d, sources, analysis) if reliability.active() else ""
     tight = {int(g) for g in tight_groups}
     prose = _prose(plan)
     owner = {k: s for s in inventory.values() for k in s["blocks"]}
@@ -1371,6 +1376,7 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
                         break
         role = role_issue(requests[k]["section"], text)
         if reliability.active():
+            issues += guard_repair.candidate_issues(plan, d, k, text, analysis, protected, known)
             section = owner[k]
             if next(iter(section["blocks"])) == k and not k.endswith(".0") \
                     and not section_integrity._CLOSING.search(section["section"]):
