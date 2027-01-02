@@ -9,7 +9,7 @@ import pytest
 
 from portal import ai_provider as ai, gemini_router as gr, model_tiers
 from portal.pdf_engine import analysis_chain, independent_review as review, paragraph_repair as pr
-from portal.pdf_engine import review_integrity as ri
+from portal.pdf_engine import review_integrity as ri, research_expansion as rx
 from scripts import bench_critical_path as bench
 from tests.test_v15_critical_path import Transport, clean_env, enforce, report  # noqa: F401
 from tests.test_v15_grounded_repair import job
@@ -180,3 +180,133 @@ def test_gemini_gets_back_time_the_fallback_did_not_use(up, monkeypatch):  # noq
         with model_tiers.scope("INDEPENDENT ACADEMIC REVIEW"):
             return await ai._call_llm_json("INDEPENDENT ACADEMIC REVIEW", "{}", timeout=6.0)
     assert asyncio.run(go()) == {"from": "gemini"} and len(seen) == 2
+
+
+# ------------------------------------------------ defects in the completed run at 2644ddb
+
+def _found(keys):
+    from tests import test_v15_research_expansion as research
+    return [rx._make(f"10.1234/{k}", research.TITLES[k], research.abstract(research.SUBJECTS[k]),
+                     allow_thin=True, thin=True) for k in keys]
+
+
+@pytest.mark.parametrize("first", [[], ["a"]])
+def test_recovered_sources_are_listed_once(first, monkeypatch):
+    from tests import test_v15_research_expansion as research
+    screened = []
+
+    async def gather(client, queries, topic, cited=()):
+        return _found(first)
+
+    async def lookup(client, query):
+        return _found("abce")
+
+    async def call(prompt, payload):
+        if prompt == rx.SCREEN_PROMPT:
+            screened.append([c["title"] for c in payload["candidates"]])
+        return await research.model(prompt, payload)
+    monkeypatch.setattr(rx, "gather_candidates", gather)
+    monkeypatch.setattr(rx, "_thin_openalex", lookup)
+    monkeypatch.setattr(rx, "_thin_crossref", lookup)
+    out = research.expand(call)
+    urls = [e["url"] for e in out["entries"]]
+    assert len(urls) == len(set(urls)) >= 4
+    assert all(len(titles) == len(set(titles)) for titles in screened)
+
+
+def test_same_work_under_another_spelling_is_one_source():
+    a = dict(doi="10.1/x", url="https://doi.org/10.1/x", title="Rate limiting: a study", authors=["Tiawan"])
+    b = dict(url="https://doi.org/10.1/X", title="Other spelling", authors=["Tiawan Tiawan"])
+    c = dict(doi="10.1/y", title="Rate limiting : A study")
+    e = dict(doi="10.1/z", title="Queues")
+    assert rx.distinct([a, b, c, e]) == [a, e] and rx.distinct([a, e], [b]) == [e]
+
+
+LEAD = "The limiter demonstrates significant improvements in the consistency of request latency."
+FOLLOW = "This regulation ensures that processing times remain predictable even when bursts are fully used."
+
+
+def test_withdrawal_never_leaves_only_a_dependent_sentence():
+    assert review._leaves_gap(f"{LEAD} {FOLLOW}", FOLLOW)
+    plan = draft(before=f"{LEAD} {FOLLOW}")
+    rows = [finding("This block restates earlier benefits.", "1.0", "repetition", proof=LEAD)]
+    changed, _ = review.clear_removable_defects(plan, rows, {}, set())
+    assert not changed and plan["body"][0][2][0][1] == f"{LEAD} {FOLLOW}"
+    other = "Operators inspect the shared counters every morning before the regional traffic peak begins."
+    plan["body"][0][2].append(("p", other))
+    changed, _ = review.clear_removable_defects(plan, rows, {}, set())
+    assert changed and [b[1] for b in plan["body"][0][2]] == [other]
+
+
+def test_added_sentences_precede_the_figure_pointer():
+    pointer = "Figure 3 shows the structure named in its caption."
+    assert review._appended(f"{LEAD} {pointer}", [FOLLOW]) == f"{LEAD} {FOLLOW} {pointer}"
+    assert review._appended(LEAD, [FOLLOW]) == f"{LEAD} {FOLLOW}"
+
+
+def test_bare_repair_answer_is_read():
+    assert review._changes({"6.3": "Text."}, {"6.3"}) == {"6.3": "Text."}
+    assert review._changes({"changes": {"6.3": "A"}}, {"6.3"}) == {"6.3": "A"}
+    assert review._changes({"error": "no"}, {"6.3"}) is None and review._changes(None, {"6.3"}) is None
+
+
+def test_open_defect_on_unchanged_text_survives_another_review():
+    before = {"s2.0": dict(blocks={"2.1": LEAD, "2.2": FOLLOW})}
+    defect = finding("The illustrative result is presented as definitive.", "2.1", "misleading evidence", proof=LEAD)
+    old = {"s2.0": dict(verdict="fail", findings=[defect])}
+    new = {"s2.0": dict(verdict="pass", findings=[])}
+    assert review.standing_findings(before, before, old, new)["s2.0"] == dict(verdict="fail", findings=[defect])
+    assert review._removable(defect)
+    edited = {"s2.0": dict(blocks={"2.1": "Corrected text.", "2.2": FOLLOW})}
+    assert review.standing_findings(before, edited, old, new) == new
+    for other in (dict(defect, category="repetition"), dict(defect, message="It contradicts section 4."),
+                  dict(defect, message=review._UNESTABLISHED, category="unsupported claim")):
+        assert review.standing_findings(before, before, {"s2.0": dict(verdict="fail", findings=[other])}, new) == new
+
+
+def test_cleanup_elsewhere_does_not_clear_an_untouched_defect(report, monkeypatch):  # noqa: F811
+    plan, d, keys = report
+    del plan["body"][0][2][3]
+    inventory = review.sections(plan, d["kind"])
+    sid = sorted(review._summary_ids(inventory))[-1]
+    key = next(iter(inventory[sid]["blocks"]))
+    defect = review._finding(inventory[sid], key, "misleading evidence", "major",
+                             "The result is presented as definitive.", str(inventory[sid]["blocks"][key]))
+    asked = []
+
+    async def reviews(candidate, d_, call, selected=None):
+        asked.append(selected)
+        now = review.sections(candidate, d["kind"])
+        return {s: dict(verdict="fail" if s == sid and len(asked) == 1 else "pass", assessment="Checked.",
+                        claims=[], findings=[defect] if s == sid and len(asked) == 1 else [])
+                for s in (selected or now)}
+
+    async def nothing(*a, **k):
+        return []
+
+    def clear(candidate, rows, sources, protected):
+        if len(asked) > 1:
+            return False, []
+        del candidate["body"][0][2][1]
+        return True, ["removed"]
+    monkeypatch.setattr(review, "review_sections", reviews)
+    monkeypatch.setattr(review, "technical_findings", nothing)
+    monkeypatch.setattr(pr, "substance_findings", nothing)
+    monkeypatch.setattr(review, "clear_removable_defects", clear)
+    with job() as saved:
+        with pytest.raises(ValueError, match="presented as definitive"):
+            enforce(plan, d, Transport(bench.Model(plan, ())), max_repairs=0)
+        assert len(asked) == 2
+        with pytest.raises(ValueError, match="presented as definitive"):
+            enforce(review.review_input(plan, saved), d, Transport(bench.Model(plan, ())), max_repairs=0)
+
+
+def test_measured_input_name_is_relabelled_without_replanning():
+    from portal.pdf_engine import verified_analysis as va
+    spec = meter(0.8)
+    spec["inputs"]["q"]["meaning"] = "Measured mass flow rate"
+    d = dict(input="Flow measurement using a Venturi meter", kind="caseStudy", notes="")
+    assert va.preflight(spec, d).startswith("Measured claims require")
+    fixed = va.assumed_inputs(spec)
+    assert fixed["inputs"]["q"]["meaning"] == "Assumed mass flow rate" and va.preflight(fixed, d) == ""
+    assert spec["inputs"]["q"]["meaning"] == "Measured mass flow rate" and va.assumed_inputs(fixed) is None

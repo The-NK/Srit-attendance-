@@ -4581,7 +4581,7 @@ def _removable(finding):
     if category in ("academic content", "content", "coherence", "consistency"):
         return bool(_UNSUPPORTED_REVIEW.search(message) or re.search(
             r"\brepeat|\brepetit|\bredundan|\brestat|\birrelevant|\bunrelated|\bnot support", message, re.I))
-    return bool(re.search(r"citation|unsupported|incorrect|inaccura|overstat|overgenerali|repeat|repetit|redundan|"
+    return bool(re.search(r"citation|unsupported|incorrect|inaccura|misleading|overclaim|overstat|overgenerali|repeat|repetit|redundan|"
                           r"factual|misattribut|misrepresent|filler|irrelevant|unrelated", category)) and not re.search(
         r"missing", category)
 
@@ -4770,8 +4770,10 @@ def clear_removable_defects(plan, findings, sources, protected):
                 changed = True
                 current = group[index]
         left, gone = withdraw_unrepaired(text, by_block[block], sources)
-        if gone and paragraph_repair.active(evidence.trusted(plan.get("evidenceContract"))):
-            left, orphans = paragraph_repair.mend(text, left)
+        coherent = paragraph_repair.active(evidence.trusted(plan.get("evidenceContract")))
+        if gone and coherent:
+            # Followers of a withdrawn sentence go with it, even when too little remains to stand alone.
+            left, orphans = paragraph_repair.mend(text, left, floor=0)
             gone = gone + orphans
         if gone and len(left.split()) >= 12:
             group[index] = ("p", left, *current[2:])
@@ -4783,6 +4785,14 @@ def clear_removable_defects(plan, findings, sources, protected):
         covered = still or any(_norm(finding.get("evidence")) == flagged for finding in by_block[block])
         if not covered and gone and len(left.split()) < 12:
             covered = True
+            if coherent and not _section_keeps_prose(plan, block):
+                replacement = _replacement_for_heading(plan, _section_heading(plan, block), sources)
+                updated = " ".join(part for part in (left, replacement) if part).strip()
+                if replacement and not any(_flagged_sentences(updated, f) for f in by_block[block]):
+                    group[index] = ("p", updated, *current[2:])
+                    withdrawn.extend(gone)
+                    changed = True
+                continue
         if covered and _section_keeps_prose(plan, block):
             del group[index]
             withdrawn.append(text)
@@ -4989,6 +4999,14 @@ def _addition_issue(addition, sources, topic, removed):
     return ""
 
 
+def _appended(text, added):
+    """Add sentences to a paragraph, ahead of a closing pointer to its figure."""
+    pointer = re.search(r"\s*(Figure \d+ shows the structure named in its caption\.)\s*$", text)
+    if pointer and pointer.start():
+        return " ".join([text[:pointer.start()], *added, pointer[1]])
+    return f"{text} {' '.join(added)}"
+
+
 async def balance_pages(plan, d, call, needs, sources, analysis, protected=frozenset(), removed=(), prefer=(), reasoning=False):
     """Append source-grounded sentences to pages that need ``needs[group]`` more words."""
     inventory = sections(plan, d["kind"])
@@ -5113,9 +5131,12 @@ async def balance_pages(plan, d, call, needs, sources, analysis, protected=froze
                 continue
             refused.add(mark)
             # Keep each acceptable sentence; one weak sentence need not discard the rest.
-            good, count = [], 0
+            good, count, lost = [], 0, False
             for sentence in _whole_sentences(addition):
                 issue = _addition_issue(sentence, sources, d.get("input", ""), removed)
+                if not issue and lost and coherent and paragraph_repair.orphaned(
+                        f"An earlier sentence. {sentence}", sentence):
+                    issue = "This sentence depends on a rejected one: " + sentence[:160]
                 if not issue and (len(sentence.split()) < 7 or not re.match(r"[A-Z]", sentence)):
                     issue = "Write complete sentences."
                 if not issue and coherent and (extra := paragraph_repair.sentence_issue(sentence, sources, analysis)):
@@ -5136,6 +5157,7 @@ async def balance_pages(plan, d, call, needs, sources, analysis, protected=froze
                 if coherent and row["sourceMaterial"] and citation_numbers(sentence, sources):
                     # A statement already used, or one the writer could not restate, is not offered again.
                     spent.add(max(row["sourceMaterial"], key=lambda m: _overlap(sentence, m["statement"]))["statement"])
+                lost = bool(issue)
                 if issue:
                     problems.append(f"{key}: {issue}")
                     continue
@@ -5151,7 +5173,7 @@ async def balance_pages(plan, d, call, needs, sources, analysis, protected=froze
             if before is None:
                 before = {(f["block"], f["category"], f["evidence"]) for f in _blocking(deterministic(result, d, sources, analysis))}
             try:
-                group[index] = _replace(group[index], f"{group[index][1]} {' '.join(good)}", d["kind"])
+                group[index] = _replace(group[index], _appended(str(group[index][1]), good), d["kind"])
                 trial = validate_content(trial, d)
             except ValueError as exc:
                 problems.append(f"{key}: {exc}")
@@ -5178,6 +5200,16 @@ async def balance_pages(plan, d, call, needs, sources, analysis, protected=froze
     return result
 
 
+def _changes(answer, asked):
+    """The corrections of a repair answer, also when they came without the enclosing field."""
+    if not isinstance(answer, dict):
+        return None
+    changes = answer.get("changes")
+    if changes is None and answer and set(answer) <= set(asked):
+        return dict(answer)
+    return changes
+
+
 async def _chunked_repair(call, payload, size=4):
     """Repair many blocks in smaller requests so that each stays within the provider time limit."""
     keys = list(payload["blocks"])
@@ -5198,7 +5230,7 @@ async def _chunked_repair(call, payload, size=4):
             answer = await call(REPAIR_PROMPT, part)
         except (ValueError, asyncio.TimeoutError) as exc:
             return {}, exc
-        got = answer.get("changes") if isinstance(answer, dict) else None
+        got = _changes(answer, chunk)
         return ({k: v for k, v in got.items() if k in chunk} if isinstance(got, dict) else {}), None
 
     # Chunks own disjoint blocks and each sees the same original context.
@@ -5232,9 +5264,46 @@ def _without_invalid(working, candidate, changed, d, rejected):
 
 def _leaves_gap(original, text):
     parts = sentences(text)
-    return bool(paragraph_repair.mend(original, text)[1]) or any(
+    return paragraph_repair.orphaned(original, text) or any(
         paragraph_repair.dangling_reference(parts, i) for i in range(len(parts))
     )
+
+
+# Defects that lie in the wording of one paragraph, whatever the rest of the report says.
+_INTRINSIC = re.compile(r"unsupported|incorrect|inaccura|misleading|overclaim|overstat|overgenerali|factual|"
+                        r"technical|misattribut|misrepresent|fabricat", re.I)
+_RELATIVE = re.compile(r"inconsisten|contradict|conflict|mismatch|repeat|repetit|redundan|missing|omit|"
+                       r"elsewhere|earlier section|previous section|another section|other section|"
+                       r"section \d|\b\d\.\d\b", re.I)
+
+
+def standing_findings(before, after, old, new):
+    """Keep a reviewer's open defect on a paragraph that did not change between two reviews.
+
+    Asking again about identical text must not clear a defect that nothing corrected.
+    """
+    out = dict(new)
+    for sid, earlier in old.items():
+        fresh = out.get(sid)
+        if not isinstance(fresh, dict) or fresh is earlier or sid not in before or sid not in after:
+            continue
+        held = {f.get("block") for f in _blocking(fresh.get("findings") or [])}
+        kept = []
+        for f in _blocking(earlier.get("findings") or []):
+            key, category, message = f.get("block"), str(f.get("category") or ""), str(f.get("message") or "")
+            text = before[sid]["blocks"].get(key)
+            if (key in held or not isinstance(text, str) or after[sid]["blocks"].get(key) != text
+                    or key in after[sid].get("codeBlocks", [])):
+                continue
+            if message in (_UNESTABLISHED, _STUDENT_DATA_MESSAGE, _UNSUPPORTED_RESULT_MESSAGE,
+                           _CALCULATED_RESULT_MESSAGE) or not _INTRINSIC.search(category):
+                continue
+            if _RELATIVE.search(f"{category} {message}"):
+                continue
+            kept.append(f)
+        if kept:
+            out[sid] = dict(fresh, findings=_combine(fresh.get("findings") or [], kept), verdict="fail")
+    return out
 
 
 OPEN_SUBSTANCE = "substance-open-v1"
@@ -5242,6 +5311,7 @@ EXAMINED_SUBSTANCE = "substance-examined-v1"
 
 
 CARRIED_REVIEWS = "independent-review-carried-v15"
+OPEN_REVIEW = "independent-review-open-v15"
 
 
 def _carried_key(plan, d, contract, sources, analysis):
@@ -5602,6 +5672,10 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
         reviews = await recheck_sections(working, *held)
     else:
         reviews = await pausing(review_ahead(working, whole="changed"))
+    left_open = ledger_job.get(OPEN_REVIEW) if resumed and ledger_job is not None else None
+    if isinstance(left_open, dict) and left_open.get("key") == _carried_key(working, d, contract, sources, analysis):
+        same = sections(working, d["kind"])
+        reviews = standing_findings(same, same, left_open.get("reviews") or {}, reviews)
     failed_drafts = {content_digest(working)}
 
     for attempt in range(max_repairs + 1):
@@ -5742,8 +5816,10 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                         raise
                 if content_digest(working) == judged_draft:
                     break  # This exact text already failed review; its verdicts stand.
-                recheck = dependencies_of(judged_sections, sections(working, d["kind"]), reviews) \
+                now_sections = sections(working, d["kind"])
+                recheck = dependencies_of(judged_sections, now_sections, reviews) \
                     if coherent and entailment.active() else None
+                judged_reviews = reviews
                 if recheck is None:
                     reviews = await pausing(review_ahead(working, whole="all"))
                     local = deterministic(working, d, sources, analysis)
@@ -5756,7 +5832,8 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                     examined = judged_digests
                     now_digests = digests(working)
                     only = unexamined(now_digests)
-                    reviews = await recheck_sections(working, reviews, recheck)
+                    reviews = standing_findings(judged_sections, now_sections, judged_reviews,
+                                                await recheck_sections(working, reviews, recheck))
                     local = deterministic(working, d, sources, analysis)
                     technical = await pausing(technical_now(working))
                     substance = kept_findings(working, open_before, now_digests)
@@ -5791,6 +5868,11 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                 if recheck is not None and set(reviews) == set(inventory):
                     # The next pass reviews what this cleanup changed and what is still open.
                     carry(working, reviews, set(recheck) | {f["sectionId"] for f in blocking if f["sectionId"] in inventory})
+                    if ledger_job is not None:
+                        # The next pass must still see defects that this cleanup could not remove.
+                        ledger_job.put(OPEN_REVIEW, dict(key=_carried_key(working, d, contract, sources, analysis),
+                                                         reviews={s: r for s, r in reviews.items()
+                                                                  if _blocking(r["findings"])}))
             break
 
         failed_drafts.add(content_digest(working))
@@ -5954,7 +6036,7 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                 if not final and not rewritten:
                     raise
                 answer = {}
-            changes = answer.get("changes") if isinstance(answer, dict) else None
+            changes = _changes(answer, allowed)
             if rewritten:
                 changes = {**(changes if isinstance(changes, dict) else {}), **rewritten}
             if settled:

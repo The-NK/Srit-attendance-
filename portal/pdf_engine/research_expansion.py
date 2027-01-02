@@ -881,6 +881,37 @@ async def _ask(call, prompt, payload, valid):
     return None
 
 
+def _identity(work):
+    """Keys under which two records name the same work: its DOI or address and its title."""
+    keys = set()
+    url = str(work.get("url") or "").strip().casefold().rstrip("/")
+    doi = str(work.get("doi") or "").strip().casefold()
+    found = re.match(r"https?://(?:dx\.)?doi\.org/(.+)", url)
+    if found:
+        doi = doi or found[1]
+    elif url:
+        keys.add("url:" + url)
+    if doi:
+        keys.add("doi:" + re.sub(r"^https?://(?:dx\.)?doi\.org/", "", doi))
+    title = re.sub(r"\W+", "", str(work.get("title") or "").casefold())
+    if title:
+        keys.add("title:" + title)
+    return keys
+
+
+def distinct(works, known=()):
+    """The works in order, each once, leaving out any that ``known`` already holds."""
+    seen = set().union(*map(_identity, known)) if known else set()
+    out = []
+    for work in works:
+        keys = _identity(work)
+        if keys & seen:
+            continue
+        seen |= keys
+        out.append(work)
+    return out
+
+
 def diversify(entries):
     """Move a second work by the same lead author behind independent works of the same fit."""
     first, again, seen = [], [], set()
@@ -970,8 +1001,8 @@ async def expand(d, record, disciplines, call, client=None, rejected=()):
                         recovered.extend(await asyncio.wait_for(lookup(client, query), 14))
                     except _ERRORS:
                         continue
-            pool = recovered
-        pool = await _hydrate_thin(client, pool, topic)
+            pool = distinct(recovered)
+        pool = distinct(await _hydrate_thin(client, pool, topic))
         if not pool:
             return _fallback(original, need, "unavailable")
         # Sources already judged peripheral for this topic stay out.
@@ -1073,9 +1104,9 @@ async def expand(d, record, disciplines, call, client=None, rejected=()):
                         recovered.extend(await asyncio.wait_for(lookup(client, query), 14))
                     except _ERRORS:
                         continue
-            known_dois = {c.get("doi") for c in pool}
-            fresh = await _hydrate_thin(
-                client, [c for c in recovered if c["doi"] not in known_dois and c["url"] not in rejected], topic)
+            # Several services and queries return the same work; it is hydrated and screened once.
+            fresh = await _hydrate_thin(client, distinct(
+                [c for c in recovered if c["url"] not in rejected], pool + accepted), topic)
             fresh = [dict(c, id=f"r{i}") for i, c in enumerate(fresh)][:10]
             more = await screen(fresh) if fresh else None
             if more:
@@ -1090,6 +1121,7 @@ async def expand(d, record, disciplines, call, client=None, rejected=()):
 
         grounding = [c for c in accepted if c["type"] in background.TYPES and c["fit"] == "core"]
         accepted = [c for c in accepted if c["type"] not in background.TYPES]
+        accepted = distinct(sorted(accepted, key=lambda c: c["fit"] != "core"))
         primer = next((dict(c["entry"], fit="core") for c in grounding if c["type"] == background.TEXTBOOK_TYPE), None)
         survey = next((dict(c["entry"], fit="core") for c in grounding if c["type"] == background.OVERVIEW_TYPE), None)
         accepted.sort(key=lambda c: (c["fit"] != "core", -rank(c, focus, central=central)))
@@ -1156,7 +1188,7 @@ async def expand(d, record, disciplines, call, client=None, rejected=()):
 
     # Among sources of equal fit, those with fuller evidence carry a longer report.
     deepened.sort(key=lambda e: (e["fit"] != "core", "full-text" not in e["evidenceScope"]))
-    deepened = diversify(deepened)
+    deepened = diversify(distinct(deepened, fixed))
     picked = deepened[:slots]
     if survey and not primer and len(picked) >= 2:
         held = sum(len(e["passage"].split()) for e in picked)

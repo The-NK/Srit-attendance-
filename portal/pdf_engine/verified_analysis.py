@@ -231,6 +231,29 @@ def restore(plan, contract, kind=None):
     return restored
 
 
+def assumed_inputs(spec):
+    """The specification with inputs named as assumed where they were named as measured, or None.
+
+    Only the wording of input names changes. The caller runs every check on the result again.
+    """
+    inputs = spec.get("inputs") if isinstance(spec, dict) else None
+    if not isinstance(inputs, dict):
+        return None
+
+    def word(match):
+        return "Assumed" if match[0][0].isupper() else "assumed"
+    renamed, changed = {}, False
+    for symbol, row in inputs.items():
+        meaning = row.get("meaning") if isinstance(row, dict) else None
+        if isinstance(meaning, str):
+            new = re.sub(r"\b(?:measured|observed|recorded)\b", word, meaning, flags=re.I)
+            new = re.sub(r"\b(assumed)\s+(?:assumed|illustrative)\b", r"\1", new, flags=re.I)
+            if new != meaning:
+                row, changed = dict(row, meaning=new), True
+        renamed[symbol] = row
+    return dict(spec, inputs=renamed) if changed else None
+
+
 def preflight(spec, d, sources=None, coherence=True):
     """The first later gate that would reject this analysis's own fixed text, or "".
 

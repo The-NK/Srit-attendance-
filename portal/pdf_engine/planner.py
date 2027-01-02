@@ -2470,11 +2470,22 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
             from . import verified_analysis
 
             # Fixed analysis text cannot be repaired later, so every later gate judges it here first.
+            cited = {str(e["citation"]): e for e in research_record.get("entries") or [] if e.get("citation")}
             issue = verified_analysis.preflight(
-                spec, d,
-                {str(e["citation"]): e for e in research_record.get("entries") or [] if e.get("citation")},
-                coherence=bool(research_record.get("expansion")),
+                spec, d, cited, coherence=bool(research_record.get("expansion")),
             )
+            if issue.startswith("Measured claims require") and not str(supplied_notes or "").strip():
+                # One word in an input's name does not justify planning the whole report again.
+                renamed = verified_analysis.assumed_inputs(spec)
+                if renamed and not verified_analysis.preflight(
+                        renamed, d, cited, coherence=bool(research_record.get("expansion"))):
+                    from . import analysis_chain
+
+                    solved = analysis_chain.solve(renamed)
+                    source = (prewriting.get("code") or {}).get("source")
+                    if not source or not academic_plan.code_issue(source, solved):
+                        spec, issue = renamed, ""
+                        prewriting = dict(prewriting, analysisSpec=renamed, analysis=solved)
             if not issue:
                 issue = await judged(
                     "analysis-formula-v15:" + digest((raw, spec, academic_plan.FORMULA_PROMPT, academic_plan.REALISM_PROMPT)),

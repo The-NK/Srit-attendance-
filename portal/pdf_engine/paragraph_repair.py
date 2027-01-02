@@ -858,7 +858,7 @@ _ORPHANED_VALUE = re.compile(
     r"adjustment|trade-off|mechanism)s?\b", re.I)
 
 
-def mend(original, text):
+def mend(original, text, floor=12):
     """After sentences were deleted, remove followers that depended on a deleted sentence."""
     old, new = sentences(original), sentences(text)
     kept_set = set(new)
@@ -876,9 +876,14 @@ def mend(original, text):
             or _ORPHANED_VALUE.search(sentence)
         )
         (dropped if dependent else kept).append(sentence)
-    if not dropped or len(" ".join(kept).split()) < 12:
+    if not dropped or len(" ".join(kept).split()) < floor:
         return text, []
     return " ".join(kept), dropped
+
+
+def orphaned(original, text):
+    """Whether deleting sentences left a follower that depended on one of them."""
+    return bool(mend(original, text, floor=0)[1])
 
 
 def keep_terms(statement, source, topic, limit=7):
