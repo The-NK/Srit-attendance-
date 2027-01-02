@@ -15,6 +15,7 @@ from docx.oxml.ns import qn
 from docx.shared import Mm, Pt, RGBColor
 from PIL import Image
 
+from portal import docx_fit
 from portal.pdf_engine import report as pdf
 
 MEDIA_TYPE = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
@@ -122,6 +123,13 @@ def figure_png(key, payload, style):
     return pdf.rasterize_pdf_page(out.getvalue(), 0, scale=2.5)
 
 
+def figure_points(key, payload):
+    """Height in points of a figure placed across the text column."""
+    from portal.pdf_engine.graphics import figure_height
+
+    return min(docx_fit.MAX_FIGURE, figure_height(key, payload, width=pdf.B) * docx_fit.WIDTH / pdf.B)
+
+
 def _shade(element, fill):
     shd = OxmlElement("w:shd")
     shd.set(qn("w:val"), "clear")
@@ -199,9 +207,22 @@ def build(d, plan, template, style):
             r.font.color.rgb = RGBColor.from_string(color)
         return p
 
+    measure = docx_fit.Measure(theme["body"])
+    fit = docx_fit.BODY[0]  # spacing of the page being written
+
+    def space(p, lead=None):
+        if fit.lead is not None:
+            p.paragraph_format.line_spacing = Pt(lead or fit.lead)
+            p.paragraph_format.space_after = Pt(fit.gap)
+        return p
+
     def heading(text, level=1, new_page=False):
         p = doc.add_heading(clean(text), level=level)
         p.paragraph_format.keep_with_next = True
+        if fit.lead is not None:
+            p.paragraph_format.space_before = Pt(fit.h1 if level == 1 else fit.h2)
+            p.paragraph_format.space_after = Pt(2)
+            p.paragraph_format.line_spacing = Pt(21.6 if level == 1 else 16.2)
         if new_page:
             p.paragraph_format.page_break_before = True
         if level == 1 and theme["center"]:
@@ -218,9 +239,13 @@ def build(d, plan, template, style):
         p.paragraph_format.keep_with_next = True
         shape = p.add_run().add_picture(stream, width=int(w * scale), height=int(h * scale))
         shape._inline.docPr.set("descr", clean(description))
+        if fit.lead is not None:
+            p.paragraph_format.line_spacing = 1.0
+            p.paragraph_format.space_after = Pt(fit.gap)
         return p
 
     def table(rows, widths=None, fields=False, borders=True):
+        index = isinstance(fit, docx_fit.Index) and fit.lead is not None
         if not rows:
             return None
         columns = len(rows[0])
@@ -243,11 +268,11 @@ def build(d, plan, template, style):
                 cell = t.cell(i, j)
                 cell.width = int(width * part)
                 p = cell.paragraphs[0]
-                p.paragraph_format.space_after = Pt(2)
-                p.paragraph_format.space_before = Pt(2)
-                p.paragraph_format.line_spacing = 1
+                p.paragraph_format.space_after = Pt(fit.pad)
+                p.paragraph_format.space_before = Pt(fit.pad)
+                p.paragraph_format.line_spacing = 1 if fit.lead is None else Pt(fit.lead if index else 12.6)
                 r = p.add_run(clean(value))
-                r.font.size = Pt(10.5)
+                r.font.size = Pt(fit.size if index else 10.5)
                 if i == 0 and not fields:
                     r.bold = True
                     r.font.color.rgb = RGBColor.from_string(theme["header_text"])
@@ -346,13 +371,15 @@ def build(d, plan, template, style):
             if typ == "h":
                 heading(b[1], 2)
             elif typ == "p":
-                p = para(b[1])
+                p = space(para(b[1], size=fit.size if fit.size != 11.5 else None))
                 if style != "modern":
                     p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
             elif typ == "eq":
                 p = doc.add_paragraph()
                 p.alignment = WD_ALIGN_PARAGRAPH.CENTER
                 p.paragraph_format.keep_together = True
+                if fit.lead is not None:
+                    p.paragraph_format.space_after = Pt(fit.gap)
                 add_equation(p, b[1])
             elif typ == "code":
                 if len(b) > 2 and b[2]:
@@ -362,6 +389,8 @@ def build(d, plan, template, style):
                 p = doc.add_paragraph()
                 p.paragraph_format.keep_together = True
                 p.paragraph_format.line_spacing = 1
+                if fit.lead is not None:
+                    p.paragraph_format.space_after = Pt(fit.gap)
                 _shade(p._p.get_or_add_pPr(), "F3F6F8")
                 lines = clean(b[1]).split("\n")
                 for i, line in enumerate(lines):
@@ -380,22 +409,23 @@ def build(d, plan, template, style):
                         italic=True, size=10.5, style="Caption",
                     )
                     caption.paragraph_format.keep_with_next = True
+                    space(caption, 12.6)
                 table(b[1], b[2] if len(b) > 2 else None)
             elif typ == "fig":
                 counters["fig"] += 1
                 payload = b[3] if len(b) > 3 else None
                 caption_text = f"Figure {counters['fig']}. {b[2]}"
                 picture(figure_png(b[1], payload, style), width, Mm(115), caption_text)
-                para(caption_text, center=True, italic=True, size=10.5, style="Caption")
+                space(para(caption_text, center=True, italic=True, size=10.5, style="Caption"), 12.6)
             elif typ == "ref":
-                p = para(f"{b[1]}  {b[2]}")
+                p = space(para(f"{b[1]}  {b[2]}", size=fit.size if fit.size != 11.5 else None))
                 p.paragraph_format.left_indent = Mm(8)
                 p.paragraph_format.first_line_indent = Mm(-8)
                 if len(b) > 3 and b[3]:
                     p.add_run(" ")
                     link(p, b[3])
             elif typ == "photo_slot":
-                para(b[1], bold=True)
+                space(para(b[1], bold=True))
                 table([["", ""]], fields=True)
             else:
                 raise ValueError("Invalid content type")
@@ -423,10 +453,10 @@ def build(d, plan, template, style):
             para(substitute(text))
         para(tpl["mini"]["signOff"], bold=True)
         para(f"{d['student']} ({d['roll']})")
+        fit = measure.fit_body(plan["abstract"], kind, figure_points, ["Abstract"])
         heading("Abstract", new_page=True)
         content(plan["abstract"])
 
-        heading("Contents", new_page=True)
         rows = [["Section", "PDF page"], ["Abstract", "6"]]
         figures, tables = [], []
 
@@ -447,17 +477,26 @@ def build(d, plan, template, style):
                 if b[0] == "h":
                     rows.append([str(b[1]), str(number)])
             collect(number, blocks)
-        table(rows, widths=[0.84, 0.16])
-        heading("List of Figures", 2)
-        table([["Figure", "Caption", "PDF page"]] + figures, widths=[0.18, 0.66, 0.16])
-        heading("List of Tables", 2)
-        table([["Table", "Caption", "PDF page"]] + tables, widths=[0.18, 0.66, 0.16])
-        heading("Units", 2)
-        table([["Symbol", "Unit or notation", "Use in this project"]] + list(plan["units"]),
-              widths=[0.16, 0.31, 0.53])
+        contents = [(None, rows, [0.84, 0.16])]
+        indexes = [("List of Figures", [["Figure", "Caption", "PDF page"]] + figures, [0.18, 0.66, 0.16]),
+                   ("List of Tables", [["Table", "Caption", "PDF page"]] + tables, [0.18, 0.66, 0.16]),
+                   ("Units", [["Symbol", "Unit or notation", "Use in this project"]] + list(plan["units"]),
+                    [0.16, 0.31, 0.53])]
+        # The same division as the PDF: one shared page at 12 pages, otherwise two.
+        sheets = [("Contents", contents + indexes)] if start == 8 else [("Contents", contents), (None, indexes)]
+        for title, groups in sheets:
+            fit = measure.fit_index(title, groups)
+            if title:
+                heading(title, new_page=True)
+            for i, (sub, entries, widths) in enumerate(groups):
+                if sub:
+                    heading(sub, 2, new_page=not title and i == 0)
+                table(entries, widths=widths)
         for name, chapter, blocks in plan["body"]:
-            if chapter and not str(chapter).endswith("continued"):
-                p = para(chapter, bold=True, size=10, color=theme["accent"])
+            opens = bool(chapter) and not str(chapter).endswith("continued")
+            fit = measure.fit_body(blocks, kind, figure_points, [name], chapter=opens)
+            if opens:
+                p = space(para(chapter, bold=True, size=10, color=theme["accent"]), 12.5)
                 p.paragraph_format.page_break_before = True
                 p.paragraph_format.keep_with_next = True
                 heading(name)
@@ -465,16 +504,23 @@ def build(d, plan, template, style):
                 heading(name, new_page=True)
             content(blocks)
     else:
-        heading("Course and presentation details" if kind == "seminar" else "Course details", new_page=True)
-        table([[label, d.get(key, "")] for key, label in tpl[kind]["fields"]],
-              widths=[0.397, 0.603], fields=True)
+        course = "Course and presentation details" if kind == "seminar" else "Course details"
+        details = [[label, d.get(key, "")] for key, label in tpl[kind]["fields"]]
         photos = d.get("photos") or []
         for index, (name, chapter, blocks) in enumerate(plan["body"]):
             label = "1. " + name if kind == "seminar" and index == 0 else name
+            blocks = list(blocks)
+            if kind == "seminar" and not photos and index == len(plan["body"]) - 1:
+                blocks.append(("photo_slot", tpl["seminar"]["photoLabel"]))
+            if index == 0:
+                fit = measure.fit_body(blocks, kind, figure_points, [course, label], fields=details)
+                heading(course, new_page=True)
+                table(details, widths=[0.397, 0.603], fields=True)
+            else:
+                fit = measure.fit_body(blocks, kind, figure_points, [label])
             heading(label, new_page=index > 0)
             content(blocks)
-            if kind == "seminar" and not photos and index == len(plan["body"]) - 1:
-                content([("photo_slot", tpl["seminar"]["photoLabel"])])
+        fit = docx_fit.BODY[0]
         for j in range(0, len(photos), 2):
             heading(tpl["seminar"]["photoLabel"], new_page=True)
             group = photos[j:j + 2]
