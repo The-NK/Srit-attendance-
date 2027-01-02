@@ -91,13 +91,19 @@ def sanitize_and_save_photo(
                     img.getexif().update(exif)
 
             # Apply camera orientation before stripping EXIF
-            transposed = ImageOps.exif_transpose(img)
+            if target:
+                ImageOps.exif_transpose(img, in_place=True)
+                transposed = img
+            else:
+                transposed = ImageOps.exif_transpose(img)
 
             # Strip ALL metadata (EXIF, GPS, XMP, ICC comment) by copying raw pixels into a clean canvas
             if transposed.mode in ("RGBA", "LA") or (transposed.mode == "P" and "transparency" in transposed.info):
                 clean = Image.new("RGB", transposed.size, (255, 255, 255))
-                rgba = transposed.convert("RGBA")
-                clean.paste(rgba, mask=rgba.split()[3])
+                rgba = transposed if transposed.mode == "RGBA" else transposed.convert("RGBA")
+                clean.paste(rgba, mask=rgba.getchannel("A"))
+            elif target and transposed.mode == "RGB":
+                clean = transposed  # The resize below makes the copy.
             else:
                 clean = transposed.convert("RGB")
 

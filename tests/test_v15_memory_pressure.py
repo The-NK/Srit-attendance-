@@ -296,15 +296,17 @@ def test_concurrent_generation_is_bounded(flow, monkeypatch):
     assert flow.client.post(second + "/render-pdf", json={}).status_code == 200
 
 
-def test_reduced_photo_keeps_its_camera_orientation(tmp_path):
-    image = Image.new("RGB", (4000, 2000), "white")
-    image.paste((255, 0, 0), (0, 0, 1000, 2000))
+@pytest.mark.parametrize("k", [1, 2])
+def test_reduced_photo_keeps_its_camera_orientation(tmp_path, k):
+    image = Image.new("RGB", (2000 * k, 1000 * k), "white")
+    image.paste((255, 0, 0), (0, 0, 500 * k, 1000 * k))
     exif = Image.Exif()
     exif[0x0112] = 6
     out = io.BytesIO()
     image.save(out, "JPEG", exif=exif)
     assert diagram_renderer.sanitize_and_save_photo(out.getvalue(), tmp_path / "a.jpg")[:2] == (900, 1800)
     with Image.open(tmp_path / "a.jpg") as saved:
+        assert not saved.getexif()
         assert saved.getpixel((450, 100))[1] < 60 and saved.getpixel((450, 1700))[1] > 200
 
 
