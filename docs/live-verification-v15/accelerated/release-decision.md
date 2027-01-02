@@ -3,16 +3,22 @@
 **Verdict: NOT READY.** Do not merge or deploy without explicit owner approval. `render.yaml` has `autoDeploy: true`.
 
 - Branch: `cursor/srit-recovery-speed-universe-98a1`, draft PR #7 against `main`.
-- Application revision: `ef4d12bc7c6b23c47fd2ef946bb63ad7c903dc32`. Later commits on this branch add documentation only. The final head and its hosted CI run are recorded on PR #7.
+- Application revision: `00f51429acde1e5ac390e9a0532b5f2a19115b66`. Later commits on this branch add documentation only. The final head and its hosted CI run are recorded on PR #7.
 - Source: hotfix `1c2e6082789ec3ebb65d36289430545ec68af6f2`, which descends from `b7f5892e1afc4c3e4e83b6e31fcb54da88a6c715`.
 - Environment: Windows, Python 3.12, pytest 9.2.0, Node 22. Live runs used `SRIT_ALLOW_PAID_PROVIDERS=0` and `SRIT_REQUIRE_CAPABLE_MODELS=1`.
+
+## Code recovery and stage deadlines (`00f5142`)
+
+- `code-recovery.md`: deterministic code recovery, guard recovery and availability checks, per-stage deadlines and health-aware model selection.
+- Offline: pytest 2427 passed, Node 35, reports 14/14. Hosted CI run 53294465813 passed. The failed `live9e` case was replayed offline and no live run was made.
+- Recommendation: keep the verdict at NOT READY. The single scheduled check is pinned to `00f5142`.
 
 ## Systemic reliability (`ef4d12b`)
 
 - `systemic-reliability.md`: persistent findings, enforced bibliography, support, section, code and diagram checks, a replay corpus, per-stage budgets and one gate for paid routes.
 - Offline: pytest 2355 passed, Node 35, reports 14/14. Hosted CI run 53288032538 passed.
 - One live 9-page run failed after 113.96 s and 19 calls with `GENERATED_CODE_REPAIR_INCOMPLETE` on the existing code-length limit. No report was written.
-- Recommendation: keep the verdict at NOT READY. The scheduled check is pinned to `ef4d12b`.
+- Recommendation: keep the verdict at NOT READY. The scheduled check was pinned to `ef4d12b` (superseded).
 
 ## Final readiness (`eb00065`)
 

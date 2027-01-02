@@ -86,7 +86,7 @@ Metrics: `live-9e-metrics.json`.
 
 ## Scheduled live test
 
-Pinned to `ef4d12bc7c6b23c47fd2ef946bb63ad7c903dc32` in `scheduled-live-pin.json`: one submission after 2027-01-03 08:00 UTC. The schedule itself is held by an earlier agent session that this session could not reach, so whoever runs it must use this pin.
+Pinned to `ef4d12bc7c6b23c47fd2ef946bb63ad7c903dc32` in `scheduled-live-pin.json`: one submission after 2027-01-03 08:00 UTC. The schedule itself is held by an earlier agent session that this session could not reach, so whoever runs it must use this pin. Superseded by `00f5142`; see `code-recovery.md`.
 
 ## Open risks
 

@@ -1,11 +1,28 @@
 {
   "check": "one fresh 9-page case study",
+  "runId": "live9f",
   "notBefore": "2027-01-03T08:00:00Z",
-  "revision": "ef4d12bc7c6b23c47fd2ef946bb63ad7c903dc32",
-  "ci": "https://github.com/The-NK/Srit-attendance-/actions/runs/53288032538",
+  "scheduledFor": "2027-01-03T08:10:00Z",
+  "revision": "00f51429acde1e5ac390e9a0532b5f2a19115b66",
+  "ci": "https://github.com/The-NK/Srit-attendance-/actions/runs/53294465813",
+  "supersedes": "ef4d12bc7c6b23c47fd2ef946bb63ad7c903dc32",
   "checkout": "pinned detached worktree",
   "submissions": 1,
-  "environment": {"SRIT_ALLOW_PAID_PROVIDERS": "0", "SRIT_REQUIRE_CAPABLE_MODELS": "1"},
+  "scheduler": {
+    "owner": "bc-aada8aed-76ca-4523-93e2-8f1bf70798a1",
+    "timers": 1,
+    "rule": "Only this owner runs live9f. Replace any timer for the superseded revision. No other session creates a timer or runs this test."
+  },
+  "environment": {
+    "SRIT_ALLOW_PAID_PROVIDERS": "0",
+    "SRIT_REQUIRE_CAPABLE_MODELS": "1"
+  },
   "maxProviderCalls": 100,
-  "forbidden": ["repeated full reports", "benchmark restart", "paid usage", "merge", "deployment"]
+  "forbidden": [
+    "repeated full reports",
+    "benchmark restart",
+    "paid usage",
+    "merge",
+    "deployment"
+  ]
 }

@@ -1,3 +1,11 @@
+# SRIT V15.1 — Code recovery and stage deadlines (2027-01-02)
+
+**Verdict: NOT READY.** Do not merge or deploy without owner approval. Application revision `00f51429acde1e5ac390e9a0532b5f2a19115b66` on `cursor/srit-recovery-speed-universe-98a1`, draft PR #7.
+
+Generated code is compacted or equivalently rewritten inside the existing limits and fully re-verified. Guards must reset after recovery, availability ratios must exclude failed requests, and every stage has enforced deadlines with health-aware model selection. Offline: pytest 2427 passed, Node 35, reports 14/14. Hosted CI run 53294465813 passed. No live run was made. The owner asked to update the existing scheduled test: run `live9f` once at about 2027-01-03 08:10 UTC on this revision (`scheduled-live-pin.json`), which supersedes `ef4d12b`. Only agent `bc-aada8aed-76ca-4523-93e2-8f1bf70798a1` runs it. Details: `docs/live-verification-v15/accelerated/code-recovery.md`. Rollback reference: `b7f5892e1afc4c3e4e83b6e31fcb54da88a6c715`.
+
+---
+
 # SRIT V15.1 — Systemic reliability correction (2027-01-02)
 
 **Verdict: NOT READY.** Do not merge or deploy without owner approval. Application revision `ef4d12bc7c6b23c47fd2ef946bb63ad7c903dc32` on `cursor/srit-recovery-speed-universe-98a1`, draft PR #7.
