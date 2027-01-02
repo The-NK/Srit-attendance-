@@ -20,6 +20,8 @@ PROVIDER_KEY_VARIABLES = (
 # Tests must never reach a live provider, whichever key variables the machine defines.
 for _name in PROVIDER_KEY_VARIABLES:
     os.environ.pop(_name, None)
+# Each test states its own paid-provider policy.
+os.environ.pop("SRIT_ALLOW_PAID_PROVIDERS", None)
 
 
 @pytest.fixture(scope="session")
