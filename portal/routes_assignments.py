@@ -1739,6 +1739,8 @@ def _safe_job_error(exc: HTTPException) -> tuple[str, dict]:
         details["code"] = f"HTTP_{exc.status_code}"
     if failure.code == "RECOVERY_EXHAUSTED":
         details.update(reference=getattr(exc, "safe_reference", reference), resumable=False)
+        if getattr(exc, "fresh_start", False):
+            details["freshStart"] = True
     return message, details
 
 
@@ -1791,10 +1793,11 @@ async def _run_render_pipeline(owner_id, draft_id, req, progress_cb=None, job_id
         raise HTTPException(status_code=422, detail=str(exc))
     budget = _recovery_budget(owner_id, draft_id, req, existing)
     reference = budget.exhausted() if budget else None
-    if reference:
+    fresh = bool(reference and req.freshStart and budget.take_fresh_start())
+    if reference and not fresh:
         incidents.exhausted(budget, blocked=True)
-        raise _exhausted_error(reference)
-    with checkpoints.scope(identity, key, req.force):
+        raise _exhausted_error(reference, budget.can_start_fresh())
+    with checkpoints.scope(identity, key, req.force or fresh):
         result = await _render_with_stage_recovery(
             owner_id, draft_id, req, progress_cb, existing, budget=budget,
         )
@@ -1835,9 +1838,17 @@ def _recovery_budget(owner_id, draft_id, req, existing):
     return Budget(owner_id, draft_id, d) if d.get("source") == "ai" else None
 
 
-def _exhausted_error(reference):
+def _exhausted_error(reference, fresh=False):
     from .reliability import FailureKind, ReliabilityError
 
+    if fresh:
+        error = ReliabilityError(
+            FailureKind.BLOCKED, "RECOVERY_EXHAUSTED",
+            "The saved progress for this report can’t be repaired. Your form is kept.",
+            f"Start fresh to generate the report again from the beginning. Reference: {reference}.", 422,
+        )
+        error.safe_reference, error.fresh_start = reference, True
+        return error
     error = ReliabilityError(
         FailureKind.BLOCKED, "RECOVERY_EXHAUSTED",
         "We couldn’t verify this report after several attempts. Your draft is saved.",
@@ -1847,14 +1858,14 @@ def _exhausted_error(reference):
     return error
 
 
-def _discard_assembled(job, reason="regeneration"):
+def _discard_assembled(job, reason="regeneration", replan=False):
     """Preserve research and objectives, but regenerate assembled content that failed validation."""
     with job.lock:
         before = len(job.data)
         for key in list(job.data):
             if key == "validated_plan" or key.startswith((
                 "call:", "sections[", "checked-outline:", "render_pdf:", "independent-review-",
-            )):
+            )) or (replan and key.startswith(("academic-plan-", "substance-", "analysis-"))):
                 job.data.pop(key, None)
         job.save()
         incidents.checkpoint("invalidated", "validated_plan", before - len(job.data), reason)
@@ -1869,6 +1880,7 @@ async def _render_with_stage_recovery(owner_id, draft_id, req, progress_cb, exis
     recoveries = 0
     shared = {"backoff": 0.0}
     failed = set()
+    defect_sets = []
     run = uuid.uuid4().hex[:12]
     log = logging.getLogger(__name__)
     while True:
@@ -1912,10 +1924,24 @@ async def _render_with_stage_recovery(owner_id, draft_id, req, progress_cb, exis
                 seen, exhausted = budget.record(sig, content, kind, token=f"{run}:{recoveries}")
                 log.info("Generator failure class=%s code=%s seen=%s exhausted=%s", kind, code, seen, exhausted)
                 observe(progressed, seen)
-                if exhausted:
+                defects = recovery_budget.defects_of(failure)
+                if recovery_budget.unrepairable(failure):
+                    # The defect is in content no repair may change: rebuild it once, then stop.
+                    if job is not None and recoveries < _MAX_GENERATOR_RECOVERIES and budget.take_regeneration():
+                        _discard_assembled(job, replan=True)
+                        retry, strategy = True, "regenerate-content"
+                        defects = None
+                    else:
+                        fresh = budget.stop(sig)
+                        incidents.exhausted(budget)
+                        raise _exhausted_error(budget.exhausted() or incidents.current_reference() or "",
+                                               fresh) from failure
+                elif exhausted:
                     incidents.exhausted(budget)
                     raise _exhausted_error(budget.exhausted() or incidents.current_reference() or "") from failure
-                if code in _CLAIM_CODES:
+                if defects is None:
+                    defect_sets.clear()
+                elif code in _CLAIM_CODES:
                     if job is not None and recoveries < _MAX_GENERATOR_RECOVERIES and budget.take_regeneration():
                         # Replaying the rejected plan cannot succeed. Rebuild only the assembled content once.
                         _discard_assembled(job)
@@ -1923,6 +1949,12 @@ async def _render_with_stage_recovery(owner_id, draft_id, req, progress_cb, exis
                         strategy = "regenerate-content"
                 elif retry:
                     repeated = bool(content) and (sig, content) in failed and not progressed
+                    if defects:
+                        from .pdf_engine.recurrence import futile
+
+                        # A full pass of repairs left the same defects; another pass would repeat it.
+                        repeated = repeated or futile(defects, defect_sets)
+                        defect_sets.append(defects)
                     retry = recovery_engine.should_retry(kind, recoveries, repeated)
                 failed.add((sig, content))
         if not retry or recoveries >= _MAX_GENERATOR_RECOVERIES:
@@ -2021,6 +2053,25 @@ def _service_error(exc):
             )
         exc = exc.__cause__ or exc.__context__
     return None
+
+
+def _unrecoverable_error():
+    from .pdf_engine.verified_analysis import Unrecoverable
+
+    return Unrecoverable
+
+
+def _restore_saved_analysis(job, saved_plan, d):
+    """Repair verified analysis that an older engine altered in saved work."""
+    from .pdf_engine import independent_review
+
+    pending_key = independent_review.PENDING_REVIEW
+    pending = job.get(pending_key)
+    if isinstance(pending, dict) and isinstance(pending.get("plan"), dict):
+        independent_review.restore_saved_analysis(pending["plan"], d, job)
+    if independent_review.restore_saved_analysis(saved_plan, d):
+        job.put("validated_plan", saved_plan)
+        incidents.checkpoint("repaired", "validated_plan")
 
 
 async def _repair_generated_claims(d, plan):
@@ -2155,6 +2206,7 @@ async def _render_impl(
                         saved_contract = saved_evidence.trusted(saved_plan.get("evidenceContract"))
                         if not saved_contract:
                             raise ValueError("The saved evidence signature is no longer valid.")
+                        _restore_saved_analysis(job, saved_plan, d)
                         validate_plan_tables(saved_plan, saved_plan["academicPlan"].get("analysis"))
                         from .pdf_engine.academic_plan import (
                             classification_issue, saved_plan_issue, screening_issue, stale_analysis_issue,
@@ -2212,6 +2264,12 @@ async def _render_impl(
                             )
                             if code_issue:
                                 raise ValueError(code_issue)
+                    except _unrecoverable_error() as stuck:
+                        from .pdf_engine.academic_plan import RecoverableAcademicError as _Stuck
+
+                        error = _Stuck("The saved report cannot be repaired. " + str(stuck))
+                        error.defects, error.unrepairable = ["verified-analysis"], True
+                        raise error from stuck
                     except ValueError:
                         # Discard only the invalid assembled plan; retain earlier verified stages.
                         with job.lock:
@@ -2604,7 +2662,9 @@ async def _render_impl(
                         _render_binaries_sync, d, plan, styles_to_render, pinned_tpl,
                     )
             if not get_ai_provider_status().get("configured"):
-                raise ValueError("Independent academic review requires the configured AI service. Retry when it is available.")
+                unavailable = ValueError("Independent academic review requires the configured AI service. Retry when it is available.")
+                unavailable.provider_failure, unavailable.provider_code = True, "AI_KEY_MISSING"
+                raise unavailable
             original_review_hash = independent_review.content_digest(plan)
             review_input = independent_review.review_input(plan, job)
             if review_input is not plan:
@@ -3150,6 +3210,8 @@ async def latest_assignment_pdf_job(draft_id: str, request: Request):
             budget = _recovery_budget(actor.owner_id, draft_id, RenderPdfRequest(), existing)
             if budget and budget.exhausted():
                 body.update(resumable=False, recoveryExhausted=True)
+                if budget.can_start_fresh():
+                    body["freshStart"] = True
     return JSONResponse(content=body, headers={"Cache-Control": "private, no-store"})
 
 

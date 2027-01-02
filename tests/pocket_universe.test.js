@@ -260,6 +260,25 @@ test('reload does not offer Resume when recovery is exhausted', async () => {
   assert.equal((await load({ job, resumable: false })).draftId, 'd1');
   assert.ok(!(await load({ job, resumable: false, recoveryExhausted: true })));
   assert.ok(!(await load({ job: null, resumable: true, recoveryExhausted: true })));
+  assert.equal((await load({ job, resumable: false, recoveryExhausted: true, freshStart: true })).fresh, true);
+});
+
+test('unrepairable progress offers one explicit fresh start', async () => {
+  const h = makeHost([{ status: 'error', statusCode: 422, detail: 'Start fresh.',
+    error: { code: 'RECOVERY_EXHAUSTED', retryable: false, resumable: false, freshStart: true } }]);
+  const bodies = [];
+  h.ctx.fetch = async (url, o) => { if (url.endsWith('/start')) bodies.push(JSON.parse(o.body)); return { ok: true, url, o }; };
+  await h.ctx.executeRender('generate');
+  assert.equal(h.ctx.resume.fresh, true);
+  assert.equal(bodies[0].freshStart, undefined);
+  await h.ctx.executeRender('generate', null, true);
+  assert.equal(bodies[1].freshStart, true);
+  const ctx = { $: h.$, resumeRequest: null };
+  vm.runInNewContext(slice('  function showResume', '  function setRenderBusy'), ctx);
+  ctx.showResume({ fresh: true });
+  assert.equal(h.$('resumeGenerateBtn').textContent, 'Start fresh');
+  ctx.showResume({ draftId: 'd1' });
+  assert.equal(h.$('resumeGenerateBtn').textContent, 'Resume');
 });
 
 function scene(reducedMotion = true) {

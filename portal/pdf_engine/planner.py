@@ -2041,7 +2041,8 @@ def rebalance_adjacent_pages(plan: dict[str, Any], kind: str) -> int:
             prev_is_p = len(blks_a) >= 2 and blks_a[-2][0] == "p"
             cand_txt = str(blks_a[-1][1])
             page_a_has_visual = any(b[0] in ("fig", "table", "eq", "code") for b in blks_a)
-            if prev_is_p and not (page_a_has_visual and _has_visual_reference(cand_txt)):
+            if prev_is_p and not (page_a_has_visual and _has_visual_reference(cand_txt)) \
+                    and not _protected_analysis_indices(plan, [blks_a[-1]]):
                 if not blks_b or blks_b[0][0] == "p":
                     para = blks_a.pop()
                     blks_b.insert(0, para)
@@ -2053,7 +2054,8 @@ def rebalance_adjacent_pages(plan: dict[str, Any], kind: str) -> int:
             next_is_p = len(blks_b) >= 2 and blks_b[1][0] == "p"
             cand_txt = str(blks_b[0][1])
             page_b_has_visual = any(b[0] in ("fig", "table", "eq", "code") for b in blks_b)
-            if next_is_p and not (page_b_has_visual and _has_visual_reference(cand_txt)):
+            if next_is_p and not (page_b_has_visual and _has_visual_reference(cand_txt)) \
+                    and not _protected_analysis_indices(plan, [blks_b[0]]):
                 para = blks_b.pop(0)
                 blks_a.append(para)
                 moves += 1
@@ -2455,10 +2457,19 @@ async def _automatic_async(d: dict[str, Any], progress_cb: Any = None) -> dict[s
 
             settled = {}
 
-            issue = await judged(
-                "analysis-formula-v15:" + digest((raw, spec, academic_plan.FORMULA_PROMPT, academic_plan.REALISM_PROMPT)),
-                academic_plan.formula_check,
+            from . import verified_analysis
+
+            # Fixed analysis text cannot be repaired later, so every later gate judges it here first.
+            issue = verified_analysis.preflight(
+                spec, d,
+                {str(e["citation"]): e for e in research_record.get("entries") or [] if e.get("citation")},
+                coherence=bool(research_record.get("expansion")),
             )
+            if not issue:
+                issue = await judged(
+                    "analysis-formula-v15:" + digest((raw, spec, academic_plan.FORMULA_PROMPT, academic_plan.REALISM_PROMPT)),
+                    academic_plan.formula_check,
+                )
             if not issue and (research_record.get("expansion") or 0) >= 4:
                 method = str(prewriting.get("method") or "")
                 validity_key = "analysis-validity-v2:" + digest((raw, spec, method, analysis_validity.METHOD_PROMPT))
@@ -3885,29 +3896,14 @@ def _split_complete_sentences(text: str) -> list[str]:
 
 
 def _protected_analysis_indices(plan: dict[str, Any], blocks: list[Any]) -> set[int]:
-    from . import evidence
+    from . import evidence, verified_analysis
     from .analysis_chain import solve
-    from .display_consistency import display_notation
 
     contract = evidence.active.get() or evidence.trusted(plan.get("evidenceContract"))
-    analysis = None
     if contract and contract.get("analysisSpec"):
-        analysis = solve(contract["analysisSpec"])
-    elif isinstance(plan.get("academicPlan"), dict):
-        analysis = plan["academicPlan"].get("analysis")
-    if not analysis:
-        return set()
-
-    def canonical(value):
-        return " ".join(display_notation(str(value)).split())
-
-    protected = {canonical(value) for value in analysis.get("paragraphs", [])}
-    protected |= {canonical(clean_soft(value, value)) for value in analysis.get("paragraphs", [])}
-    return {
-        i for i, block in enumerate(blocks)
-        if isinstance(block, (list, tuple)) and len(block) >= 2
-        and block[0] == "p" and canonical(block[1]) in protected
-    }
+        solve(contract["analysisSpec"])
+    fixed = verified_analysis.guard(plan)
+    return {i for i, block in enumerate(blocks) if fixed(block)}
 
 
 def _trim_overflow_blocks_sentence_safe(

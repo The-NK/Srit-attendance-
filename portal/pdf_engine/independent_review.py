@@ -9,7 +9,10 @@ import re
 from portal.claim_checks import (
     _FILLER, claim_issues, concept_tokens, duplicate_label, sentences, similarity,
 )
-from . import analysis_chain, checkpoints, entailment, evidence, paragraph_repair, review_speed
+from . import (
+    analysis_chain, checkpoints, entailment, evidence, paragraph_repair, recurrence, review_speed,
+    verified_analysis,
+)
 from .academic_plan import RecoverableAcademicError, quotation_text
 
 logger = logging.getLogger(__name__)
@@ -1347,6 +1350,8 @@ def deterministic(plan, d, sources, analysis):
             pass
 
     previous = []
+    fixed = protected_blocks(plan, analysis, kind)
+    owners = {key: section for section in inventory.values() for key in section["blocks"]}
     for section in inventory.values():
         summary = bool(re.search(
             r"abstract|summary|conclusion|synthesis",
@@ -1450,6 +1455,16 @@ def deterministic(plan, d, sources, analysis):
                         if re.findall(r"\d+(?:\.\d+)?", sentence) != re.findall(r"\d+(?:\.\d+)?", old_sentence):
                             similar = False
                         if exact or similar:
+                            if key in fixed:
+                                # Verified analysis stays; the earlier copy is the one to repair.
+                                if old_key in fixed:
+                                    continue
+                                findings.append(_finding(
+                                    owners[old_key], old_key, "repetition", "major",
+                                    f"This sentence repeats content from {section['section']} ({key}).",
+                                    old_sentence,
+                                ))
+                                break
                             findings.append(_finding(
                                 section, key, "repetition", "major",
                                 f"This sentence repeats content from {old_section} ({old_key}).",
@@ -1519,7 +1534,7 @@ def deterministic(plan, d, sources, analysis):
                     ))
 
     # Detect paragraphs that restate an earlier paragraph across several sentences.
-    protected = protected_blocks(plan, analysis)
+    protected = fixed
     if analysis:
         published = "\n".join(
             [str(d.get("notes") or "")] + [str(s.get("passage") or "") for s in sources.values()]
@@ -1587,26 +1602,17 @@ def deterministic(plan, d, sources, analysis):
             b[1] for _, _, blocks in evidence.blocks(plan)
             for b in blocks if b[0] == "table"
         ]
-        from .planner import clean_soft
-
-        missing = any(clean_soft(p, "", kind=kind) not in present and p not in present
-                      for p in analysis["paragraphs"])
-        # Display normalization may change exponent notation; compare normalized notation.
-        from .display_consistency import display_notation
-
-        def canonical(value):
-            return " ".join(display_notation(str(value)).split())
-
+        # Every gate recognises the same spellings of a verified paragraph.
+        canonical = verified_analysis.canonical
         normalized_present = {canonical(p) for p in present}
         missing = any(
-            canonical(clean_soft(p, p, kind=kind)) not in normalized_present
-            for p in analysis["paragraphs"]
+            not verified_analysis.forms(str(p), kind) & normalized_present for p in analysis["paragraphs"]
         )
         table_missing = not any(
             analysis_chain.matches_verified_table(table, analysis["table"]["rows"], kind) for table in tables
         )
         if (missing or table_missing) and inventory:
-            surviving = {canonical(clean_soft(p, p, kind=kind)) for p in analysis["paragraphs"]}
+            surviving = verified_analysis.protected_forms(analysis, kind)
             section = next(iter(inventory.values()))
             target_key = next(iter(section["blocks"]))
             for candidate_section in inventory.values():
@@ -1628,7 +1634,7 @@ def deterministic(plan, d, sources, analysis):
                     break
             findings.append(_finding(
                 section, target_key, "missing analysis", "major",
-                "The verified multi-step analysis or its results table is missing or altered.",
+                verified_analysis.MISSING,
                 analysis["table"]["title"],
             ))
 
@@ -1715,7 +1721,6 @@ def deterministic(plan, d, sources, analysis):
 
     # Repeating several complete calculations adds no new analysis.
     if analysis and analysis.get("type") == "chain":
-        protected = protected_blocks(plan, analysis)
         steps = analysis.get("steps") or []
         for section in inventory.values():
             if re.search(
@@ -1769,7 +1774,7 @@ def deterministic(plan, d, sources, analysis):
                 r"avoid\w*|prevent\w*|facilitat\w*|efficien\w*|limit\w*)\b",
                 prose, re.I,
             ):
-                key = next(iter(section["blocks"]))
+                key = _open_block(plan, section, protected)
                 if key not in protected:
                     findings.append(_finding(
                         section, key, "missing analysis", "major",
@@ -1780,7 +1785,6 @@ def deterministic(plan, d, sources, analysis):
 
     # A second table that reproduces the verified results adds no new information.
     if analysis and analysis.get("type") == "chain":
-        protected = protected_blocks(plan, analysis)
         expected = [str(analysis_chain.fmt(step["value"])) for step in analysis.get("steps") or []]
         for section in inventory.values():
             for key in section["blocks"]:
@@ -1913,7 +1917,8 @@ def deterministic(plan, d, sources, analysis):
     academic = contract.get("academicVersion") == 15 or isinstance(plan.get("academicPlan"), dict)
     figure_gap = missing_figure_references(plan) if academic else []
     if figure_gap and inventory:
-        section = next(
+        owner = (figure_index(plan).get(f"Figure {figure_gap[0]}") or {}).get("block")
+        section = owners.get(owner) or next(
             (
                 item for item in inventory.values()
                 if any(isinstance(value, dict) and "caption" in value for value in item["blocks"].values())
@@ -1921,7 +1926,7 @@ def deterministic(plan, d, sources, analysis):
             list(inventory.values())[0],
         )
         findings.append(_finding(
-            section, next(iter(section["blocks"])), "figure reference", "major",
+            section, _open_block(plan, section, protected), "figure reference", "major",
             "The prose must refer to each figure by number, for example Figure 1.",
             "Figure " + ", ".join(str(n) for n in figure_gap),
         ))
@@ -1948,6 +1953,15 @@ def deterministic(plan, d, sources, analysis):
                 "The report needs a dedicated conclusion.", section["section"],
             ))
     return findings
+
+
+def _open_block(plan, section, protected):
+    """The first block of a section that a repair may change."""
+    first = next(iter(section["blocks"]))
+    if first not in protected:
+        return first
+    return next((k for k in section["blocks"] if k not in protected and _locate(plan, k)[0][_locate(plan, k)[1]][0] == "p"),
+                first)
 
 
 def _statement_index(section):
@@ -3779,6 +3793,38 @@ def _verdict_record(row):
     return record
 
 
+def verdict_batches(pending, items, most, chars, slack=False):
+    """Split independent items into requests. With ``slack`` a short tail joins the other requests."""
+    def split(most, chars):
+        batches, current, size = [], [], 0
+        for item in pending:
+            if current and (len(current) >= most or size + len(items[item]) > chars):
+                batches.append(current)
+                current, size = [], 0
+            current.append(item)
+            size += len(items[item])
+        if current:
+            batches.append(current)
+        return batches
+
+    batches = split(most, chars)
+    if slack and len(batches) > 1:
+        tail = batches[-1]
+        if len(tail) <= most // 3 and sum(len(items[i]) for i in tail) <= chars // 3:
+            total = sum(len(items[i]) for i in pending)
+            count = len(batches) - 1
+            # Spread the items evenly; no request grows by more than a fifth.
+            for room in (1.05, 1.1, 1.15, 1.2):
+                even = split(min(int(most * 1.2), -(-len(pending) // count) + 1),
+                             min(int(chars * 1.2), max(int(total / count * room), chars // 2)))
+                if len(even) == count:
+                    return even
+            even = split(int(most * 1.2), int(chars * 1.2))
+            if len(even) == count:
+                return even
+    return batches
+
+
 async def _batched_verdicts(prompt, items, call, saved_key, job, extra=None, batch=None):
     """Judge texts in small batches, reusing saved verdicts; fail closed when any verdict stays missing.
 
@@ -3813,18 +3859,8 @@ async def _batched_verdicts(prompt, items, call, saved_key, job, extra=None, bat
         else:
             first[identity] = item
             pending.append(item)
-    batches, current, size = [], [], 0
     most, chars = batch or ((12, 6500) if entailment.active() else (TECHNICAL_BATCH_STATEMENTS, TECHNICAL_BATCH_CHARS))
-    for item in pending:
-        if current and (
-            len(current) >= most or size + len(items[item]) > chars
-        ):
-            batches.append(current)
-            current, size = [], 0
-        current.append(item)
-        size += len(items[item])
-    if current:
-        batches.append(current)
+    batches = verdict_batches(pending, items, most, chars, slack=entailment.active())
 
     down = []  # The provider outage that stopped this check.
 
@@ -3886,30 +3922,20 @@ def _summary_ids(inventory):
     }
 
 
-def protected_blocks(plan, analysis):
+def protected_blocks(plan, analysis, kind=None):
     protected = set()
     if not analysis:
         return protected
-    from .display_consistency import display_notation as notation
-    from .planner import clean_soft
-
-    def display_notation(value):
-        return " ".join(notation(str(value)).split())
-
-    paragraphs = {
-        display_notation(clean_soft(p, p)) for p in analysis["paragraphs"]
-    } | {display_notation(p) for p in analysis["paragraphs"]}
-    if entailment.active() or entailment.enabled_for(evidence.trusted(plan.get("evidenceContract")) or {}):
-        # The chart depends on this exact sentence, so rewriting it can only fail.
-        series = analysis_chain.chart_series(analysis)
-        if series:
-            own = analysis_chain.chart_sentence(series)
-            paragraphs |= {display_notation(own), display_notation(clean_soft(own, own))}
+    contract = evidence.trusted(plan.get("evidenceContract")) or {}
+    kind = kind or contract.get("kind")
+    # The chart depends on its exact sentence, so rewriting it can only fail.
+    chart = entailment.active() or entailment.enabled_for(contract)
+    paragraphs = verified_analysis.protected_forms(analysis, kind, chart)
     for group, _, blocks in evidence.blocks(plan):
         for j, b in enumerate(blocks):
-            if b[0] == "p" and display_notation(str(b[1])) in paragraphs:
+            if b[0] == "p" and verified_analysis.canonical(b[1]) in paragraphs:
                 protected.add(f"{group}.{j}")
-            elif b[0] == "table" and analysis_chain.matches_verified_table(b[1], analysis["table"]["rows"]):
+            elif b[0] == "table" and analysis_chain.matches_verified_table(b[1], analysis["table"]["rows"], kind):
                 protected.add(f"{group}.{j}")
             elif b[0] == "fig" and b[1] == "truss":
                 protected.add(f"{group}.{j}")
@@ -4041,6 +4067,38 @@ def review_input(plan, job):
         draft = previous["plan"]
     analysis_chain.align_unit_rows(draft, (draft.get("academicPlan") or {}).get("analysis"))
     return draft
+
+
+def restore_saved_analysis(plan, d, job=None):
+    """Restore verified analysis that an older engine altered in a saved draft.
+
+    Only the analysis recomputed from the signed contract is used. Raises
+    ``verified_analysis.Unrecoverable`` when the draft cannot be made whole.
+    """
+    contract = evidence.trusted(plan.get("evidenceContract"))
+    if not contract or not contract.get("analysisSpec"):
+        return 0
+    if contract.get("topic") != d.get("input") or contract.get("kind") != d.get("kind"):
+        return 0  # Evidence signed for another report restores nothing here.
+    before = content_digest(plan)
+    candidate = copy.deepcopy(plan)
+    restored = verified_analysis.restore(candidate, contract, d.get("kind"))
+    if not restored:
+        return 0
+    analysis = verified_analysis.from_contract(contract)
+    fixed = protected_blocks(candidate, analysis, d.get("kind"))
+    _, sources, _ = source_evidence(candidate, d)
+    stuck = [f for f in _blocking(deterministic(candidate, d, sources, analysis))
+             if f["block"] in fixed and f["category"] not in ("heading mismatch", "figure reference", "SDG alignment")]
+    if stuck:
+        raise verified_analysis.Unrecoverable("The saved analysis cannot pass the current checks. " + stuck[0]["message"])
+    plan.clear()
+    plan.update(candidate)
+    saved = job.get(PENDING_REVIEW) if job is not None else None
+    if isinstance(saved, dict) and isinstance(saved.get("plan"), dict) and content_digest(saved["plan"]) == before:
+        # The earlier failures came from the altered analysis, so they do not count against this draft.
+        job.put(PENDING_REVIEW, dict(saved, plan=plan, findings=[], history=[], failedRuns=0, layoutPending=True))
+    return restored
 
 
 PASSED_REVIEW = "independent-review-passed-v15"
@@ -4474,10 +4532,11 @@ def repair_local_defects(plan, findings, protected, kind):
             continue
         if defect != "presentation" or not current or current[0] != "p":
             continue
-        if "repeat" not in str(finding.get("category") or "").casefold() and "repeat" not in str(finding.get("message") or "").casefold():
+        if "repetition" != str(finding.get("category") or "").casefold() and "repeat" not in str(finding.get("category") or "").casefold() and "repeat" not in str(finding.get("message") or "").casefold():
             continue
         sentence = _flagged_sentence(str(current[1]), finding)
-        if not sentence or not _sentence_seen_earlier(plan, block, sentence):
+        if not sentence or not (_sentence_seen_earlier(plan, block, sentence) or any(
+                _norm(sentence) in _norm(text) for other, text in _prose(plan).items() if other in protected)):
             continue
         kept = [part for part in paragraph_repair.sentences(str(current[1])) if part != sentence]
         remaining = " ".join(kept).strip()
@@ -4511,7 +4570,7 @@ def _removable(finding):
         r"missing", category)
 
 
-_DANGLING = re.compile(r"dangling:\s*'([^']+)'\s+refers", re.I)
+_DANGLING = re.compile(r"dangling:\s*'([^']+)'\s+(?:refers|has no)", re.I)
 
 
 def _section_heading(plan, block):
@@ -4601,6 +4660,7 @@ def _replacement_for_heading(plan, heading, sources):
     terms = _heading_terms(heading)
     if not terms or not sources:
         return ""
+    coherent = paragraph_repair.active(evidence.trusted(plan.get("evidenceContract")))
     present = " ".join(_prose(plan).values()).casefold()
     chosen = []
     for row in source_material(plan, sources, limit=80, unused_only=False):
@@ -4611,6 +4671,9 @@ def _replacement_for_heading(plan, heading, sources):
             r"^(?:this|the)\s+(?:study|research|review|paper|article)\b", statement, re.I
         ):
             continue
+        if coherent and (paragraph_repair.sentence_issue(statement, sources, None) or paragraph_repair.dangling_reference([statement], 0)
+                         or not paragraph_repair.suits(heading, statement)):
+            continue  # The coherence checks would reject this replacement at once.
         overlap = terms & set(concept_tokens(statement))
         if overlap:
             chosen.append((len(overlap), len(statement.split()), statement, str(row.get("citation") or "")))
@@ -5143,9 +5206,15 @@ async def enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=False
             out, result = await _enforce(plan, d, limited, max_repairs=max_repairs, rerender=rerender, grounded=grounded)
         except RecoverableAcademicError as exc:
             down = review_speed.seen_outage()
-            if down is not None and not review_speed.outage(exc) \
-                    and str(exc).startswith("Independent academic review is incomplete."):
+            if down is not None and not review_speed.outage(exc) and str(exc).startswith((
+                    "Independent academic review is incomplete.", "The report did not pass independent academic review.",
+                    "The corrected report could not be fitted")):
+                # A run that the provider partly refused says nothing about the content.
                 review_speed.tagged(exc, down)
+                job = checkpoints.current.get()
+                held = job.get(PENDING_REVIEW) if grounded and job is not None else None
+                if isinstance(held, dict) and not held.get("interrupted"):
+                    job.put(PENDING_REVIEW, dict(held, interrupted=True))
             raise
         if judged and isinstance(result, dict):
             record = entailment.sealed(out, source_evidence(out, d)[1])
@@ -5168,6 +5237,7 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
     removed, earlier_error, earlier_failures, layout_pending = [], "", 0, False
     baseline = _page_words(working)
     resumed = False
+    past_findings = []
     if grounded:
         job = checkpoints.current.get()
         saved = job.get(PENDING_REVIEW) if job is not None else None
@@ -5179,6 +5249,9 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
             earlier_failures = int(saved.get("failedRuns") or 0) + (1 if owed else 0)
             earlier_error = next((h["repairError"] for h in reversed(past) if h.get("repairError")), "")
             removed = list(saved.get("removed") or [])
+            if owed:
+                past_findings = [f for h in past for f in _blocking(
+                    [f for f in h.get("findings") or [] if isinstance(f, dict) and f.get("severity")])]
             layout_pending = bool(saved.get("layoutPending"))
             if isinstance(saved.get("baseline"), dict):
                 baseline = {int(k): v for k, v in saved["baseline"].items()}
@@ -5197,6 +5270,13 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                 ]
                 academic["objectives"] = kept
 
+    if grounded and analysis and verified_analysis.missing(working, analysis, d["kind"]):
+        # No rewrite may supply verified analysis; only the signed specification can.
+        try:
+            if verified_analysis.restore(working, contract, d["kind"]):
+                layout_pending = layout_pending or rerender is not None
+        except verified_analysis.Unrecoverable:
+            pass  # The deterministic finding below still withholds the report.
     retire_objectives(working)
 
     paused = []
@@ -5341,7 +5421,40 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
         return {k: checkpoints.digest(v) for s in sections(candidate, d["kind"]).values() for k, v in s["blocks"].items()}
 
     def unexamined(now_digests):
-        return None if examined is None else {k for k, dig in now_digests.items() if examined.get(k) != dig}
+        if examined is None:
+            return None
+        moved = relocated(now_digests)
+        return {k for k, dig in now_digests.items() if examined.get(k) != dig and k not in moved}
+
+    def relocated(now_digests):
+        """Examined blocks that only shifted within their page: new position -> old position."""
+        if not examined:
+            return {}
+        left = {}
+        for k, dig in examined.items():
+            if now_digests.get(k) != dig:
+                left.setdefault((k.split(".")[0], dig), []).append(k)
+        out = {}
+        for k, dig in now_digests.items():
+            old = left.get((k.split(".")[0], dig))
+            if old and examined.get(k) != dig:
+                out[k] = old.pop(0)
+        return out
+
+    def kept_findings(candidate, rows, now_digests):
+        """Open findings on unchanged blocks, following blocks that shifted."""
+        if examined is None:
+            return []
+        moved = {old: new for new, old in relocated(now_digests).items()}
+        owner = {k: s for s in sections(candidate, d["kind"]).values() for k in s["blocks"]} if moved else {}
+        out = []
+        for f in rows:
+            k = f["block"]
+            if k in now_digests and examined.get(k) == now_digests[k]:
+                out.append(f)
+            elif k in moved:
+                out.append(_finding(owner[moved[k]], moved[k], f["category"], f["severity"], f["message"], f["evidence"]))
+        return out
 
     def ahead_key(candidate, only=None):
         return (content_digest(candidate), frozenset(protected), None if only is None else frozenset(only))
@@ -5413,6 +5526,24 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
         updated = await pausing(review_ahead(candidate, recheck, whole="changed"))
         return {**kept, **updated}
 
+    def impossible(rows):
+        """Findings that no repair of this draft can resolve."""
+        return [f for f in rows if f.get("message") == verified_analysis.MISSING]
+
+    def dependencies_of(before, after, kept):
+        """Sections to review again after a cleanup: changed ones, open ones and dependent summaries."""
+        if set(before) != set(after):
+            return None
+        again = {sid for sid in after if before[sid] != after[sid]} | _summary_ids(after)
+        again |= {sid for sid, r in kept.items() if r.get("verdict") != "pass" or _blocking(r["findings"])}
+        return again or None
+
+    if coherent and analysis and impossible(deterministic(working, d, sources, analysis)):
+        # No review or rewrite can supply verified analysis, so no model call is spent on this draft.
+        error = RecoverableAcademicError(
+            "The report did not pass independent academic review. " + verified_analysis.MISSING)
+        error.defects, error.unrepairable = ["verified-analysis"], True
+        raise error
     held = carried_reviews()
     if held:
         reviews = await recheck_sections(working, *held)
@@ -5441,7 +5572,7 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
             now_digests = {k: checkpoints.digest(v) for k, v in now.items()}
             first_pass = attempt == 0
             only = unexamined(now_digests)
-            substance = [f for f in substance if only is not None and f["block"] in now and f["block"] not in only]
+            substance = kept_findings(working, substance, now_digests)
             substance = substance + await pausing(substance_now(working, only))
             if first_pass and carried:
                 # Resuming must not clear a defect by asking a more lenient reader about unchanged text.
@@ -5450,6 +5581,8 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                 for row in carried:
                     f = row["finding"]
                     k = f["block"]
+                    if now_digests.get(k) != row["content"]:
+                        k = next((new for new, old in relocated(now_digests).items() if old == k), k)
                     if k in now and k not in held and k not in protected and row["content"] == now_digests[k]:
                         substance.append(_finding(owner[k], k, f["category"], f["severity"], f["message"], f["evidence"]))
             if ledger_job is not None:
@@ -5487,11 +5620,22 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                     + str(exc)[:300]
                 ) from exc
             if content_digest(fitted) != content_digest(working):
+                recheck = dependencies_of(inventory, sections(fitted, d["kind"]), reviews) \
+                    if coherent and entailment.active() else None
                 working = fitted
                 save_draft([])
-                reviews = await review_ahead(working)
+                if recheck is None:
+                    reviews = await pausing(review_ahead(working))
+                else:
+                    protected = protected_blocks(working, analysis)
+                    reviews = {**reviews, **await pausing(review_ahead(working, recheck, whole="changed"))}
                 local = deterministic(working, d, sources, analysis)
-                technical = await technical_now(working)
+                technical = await pausing(technical_now(working))
+                if recheck is not None:
+                    # Text added while fitting is judged like any other changed paragraph.
+                    substance = substance + await pausing(substance_now(working, unexamined(digests(working))))
+                    technical = technical + substance
+                    examined = digests(working)
                 findings = _combine(local, technical, *(r["findings"] for r in reviews.values()))
                 blocking = _blocking(findings)
                 inventory = sections(working, d["kind"])
@@ -5517,9 +5661,18 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
             findings=copy.deepcopy(findings),
             defectClasses=sorted({classify_finding(f) for f in blocking}),
         ))
+        earlier = past_findings + [f for h in history[:-1] for f in _blocking(h.get("findings") or [])]
+        again = recurrence.recurring(blocking, earlier) if coherent else []
+        if again:
+            history[-1]["recurring"] = recurrence.keys(again)
+        if coherent and impossible(blocking):
+            break  # Repairing other paragraphs cannot make this draft acceptable.
         if attempt == max_repairs:
             for _cleanup in range(2):
                 judged_draft = content_digest(working)
+                judged_sections = sections(working, d["kind"])
+                judged_digests = digests(working)
+                open_before = list(substance)
                 cleared, gone = clear_removable_defects(working, blocking, sources, protected)
                 if not cleared:
                     break
@@ -5536,12 +5689,31 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                         raise
                 if content_digest(working) == judged_draft:
                     break  # This exact text already failed review; its verdicts stand.
-                reviews = await review_ahead(working, whole="all")
-                local = deterministic(working, d, sources, analysis)
-                technical = await technical_now(working)
-                if entailment.active():
-                    substance = await substance_now(working)
+                recheck = dependencies_of(judged_sections, sections(working, d["kind"]), reviews) \
+                    if coherent and entailment.active() else None
+                if recheck is None:
+                    reviews = await pausing(review_ahead(working, whole="all"))
+                    local = deterministic(working, d, sources, analysis)
+                    technical = await pausing(technical_now(working))
+                    if entailment.active():
+                        substance = await pausing(substance_now(working))
+                        technical = technical + substance
+                else:
+                    # The same rule as every repair round: settled sections keep their passing verdicts.
+                    examined = judged_digests
+                    now_digests = digests(working)
+                    only = unexamined(now_digests)
+                    reviews = {**reviews, **await pausing(review_ahead(working, recheck, whole="changed"))}
+                    local = deterministic(working, d, sources, analysis)
+                    technical = await pausing(technical_now(working))
+                    substance = kept_findings(working, open_before, now_digests)
+                    substance = substance + await pausing(substance_now(working, only))
                     technical = technical + substance
+                    examined = now_digests
+                    if ledger_job is not None:
+                        carried = [dict(content=now_digests[f["block"]], finding=f) for f in substance]
+                        ledger_job.put(OPEN_SUBSTANCE, carried)
+                        ledger_job.put(EXAMINED_SUBSTANCE, now_digests)
                 findings = _combine(local, technical, *(r["findings"] for r in reviews.values()))
                 blocking = _blocking(findings)
                 inventory = sections(working, d["kind"])
@@ -5660,6 +5832,8 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                 ])
             }
         settled = {}
+        # A defect that survived an earlier correction gets a different remedy.
+        recurring = {f["block"] for f in again if f["block"] in targets}
         if grounded:
             # The last attempt withdraws flagged sentences instead of writing new claims that
             # would have no further chance of correction.
@@ -5672,7 +5846,9 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                 elif attempt == max_repairs - 1 and all("promises a sensitivity study" in f["message"] for f in rows):
                     number = re.match(r"^(?:\d+(?:\.\d+)*\.?\s+)?", text)[0]
                     settled[key] = number + "Scope of the Analysis"
-                elif attempt == max_repairs - 1 and all(_removable(f) for f in rows) and not (coherent and entailment.active() and any(f["category"] == "repetition" for f in rows)):
+                elif (attempt == max_repairs - 1 or key in recurring) and all(_removable(f) for f in rows) and not (
+                        coherent and entailment.active() and key not in recurring
+                        and any(f["category"] == "repetition" for f in rows)):
                     left, gone = withdraw_unrepaired(text, rows, sources)
                     if len(gone) >= len({_flagged_sentence(text, f) for f in rows}):
                         if coherent and _leaves_gap(text, left):
@@ -5691,6 +5867,7 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
             rewritten = await pausing(paragraph_repair.rewrite(
                 working, d, call, {k: v for k, v in targets.items() if k not in settled},
                 sources, analysis, protected, removed, inventory, tight_groups=tight_groups,
+                **({"recurring": recurring} if recurring else {}),
             ))
             if rewritten:
                 history[-1]["rewrittenParagraphs"] = sorted(rewritten)
@@ -5784,6 +5961,15 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
                 if list(replacement) != list(group[index]):
                     group[index] = replacement
                     changed.add(key)
+            if coherent:
+                from .content_recovery import ensure_figure_references, missing_figure_references
+
+                if missing_figure_references(candidate) and not missing_figure_references(working):
+                    # Keep a dropped figure reference in place, so block positions stay valid.
+                    trial = copy.deepcopy(candidate)
+                    ensure_figure_references(trial)
+                    if [len(b) for _, _, b in evidence.blocks(trial)] == [len(b) for _, _, b in evidence.blocks(candidate)]:
+                        candidate = trial
             if entailment.active():
                 await entailment.judge_plan(candidate, sources, call, d.get("input", ""), protected)
                 changed.update(settle_citations(candidate))
@@ -5921,7 +6107,7 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
             ))
 
     local = deterministic(working, d, sources, analysis)
-    technical = await technical_findings(working, d, call, protected, analysis)
+    technical = await pausing(technical_findings(working, d, call, protected, analysis))
     unresolved = _blocking(_combine(local, technical, substance, *(r["findings"] for r in reviews.values())))
     job = checkpoints.current.get()
     if grounded:
@@ -5933,7 +6119,15 @@ async def _enforce(plan, d, call, *, max_repairs=2, rerender=None, grounded=Fals
     details = "; ".join(
         f'Page {f["page"]}, {f["section"]}: {f["message"]}' for f in unresolved[:3]
     )
-    raise RecoverableAcademicError(
+    error = RecoverableAcademicError(
         "The report did not pass independent academic review. Your work is saved for recovery. "
         + details
     )
+    if coherent:
+        error.defects = recurrence.keys(unresolved)
+        # Nothing in this draft can be repaired: a deterministic defect sits in fixed content.
+        error.unrepairable = bool(impossible(unresolved)) or (bool(unresolved) and all(
+            f["block"] in protected and f["category"] != "heading mismatch" for f in unresolved)
+            and bool(_blocking(local)))
+    raise error
+

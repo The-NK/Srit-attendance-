@@ -85,7 +85,10 @@
   function showResume(request) {
     resumeRequest = request || null;
     const btn = $('resumeGenerateBtn');
-    if (btn) btn.classList.toggle('hidden', !resumeRequest);
+    if (btn) {
+      btn.textContent = resumeRequest && resumeRequest.fresh ? 'Start fresh' : 'Resume';
+      btn.classList.toggle('hidden', !resumeRequest);
+    }
   }
 
   function setRenderBusy(busy) {
@@ -1045,8 +1048,10 @@
       } else if (job && !job.stale && (job.status === 'running' || job.status === 'done')) {
         executeRender(job.action || 'generate', { jobId: job.jobId });
       } else if (state && state.recoveryExhausted === true && !canAutoRestorePreview(currentBundle)) {
-        showResume(null);
-        setFormStatus('The previous report could not be verified.', false);
+        showResume(state.freshStart === true ? { draftId, action: 'generate', fresh: true } : null);
+        setFormStatus(state.freshStart === true
+          ? 'The saved progress for this report can’t be repaired. Start fresh to generate it again.'
+          : 'The previous report could not be verified.', false);
       } else if (job && !state.recoveryExhausted && (job.status === 'canceled' || job.status === 'error') && (state.resumable || !loaded.draft.reportPlan)) {
         showResume({ draftId, action: job.action || 'generate' });
         setFormStatus('The previous report generation stopped. Your draft is saved; resume when ready.', false);
@@ -1248,7 +1253,7 @@
     } catch {}
   }
 
-  async function executeRender(action, attach = null) {
+  async function executeRender(action, attach = null, fresh = false) {
     if (!currentBundle || renderOp) return;
     setGlobalAlert('');
     const bundle = currentBundle;
@@ -1303,6 +1308,7 @@
           style: selectedStyle,
           includeAll: true,
           includeInlinePages: false,
+          ...(fresh === true ? { freshStart: true } : {}),
         });
         let startError = null;
         // Keep the start request alive if canceled so the returned job can be stopped.
@@ -1317,6 +1323,7 @@
             startError = new Error(errorMessage(data, 'Could not start PDF generation.'));
             startError.status = res.status;
             startError.code = data.error?.code;
+            startError.fresh = data.error?.freshStart === true;
             startError.noResume = data.resumable === false || data.error?.resumable === false;
             return null;
           }
@@ -1402,6 +1409,7 @@
         const err = new Error(errorMessage(job, 'Could not render the PDF.'));
         err.status = job.statusCode;
         err.code = job.error?.code;
+        err.fresh = job.error?.freshStart === true;
         err.noResume = job.resumable === false || job.error?.resumable === false;
         throw err;
       }
@@ -1468,7 +1476,7 @@
       if (err.code === 'RECOVERY_EXHAUSTED' || err.noResume) {
         $('pdfEmptyTitle').textContent = err.code === 'RECOVERY_EXHAUSTED' ? 'Report could not be verified' : 'PDF unavailable';
         setFormStatus(err.message || 'Could not render the PDF.', true);
-        showResume(null);
+        showResume(err.fresh && err.code === 'RECOVERY_EXHAUSTED' ? { draftId: bundle.id, action: 'generate', fresh: true } : null);
         return;
       }
       if (Object.hasOwn(guidance, err.code)) {
@@ -1926,6 +1934,8 @@
       }
       if (request.jobId) {
         await executeRender(request.action, { jobId: request.jobId });
+      } else if (request.fresh) {
+        await executeRender('generate', null, true);
       } else {
         await executeRender(request.action);
       }

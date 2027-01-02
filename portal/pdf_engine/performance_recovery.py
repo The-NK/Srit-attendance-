@@ -21,6 +21,29 @@ def _proposed_method(metric):
     return f"A proposed test would measure {metric} from request submission to receipt of the complete response."
 
 
+_BENEFIT_ROLE = re.compile(r"^\s*(?:\d+(?:\.\d+)*\.?\s+)?(?:key\s+|main\s+|practical\s+)?(?:benefits|advantages)\s*$", re.I)
+
+
+def _in_benefits(plan, group, block):
+    """Whether a block sits under a Benefits heading, where a proposed test is out of place."""
+    if not group:
+        return False
+    name, _, blocks = plan["body"][group - 1]
+    heading = next((str(b[1]) for b in reversed(blocks[:block]) if b and b[0] == "h"), str(name))
+    return bool(_BENEFIT_ROLE.match(heading))
+
+
+def _replacement(plan, group, block, parts, item, metric):
+    """Drop the claim under a Benefits heading when the paragraph stands without it."""
+    if _in_benefits(plan, group, block):
+        rest = "".join(p for i, p in enumerate(parts) if i not in (item * 2, item * 2 + 1))
+        if len(rest.split()) >= 15:
+            if item * 2 + 1 < len(parts):
+                parts[item * 2 + 1] = ""
+            return ""
+    return _proposed_method(metric)
+
+
 def _protected_tables(plan):
     contract = evidence.active.get() or evidence.trusted(plan.get("evidenceContract")) or {}
     if not contract.get("analysisSpec"):
@@ -97,12 +120,13 @@ def repair_performance(plan, notes, *, preflight=False):
         if re.match(r"(?:therefore|hence|thus|consequently|this proves|this shows|these results)\b", following, re.I):
             continue
         withdrawn.append((performance_metrics(sentence), rejected))
-        parts[item * 2] = _proposed_method(next(iter(metrics)))
+        parts[item * 2] = _replacement(candidate, group, block, parts, item, next(iter(metrics)))
         changed = True
 
     for (group, block), parts in edits.items():
         old = groups[group][block]
-        groups[group][block] = type(old)(("p", "".join(parts), *old[2:]))
+        text = "".join(parts)
+        groups[group][block] = type(old)(("p", text.strip() if "" in parts[::2] else text, *old[2:]))
     if withdrawn:
         _withdraw_dependents(candidate, withdrawn)
     if not preflight:
@@ -158,10 +182,13 @@ def _withdraw_dependents(plan, withdrawn):
             for names, rejected in withdrawn
         )
 
+    from .verified_analysis import guard
+
     changed = False
+    fixed = guard(plan)
     for blocks in _groups(plan):
         for index, block in enumerate(list(blocks)):
-            if not block:
+            if not block or fixed(block):
                 continue
             if block[0] == "fig" and len(block) >= 3 and isinstance(block[2], str):
                 data = block[3] if len(block) >= 4 and isinstance(block[3], dict) else {}
@@ -242,7 +269,7 @@ def _recover_candidate(plan, notes):
         metrics = [m[0].lower() for m in _PERF.finditer(sentence)]
         if not metrics:
             continue
-        parts[item * 2] = _proposed_method(metrics[0])
+        parts[item * 2] = _replacement(candidate, group, block, parts, item, metrics[0])
         following = item * 2 + 2
         while following < len(parts) and _DEPENDENT.match(parts[following].strip()):
             if _CIT.search(parts[following]) or _overlaps(quantities(parts[following]), supplied):

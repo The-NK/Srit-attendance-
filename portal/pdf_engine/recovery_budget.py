@@ -24,6 +24,7 @@ MAX_UNCHANGED = 4
 MAX_SAME_SIGNATURE = 6
 MAX_TOTAL = 9
 MAX_REGENERATIONS = 1
+MAX_FRESH_STARTS = 1
 
 CONTENT_FIELDS = (
     "kind", "source", "modeInput", "input", "branch", "customBranch", "customSpecialization",
@@ -53,6 +54,10 @@ def input_key(d):
 
 def signature(code, exc):
     cause = exc.__cause__ or exc
+    defects = defects_of(exc)
+    if defects:
+        # The same defects in other words, or at other positions, are one failure.
+        return _short([code, "defects", sorted(defects)])
     locations = getattr(cause, "locations", None)
     shape = ""
     if isinstance(locations, dict):
@@ -64,6 +69,20 @@ def signature(code, exc):
     elif locations:
         shape = len(locations) if hasattr(locations, "__len__") else ""
     return _short([code, type(cause).__name__, normalize(str(cause)), shape])
+
+
+def _marked(exc, name):
+    from .recovery_engine import chain
+
+    return next((getattr(item, name) for item in chain(exc) if getattr(item, name, None)), None)
+
+
+def defects_of(exc):
+    return list(_marked(exc, "defects") or [])
+
+
+def unrepairable(exc):
+    return bool(_marked(exc, "unrepairable"))
 
 
 def content_state(job):
@@ -179,6 +198,33 @@ class Budget:
             )
             _store(self.path, inputs)
             return same, entry["exhausted"]
+
+    def stop(self, sig):
+        """End attempts on a draft that cannot be repaired and allow one fresh start."""
+        with _lock:
+            inputs = _load(self.path)
+            entry = self._entry(inputs)
+            entry.update(exhausted=True, updated=time.time(), stuck=sig,
+                         fresh=entry.get("freshStarts", 0) < MAX_FRESH_STARTS)
+            _store(self.path, inputs)
+            return entry["fresh"]
+
+    def can_start_fresh(self):
+        with _lock:
+            entry = _load(self.path).get(self.key)
+        return bool(entry and entry.get("exhausted") and entry.get("fresh"))
+
+    def take_fresh_start(self):
+        """Grant the one fresh start offered for these inputs."""
+        with _lock:
+            inputs = _load(self.path)
+            entry = inputs.get(self.key)
+            if not (entry and entry.get("exhausted") and entry.get("fresh")):
+                return False
+            entry.update(history=[], total=0, regenerations=0, exhausted=False, fresh=False, token=None,
+                         freshStarts=entry.get("freshStarts", 0) + 1, updated=time.time())
+            _store(self.path, inputs)
+            return True
 
     def take_regeneration(self):
         if self.own_data:

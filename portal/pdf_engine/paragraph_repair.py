@@ -455,13 +455,22 @@ def cite_restated_figures(plan, contract, notes=""):
     sources = {str(e["citation"]): e for e in (contract or {}).get("researchLedger") or [] if e.get("citation")}
     if not active(contract) or not sources:
         return
+    from . import verified_analysis
+
     own = quantities(notes)
+    try:
+        analysis = verified_analysis.from_contract(contract)
+    except ValueError:
+        analysis = None
+    fixed = verified_analysis.protected_forms(analysis, contract.get("kind"), chart=True)
+    if analysis:
+        own = own | quantities(analysis_chain.evidence_text(analysis))
     for name, _, blocks in plan.get("body") or []:
         skip = bool(_SUMMARY_SECTION.search(str(name))) and not re.search(r"\band\b|&", str(name), re.I)
         for i, block in enumerate(blocks):
             if block[0] == "h":
                 skip = skip or bool(_SUMMARY_SECTION.search(str(block[1])))
-            if skip or block[0] != "p":
+            if skip or block[0] != "p" or (fixed and verified_analysis.canonical(block[1]) in fixed):
                 continue
             parts = re.split(r"(?<=[.!?])(\s+)", str(block[1]))
             for j in range(0, len(parts), 2):
@@ -675,6 +684,26 @@ def _in_scope(reason, heading, extra, excerpt=""):
     return True
 
 
+_REFERRING = re.compile(
+    r"\b(?:this|these|that|those|such|it|its|they|them|their|he|she|his|her|former|latter|another|other|second|"
+    r"third|fourth|further|additional|also|same|above|aforementioned|aforesaid|previous|earlier|both|either|"
+    r"neither|similarly|likewise|however|therefore|thus|hence|consequently|moreover|furthermore|instead|"
+    r"respectively|then|here|there|again|too|conversely|accordingly|nevertheless|nonetheless|meanwhile|"
+    r"otherwise|besides|additionally|finally|first|next|lastly|in addition|as a result|in contrast|remaining|"
+    r"said|mentioned|described|discussed|noted|stated|aforecited|"
+    r"following|subsequent|resulting|resultant|corresponding|respective|one|ones|each|all|many|"
+    r"several|some|most|none|fifth|sixth|alternatively|yet|but|so|and|or|"
+    r"equally|overall|ultimately|afterward|afterwards|previously|the two|the three|"
+    r"in turn|even so|on the other hand|for example|for instance|specifically|in particular)\b", re.I)
+_DEFINITE_OPENING = re.compile(r"(?:^|[.!?]\s+)the\b", re.I)
+
+
+def self_contained(text):
+    """True when no word of the paragraph, and no definite opening, points outside it."""
+    text = str(text).strip()
+    return not _REFERRING.search(text) and not _DEFINITE_OPENING.match(text)
+
+
 async def model_findings(plan, d, call, protected, analysis):
     from .independent_review import _batched_verdicts, _finding, _locate, _norm, _retracted, sections
 
@@ -700,8 +729,21 @@ async def model_findings(plan, d, call, protected, analysis):
         return "coherence-check-v1:" + checkpoints.digest(dict(
             extra=extra, text=items[block], criteria=COHERENCE_PROMPT, policy=review_speed.policy()))
 
-    verdicts = await _batched_verdicts(COHERENCE_PROMPT, items, call, saved_key, checkpoints.current.get(), extra=extra,
-                                       batch=(16, 9000))
+    # A passing verdict also holds after only the preceding text changed, when nothing in the
+    # paragraph can depend on that text.
+    alone = {k: "coherence-alone-v1:" + checkpoints.digest(dict(
+        extra=extra, heading=owner[k]["section"], text=texts[k], criteria=COHERENCE_PROMPT,
+        policy=review_speed.policy())) for k in items if entailment.active() and self_contained(texts[k])}
+    # A verdict on this exact context always wins, and the first paragraph of a section is judged afresh.
+    settled = {k for k, name in alone.items() if "Before: (start of section)" not in items[k]
+               and review_speed.recall(name) is True and review_speed.recall(saved_key(k)) is None}
+    verdicts = await _batched_verdicts(COHERENCE_PROMPT, {k: v for k, v in items.items() if k not in settled},
+                                       call, saved_key, checkpoints.current.get(), extra=extra, batch=(16, 9000))
+    fresh = {name: True for k, name in alone.items()
+             if k in verdicts and verdicts[k].get("correct") is True and "Before: (start of section)" not in items[k]
+             and review_speed.recall(name) is not True}
+    if fresh:
+        review_speed.remember(fresh)
     out = []
     for key, verdict in verdicts.items():
         reason = str(verdict.get("reason") or "")
@@ -1107,7 +1149,8 @@ def fresh_material(heading, text, pool, used, taken, must=(), limit=5, said=()):
     return rows[:limit]
 
 
-async def rewrite(plan, d, call, targets, sources, analysis, protected, removed, inventory, tight_groups=()):
+async def rewrite(plan, d, call, targets, sources, analysis, protected, removed, inventory, tight_groups=(),
+                  recurring=()):
     """Rewrite affected paragraphs whole. Returns {block: text} for the best candidate of each."""
     from .independent_review import (_CITED_AIM, _SUMMARY_SECTION, _flagged_sentence, _locate, _prose, _removable,
                                      citation_numbers, source_material)
@@ -1198,6 +1241,13 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
         if renew:
             requests[key]["strategy"] = "renew"
             requests[key]["sameSection"] = neighbours[key]
+        if key in recurring:
+            # An earlier correction of this paragraph left the same kind of defect.
+            requests[key]["strategy"] = "rebuild"
+            requests[key]["recurringDefect"] = (
+                "An earlier repair of this paragraph left the same kind of problem. Write it afresh with fewer, "
+                "simpler claims and avoid the wording of the listed problems."
+            )
         if change:
             requests[key]["mustChange"] = list(dict.fromkeys(change))
         if must:
@@ -1285,9 +1335,11 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
             payload["verifiedAssumptions"] = (analysis.get("paragraphs") or [""])[0]
             if analysis.get("sensitivity"):
                 payload["verifiedSensitivity"] = analysis["paragraphs"][-1]
-        if meaning and attempt == 2:
+        if meaning and (attempt == 2 or (attempt == 0 and any(k in recurring for k in asked))):
             # Repeating the same edit has failed twice: rebuild from different evidence.
             for k, row in asked.items():
+                if attempt == 0 and k not in recurring:
+                    continue
                 offered, _, must = meta[k]
                 said = [b for j, b in prose.items() if j != k and not j.startswith("0.")]
                 covered = _covered_tokens([prose[k], *said])
@@ -1304,7 +1356,7 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
                     taken.update(m["statement"] for m in fresh)
                     offered.update(m["citation"].strip("[]") for m in fresh)
                     row["sourceMaterial"] = fresh
-                elif row.get("strategy") == "renew":
+                elif row.get("strategy") == "renew" or (k in recurring and row.get("sameSection") is not None):
                     row["sourceMaterial"] = [
                         m for m in row["sourceMaterial"]
                         if m["citation"].strip("[]") in must or not _restates_text(m["statement"], covered)
@@ -1323,7 +1375,8 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
         return changes if isinstance(changes, dict) else {}
 
     # Every chunk advances one attempt at a time, so the candidates of all chunks are judged together.
-    for attempt in range(3):
+    attempts = 2 if recurring and set(keys) <= set(recurring) else 3
+    for attempt in range(attempts):
         if not pending:
             break
         chunks = groups(list(pending))
@@ -1354,7 +1407,7 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
             max_words = requests[k]["targetWords"] + 6 if requests[k].get("pageTight") else requests[k]["targetWords"] * 1.35 + 10
             if len(text.split()) > max_words:
                 issues.append(f"Shorten to about {requests[k]['targetWords']} words.")
-            elif issues and attempt == 2:
+            elif issues and attempt == attempts - 1:
                 text, issues = _salvage(text, issues, lambda t: check(k, t))
                 if not issues and (k, text) in refused and refused[(k, text)][1]:
                     again[k] = refused[(k, text)][0][0]
@@ -1362,7 +1415,7 @@ async def rewrite(plan, d, call, targets, sources, analysis, protected, removed,
         # The unchanged paragraph is never installed, so judging it again would buy nothing.
         clean = {k: t for k, (t, issues) in trial.items() if not issues and k not in again and t != same(prose[k])}
         unfaithful = dict(again)
-        unfaithful.update(await _unfaithful(call, clean, requests, sources, topic))
+        unfaithful.update(await _unfaithful(call, clean, requests, sources, topic, analysis))
         for k, reason in unfaithful.items():
             trial[k][1].append(reason)
         for k, (text, issues) in trial.items():
@@ -1410,7 +1463,12 @@ def nearest_context(text, source, limit=2400):
     return " ".join(parts[i] for i in sorted(chosen))
 
 
-async def _unfaithful(call, texts, requests, sources, topic):
+_OWN_RESULT = re.compile(
+    r"\d|\b(?:calculat\w*|comput\w*|model\w*|analys\w*|result\w*|simulat\w*|sav\w*|reduc\w*|increas\w*|"
+    r"decreas\w*|improv\w*|lower\w*|higher|faster|slower|baseline|illustrat\w*|assum\w*)\b", re.I)
+
+
+async def _unfaithful(call, texts, requests, sources, topic, analysis=None):
     """Reasons to reject repaired paragraphs that pass the lexical checks but distort their sources."""
     from .independent_review import _norm, _retracted, citation_numbers
 
@@ -1418,6 +1476,9 @@ async def _unfaithful(call, texts, requests, sources, topic):
         return {}
     items = []
     sources_by_key = {}
+    # The criteria accept results of the verified analysis, so the judge has to see them.
+    verified = ("\nVerified analysis of this report (computed by the server; its values are established):\n"
+                + "\n".join(str(p) for p in analysis.get("paragraphs") or [])) if analysis else ""
     for k, text in texts.items():
         cited = [n for n in dict.fromkeys(citation_numbers(text, sources)) if (sources.get(n) or {}).get("passage")]
         evidence_text = "\n".join(
@@ -1429,7 +1490,8 @@ async def _unfaithful(call, texts, requests, sources, topic):
         items.append(dict(id=k, text=f"Heading: {requests[k]['section']}\nProblems: {' '.join(problems)}"
                                      f"\nParagraph: {text}\nSources:\n{evidence_text or '(none)'}"
                                      + ("\nSame section, which it must not repeat:\n" + "\n".join(requests[k]["sameSection"])
-                                        if requests[k].get("sameSection") else "")))
+                                        if requests[k].get("sameSection") else "")
+                                     + (verified if _OWN_RESULT.search(text) else "")))
 
     def saved_key(item):
         cited = [n for n in dict.fromkeys(citation_numbers(texts[item["id"]], sources)) if (sources.get(n) or {}).get("passage")]

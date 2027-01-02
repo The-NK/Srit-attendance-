@@ -446,10 +446,17 @@ async def _verify_quantities(plan, notes, teaching, sources, reading, call):
     if contract and contract.get("analysisSpec"):
         from .analysis_chain import normalized_rows, solve
 
+        from .verified_analysis import guard
+
+        fixed = guard(plan)
         expected = solve(contract["analysisSpec"])["table"]
         original_groups = [plan.get("abstract", [])] + [b for _, _, b in plan["body"]]
         for before, after in zip(original_groups, groups):
             for old, new in zip(before, after):
+                if fixed(old) and new[1] != old[1]:
+                    raise ValueError(
+                        "The verified analysis text could not be preserved. Retry to continue."
+                    )
                 if (
                     old[0] == "table" and len(old) > 3 and old[3] == expected["title"]
                     and normalized_rows(old[1]) == normalized_rows(expected["rows"])

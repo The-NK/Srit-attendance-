@@ -400,16 +400,13 @@ def performance_claim_issues(plan, *, locations=None):
         if not contract or not contract.get("analysisSpec") or not _PERF.search(text):
             return False
         if checked_paragraphs is None:
-            from .analysis_chain import solve
-            from .display_consistency import display_notation
-            from .planner import clean_soft
+            from . import verified_analysis
 
-            solved = solve(contract["analysisSpec"])
+            solved = verified_analysis.from_contract(contract)
             checked_paragraphs = set()
             if solved.get("type") == "chain":
-                for line in solved.get("paragraphs") or []:
-                    for form in (line, clean_soft(line, line)):
-                        checked_paragraphs.add(" ".join(display_notation(str(form)).split()))
+                # The chart sentence is computed from the same results and is equally fixed.
+                checked_paragraphs = verified_analysis.protected_forms(solved, contract.get("kind"), chart=True)
         if not checked_paragraphs:
             return False
         from .display_consistency import display_notation
