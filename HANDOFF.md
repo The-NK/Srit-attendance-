@@ -1,3 +1,11 @@
+# SRIT V15.1 — Scheduled live gate (2027-01-02)
+
+**Verdict: NOT READY.** Do not merge or deploy without owner approval. Application revision `e773b9c96eaf728d0b522db82afa9452f0748ed4` on `cursor/srit-recovery-speed-universe-98a1`, draft PR #7.
+
+The live 9-page check at `233ec03` failed after 615.84 s and 134 calls because performance recovery rewrote the verified assumptions. `e773b9c` corrects that and gives the reviewer numbered figures. It has offline evidence only: pytest 1889 passed, Node 34, reports 14/14. Another live run needs owner approval. Details: `docs/live-verification-v15/accelerated/live-gate.md`. Rollback reference: `b7f5892e1afc4c3e4e83b6e31fcb54da88a6c715`.
+
+---
+
 # SRIT V15.1 — Pre-reset offline completion (2027-01-01)
 
 **Verdict: NOT READY.** Do not merge or deploy without owner approval. Application revision `67c5c9f55d096ef40769c960f0f7f33be212e305` on `cursor/srit-recovery-speed-universe-98a1`, draft PR #7.

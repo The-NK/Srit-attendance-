@@ -1,0 +1,505 @@
+{
+ "commit": "233ec036922173172232e485d61a0c990667cbe9",
+ "name": "live9b",
+ "kind": "caseStudy",
+ "pages": 9,
+ "topic": "Caching strategies in web applications",
+ "cap": 150,
+ "keys": 6,
+ "status": 503,
+ "seconds": 615.84,
+ "error": "ACADEMIC_VERIFICATION_INCOMPLETE",
+ "verified": false,
+ "verifyError": "SystemExit('Verification failed for: live9b')",
+ "calls": 134,
+ "peak": 4,
+ "statuses": {
+  "429": 9,
+  "200": 115,
+  "503": 4,
+  "ReadTimeout": 5,
+  "404": 1
+ },
+ "models": {
+  "gemini-3.5-flash-lite": 1,
+  "gemini-helium": 4,
+  "gemini-3-flash-preview": 106,
+  "gemini-3.8-flash": 4
+ },
+ "freeTier429": 6,
+ "daily429": 6,
+ "usage": {
+  "analysis-check": {
+   "tier": "capable",
+   "requests": 7,
+   "succeeded": 4,
+   "failed": 3,
+   "seconds": 122.0,
+   "models": {
+    "gemini-3-flash-preview": 4
+   }
+  },
+  "coherence-check": {
+   "tier": "capable",
+   "requests": 25,
+   "succeeded": 23,
+   "failed": 2,
+   "seconds": 81.8,
+   "models": {
+    "gemini-3-flash-preview": 21,
+    "gemini-helium": 1,
+    "gemini-3.8-flash": 1
+   }
+  },
+  "entailment-check": {
+   "tier": "capable",
+   "requests": 13,
+   "succeeded": 13,
+   "failed": 0,
+   "seconds": 15.9,
+   "models": {
+    "gemini-3-flash-preview": 13
+   }
+  },
+  "figure-repair": {
+   "tier": "capable",
+   "requests": 1,
+   "succeeded": 1,
+   "failed": 0,
+   "seconds": 1.8,
+   "models": {
+    "gemini-3-flash-preview": 1
+   }
+  },
+  "layout-repair": {
+   "tier": "capable",
+   "requests": 1,
+   "succeeded": 1,
+   "failed": 0,
+   "seconds": 2.6,
+   "models": {
+    "gemini-3-flash-preview": 1
+   }
+  },
+  "outline": {
+   "tier": "capable",
+   "requests": 1,
+   "succeeded": 1,
+   "failed": 0,
+   "seconds": 4.8,
+   "models": {
+    "gemini-3-flash-preview": 1
+   }
+  },
+  "planning": {
+   "tier": "capable",
+   "requests": 2,
+   "succeeded": 1,
+   "failed": 1,
+   "seconds": 80.5,
+   "models": {
+    "gemini-helium": 1
+   }
+  },
+  "repair": {
+   "tier": "capable",
+   "requests": 23,
+   "succeeded": 20,
+   "failed": 3,
+   "seconds": 42.8,
+   "models": {
+    "gemini-3-flash-preview": 19,
+    "gemini-helium": 1
+   }
+  },
+  "research-plan": {
+   "tier": "light",
+   "requests": 1,
+   "succeeded": 1,
+   "failed": 0,
+   "seconds": 0.7,
+   "models": {
+    "gemini-3.5-flash-lite": 1
+   }
+  },
+  "review": {
+   "tier": "capable",
+   "requests": 21,
+   "succeeded": 18,
+   "failed": 3,
+   "seconds": 195.7,
+   "models": {
+    "gemini-3-flash-preview": 17,
+    "gemini-3.8-flash": 1
+   }
+  },
+  "source-screen": {
+   "tier": "capable",
+   "requests": 2,
+   "succeeded": 2,
+   "failed": 0,
+   "seconds": 15.8,
+   "models": {
+    "gemini-helium": 1,
+    "gemini-3-flash-preview": 1
+   }
+  },
+  "substance-review": {
+   "tier": "capable",
+   "requests": 14,
+   "succeeded": 11,
+   "failed": 3,
+   "seconds": 74.3,
+   "models": {
+    "gemini-3-flash-preview": 10,
+    "gemini-3.8-flash": 1
+   }
+  },
+  "technical-check": {
+   "tier": "capable",
+   "requests": 14,
+   "succeeded": 13,
+   "failed": 1,
+   "seconds": 87.0,
+   "models": {
+    "gemini-3-flash-preview": 12,
+    "gemini-3.8-flash": 1
+   }
+  },
+  "writing": {
+   "tier": "capable",
+   "requests": 6,
+   "succeeded": 6,
+   "failed": 0,
+   "seconds": 66.0,
+   "models": {
+    "gemini-3-flash-preview": 6
+   }
+  }
+ },
+ "metrics": {
+  "calls": {
+   "byKind": {
+    "generation": 131,
+    "search": 3
+   },
+   "byProvider": {
+    "gemini": 134
+   },
+   "byStatus": {
+    "not_found": 1,
+    "ok": 115,
+    "rate_limited": 9,
+    "server_error": 4,
+    "timeout": 5
+   },
+   "total": 134
+  },
+  "events": {
+   "academic_fallback": 2,
+   "search_breaker_open": 1,
+   "search_probe": 1
+  },
+  "outcome": "ACADEMIC_VERIFICATION_INCOMPLETE",
+  "preflight": {
+   "generation": "available",
+   "search": "unknown"
+  },
+  "reference": "0054c6630e71",
+  "stages": {
+   "academic-discovery": {
+    "callSeconds": 0.0,
+    "calls": {
+     "byKind": {
+      "generation": 0,
+      "search": 0
+     },
+     "byStatus": {},
+     "total": 0
+    },
+    "runs": 1,
+    "wallSeconds": 3.218
+   },
+   "analysis-check": {
+    "callSeconds": 122.03,
+    "calls": {
+     "byKind": {
+      "generation": 7,
+      "search": 0
+     },
+     "byStatus": {
+      "ok": 4,
+      "server_error": 1,
+      "timeout": 2
+     },
+     "total": 7
+    },
+    "runs": 4,
+    "wallSeconds": 124.141
+   },
+   "coherence-check": {
+    "callSeconds": 81.751,
+    "calls": {
+     "byKind": {
+      "generation": 25,
+      "search": 0
+     },
+     "byStatus": {
+      "ok": 23,
+      "rate_limited": 2
+     },
+     "total": 25
+    },
+    "runs": 23,
+    "wallSeconds": 82.859
+   },
+   "entailment-check": {
+    "callSeconds": 15.889,
+    "calls": {
+     "byKind": {
+      "generation": 13,
+      "search": 0
+     },
+     "byStatus": {
+      "ok": 13
+     },
+     "total": 13
+    },
+    "runs": 13,
+    "wallSeconds": 17.874
+   },
+   "figure-repair": {
+    "callSeconds": 1.812,
+    "calls": {
+     "byKind": {
+      "generation": 1,
+      "search": 0
+     },
+     "byStatus": {
+      "ok": 1
+     },
+     "total": 1
+    },
+    "runs": 1,
+    "wallSeconds": 1.969
+   },
+   "independent-review": {
+    "callSeconds": 0.0,
+    "calls": {
+     "byKind": {
+      "generation": 0,
+      "search": 0
+     },
+     "byStatus": {},
+     "total": 0
+    },
+    "runs": 3,
+    "wallSeconds": 338.171
+   },
+   "layout-repair": {
+    "callSeconds": 2.609,
+    "calls": {
+     "byKind": {
+      "generation": 1,
+      "search": 0
+     },
+     "byStatus": {
+      "ok": 1
+     },
+     "total": 1
+    },
+    "runs": 1,
+    "wallSeconds": 2.766
+   },
+   "outline": {
+    "callSeconds": 4.797,
+    "calls": {
+     "byKind": {
+      "generation": 1,
+      "search": 0
+     },
+     "byStatus": {
+      "ok": 1
+     },
+     "total": 1
+    },
+    "runs": 1,
+    "wallSeconds": 4.954
+   },
+   "pipeline-pass": {
+    "callSeconds": 0.298,
+    "calls": {
+     "byKind": {
+      "generation": 0,
+      "search": 3
+     },
+     "byStatus": {
+      "rate_limited": 3
+     },
+     "total": 3
+    },
+    "runs": 3,
+    "wallSeconds": 615.765
+   },
+   "planning": {
+    "callSeconds": 80.469,
+    "calls": {
+     "byKind": {
+      "generation": 2,
+      "search": 0
+     },
+     "byStatus": {
+      "ok": 1,
+      "server_error": 1
+     },
+     "total": 2
+    },
+    "runs": 1,
+    "wallSeconds": 82.141
+   },
+   "repair": {
+    "callSeconds": 42.75,
+    "calls": {
+     "byKind": {
+      "generation": 23,
+      "search": 0
+     },
+     "byStatus": {
+      "not_found": 1,
+      "ok": 20,
+      "rate_limited": 1,
+      "server_error": 1
+     },
+     "total": 23
+    },
+    "runs": 20,
+    "wallSeconds": 40.892
+   },
+   "research-expansion": {
+    "callSeconds": 0.0,
+    "calls": {
+     "byKind": {
+      "generation": 0,
+      "search": 0
+     },
+     "byStatus": {},
+     "total": 0
+    },
+    "runs": 1,
+    "wallSeconds": 19.922
+   },
+   "research-plan": {
+    "callSeconds": 0.703,
+    "calls": {
+     "byKind": {
+      "generation": 1,
+      "search": 0
+     },
+     "byStatus": {
+      "ok": 1
+     },
+     "total": 1
+    },
+    "runs": 1,
+    "wallSeconds": 0.859
+   },
+   "review": {
+    "callSeconds": 195.455,
+    "calls": {
+     "byKind": {
+      "generation": 21,
+      "search": 0
+     },
+     "byStatus": {
+      "ok": 18,
+      "rate_limited": 1,
+      "server_error": 1,
+      "timeout": 1
+     },
+     "total": 21
+    },
+    "runs": 18,
+    "wallSeconds": 174.486
+   },
+   "source-screen": {
+    "callSeconds": 15.75,
+    "calls": {
+     "byKind": {
+      "generation": 2,
+      "search": 0
+     },
+     "byStatus": {
+      "ok": 2
+     },
+     "total": 2
+    },
+    "runs": 2,
+    "wallSeconds": 16.046
+   },
+   "substance-review": {
+    "callSeconds": 74.31,
+    "calls": {
+     "byKind": {
+      "generation": 14,
+      "search": 0
+     },
+     "byStatus": {
+      "ok": 11,
+      "rate_limited": 2,
+      "timeout": 1
+     },
+     "total": 14
+    },
+    "runs": 11,
+    "wallSeconds": 76.015
+   },
+   "technical-check": {
+    "callSeconds": 86.909,
+    "calls": {
+     "byKind": {
+      "generation": 14,
+      "search": 0
+     },
+     "byStatus": {
+      "ok": 13,
+      "timeout": 1
+     },
+     "total": 14
+    },
+    "runs": 13,
+    "wallSeconds": 90.702
+   },
+   "writing": {
+    "callSeconds": 66.001,
+    "calls": {
+     "byKind": {
+      "generation": 6,
+      "search": 0
+     },
+     "byStatus": {
+      "ok": 6
+     },
+     "total": 6
+    },
+    "runs": 6,
+    "wallSeconds": 28.5
+   }
+  },
+  "storage": "local-disk",
+  "version": 1,
+  "wallSeconds": 615.844
+ },
+ "reviewEvidence": {
+  "responses": 18,
+  "snapshotMatched": 18,
+  "claims": 292,
+  "taggedStatementIds": 292,
+  "retries": 1,
+  "retryReasons": {
+   "finding refers to another section": 1
+  },
+  "unknownStatementErrors": 0,
+  "falseMissingFigureFindings": 6,
+  "sentencesRemoved": 31
+ }
+}
