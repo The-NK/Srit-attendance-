@@ -186,7 +186,10 @@ def ensure_figure_references(plan):
     number = 0
     for page in plan.get("body") or []:
         blocks = page[2] if isinstance(page, (list, tuple)) and len(page) > 2 else []
-        for index, block in enumerate(blocks):
+        index = -1
+        while index + 1 < len(blocks):
+            index += 1
+            block = blocks[index]
             if not block or block[0] != "fig":
                 continue
             number += 1
@@ -201,6 +204,7 @@ def ensure_figure_references(plan):
                 blocks[index - 1] = ("p", text + " " + sentence, *previous[2:])
             else:
                 blocks.insert(index, ("p", sentence))
+                index += 1  # Step past the figure so it is counted once.
             changed = True
     return changed
 
