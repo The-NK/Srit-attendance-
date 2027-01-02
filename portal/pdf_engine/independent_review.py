@@ -2801,6 +2801,9 @@ async def review_sections(plan, d, call, selected=None):
     strict = entailment.active()
     summaries = _summary_ids(inventory) if reliability.active() else set()
     figures_seen = figure_index(plan) if reliability.active() else {}
+    if reliability.active():
+        # A section reread because related content changed must not be answered from its old review.
+        summaries = summaries | finding_ledger.awaiting_reread(checkpoints.current.get(), inventory)
 
     async def review_batch(batch):
         requested = {sid: inventory[sid] for sid in batch}

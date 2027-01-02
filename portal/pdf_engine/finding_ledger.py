@@ -362,6 +362,21 @@ class Ledger:
 
 # ---------------------------------------------------------------- dependencies
 
+def awaiting_reread(job, inventory):
+    """Unchanged sections whose open findings depend on context that has since changed."""
+    saved = job.get(SAVED) if job is not None else None
+    if not isinstance(saved, dict) or not saved.get("basis"):
+        return set()
+    ledger = Ledger(saved["basis"], None, job)
+    view = View(inventory)
+    out = set()
+    for entry in ledger.open_entries():
+        key, _ = ledger._where(view, entry)
+        if key is not None and not ledger._context_holds(view, entry, key):
+            out.add(view.owner[key]["id"])
+    return out
+
+
 def removed_material(before, after):
     """Statements that left the report between two inventories."""
     old, new = View(before), View(after)

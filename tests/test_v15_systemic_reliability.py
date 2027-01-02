@@ -249,6 +249,23 @@ def test_unchanged_sections_reuse_their_review_in_a_new_run(draft):
     assert "s1.0" in again.reviewed() and "s2.0" not in again.reviewed()
 
 
+def test_reread_after_related_change_is_not_served_from_cache(draft):
+    plan, d, keys = draft
+    contract = evidence.trusted(plan["evidenceContract"])
+    view = review.sections(plan, d["kind"])
+    with job() as saved, entailment.scope(contract), reliability.scope(contract):
+        asyncio.run(review.review_sections(plan, d, Transport(bench.Model(plan, ()))))
+        key = next(iter(view["s2.0"]["blocks"]))
+        fl.Ledger("b", job=saved).reconcile(view, {"review": [found(
+            view, "inconsistency", f"This contradicts {keys[0]}.", "general concern", key)]})
+        edited = copy.deepcopy(plan)
+        group, i = review._locate(edited, keys[0])
+        group[i] = ["p", group[i][1] + " " + bench.sentence(9000)]
+        again = Transport(bench.Model(edited, ()))
+        asyncio.run(review.review_sections(edited, d, again, {"s2.0"}))
+    assert again.reviewed() == ["s2.0"]
+
+
 def test_inexact_quote_costs_no_retry(draft):
     plan, d, _ = draft
     model = bench.Model(plan, ())
