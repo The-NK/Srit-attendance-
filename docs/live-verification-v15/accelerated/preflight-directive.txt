@@ -1,0 +1,370 @@
+SRIT V15.1  |  SUPREME DIAMOND ELITE
+ZERO-PREVENTABLE-FAILURE PREFLIGHT  |  PR #7  |  02 JANUARY 2027
+Offline engineering directive for the existing SRIT coding session
+
+START HERE
+
+Continue work in The-NK/Srit-attendance-, draft PR #7. Implement repairs, test them and record the evidence. Begin with the concrete reproducer in section 3. A plan alone is incomplete.
+
+Protect the next scheduled inference allowance. This session gets ZERO exploratory live requests. Preserve the single existing live9f reservation. Only its designated owner may execute it, only once and only after all preflight gates pass. Reading this document never triggers a live run.
+
+The quality standard is a usable, academically defensible report on the first submission. A student should never have to press Resume to repair an invented claim. Preserve correct work, repair the smallest affected part, recheck everything that depends on it and prove that both downloads match the approved revision.
+
+Preserve the entire original V15.1 master, continuation requirements, valid fixes, regression fixtures, institutional templates, accepted artifacts and previous evidence. This is an additive directive. The current PR, owner, quota and schedule below govern where older handoffs differ. Keep stricter compatible requirements. Document any genuine conflict. Do not replace a later compatible fix with an older implementation.
+
+HARD LIMITS
+
+• Keep SRIT_ALLOW_PAID_PROVIDERS=0 and SRIT_REQUIRE_CAPABLE_MODELS=1 effective in every process, worker and retry.
+• No paid usage, free trials that can charge, unverified pricing, capability downgrade, quota evasion, live probes, warm-ups, manual smoke runs or live reviewer calls during preflight.
+• No restart of the 48-case live benchmark. Preserve prior evidence. Use its existing records offline.
+• No new timer, parallel scheduler, automatic make-up run, replacement run ID or second submission. No live 17- or 24-page run under live9f.
+• No merge, deployment, production writes, production data access, configuration changes to hosting or billing, or default-branch push. Keep PR #7 in draft.
+• No weakening a validator, changing a passing threshold to fit output, accepting a missing review, dropping an assertion, inventing a source, deleting a required section or suppressing an error to turn a gate green.
+• Never ask the owner to recover the missing student draft. Preserve the distinction between recorded, reconstructed and synthetic evidence.
+• No guarantee that a live model will respond correctly. Report the exact tested failure surface and explicit residual risks.
+
+1  ESTABLISH THE REVISION AND THE LIVE BOUNDARY
+
+Repository                 https://github.com/The-NK/Srit-attendance-
+Pull request               https://github.com/The-NK/Srit-attendance-/pull/7
+Observed PR branch         cursor/srit-recovery-speed-universe-98a1
+Minimum application SHA    00f51429acde1e5ac390e9a0532b5f2a19115b66
+Observed PR head           3f0d5c170e0fc08da56311ff56ca4f2dbc0770ae
+Production rollback ref    b7f5892e1afc4c3e4e83b6e31fcb54da88a6c715
+Handoff directory          docs/live-verification-v15/accelerated/
+Pin                        docs/live-verification-v15/accelerated/scheduled-live-pin.json
+Run ID                     live9f
+Single authorized owner    bc-aada8aed-76ca-4523-93e2-8f1bf70798a1
+Owner session              https://cursor.com/agents/bc-aada8aed-76ca-4523-93e2-8f1bf70798a1
+Existing scheduled time    2027-01-03 08:10 UTC / 13:40 IST
+Existing earliest bound    2027-01-03 08:00 UTC / 13:30 IST
+Existing authorization     1 fresh 9-page Case Study, maximum 100 physical provider attempts
+Recorded application CI    https://github.com/The-NK/Srit-attendance-/actions/runs/53294465813
+Recorded PR CI             https://github.com/The-NK/Srit-attendance-/actions/runs/53295464105
+
+Read repository instructions, current PR metadata, HANDOFF.md, the pin, its owning runner contract and the accelerated release-decision.md, systemic-reliability.md and code-recovery.md before changing anything. Resolve the actual remote branch and latest compatible descendant. Check ancestry with git merge-base --is-ancestor. Compare file diffs, pending changes, recent commits and CI. Preserve other work. Do not reset, rebase away, force-push or silently switch to main. Use a separate clean worktree for verification. A stale handoff is historical context.
+
+The observed head contains the handoff update. The recorded pin names 00f5142. Existing CI success is historical evidence for those revisions. Check the revision actually checked out by each relevant job. A PR event can test a synthetic merge commit. Any new implementation must receive its own verification.
+
+Read the real schedule state if this session owns it. A JSON file cannot prove that a timer exists, was paused or has loaded a new pin. If another session owns it, stay offline and use the existing handoff mechanism. Record owner confirmation as unknown until observed. Never create a second timer to compensate for missing access.
+
+Before extensive changes, establish how the existing owner checks a hold at dispatch. If authorized, make its existing dispatch check fail closed while a candidate is unverified. Preserve the reservation. If no effective hold can be confirmed, raise one concise time-critical warning with the precise owner action needed. Continue all offline engineering. Never claim the timer is blocked solely because a file says HOLD.
+
+2  BUILD THE FAILURE INVENTORY BEFORE OPTIMIZING
+
+Trace the real student path from form validation to accepted job, queue, provider routing, discovery, evidence capture, screening, plan, mathematical analysis, code, writing, citations, technical checks, independent review, repairs, layout, rendering, publication, status polling, cancellation, Resume and both downloads.
+
+Enumerate actual error producers and consumers from source, including constants, dynamically constructed codes, provider SDK errors, exceptions wrapped across tasks, implicit retries, fallback paths and unknown exceptions. Trace HTTP mappings, public messages, saved state and next actions. Reconcile with the deployed routes and tests. Find every path where a rejected candidate can be read back as valid.
+
+For each reachable branch record the symbol, trigger, owner of the defect, retry class, recovery scope, deadline, physical call cost, preserved dependencies, invalidation rule, durable outcome, student-visible state, regression ID and evidence file. Flag unmapped branches and justify genuinely unreachable ones. An unclassified exception must stay visible as unresolved.
+
+Start with portal/pdf_engine/academic_plan.py, code_layout.py, code_boundaries.py, analysis_chain.py, analysis_validity.py, recovery_engine.py, checkpoints.py, independent_review.py, finding_ledger.py, entailment.py and review_speed.py. Follow their callers and the actual renderers. Include portal/claim_checks.py, stage_budget.py, job_metrics.py, incidents.py, ai_provider.py, providers.py, gemini_router.py, model_health.py, model_tiers.py, openrouter_free.py and the corresponding frontend code. Resolve renamed files from the current tree.
+
+Recount tests/fixtures/v15_failure_corpus.json.gz and all other recorded fixtures. Earlier records describe 326 failures and 550 findings. Show raw, deduplicated, replayable and missing-context counts separately. Carry every original occurrence into the final index. Preserve successful controls. Do not treat an older total as a target or a passing result.
+
+Reproduce before patching. Save the smallest sanitized failure, failing assertion, exact input provenance, stage transition and reason. Implement the general fix. Confirm the same case passes, a nearby defective variant still fails, a valid nearby case still passes and the exported result is coherent. Make durable, reviewable checkpoints on the authorized PR branch.
+
+3  FIX THE CONCRETE CODE-RECOVERY GAPS FIRST
+
+Source fixture             tests/fixtures/live9e_code_recovery.json
+Topic                      Circuit breaker pattern for fault tolerance in microservices
+Related tests              tests/test_v15_code_recovery.py and tests/test_v15_code_boundaries.py
+Baseline                   Focused offline helper observations on 3f0d5c1, to be reproduced on the current candidate
+
+All 52 tests in those two files passed in a focused offline run of the selected modules. The example count alone still hides a defect. The existing aggregate test accepts at least six recoveries. Add identity-based expectations for all nine. Index repairs from zero. Run recover_code followed by code_issue with planning=True, both before and after the analysis correction. Keep every historical input immutable.
+
+Input                         After recovery     Planning code check
+answer.code.source            23 lines / 57      Rejected for size
+repairs[0]                    18 lines / 63      Passed this check
+repairs[1]                    19 lines / 80      Rejected for size
+repairs[2]                    17 lines / 63      Passed this check
+repairs[3]                    18 lines / 63      Passed this check
+repairs[4]                    18 lines / 55      Passed this check
+repairs[5]                    18 lines / 77      Rejected for size
+repairs[6]                    18 lines / 54      Passed this check
+repairs[7]                    18 lines / 57      Passed this check
+
+The second number is the widest line in these examples. The baseline describes one component. It gives no export or academic certification. Preserve the six valid component recoveries without masking a different downstream semantic defect.
+
+3A  Reproduce a false parameter match
+
+The feedback for repairs[1] and repairs[5] also binds three assertion iterations to tSleep = 5 seconds. The iteration count describes test events. The sleep duration has a different role and unit. A parameter named state alone can change the verdict. Reproduce this in a focused test using the existing imports and fixture.
+
+    import copy
+    import json
+    from pathlib import Path
+    from portal.pdf_engine import academic_plan as plan, analysis_chain
+
+    case = json.loads(Path("tests/fixtures/live9e_code_recovery.json").read_text(encoding="utf-8"))
+    spec = copy.deepcopy(case["answer"]["analysis"])
+    spec["steps"][-1]["expression"] = "(1 - failRate) * tToOpen / totalCycle"
+    analysis = analysis_chain.solve(spec)
+    for name in ("state", "ctx"):
+        src = (f"def checker({name}):\n    return {name}\n"
+               "assert [checker(False) for i in range(3)] == [False]*3")
+        print(name, plan.code_parameter_issue(src, analysis))
+    for src in ("tSleep = 3", "tSleep = 5", "nFailMax = 3"):
+        print(src, plan.code_parameter_issue(src, analysis))
+
+Before the fix, the state variant reports a sleep-duration mismatch while ctx yields no issue. The corrected parameter check must report no mismatch for either unrelated test loop. Require a true mismatch for tSleep = 3 and nFailMax = 3 in this same scenario. Accept tSleep = 5. These are isolated parameter checks. Other code gates remain mandatory.
+
+Trace how identifiers, word stems, assigned values and range bounds are associated. Require evidence of a shared parameter role, binding and unit before asserting a numerical contradiction. Distinguish a test count, a duration, a window length and a trip threshold. Test aliases, local scopes, nested loops, harmless identifier changes, named constants and a genuine wrong bound equal to a different input's value. Keep ambiguous matches reviewable. Never solve this by exempting the word state, rewriting range(3) as an arbitrary list or switching off parameter checks.
+
+3B  Close all three repair paths without changing the question
+
+For answer.code.source, repairs[1] and repairs[5] independently exercise the actual planner and repair call path. Establish which issues remain after correcting the parameter checker. Test a realistic malformed reply, a superficially valid but wrong reply, a corrected reply within budget and a sequence that exhausts the budget. Use separate scenarios if the current budget cannot fit all replies. Never increase it to fit a test. If deterministic repair now succeeds, keep that path at zero inference calls and exercise the model repair path with a separate input that genuinely needs it.
+
+Check the original example's missing history reset after a successful half-open probe. The compactor previously reported 19 needed lines for an 18-line limit. A shorter program with stale state is still wrong. Retain the original return values, side effects, examples and every legitimate assertion. Explain any necessary behavior change explicitly. Compare ASTs for formatting-only edits. For structural rewrites use an independent state-transition table, compare return values and post-state, then run the restricted interpreter and the complete boundary suite. A handful of matching outputs cannot prove universal equivalence.
+
+Use the repository's actual code limits. At baseline the hard maxima are 18 lines, 75 columns after eight-column tab expansion and 1,100 characters. Guidance of roughly 14 lines by 70 columns gives room for repairs. Do not enforce guidance as a new rejection limit. Test 17/18/19 lines, 74/75/76 columns and 1,099/1,100/1,101 characters with other constraints held valid. Detect clipped code in both outputs. Never compress away readability or hide multiple assertions on a single line.
+
+Test just below and exactly at the trip threshold, mixed successes and failures, eviction from a full sliding window, a blocked call with no mutation, failed and successful half-open probes, first call after recovery, a fresh full threshold after reset, repeated cycles and isolation between two instances. Include a non-breaker counter that legitimately persists. The displayed example must state when a timer or scheduler supplies the transition to HALF-OPEN. Use only the project's restricted code interpreter for generated source.
+
+3C  Check the mathematics against the actual program
+
+The recorded calculation uses ten failures, 1,000 offered requests/s, failure probability 0.5 while closed and a five-second open period. The recorded example uses a sliding window of five with a trip at three failures. These describe different mechanisms. Verify each variant. A calculation for one mechanism cannot validate the other.
+
+For the simple fixed-rate, accumulated-failure illustration, state constant arrival rate, reset policy, no service during OPEN and negligible probe overhead. Independently recompute the following expectations with exact fractions.
+
+    Mean closed interval       10 / (1000 × 0.5) = 0.02 s
+    Mean cycle                 0.02 + 5 = 5.02 s
+    Blocked arrivals           1000 × 5 = 5000 per open interval
+    Closed-time fraction       0.02 / 5.02 = 1/251 ≈ 0.398406%
+    Successful offered share   (1 − 0.5) × 0.02 / 5.02 = 1/502 ≈ 0.199203%
+
+Do not present these illustrative expectations as observed performance, a general SLA or a sliding-window result. A closed-time fraction cannot stand in for successful requests. Update the label, denominator, assumptions and all dependent content together. If the calculation and code are intended as one scenario, align them and independently derive the correct model. If the report genuinely needs two examples, label both and prevent any cross-attribution. Do not invent a second example merely to excuse inconsistency.
+
+Use independent controls for p = 0, p = 1, invalid probabilities, zero request rate, zero sleep, time-unit changes and rounding near a threshold. Treat undefined denominators and a never-opening system explicitly. Preserve legitimate classical steady-state availability, such as 990 / (990 + 10) = 0.99 for mean uptime and repair time. Test this distinction on other topics too.
+
+4  REPLAY HISTORICAL FAILURES WITH REAL REJECTION AND RECOVERY
+
+Use the actual production V15.1 path in an isolated test environment. Confirm the effective pipeline flag inside the worker. Legacy compatibility tests may select earlier behavior. Keep those tests, and label their scope. Keep real validators, retry decisions, storage transitions, rendering and export gates in the path.
+
+Isolate external I/O at the adapter boundary. Use recorded provider bytes and sanitized research passages when available. Otherwise create explicitly reconstructed or synthetic responses with the same response envelope, schema and failure shape. Block unintended network access in tests, fail on an unexpected outbound attempt, supply no live keys and make time deterministic. A script that silently falls back to the network is forbidden.
+
+scripts/replay_failed_report.py contains a StandIn mode capable of supplying supported=True, defects=[], correct=True or a pass verdict. Preserve useful structural tests. Exclude permissive replies, unconditional mocks, direct patches to internal verifier decisions and skipped academic stages from release evidence. Add a strict path that fails on an unrecognized request or a missing, duplicated, stale or wrong-scope response.
+
+Bind each replay response to its case, stage, schema, stable content IDs, candidate revision, evidence basis, reviewer criteria and attempt. Support nondeterministic ordering for independent checks without accepting arbitrary prompts. Verify all expected calls and account explicitly for intentionally unused later responses after early recovery. A recorded model verdict exercises processing of a verdict. It does not measure how a fresh reviewer would judge new material.
+
+For each case preserve the following sequence with assertions at every point.
+
+    1  Establish a valid control and expected output independently of the function under test.
+    2  Introduce exactly one known defect and capture the expected rejection reason and location.
+    3  Confirm no rejected artifact, stale green status or reusable approval was published.
+    4  Supply a bad or equivalent repair and prove it cannot inherit a passing verdict.
+    5  Apply the smallest valid correction automatically within this submission.
+    6  Verify all changed descendants and demonstrate cache hits for unaffected checks.
+    7  Inspect the final PDF and DOCX independently and confirm authorized download.
+    8  Run a persistent-invalid variant through exhaustion and prove safe bounded failure.
+
+Replay every captured failure at its deepest reproducible boundary. For missing context, record exactly what is unavailable and reconstruct the full path separately. Keep component, reconstructed integration, recorded full-flow and fresh-live results in distinct columns. Never count a synthetic continuation as the original incident passing. Missing evidence for a material safety or correctness gate remains a blocker until equivalent independent coverage is demonstrated.
+
+Prioritize these historical anchors. Reconcile them with current records. Historical latency includes different failure outcomes and cannot establish a speedup.
+
+• Original PERFORMANCE_EVIDENCE_REQUIRED. The original student draft is unavailable. Reconstruct an unsupported percentage in a paragraph, dependent table, chart and conclusion, persist the rejection, interrupt the process and exercise both automatic continuation and explicit authorized Resume. Keep a valid student-supplied observation and a supported published number as controls. Require withdrawal or supported replacement everywhere. Verify no repeating failure and no manual intervention on the corrected first-submission path.
+• live9b at 233ec03. Historical 615.84 s and 134 provider calls, academic verification incomplete. Protect recomputed assumptions and stable figure identities during performance-claim repair. Independently detect a truly missing figure.
+• live9c at 4029cd0. Historical 365.38 s and 90 calls. Resolve contradictory reviewer evidence by claim, passage and revision. A later approval cannot silently erase a material unresolved finding.
+• live9d at 2644ddb. Historical 420.87 s and 106 physical calls. Exports existed despite duplicate references, hollow results, a lost finding and overstatement. Reject an academically deficient artifact even when the HTTP response and file signatures look correct.
+• live9e at ef4d12b. Historical 113.96 s, 19 physical calls, 12 logical calls, HTTP 503 GENERATED_CODE_REPAIR_INCOMPLETE and no artifacts. Cover the nine code variants and the analysis defect from section 3 in the full path.
+
+Keep early 721+ second waits, the earlier 214-second smoke report and later unsuccessful attempts labeled by source, revision, scope and outcome. Never report a fast failure as a successful report.
+
+5  MAKE THE ACADEMIC CHECKS AGREE
+
+Maintain an explicit dependency map from each claim to its source passage, supplied fact, stated assumption, verified computation, illustrative example or proposed method. Track stable IDs through revision, section reorder, figure renumbering and both file formats. Record which verifier consumed each dependency. An approval is scoped to exactly the content and evidence it reviewed.
+
+Use genuinely relevant textbooks, scholarly books, university publications, journals, IEEE/ACM material where applicable, standards, official documentation, public statistical databases, government or primary sources. Keep the actual passage and permitted evidence scope. An abstract supports only its expressed content. A DOI, title, lexical overlap or reputable publisher alone does not establish support. Preserve exact quotation rules and accessible bibliographic metadata. Protect original student facts and clearly attribute them. Never invent a measurement, experiment, interview, citation, named organization or reference.
+
+Run these paired checks through planning, writing, repair, independent review, saved drafts and the final rendered artifact.
+
+• A faithful paraphrase passes. Reversing causality, polarity, sample population, date, comparator or uncertainty fails even when the vocabulary is unchanged.
+• A numerical claim with the right number but the wrong unit, denominator, baseline or population fails. A valid conversion passes. Include percentages versus percentage points, scale factors, currency, scientific notation, sign changes, near-zero values, exponents and inconsistent rounding.
+• A computed example remains computed. A proposed test remains proposed. Turning either into an observed result anywhere, including a figure caption, fails. Changing “measured” to “illustrative” alone cannot rescue an unsupported conclusion.
+• An observation explicitly supplied by a student remains attributed to that student. Generator-added data cannot be laundered into user input. Omitted optional references must not become a student error when credible evidence can be assembled through the normal process.
+• Recompute formulas independently with appropriate exact, decimal or dimensional arithmetic. Verify inputs, unit conversions, substitutions, intermediate steps, precision and bounds. Reject circular checks, incompatible units, double conversions and ungrounded constants.
+• Check that code, equations, tables, diagrams, figures and prose describe the same entities and conditions. Recompute table totals and chart scales. Verify arrows, topology, labels, legends, units, numbering, cross-references and explanatory text. A generic diagram cannot replace a required technical figure.
+• Resolve duplicates by stable source identity without merging distinct editions or changing evidence scope. Rebind every in-text reference after renumbering. Remove ungrounded references and recheck all affected claims.
+• Give each substantive section a distinct purpose. Results must contain actual supported findings, a bounded calculation or an explicitly scoped theoretical result appropriate to the assignment. The conclusion cannot strengthen a weaker finding. Eliminate filler and unsupported benefits.
+
+Reject conflicting, incomplete or misaddressed reviewer responses. Require evidence for a finding, explicit disposition and an independent check of the corrected version. Preserve previous unresolved findings across retries. A verified false positive may be retired with a recorded reason and a regression. Never let a cached approval for an old citation, input, layout or reviewer version authorize changed content.
+
+6  BOUND RECOVERY AND END RESUME LOOPS
+
+Classify failures by their true cause across nested exceptions. Distinguish invalid generation, missing evidence, repairable layout, renderer crash, code defect, reviewer inconsistency, malformed provider output, transport interruption, provider quota, local budget, invalid required input, storage failure, cancellation and unknown failures. A provider timeout is not evidence of a poor report. A generator defect must not be reclassified as a student mistake or external outage.
+
+Use the existing persistence architecture. Store an opaque job ID, submission identity scoped to its authorized owner, revision, stage, input and dependency digests, validator version, failure signature, attempted repair strategy, budget consumption, lease generation, timestamps, pending findings and last verified checkpoint. Keep sensitive content private. Reuse a valid existing mechanism where available.
+
+Fingerprint the actual defect using its location, normalized claim or expression, evidence basis, violated invariant and relevant units. Track raw revisions separately. Cosmetic rewriting, reordered keys, citation renumbering and repeated model prose must not reset retries. Preserve meaning-changing differences such as signs, denominators, negation, scope and units.
+
+A repair counts as progress only when a specific blocking defect is resolved or an independently verified dependency changes in a relevant way. Measure remaining defects, severity and regressions. A changed text hash alone is insufficient. Detect A → A, A → B → A and paraphrased cycles, including after process restart. Stop repeating a failed strategy. Retain the last verified state.
+
+Try deterministic correction first when it is safe. Otherwise request one narrowly scoped repair within the existing budget and rerun real checks. Propagate a changed assumption through every dependent section. Preserve unaffected research, code, citations and layouts when their dependencies are identical. If a whole report truly needs invalidation, provide the exact dependency proof.
+
+Exercise the actual nested limits, including MAX_RECOVERIES, shared backoff, reviewer limits, model fallbacks and job deadline. At the observed revision MAX_RECOVERIES is 2 and MAX_SHARED_BACKOFF is 480 seconds. Audit whether a nested retry can outlive its parent. A local allowance never extends a stricter enclosing limit. Persist consumed attempts across retries, crashes and Resume.
+
+For a correctable case require one submission, automatic recovery, complete checks and two working downloads. For a persistently invalid response, terminate within budget, preserve safe work and prohibit publication. Record this as safe containment. A reproducible generator defect that still prevents completion remains an engineering failure.
+
+Test duplicate clicks, cross-tab submissions, duplicate queue delivery, concurrent workers, a lost heartbeat, stale writer takeover, cancellation while rendering, restart after a write, torn or corrupted checkpoint, incompatible schema, obsolete signed plan, interrupted publication, and a delayed callback after cancellation. Use barriers and controlled interleavings. Prove one authoritative result, correct owner isolation, no stale overwrite and no budget reset.
+
+Verify the real hosting storage guarantees. A process-local lock protects only that process. A restart test using persistent storage cannot prove recovery from ephemeral disk loss. Preserve the last complete artifact until an authorized replacement is fully validated. If durable coordination is unavailable, document the actual constraint and prevent unsafe duplicate dispatch.
+
+7  PROVIDER FAULT INJECTION, QUOTA AND TIME
+
+Replace external clients with scripted adapters or local transports in offline tests. Preserve actual request construction, parsing, policy selection, retries, cancellation and classification. Omit live credentials. Install an egress guard in every test worker. Record attempts to leave the isolated environment as test failures.
+
+Build a compatible failure and recovery pair for every active adapter and for each distinct branching policy. Include malformed JSON, truncated stream, valid JSON with wrong types, duplicate or missing IDs, wrong language, contradictory reviews, missing findings, unrelated repair, unsupported statistic introduced during repair, empty response, unavailable model, 429 with and without Retry-After, project exhaustion, server error, dropped connection, timeout before first byte, interrupted response, delayed success and out-of-order completion.
+
+Use virtual monotonic time and synchronization barriers for deadline tests. Check immediately before, at and after each boundary, including completion concurrent with cancellation. Verify real cleanup of timed-out requests and abandoned workers. Use a small isolated wall-clock integration check where scheduling behavior matters. Do not sleep for minutes to simulate exhaustion.
+
+Read actual policy from stage_budget.py and its callers. Cover every configured stage, unknown-stage fallback and both light and capable routes. In the observed version, source screening has a 20-second attempt when an eligible peer exists, a 70-second call limit, a 100-second retry envelope for a request and a 120-second screening envelope for an expansion. Verify a sole eligible model can use only the allowed remainder. Include historical 27- and 31-second successes, a 75-second stall, fast fallback and all peers unavailable. Measure unnecessary cutoff and lost success separately. Never assume shortening a timeout improves completion.
+
+Check that a previously healthy model cannot bypass a deadline. Deprioritize slow/unavailable routes only within capable, authorized, free alternatives. Discover dynamically numbered credentials without logging values, prefixes, suffixes, raw fingerprints or account identifiers. Count deduplicated eligible credentials and quota groups. Treat keys in one project as sharing its quota. Respect cooldown and project exhaustion. Fail closed on stale or unknown free pricing or endpoint status. Do not probe providers to discover quota.
+
+Keep three separate ledgers. At the observed revision the nine-page diagnostic budgets include 70 successful calls and 300 seconds overall, plus 45 successful review calls. Inspect the actual semantics of these thresholds. The scheduled run has a separate hard maximum of 100 physical provider attempts. Never use a success counter as that cap.
+
+Count logical requests, successful model responses and physical wire attempts separately. Include SDK retries, fallbacks, malformed replies, dispatched cancellations, ambiguous timeouts and errors. Reserve physical capacity atomically before dispatch and retain spent or uncertain reservations. Block hidden client retries that bypass accounting. Count one shared transport call once. Cache hits and mocked replies cost zero live attempts. Keep a separate count for external non-inference research requests.
+
+Under concurrent load, prove that attempts 99 and 100 cannot race into attempt 101. Test the same limit after restart. Stop early when remaining mandatory work cannot fit. Never spend the cap just because it exists. Verify no request starts beyond any enclosing deadline, cancellation or quota hold.
+
+8  PROVE THE STUDENT EXPERIENCE FROM SUBMISSION TO DOWNLOAD
+
+Read supported options from the current backend, browser controls, templates and tests. Resolve discrepancies explicitly. Validate every supported page selection at the input layer. For each report family and each style run the actual offline workflow at the minimum and maximum supported counts, representative interior counts and every meaningful pagination discontinuity. Check just-outside bounds without model calls. Test both AI paths with captured or synthetic transport and offline sample paths separately.
+
+Earlier V15.1 expectations to reconcile with the current contract
+
+    Mini Project    AI 12–24 pages     Sample 12–17 pages
+    Case Study      AI 6–18 pages      Sample 6–11 pages
+    Seminar         Base 9 pages plus ceil(valid photo count / 2), up to 8 photos
+
+Cover Modern, SRIT Classic and SRIT Original, including the Original first-page space. Include 9-page Case Study and 17- and 24-page Mini Project cases offline. For Seminar test no photos, one, two, an odd count, maximum, invalid and excess input. A sample renderer pass cannot certify the AI generation path.
+
+Verify institution and department Vision/Mission exactly against approved branch data. Cover every supported branch, valid custom mode, repeated names, long titles, exact-title mode, topic mode, multilingual text, supported formula glyphs, required order, certificate, Course Coordinator, HOD, declaration, acknowledgement, abstract, contents, chapters, references and appendices where applicable. A document type must keep its own mandated order and page rules.
+
+Include a software case with executable code, an engineering calculation, a source-grounded non-quantitative topic, a supported topic without optional references, long equations, wide tables, high citation density and a topic with insufficient evidence. Require credible research or a clearly constrained outcome. Never fabricate references to make a topic pass.
+
+Inspect artifacts independently from the generator's self-checks. Parse PDF text and geometry, rasterize every page, inspect flagged pages visually and compare the final academic values and citations to the approved content. Validate DOCX package integrity, relationships, embedded media, styles, headings, tables, equations, code and section breaks. Render DOCX independently with an available compatible office engine and note renderer, fonts and any pagination differences. A missing renderer means visual parity remains unverified.
+
+The PR previously reported 38 sub-85% fixture pages. Locate each prior disposition, compare it against the candidate and independently justify any retained exception. Recount actual pages. Do not transplant the historical total into the new result.
+
+For each body page record content bounds, fill, overlap, line clipping, blank areas, missing glyphs, captions, page numbers and reading order. Target 88–95% fill. Investigate every body page below 85%, and dense pages at risk of clipping. Preserve established thresholds and exempt only genuinely protected institutional layouts. Give an evidence-based disposition for every flagged page. Never add filler, shrink below approved text sizes or distort diagrams to improve a score.
+
+Verify generation, reflow, review and publication happen against the same revision. Inject a second-format failure after the first format renders, storage full, missing font, interrupted file write, stale manifest, failed download and corrupt container. Publish a validated pair atomically. Keep an older valid pair distinct and accessible under its original authorization. No partial replacement, wrong-student download, mixed revision or premature “ready” state.
+
+Measure time from actual publication to enabled PDF and DOCX controls. Verify both files through the authorized student flow. Confirm the status and download path work during interaction, immediately after reconnect and after cancellation races. Use truthful stage and elapsed time with no invented percentage or progress claims. Prevent accidental duplicate jobs.
+
+Keep Pocket Universe optional, local and lazy-loaded only after submission. Preserve the planet, gravity, constellation, optional short challenges and ambient scenes. Test keyboard, touch, pointer, reduced motion, quiet mode, hidden tabs, low-memory fallback, immediate exit, blocked script load and completion while dragging. Simulate a delayed module import after the report finishes. It must never hide download controls, steal focus, create provider calls, restart polling or make rendering wait. Compare UI responsiveness, animation CPU, memory, bundle cost and report calls with interaction disabled and enabled. Disable or reduce effects on contention.
+
+Preserve attendance, PPT, legitimate guest and signed-in flows, authorized draft recovery and background progress where supported. Keep Notes Sharing and AI Assistant disabled across UI and relevant server entry points. Exercise existing student-tool and access-control tests without touching production.
+
+9  MEASURE SPEED, RESOURCES AND INDEPENDENT NEGATIVE TESTS
+
+Use an isolated environment approximating the repository's verified Render Free constraints. Record actual worker count, CPU, memory, disk, request and process limits. If enforcement is unavailable, clearly label the profile simulated or unbounded. Never stress production. Assert bounded queueing, cancellation, worker cleanup, file cleanup, no cross-user leakage and no orphaned model work under concurrent jobs, blocked I/O and resource pressure.
+
+Profile queue delay, research, screening, planning, inference, writing, evidence checks, independent review, diagram work, repair, render, file publication and first usable download. Record per-stage elapsed time, critical path, model wait, local CPU, memory peak, cache hits, retry causes and wasted work. Separate overlapping wall time from total work. Investigate the slowest review stage by actual trace.
+
+Compare an unchanged baseline and candidate with the same fixtures, seeds, worker limits and cold/warm conditions. Cache only validated work scoped to content, owner where needed, evidence, reviewer rules and dependencies. Batch independent checks with per-item completeness validation. Bound parallelism by shared quota and memory. Measure again. Reject a speed optimization that increases false acceptance, reduces required review or makes timeouts more frequent.
+
+For 9, 17 and 24 pages separately report attempts, completed academic passes, failures by class, durations, successful and physical call counts, sample size and measurement source. For repeated comparable observations report p50/p95 and estimator with sample-size caveats. With a single observation give its raw time. Keep actual wall time, recorded historic latency, simulated provider time and fresh live measurements in separate columns. Never infer real 17-page latency from offline replay or a single nine-page run. Preserve 60–120 seconds as the healthy 17-page release target. Mark it unverified until supported by adequate comparable evidence.
+
+Conduct an independent negative review with a separate expectation set. Derive expected values from arithmetic, approved source text, independent state traces or rendered artifacts. Do not reuse the implementation under test to generate its own expected answer. Keep deliberate mutations inside disposable fixtures or an isolated worktree.
+
+At minimum mutate one verified number, sign, unit, cited passage, evidence scope, reference ID, assertion, breaker reset, table total, arrow, figure caption, conclusion, section order, page boundary, review revision, owner association and artifact identity. Record the precise detector that rejected each defect. A rejection for an unrelated reason is inconclusive. Run the unmutated and corrected controls. Investigate every changed valid result and every surviving invalid result. Fix general causes and rerun affected tests.
+
+Run the project's defensive security checks for the current candidate, including dependency and secret scanning with approved tooling, authorization of status/drafts/diagnostics/downloads, input sanitization, rendered content escaping, private temporary files, bounded input and archive handling, restricted example execution, cancellation and log redaction. Use synthetic test identities and canary values. Verify no sensitive material escapes through logs, public CI artifacts, exceptions, telemetry or PR descriptions. If a scan cannot run, state which check and why. Do not certify it from a previous run.
+
+Keep opaque job and incident IDs. Record sanitized stage timings, revision sequence, repair class, bounded counters, terminal cause and artifact state behind authorization. Never publish student identity, student content, source credentials, raw prompts, tokens, provider payloads or private drafts. Store only the minimum sanitized test material needed for reconstruction.
+
+10  EXECUTE THE ACTUAL SUITES AND FREEZE THE CORRECT CANDIDATE
+
+Check the current workflow and supported tool versions. At the observed revision the CI environment uses Python 3.12, pytest 9.2.0 and Node 22. Use clean isolated dependencies and fresh private output directories outside the repository. Verify the offline flags and absence of credentials before invoking scripts. Do not run a provider probe or a live test just because a script exists.
+
+Begin with these focused commands from the repository root, adjusting only for verified path changes. Add the new tests for concrete reproduction, strict replay, containment, dispatch limits and artifact verification.
+
+    python -m pytest -q --tb=short tests/test_v15_code_recovery.py tests/test_v15_code_boundaries.py
+    python -m pytest -q --tb=short tests/test_v15_failure_replay.py tests/test_v15_recovery_engine.py tests/test_v15_resumed_review.py tests/test_v15_saved_plan_recheck.py
+    python -m pytest -q --tb=short tests/test_v15_stage_deadlines.py tests/test_v15_recovery_budget.py tests/test_v15_quota_routing.py tests/test_v15_openrouter_free.py tests/test_v15_paid_routes.py
+    python -m pytest -q --tb=short tests/test_v15_direct_support.py tests/test_v15_diagram_accuracy.py tests/test_v15_review_integrity.py tests/test_v15_tied_evidence.py tests/test_v15_incidents.py
+
+Then execute full regression. Replace OUT_REPORTS and OUT_TOOLS with separate fresh private directory paths.
+
+    python -m pytest -q --tb=short tests/ --junitxml=test-results/pytest.xml
+    python -m unittest discover -s tests -t .
+    node --test tests/assignment_preview.test.js tests/draft_recovery.test.js tests/notes_assistant_ui.test.js tests/pocket_universe.test.js
+    python scripts/verify_assignment_pdfs.py --cases all OUT_REPORTS
+    python scripts/verify_student_tools.py OUT_TOOLS
+    git diff --check
+
+Also run node --check on every static/tools JavaScript file, additional tests added since the observed workflow, the current security checks, strict replays, browser tests and independent artifact review. Inspect scripts/audit_academic_exports.py before using it with an appropriate offline bundle. Keep raw results private and publish sanitized summaries. Identify overlapping pytest and unittest coverage. Never add overlapping test counts to claim more coverage.
+
+The prior PR summary reported 2,427 pytest passes, 35 Node passes, 14/14 offline reports and 4 student tools checks. These are comparison points only. Re-establish coverage on C.
+
+Capture command, code SHA, environment, exit status, passed/failed/skipped/xfail counts, actual duration, evidence path and scope. Compare both collected test identities and totals with the previous valid suite. Justify removed or skipped cases. A failure that disappears on rerun remains unexplained until diagnosed. Fix flakes, missing assertions and accidental legacy-mode passes. Rerun affected checks and the full release suite after material changes.
+
+Freeze the fully tested candidate C at a full immutable Git SHA. Push only the authorized PR branch. Confirm required hosted regression runs on Windows, Ubuntu and report generation for C. Verify each job's actual checked-out SHA and conclusion. Prefer an existing correct run. If the PR workflow verifies a merge ref, use the existing authorized workflow_dispatch on the unchanged branch for C where available. Avoid redundant jobs. Never change or weaken CI to manufacture success. A failure, cancellation, skip, stale job, permissions block or unverified commit cannot establish a pass.
+
+After C passes, use the existing handoff protocol. Preserve the scheduled owner, time, ID, paid prohibition, capability setting, one submission and maximum attempt count. If the validated application changed, update scheduled-live-pin.json atomically to C and its verified CI run using the expected previous pin. Preserve the actual superseded revision. If it is already correct, leave it alone. Re-read the remote pin. Never overwrite another session's update based on stale state.
+
+If a handoff-only commit H follows C, prove by diff that executable files, dependencies, workflows and verification inputs did not change. Validate H and confirm required PR CI for the final head. Treat dispatch configuration as safety-critical and test its interpretation. Keep C as the detached execution SHA and H as the metadata SHA. A commit cannot contain its own future SHA. Do not create a loop of pin updates. Any material execution change requires a new validated candidate.
+
+11  PRODUCE AN AUDITABLE MATRIX AND A SINGLE RUN DECISION
+
+Use the existing handoff directory and naming conventions. Treat SRIT_PR7_Preflight_Matrix.csv as a starter inventory if supplied. All candidate rows start at NOT_RUN. The baseline columns record limited prior observations. Maintain a compact human-readable summary plus a machine-readable matrix. Preserve previous evidence. Expand the matrix from the actual inventory. The directive is complete without the attachment.
+
+Each matrix row must identify the case, fixture provenance, baseline symptom, exact detector, failure reproduced, correction, positive control, negative control, preserved work, revision history, invalidated gates, logical and physical calls, elapsed time, actual outcome, regression ID, artifact proof, tested SHA and residual risk. Separate code defects, missing evidence, external blockers and unavailable infrastructure. Include a row for every original failure, mandatory gate, untested branch and surviving defect.
+
+Use explicit statuses such as VERIFIED_OFFLINE, VERIFIED_LIVE, CONTAINED_ONLY, FAILED, BLOCKED_EXTERNAL, INCONCLUSIVE and NOT_RUN. A green component does not certify a later gate. A safe refusal does not count as a completed valid report. Do not present an estimated percentage of readiness.
+
+The G01–G13 IDs below belong only to this preflight. Map them explicitly to the existing release-decision.md gates. Preserve those original IDs and statuses. In particular, the earlier PR entry for Gate 13 records hosted CI and cannot certify this document’s G13 dispatch authorization.
+
+The single scheduled canary may proceed only with evidence for ALL of these conditions.
+
+    G01  Compatible candidate, complete inventory and preserved V15.1 safeguards.
+    G02  Historical failures accounted for, faithful strict replays, reconstructed gaps identified.
+    G03  Nine code inputs covered by identity, three difficult repairs exercised and semantic controls passed.
+    G04  Claim, citation, formula, unit, code, figure, table and conclusion consistency independently checked.
+    G05  Automatic first-submission repair, bounded persistent failure and restart-safe Resume verified.
+    G06  Fault injection, provider policy, realistic timeouts and concurrent physical call cap verified.
+    G07  Report type, style, page, branch and optional-reference matrix completed offline.
+    G08  Both exports independently inspected, authorized, complete, current and immediately accessible.
+    G09  Concurrency, host resource profile, privacy, security, frontend and student tools verified.
+    G10  Negative controls detect intended defects. No unresolved material preventable failure remains.
+    G11  Performance evidence separated by source. No unexplained material regression in offline comparisons.
+    G12  Full regression and exact-candidate hosted CI passed. Final PR state and pin diff verified.
+    G13  Existing owner, single execution record, immutable pin, time, eligibility and dispatch guard confirmed.
+
+Distinguish three decisions. OFFLINE PREFLIGHT PASSED requires G01–G12. LIVE9F ELIGIBLE requires G01–G13 at dispatch. PRODUCTION READINESS remains a separate decision under the original release gates, including actual larger-report evidence. No decision here authorizes deployment.
+
+If a material check fails, mark HOLD, repair and retest. If a required dependency is inaccessible, document the precise limitation, preserve progress and continue every other independent task. A calendar deadline never converts a missing result to a pass. Do not require the owner to run engineering checks that the session can perform.
+
+12  DISPATCH RULES FOR THE SINGLE EXISTING OWNER ONLY
+
+Every other session stops at the verified handoff and remains offline. Only the designated owner, inside the existing scheduled event, may run the following procedure. The earliest time bound alone never triggers a run. If it has elapsed or its outcome is uncertain, keep the run on hold until the existing owner reconciles it. Never self-authorize a late run.
+
+At dispatch, read the current authoritative handoff and pin. Verify G01–G13, the owner, run ID, due time, CI, tested full SHA, clean detached checkout, runtime policy, quota budget and absence of an earlier submission. Fail closed on a stale handoff, unacknowledged hold, changed candidate, missing evidence, unknown price or conflicting owner.
+
+Use durable single-use coordination already available to the authorized runner. Claim live9f atomically before dispatch. Persist intent before the first external side effect, carry the same durable idempotency identity and reconcile ambiguous acknowledgements with the existing job. Never submit again because a connection dropped, a lease expired or a result is late. If unique dispatch cannot be established, hold and preserve evidence. A local Boolean or a second timer is insufficient.
+
+Run exactly one fresh nine-page Case Study using the existing approved scenario and bounded policy. No preparation calls, no parallel copy, no second full generation and no manual Resume to chase success. Permit ordinary bounded in-job recovery under the same cumulative budget. Observe completion without introducing duplicate work.
+
+Count success only after genuine academic review, closed material findings, correct page count, independent inspection of the actual PDF and DOCX and authorized download. Record elapsed time, per-stage costs, attempt count, recovery events, artifact identities and the final disposition. A valid-looking file or HTTP 200 alone is insufficient.
+
+On failure preserve a private, sanitized reproduction package and return to offline diagnosis. On success preserve the accepted evidence. Larger live cases require academic success here and their own existing or explicit authorization. Never spend live9f on another size. No benchmark restart, merge or deployment.
+
+13  FINAL HANDOFF TO THE OWNER
+
+Lead with the decision, the most consequential remaining issue and the next authorized action. Give the owner a concise summary in this order.
+
+    Offline result             PASS / HOLD with the first unmet gate
+    Candidate                  Full C SHA, final PR head, CI links and verified checkout evidence
+    Fixes                      Reproduced symptom → general repair → named regression → observed outcome
+    Recovery                   Nine case outcomes, three repair paths, Resume and persistent-failure evidence
+    Academic quality           Actual rejected defects, corrected artifacts and unresolved review findings
+    Verification               Suites, skips, security scans, report matrix and student controls
+    Speed and quota            Actual times by size and source, successful calls, physical attempts, live spend
+    Scheduled verification     Owner, pin, time, confirmed status, remaining authorization and any effective hold
+    Limitations                Actual unresolved defects, external dependencies and unmeasured release targets
+    Rollback                   Reference b7f5892 only, preserved artifacts and state compatibility concerns
+
+Include a concise continuation checkpoint with the last verified commit, outstanding case IDs, next safe command, consumed allowance and whether the owner acknowledged the pin. Keep the rollback procedure documented only. Never perform it under this directive.
+
+BEGIN OFFLINE WORK NOW. Start with the role-matching reproducer in section 3A. Repair the root cause, preserve the legitimate mismatch controls and continue through the remaining gates. Do not stop at a plan, an aggregate test count or a superficial export. Conserve the single scheduled opportunity.

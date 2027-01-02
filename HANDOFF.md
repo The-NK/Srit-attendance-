@@ -1,3 +1,82 @@
+# SRIT V15.1 — Safe transfer checkpoint: live9f on HOLD (2027-01-02)
+
+**HOLD live9f. Development is paused.** Do not dispatch, make live calls, create a timer, merge or deploy. GitHub notifications do not authorize work. Resume only on an explicit instruction from the owner (the user).
+
+- Code checkpoint: `5aa1e4eb451d8805916f6a34cbfa5d3a3c34bcee`. The commit that adds this entry changes only `HANDOFF.md` and three inert records. All worker branches were merged into it and no uncommitted work remains.
+- Previous verified candidate: `33496940908a222144961528f4dbd22381151f60`.
+- Preserved: the V15.1 master (`main` at `b7f5892e1afc4c3e4e83b6e31fcb54da88a6c715`, also the rollback reference), recovery and speed work, free-provider safeguards and Pocket Universe. Since `566aa8d` no file was deleted, no existing test was altered, and `render.yaml`, `requirements.txt`, workflows, frontend files, `scripts/live_dispatch_guard.py` and `portal/attempt_ledger.py` are unchanged.
+- Records in `docs/live-verification-v15/accelerated/`: `preflight-transfer-notes.md` (worker reports), `preflight-transfer-evidence.json` (proposed rows and evidence), `preflight-directive.txt` (the governing directive). `preflight-summary.md`, `preflight-matrix.csv`, `preflight-evidence.json`, `preflight-report-matrix.json`, `preflight-flagged-pages.csv` and `preflight-replay-results.json` still describe `3349694`.
+
+## Scheduled live9f
+
+- Timer owner: session `bc-aada8aed-76ca-4523-93e2-8f1bf70798a1`. Only that session may run live9f.
+- Single timer: `sub_dc49899d-142f-474b-98f7-44bdb70fb266`, due about 2027-01-03 08:09:51 UTC. Its prompt still names `00f5142` and defers to the owner's checkpoint. It was left untouched.
+- Latest pin (`scheduled-live-pin.json`, unchanged): revision `33496940908a222144961528f4dbd22381151f60`, supersedes `00f51429acde1e5ac390e9a0532b5f2a19115b66`, `dispatch.state` HOLD, scheduled 2027-01-03 08:10:00 UTC, one submission, 100 attempts, digest `484db31aa1f813b69f219e4978fb0afed40fb1b3f4b30d016419136df7e9a333`.
+- Owner acknowledgement: `live9f-owner-ack.json` (commit `566aa8d21eb211cebea5e0a55b59a3cfa3c23ae4`) covers that pin and runner `23c9909c00a69c147e0df331ddcb89c64cef6327d01f8d0e5fcf22396c6f435d`.
+- Allowance consumed: 0 of 100. No live calls in this round.
+- Coordinate any change through the timer owner. If 08:10 UTC has passed, the owner must reconcile the run; never start late on your own.
+
+## Completed work since 566aa8d
+
+- **Replay:** all 1007 open corpus occurrences have a per-occurrence result (`scripts/replay_open_occurrences.py`, `preflight-open-replay.json`). 184/185 recorded calls replay per stage. `preflight-replay-equivalence.json` maps 5 anchors and 66 gaps to reconstructed or component coverage.
+- **Evidence checks:** `relation_guards` and `edit_guards` refuse reversed causality, population, comparator, uncertainty, direction, negation and date swaps. On a fresh held-out set, 102/120 conflicts were refused with 1/120 false positives. The judge prompt asks for six per-dimension checks. `GUARDS` is `claim-guards-v6`.
+- **Dependency map:** `claim_tracker` checkpoints and signs the claim map, repair and re-review use it, and `claim_export` stamps IDs into PDF and DOCX.
+- **Mutations:** 17/17 required classes and 21/21 extra variants refused (`citation_ranges`, `spelled_units`, `consistency_guards`, `code_recovery`, `code_boundaries`, `cache`).
+- **Code exports:** lost or altered code listings and labels are refused in production.
+- **Report sizes:** strict reconstructed replays for mini 12/17/24 and case study 6/18 (`scripts/replay_sizes.py`), covering the 15 inconclusive AI DOC rows.
+- **Exports:** 16 worked paragraphs bring all 258 Trigonometry sample body pages to at least 85%. `docx_fit` makes 417/417 LibreOffice renders match PDF pagination.
+- **Host:** 4 concurrent generations, a queue of 12, image limits, sibling cancellation, a 1 GiB render disk budget and 35 memory-pressure tests. Highest measured peak about 348 MiB under a 512 MiB cap.
+- **Storage:** Render Free ephemeral storage is accepted by the owner and documented in `preflight-recovery-storage.md`. No paid storage.
+- **Research:** the planner is told when expansion fell back to unscreened sources.
+- **Runner review:** `preflight-runner-review.md` holds a tested patch for the owner's runner.
+
+## Preflight gates
+
+No new gate decision was recorded. The recorded statuses remain those of `3349694`. Worker proposals, pending full regression:
+
+| Gate | Recorded | Proposed | Basis |
+|---|---|---|---|
+| G01, G03, G05, G06 | VERIFIED_OFFLINE | VERIFIED_OFFLINE | 0 unmapped codes; code export check in production; disk loss fails safe |
+| G02 | INCONCLUSIVE | VERIFIED_OFFLINE | Equivalent reconstructed coverage. REPLAY-RECORDED stays BLOCKED_EXTERNAL |
+| **G04** | INCONCLUSIVE | **INCONCLUSIVE** | EVID-MODEL, REVIEW2-05, TOPIC-DETERMINISTIC need a live measurement or explicit owner acceptance |
+| G07 | INCONCLUSIVE | VERIFIED_OFFLINE | 15/15 rows pass strict replay |
+| G08 | FAILED | VERIFIED_OFFLINE | Sample fill fixed; remaining exceptions are fixture pages |
+| G09 | INCONCLUSIVE | VERIFIED_OFFLINE | Enforced host profile and memory-pressure tests |
+| G10 | INCONCLUSIVE | VERIFIED_OFFLINE | REVIEW3-10 (strict table totals) left INCONCLUSIVE as a deliberate rule |
+| G11 | VERIFIED_OFFLINE | needs remeasure | Benchmark not rerun |
+| G12 | VERIFIED_OFFLINE | pending | Full regression and CI on the new code |
+| **G13** | BLOCKED_EXTERNAL | **BLOCKED_EXTERNAL** | Owner must apply the runner patch and record the new hash |
+
+## Test results and CI
+
+- On `5aa1e4e` (Windows, Python 3.12, no credentials): focused groups 52, 49, 255, 164 passed; unittest 179; Node 40; `node --check` clean; first 16 of 35 replays passed; full pytest stopped at 6% with no failures. `git diff --check` reports trailing whitespace only in the embedded diff of `preflight-runner-review.md`.
+- Earlier partial merges: 4086 passed at `9f9e9d6`; a worker reported 4416 passed on its branch at `1af7a1f`.
+- Last completed CI: https://github.com/The-NK/Srit-attendance-/actions/runs/53312607514 passed on `566aa8d`. CI for this checkpoint starts when it is pushed; read it on PR #7.
+
+## Known defects and limits
+
+- Owner runner: a copy in another folder can claim twice; a hold pushed during the wait is ignored; weak CI check; failed runs exit 0; comma-separated keys are not redacted. In-repo live scripts are unguarded.
+- Paraphrased reversals mostly depend on the model judge (7/60 in an earlier held-out set). A judge batch with no checklists is accepted. Live behaviour of the checklist is unknown.
+- No deterministic topic check after research. An "insufficient" expansion fallback still returns rejected sources, now flagged.
+- One known false refusal when two clauses are reordered. Rounded integer currency totals and subset totals are refused.
+- No recorded run replays end to end. Raw captures of live9c-e existed only on the previous VM and were not committed because they hold raw provider payloads.
+- Host limits were enforced on Windows only. No 24-page AI memory run. The disk budget is soft.
+- Microsoft Word was not tested. The 60-120 s target for 17 pages is unverified.
+- Stale notes: BENCH-BASE is fixed in `853beae`, and the 13-page DOCX overflow in the sizes notes is fixed in `1c781a9`.
+
+## Resume instructions
+
+1. Get the owner's explicit go-ahead. Fetch `cursor/srit-recovery-speed-universe-98a1` and confirm `5aa1e4e` is an ancestor.
+2. Read `preflight-directive.txt` and the worker notes. Remove provider credentials from the environment.
+3. In a clean detached worktree of the candidate, run `python -m pytest -q --tb=short tests/`, `python -m unittest discover -s tests -t .`, `node --test tests/*.test.js`, `python scripts/verify_assignment_pdfs.py --cases all OUT`, `python scripts/verify_student_tools.py OUT`.
+4. Run `python scripts/replay_anchors.py --sizes --out replay.json`, `python scripts/preflight_report_matrix.py OUT`, `python scripts/preflight_report_matrix.py OUT2 --recount REPORTS`, `python scripts/check_sample_fill.py`, and `--bench` against `3f0d5c1`. Rerun pip-audit and bandit. After any code change rerun `python scripts/build_failure_inventory.py`.
+5. Confirm CI on the exact candidate tree.
+6. Fold `preflight-transfer-evidence.json` into the matrix, summary and evidence files. Decide G04 with the owner. Do not mark EVID-MODEL verified without live evidence or explicit acceptance.
+7. Ask the timer owner to apply `preflight-runner-review.md` and record the new hash.
+8. Only then update the pin with `compare_and_swap` in `scripts/live_dispatch_guard.py`, keeping guard version 1, in a handoff-only commit. Keep HOLD unless G01-G13 pass.
+
+---
+
 # SRIT V15.1 — Preflight result: live9f on HOLD (2027-01-02)
 
 **HOLD live9f. Do not dispatch and make no live calls.** The preflight of candidate `33496940908a222144961528f4dbd22381151f60` did not pass: G02, G04, G07, G08, G09, G10 and G13 are unmet. `scheduled-live-pin.json` now names this candidate, supersedes `00f5142` and keeps `dispatch.state` at HOLD. Keep the reservation unspent and create no replacement timer.
