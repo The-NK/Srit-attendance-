@@ -227,6 +227,19 @@ _PROPOSED = re.compile(
     r"framework|model|system|mechanism|algorithm))\b",
     re.I,
 )
+# An aim that one paper sets itself is likewise not practice, unless that aim is to survey practice.
+_AIMED = re.compile(
+    r"\b(?:goal|aim|objective|purpose)s?\s+of\s+(?:the|this|our|the\s+present)\s+(?:present\s+|current\s+)?"
+    r"(?:work|paper|article|study|research|investigation|project)\s+(?:is|was|are|were)\s+to\s+(\w+)"
+    r"|\b(?:we|(?:this|the|our)\s+(?:work|paper|article|study|research))\s+aims?(?:ed)?\s+to\s+(\w+)", re.I)
+_SURVEYING = re.compile(r"review|survey|summari[sz]e|describe|overview|map|document|examine|analy[sz]e|"
+                        r"investigate|explore|understand|identify|assess|evaluate|study", re.I)
+
+
+def _aimed(quote):
+    return any(not _SURVEYING.fullmatch(m[1] or m[2]) for m in _AIMED.finditer(quote))
+
+
 _POSSIBLE = re.compile(r"\b(?:could|might|may|potentially|can be (?:used|applied|employed|adopted|implemented|"
                        r"deployed|utili[sz]ed|leveraged)|can (?:help|improve|reduce|achieve|mitigate|enable))\b", re.I)
 _STATED_PRACTICE = re.compile(
@@ -263,7 +276,7 @@ def practice_shift(claim, quote, before=""):
         return ""
     if _STATED_PRACTICE.search(quote) or _PRACTICE.search(quote):
         return ""
-    framed = _PROPOSED.search(quote) or _POSSIBLE.search(quote) or (
+    framed = _PROPOSED.search(quote) or _aimed(quote) or _POSSIBLE.search(quote) or (
         before and _REFERS_BACK.search(quote) and _PROPOSED.search(before))
     return match.group(0).strip(" ,").casefold() if framed else ""
 
