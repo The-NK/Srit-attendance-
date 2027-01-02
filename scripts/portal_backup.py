@@ -43,6 +43,16 @@ def create(destination: Path) -> None:
                 for path in sorted(root.rglob("*")):
                     if path.is_file() and not path.is_symlink():
                         entries[prefix + "/" + path.relative_to(root).as_posix()] = path.read_bytes()
+        # Resumable report checkpoints and recovery ledgers; in-progress temporary files are skipped.
+        jobs = Path(db.get_db_path()).parent / "pdf_jobs"
+        if jobs.is_dir() and not jobs.is_symlink():
+            for path in sorted(jobs.rglob("*")):
+                if path.is_file() and not path.is_symlink() and (
+                        path.suffix == ".json" or path.name == "recovery.ledger"):
+                    try:
+                        entries["pdf_jobs/" + path.relative_to(jobs).as_posix()] = path.read_bytes()
+                    except FileNotFoundError:
+                        pass  # The job finished during the backup.
         manifest = {
             "version": 1,
             "roots": {prefix: str(root.resolve()) for prefix, root in roots.items()},

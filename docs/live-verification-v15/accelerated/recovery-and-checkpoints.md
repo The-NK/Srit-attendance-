@@ -33,7 +33,7 @@ On Render Free this means:
 - A redeploy, or any restart that replaces the container filesystem, loses drafts, checkpoints, the recovery ledger and rendered files together. The student then starts a new draft.
 - The in-memory job registry is lost on every process restart. The client reattaches through the saved checkpoint when it still exists.
 
-No new infrastructure was added. If an operator later mounts a persistent disk at `PORTAL_DATA_DIR`, the same files survive redeploys. `SRIT_PERSISTENT_DISK=1` only declares that fact in job metrics.
+See `durable-storage.md` for the options examined. No new infrastructure was added. If an operator later mounts a persistent disk at `PORTAL_DATA_DIR`, the same files survive redeploys. `SRIT_PERSISTENT_DISK=1` only declares that fact in job metrics.
 
 ## Remaining limits
 
