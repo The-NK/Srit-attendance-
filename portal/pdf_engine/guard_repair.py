@@ -129,10 +129,20 @@ def _infinitive(verb):
 def soften(sentence):
     """Return an overstated conclusion to the strength of the hedged finding behind it."""
     m = claim_guards.CERTAIN.search(sentence)
+    if not m or not claim_guards.certainty(sentence):
+        m = kg.firmness(sentence) or m
     if not m:
         return ""
     word, head, tail = m[0], sentence[:m.start()], sentence[m.end():]
     low = word.casefold()
+    if low.startswith("it is "):
+        return f"{head}{_case(word, 'it is possible that')}{tail}"
+    if low in ("in all cases", "in every case", "without exception"):
+        out = re.sub(r"\s+,", ",", f"{head.rstrip()} {tail.lstrip()}").strip()
+        out = re.sub(r"\s+([.;])", r"\1", out).replace(",,", ",")
+        return out[:1].upper() + out[1:] if head.strip() else ""
+    if low == "always":
+        low = "invariably"
     if low.endswith("certain to"):
         return f"{head}{_case(word, 'may')}{tail}"
     if low.startswith("prov"):
@@ -178,7 +188,13 @@ def fix_caption(caption, proposed):
 
     def fix(m):
         text = m[0]
-        tail = re.match(r"(\w+)\s+(?:measured|observed|recorded|collected|obtained)$", text, re.I)
+        noun = re.match(r"(observations?|measurements?|readings?)\s+\w+\s+(\w+)$", text, re.I)
+        if noun:
+            return f"{_case(text, word)} values {noun[2]}"
+        if re.search(r"\s(?:observations?|measurements?|readings?|recordings?)$", text, re.I) \
+                and not re.match(r"(?:measured|observed|recorded|actual)\s", text, re.I):
+            return _case(text, f"{word} values")
+        tail = re.match(r"(outcomes?|results?|data|values?|readings?)\s+(?:measured|observed|recorded|collected|obtained)$", text, re.I)
         if tail:
             return f"{_case(tail[1], word)} {tail[1].casefold()}"
         noun = re.match(r"(?:measured|observed|recorded|experimental|empirical|actual)\s+(.+)$", text, re.I)
@@ -218,6 +234,9 @@ def fix_edges(data, caption, context):
 
 # ------------------------------------------------------------------ chapter order
 
+_ROMAN_LABEL = re.compile(rf"^(\s*(?:[Cc]hapter|CHAPTER)\s+)({kg._ROMAN})\b")
+_ROMAN_LIST = rf"{kg._ROMAN}(?:\s*(?:,|and|&|or)\s*{kg._ROMAN})*"
+_ANY_ROMAN = re.compile(rf"\b([Cc]hapters?)(\s+)({_ROMAN_LIST})\b")
 _NUMBERED = re.compile(r"^(\s*(?:chapter\s+)?)(\d{1,2})((?:[.):]?\s+|$)(?=\D|$))", re.I)
 _LABEL = re.compile(r"^(\s*chapter\s+)(\d{1,2})\b", re.I)
 _CONTINUED = re.compile(r"\s*\(continued\)\s*$", re.I)
@@ -250,8 +269,27 @@ def _base(title):
     return _CONTINUED.sub("", str(title))
 
 
-def _number(page):
+def _roman_of(page):
+    r = kg.roman_match(page[0])
+    if r:
+        return r[1]
+    m = _ROMAN_LABEL.match(str(page[1] or ""))
+    return m[2] if m else None
+
+
+def _uses_roman(pages):
+    titles = [str(p[0]) for p in pages]
+    if kg.roman_numbered(list(dict.fromkeys(_base(t) for t in titles))):
+        return True
+    labels = {m[2] for p in pages for m in [_ROMAN_LABEL.match(str(p[1] or ""))] if m}
+    return len(labels) >= 2 and not any(_NUMBERED.match(t) for t in titles)
+
+
+def _number(page, roman=False):
     """The chapter number carried by a page's title or by its 'Chapter N' label."""
+    if roman:
+        r = _roman_of(page)
+        return str(kg.roman_value(r)) if r else None
     m = _NUMBERED.match(str(page[0])) or _LABEL.match(str(page[1] or ""))
     return m[2] if m else None
 
@@ -272,12 +310,13 @@ def _renumber(pages, groups):
 
     Returns the pages and the {old: new} chapter numbers.
     """
-    numbers = [int(n) for g in groups for n in [_number(pages[g[0]])] if n]
+    roman = _uses_roman(pages)
+    numbers = [int(n) for g in groups for n in [_number(pages[g[0]], roman)] if n]
     if not numbers:
         return pages, {}
     mapping, count, out = {}, min(numbers), list(pages)
     for g in groups:
-        old = _number(pages[g[0]])
+        old = _number(pages[g[0]], roman)
         new = str(count) if old else None
         if old:
             mapping.setdefault(old, new)
@@ -285,12 +324,20 @@ def _renumber(pages, groups):
         for i in g:
             p = pages[i]
             title, label = str(p[0]), p[1]
-            m = _NUMBERED.match(title)
-            if old and m:
-                title = f"{m[1]}{new}{title[m.end(2):]}"
-            m = _LABEL.match(str(label or ""))
-            if old and m:
-                label = f"{m[1]}{new}{label[m.end(2):]}"
+            if roman:
+                r = kg.roman_match(title)
+                if old and r:
+                    title = f"{r[0]}{kg.roman(int(new))}{title[r[2]:]}"
+                m = _ROMAN_LABEL.match(str(label or ""))
+                if old and m:
+                    label = f"{m[1]}{kg.roman(int(new))}{label[m.end(2):]}"
+            else:
+                m = _NUMBERED.match(title)
+                if old and m:
+                    title = f"{m[1]}{new}{title[m.end(2):]}"
+                m = _LABEL.match(str(label or ""))
+                if old and m:
+                    label = f"{m[1]}{new}{label[m.end(2):]}"
             blocks = []
             for b in p[2]:
                 if b and b[0] == "h" and old:
@@ -303,8 +350,14 @@ def _renumber(pages, groups):
     return out, mapping
 
 
-def _repoint(text, mapping, sections):
+def _repoint(text, mapping, sections, roman=False):
     """Carry chapter and section references in prose to their new numbers."""
+    def numerals(m):
+        if _ELSEWHERE.match(m.string, m.end()):
+            return m[0]
+        return m[1] + m[2] + re.sub(r"[IVX]+", lambda x: kg.roman(int(mapping[str(kg.roman_value(x[0]))]))
+                                    if str(kg.roman_value(x[0])) in mapping else x[0], m[3])
+
     def chapters(m):
         if _ELSEWHERE.match(m.string, m.end()):
             return m[0]
@@ -318,7 +371,7 @@ def _repoint(text, mapping, sections):
             head, _, rest = x[0].partition(".")
             return f"{mapping[head]}.{rest}" if x[0] in sections and head in mapping else x[0]
         return m[1] + re.sub(r"\d{1,2}(?:\.\d{1,2})+", one, m[2])
-    return _ANY_SECTION.sub(subs, _ANY_CHAPTER.sub(chapters, text))
+    return _ANY_SECTION.sub(subs, _ANY_ROMAN.sub(numerals, text) if roman else _ANY_CHAPTER.sub(chapters, text))
 
 
 def _chapters(body):
@@ -340,7 +393,7 @@ def _mark_continuations(pages, groups):
             title, label = str(pages[i][0]), pages[i][1]
             if titled:
                 title = _base(title) + (" (continued)" if k else "")
-            m = _LABEL.match(str(label or ""))
+            m = _LABEL.match(str(label or "")) or _ROMAN_LABEL.match(str(label or ""))
             if m and re.fullmatch(r"\s*(?:/\s*continued)?\s*", label[m.end():], re.I):
                 label = label[:m.end()] + (" / continued" if k else "")
             out[i] = _page(pages[i], title=title, label=label)
@@ -348,7 +401,8 @@ def _mark_continuations(pages, groups):
 
 
 def _misnumbered(pages, groups):
-    nums = [int(n) for g in groups for n in [_number(pages[g[0]])] if n]
+    roman = _uses_roman(pages)
+    nums = [int(n) for g in groups for n in [_number(pages[g[0]], roman)] if n]
     return any(b <= a for a, b in zip(nums, nums[1:]))
 
 
@@ -360,7 +414,8 @@ def reorder(plan):
     chapters = _chapters(body)
     names = [_base(body[c[0]][0]) for c in chapters]
     titles = [kg._title(n) for n in names]
-    nums = [_number(body[c[0]]) for c in chapters]
+    roman = _uses_roman(body)
+    nums = [_number(body[c[0]], roman) for c in chapters]
     intro = next((i for i, t in enumerate(titles) if re.match(r"introduction\b", t, re.I)), None)
     close = next((i for i, t in enumerate(titles) if re.match(r"conclusions?\b", t, re.I)), None)
     order = list(range(len(chapters)))
@@ -380,6 +435,14 @@ def reorder(plan):
             while end and _BACK.match(titles[order[end - 1]]):
                 end -= 1
             order.insert(end, close)
+    for _ in range(2):
+        wrong = kg.misplaced([names[c] for c in order])
+        if not wrong:
+            break
+        i, side, j = wrong
+        moved_c, anchor = order[i], order[j]
+        order.remove(moved_c)
+        order.insert(order.index(anchor) + (side == "close"), moved_c)
     index = [i for c in order for i in chapters[c]]
     groups, at = [], 0
     for c in order:
@@ -416,10 +479,10 @@ def reorder(plan):
         pages, mapping = _renumber(pages, groups)
         # With a repeated number a reference in prose is ambiguous, so it stays as written.
         if distinct and any(o != n for o, n in mapping.items()):
-            pages = [_page(p, blocks=[_retext(b, lambda t: _repoint(t, mapping, sections)) for b in p[2]])
+            pages = [_page(p, blocks=[_retext(b, lambda t: _repoint(t, mapping, sections, roman)) for b in p[2]])
                      for p in pages]
             if abstract:
-                abstract = [_retext(b, lambda t: _repoint(t, mapping, sections)) for b in abstract]
+                abstract = [_retext(b, lambda t: _repoint(t, mapping, sections, roman)) for b in abstract]
     if kg.order_issue({"body": pages}):
         return False
     plan["body"] = pages
@@ -462,7 +525,10 @@ def _figure_numbers(plan):
     return out, n
 
 
-def _repair_sentence(s, category, plan, key):
+def _repair_sentence(s, category, plan, key, analysis=None, known=""):
+    if category == "unsupported claim" and analysis:
+        wrong = kg.spelled_units.mismatch(s, analysis, known)
+        return f"{s[:wrong[0]]}{wrong[2]}{s[wrong[1]:]}" if wrong else ""
     if category == "arithmetic":
         return "" if kg.zero_division(s) else trim_change(s)
     if category == "cross-reference":
@@ -518,7 +584,7 @@ def settle(plan, d, sources, analysis, protected=(), shift=True):
         else:
             text = str(b[1])
             whole = next((s for s in pr.sentences(text) if proof in s), proof)
-            new = _repair_sentence(whole, category, plan, key)
+            new = _repair_sentence(whole, category, plan, key, analysis, f"{d.get('input') or ''} {d.get('notes') or ''} {known}")
             if new and new != whole:
                 group[j] = _set(b, "p", text.replace(whole, new, 1))
                 if not any(k == key and e in new for k, _, _, e in kg.scan(plan, d, analysis, protected, known)):

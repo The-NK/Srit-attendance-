@@ -9,7 +9,7 @@ import re
 from decimal import Decimal, InvalidOperation
 
 from portal.claim_checks import concept_tokens
-from . import claim_guards
+from . import claim_guards, spelled_units
 
 _CITE = re.compile(r"\[\d+(?:\s*,\s*\d+)*\]")
 _N = r"(?:\d{1,2}(?:,\d{2})+,\d{3}|\d+(?:,\d{3})*)(?:\.\d+)?"
@@ -185,10 +185,29 @@ _PEOPLE = re.compile(r"\b(?:participants|respondents|students|households|users|e
                      r"patients|cases|samples|count|number)\b", re.I)
 
 
-def _net(total, cells, tol):
+# Integer amounts in a base currency, and counts, are exact: their sum has no rounding slack.
+_EXACT = re.compile(r"\(\s*(?:in\s+)?(?:[$€£₹]|Rs\.?|INR|USD|EUR|GBP|rupees?|dollars?|euros?|nos\.?|numbers?)\s*\)"
+                    r"|\bin\s+(?:Rs\.?|INR|USD|EUR|GBP|rupees|dollars|euros)\s*$", re.I)
+_BALANCE = re.compile(r"\b(?:income|revenue|receipts?|inflows?|credits?|debits?|assets?|liabilit\w*|expenses?|"
+                      r"expenditure|payments?|profit|surplus|deficit|cash|in|out|gains?|absorbed|released|"
+                      r"broken|formed|input|output|supply|demand|imports?|exports?)\b", re.I)
+
+
+def _signed_split(total, cells, tol):
+    """Whether adding some rows and subtracting the others gives the total."""
+    if len(cells) > 10:
+        return True
+    reach = {Decimal(0)}
+    for c in cells:
+        reach = {r + s * c for r in reach for s in (1, -1)}
+    reach.discard(-sum(cells))  # Subtracting every row is a flipped sign.
+    return any(abs(r - total) <= tol for r in reach)
+
+
+def _net(total, cells, tol, balance=True):
     """Whether the total is the first rows less the rest, or the rest less the first."""
     if total < 0 <= sum(cells):
-        return True
+        return balance or _signed_split(total, cells, tol)
     added = sum(cells)
     return any(abs(abs(2 * sum(cells[:i]) - added) - abs(total)) <= tol for i in range(1, len(cells)))
 
@@ -222,9 +241,13 @@ def total_issue(rows):
         added = sum(c[0] for c in cells)
         tol = sum(_slack(c[1]) for c in cells) + _slack(total[1])
         if all("." not in c[1] for c in [*cells, total]) and not share and not _SCALED.search(name) \
-                and not re.search(r"\(|\bin\s", name):
+                and (not re.search(r"\(|\bin\s", name) or _EXACT.search(name)):
             tol = Decimal(0)
-        if abs(added - total[0]) > tol and _net(total[0], [c[0] for c in cells], tol):
+        balance = any(_BALANCE.search(str(r[0])) for r in body) or not re.search(
+            r"\b(?:costs?|budget|expenditure|expenses?|count|number|quantity|qty|hours|marks|credits|"
+            r"participants|respondents|students|households|samples|items|population|cases|users|employees|"
+            r"staff|workers|area|volume|mass|weight)\b", name, re.I)
+        if abs(added - total[0]) > tol and _net(total[0], [c[0] for c in cells], tol, balance):
             continue  # A balance: receipts less payments.
         if total[0] < added and (_OVERLAP.search(str(head[0])) or _PEOPLE.search(name)):
             continue  # One respondent may fall in several rows.
@@ -256,7 +279,18 @@ _OBSERVED_CAPTION = re.compile(
     r"\b(?:experimentally|empirically|field)[- ](?:measured|observed|recorded|obtained|determined|verified|"
     r"validated)\b|\b(?:measured|observed|recorded|experimental|empirical|actual)\s+(?:outcomes?|results?|"
     r"values?|data|readings?|measurements?|observations?|performance|findings|response)\b"
-    r"|\b(?:outcomes?|results?|data|values?|readings?)\s+(?:measured|observed|recorded|collected|obtained)\b", re.I)
+    r"|\b(?:outcomes?|results?|data|values?|readings?)\s+(?:measured|observed|recorded|collected|obtained)\b"
+    r"|\b(?:field|site|on-?site|in[- ]situ|laboratory|lab|survey|trial|experimental|empirical|our|my)\s+"
+    r"(?:observations?|measurements?|readings?|survey results?|test results?|findings|recordings?)\b"
+    r"|\b(?:observations?|measurements?|readings?)\s+(?:taken|made|gathered|collected|recorded|obtained)\s+"
+    r"(?:in|at|on|during|from|by)\b", re.I)
+_STRONG_CAPTION = re.compile(r"\b(?:experimentally|empirically|field)[- ](?:measured|observed|recorded|obtained|"
+                             r"determined|verified|validated)\b|\b(?:field|on-?site|in[- ]situ|laboratory)\s+"
+                             r"(?:observations?|measurements?|readings?|test results?)\b", re.I)
+# "in the design" locates a measurement; it does not qualify it.
+_LOCATED = re.compile(r"\b(?:in|of|for|from|on|across|within|under|at|through)\s+(?:(?:the|this|a|an|our|each)\s+)?"
+                      r"(?:[\w-]+\s+){0,2}?(?:design|process|model|scheme)s?\b"
+                      r"(?!\s+(?:of|for)\s+(?:collect|measur|record|observ))", re.I)
 _NOT_OBSERVED = re.compile(
     r"\b(?:propos\w*|plan\w*|expect\w*|intend\w*|anticipat\w*|would|will|to be|for collecting|collecting|"
     r"workflow|procedure|protocol|process|pipeline|method\w*|steps?|stages?|framework|design|schem\w*|"
@@ -286,11 +320,20 @@ _HANDLING = re.compile(r"\b(?:sensors?|controllers?|feedback|set[ -]?points?|gat
 
 def observed_caption(caption, kind=""):
     m = _OBSERVED_CAPTION.search(caption)
-    if m and kind and not _CHART.search(str(kind)) and (
+    lead = _STRONG_CAPTION.match(re.sub(r"^\s*(?:the\s+)?", "", caption, flags=re.I))
+    if m and kind and not _CHART.search(str(kind)) and not (lead and not _HANDLING.search(caption)) and (
             re.search(r"data|values?|readings?|measurements?|observations?|response", m[0], re.I)
             or (_HANDLING.search(caption) and not re.search(r"ally", m[0], re.I))):
         return ""  # A diagram of how a system handles its own readings.
-    return m[0] if m and not _CITE.search(caption) and not _NOT_OBSERVED.search(caption) else ""
+    if not m or _CITE.search(caption):
+        return ""
+    rest = caption
+    strong = _STRONG_CAPTION.search(caption)
+    if strong and not (kind and not _CHART.search(str(kind)) and _HANDLING.search(caption)):
+        # "Experimentally recorded runoff in the design": the design is where it was recorded.
+        rest = caption[:strong.end()] + _LOCATED.sub(" ", caption[strong.end():])
+        m = strong
+    return "" if _NOT_OBSERVED.search(rest) else m[0]
 
 
 # ------------------------------------------------------------------ student data
@@ -397,12 +440,43 @@ def _stems(text):
     return {t[:5] for t in concept_tokens(text) if len(t) >= 4 and not t.isdigit()}
 
 
+FIRM = re.compile(r"\b(?:clearly|obviously|evidently|plainly|always|invariably|inevitably|undeniably|"
+                  r"incontrovertibly|unambiguously|surely|assuredly|necessarily|in all cases|in every case|"
+                  r"without exception|it is (?:clear|evident|obvious|certain) that)\b", re.I)
+_FIRM_SOURCE = re.compile(r"\b(?:clearly|obviously|evidently|always|invariably|inevitabl\w*|necessar\w*|"
+                          r"consistent\w*|every|all|each|regardless|whenever|in all cases|without exception|"
+                          r"demonstrat\w*|confirm\w*|establish\w*)\b", re.I)
+_MANNER = re.compile(r"\b(?:see|seen|sees|show|shows|shown|defin\w*|stat\w*|mark\w*|label\w*|communicat\w*|"
+                     r"explain\w*|describ\w*|outlin\w*|identif\w*|distinguish\w*|separat\w*|delineat\w*|"
+                     r"specif\w*|articulat\w*|present\w*|express\w*|visib\w*|read\w*|writ\w*|speak\w*|"
+                     r"understand|understood|illustrat\w*|depict\w*|display\w*|document\w*|on|off|available|"
+                     r"connected|active|open|closed)\b", re.I)
+
+
+def firmness(sentence):
+    """The match for an adverb of certainty or universality in a conclusion."""
+    if claim_guards.DOUBT.search(sentence) or claim_guards.HEDGE.search(sentence.casefold()) \
+            or re.search(r"\b(?:almost|nearly|virtually|usually|often|sometimes|can|could|may|might)\b",
+                         sentence, re.I):
+        return None
+    for m in FIRM.finditer(sentence):
+        near = " ".join(sentence[:m.start()].split()[-1:] + sentence[m.end():].split()[:1])
+        if m[0].casefold() in ("clearly", "plainly", "unambiguously", "always") and _MANNER.search(near):
+            continue
+        if re.search(r"\b(?:to|as|so|more|most|less|very|be)\s+$", sentence[:m.start()], re.I):
+            continue
+        return m
+    return None
+
+
 def overstated(sentence, body):
     """A certain conclusion whose only support in the body is hedged."""
     word = claim_guards.certainty(sentence)
+    firm = None if word else firmness(sentence)
+    word = word or (firm[0].casefold() if firm else "")
     if not word or _CITE.search(sentence):
         return ""
-    mine = _stems(claim_guards.CERTAIN.sub(" ", sentence))
+    mine = _stems(FIRM.sub(" ", claim_guards.CERTAIN.sub(" ", sentence)))
     if len(mine) < 4:
         return ""
     hedged = ""
@@ -411,6 +485,9 @@ def overstated(sentence, body):
         if len(shared) < 4 or len(shared) < 0.6 * len(mine):
             continue
         if not claim_guards.HEDGE.search(other) or claim_guards.certainty(other):
+            return ""
+        if firm and (_FIRM_SOURCE.search(other) or not re.search(
+                r"\b(?:may|might|could|possibly|perhaps|likely|hypothesi[sz]\w*)\b", other)):
             return ""
         hedged = hedged or other
     if not hedged:
@@ -423,6 +500,75 @@ def _title(name):
     return re.sub(r"^\s*(?:(?:chapter\s+)?(?:\d+|[IVXLC]+)(?:[.):\-–]\s*|\s+))?", "", str(name), flags=re.I).strip()
 
 
+_ROMAN = r"(?=[IVX])X{0,3}(?:IX|IV|V?I{0,3})"
+ROMAN = re.compile(rf"^(\s*(?:[Cc]hapter|CHAPTER)\s+)({_ROMAN})((?:[.):\-–]?\s+|\s*[-–:]\s*)(?=\S))"
+                   rf"|^(\s*)({_ROMAN})([.)]\s+)(?=[A-Z])")
+
+
+def roman_value(text):
+    vals = [{"I": 1, "V": 5, "X": 10}[c] for c in text]
+    return sum(-v if i + 1 < len(vals) and v < vals[i + 1] else v for i, v in enumerate(vals))
+
+
+def roman(n):
+    out = ""
+    for v, s in ((10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")):
+        while n >= v:
+            out, n = out + s, n - v
+    return out
+
+
+def roman_match(title):
+    """(prefix, numeral, end of numeral) for a roman-numbered chapter title."""
+    m = ROMAN.match(str(title))
+    if not m:
+        return None
+    k = 2 if m[2] else 5
+    return m[k - 1], m[k], m.end(k)
+
+
+def roman_numbered(titles):
+    """Whether the chapters use roman numbering throughout."""
+    found = [roman_match(t) for t in titles]
+    hits = [f for f in found if f]
+    if len(hits) < 2 or any(re.match(r"\s*(?:chapter\s+)?\d{1,2}[.):]?\s+\D", str(t), re.I) for t in titles):
+        return False
+    if any(f[0].strip() for f in hits) or any(len(f[1]) > 1 for f in hits):
+        return True
+    # "V. Raman" and "I. Newton" are initials; "I." and "V." alone number chapters only in sequence.
+    return [f[1] for f in hits] == ["I", "V"] and len(titles) >= 5
+
+
+# Chapters that belong between an introduction and a conclusion.
+_CORE = re.compile(r"(?:literature (?:review|survey)|review of (?:the )?literature|related work|"
+                   r"(?:research )?method(?:s|ology)?|materials and methods|results?(?: and (?:discussions?|"
+                   r"analysis))?|(?:data )?analysis(?: and (?:discussion|interpretation))?|discussions?|"
+                   r"findings|implementation|experimental (?:setup|results|design)|system design|"
+                   r"operation and analysis|case study(?: overview)?|theoretical (?:background|framework)|"
+                   r"background|problem statement|testing(?: and results)?|evaluation)", re.I)
+_INTRO = re.compile(r"introduction", re.I)
+_CLOSE = re.compile(r"conclusions?(?:\s*(?:and|&)\s*(?:future (?:work|scope)|recommendations?|outlook))?", re.I)
+
+
+def _plain_title(name):
+    return re.sub(r"\s*\(continued\)\s*$", "", _title(name), flags=re.I).strip(" .:")
+
+
+def misplaced(titles):
+    """(index, 'intro'|'close', index of the core chapter) for an unnumbered misplaced end chapter."""
+    plain = [_plain_title(t) for t in titles]
+    core = [i for i, t in enumerate(plain) if _CORE.fullmatch(t)]
+    if not core:
+        return None
+    intro = [i for i, t in enumerate(plain) if re.match(r"introduction\b", t, re.I)]
+    close = [i for i, t in enumerate(plain) if re.match(r"conclusions?\b", t, re.I)]
+    if len(intro) == 1 and _INTRO.fullmatch(plain[intro[0]]) and core[0] < intro[0]:
+        return intro[0], "intro", core[0]
+    if len(close) == 1 and _CLOSE.fullmatch(plain[close[0]]) and core[-1] > close[0]:
+        return close[0], "close", core[-1]
+    return None
+
+
 def order_issue(plan):
     """(group, message) when the conclusion precedes the introduction or numbering runs backwards."""
     chapters = []
@@ -430,6 +576,11 @@ def order_issue(plan):
         name = str(page[0]) if isinstance(page, (list, tuple)) and page else ""
         if name and (not chapters or chapters[-1][1] != name):
             chapters.append((g, name))
+    whole = []
+    for g, name in chapters:
+        base = re.sub(r"\s*\(continued\)\s*$", "", name, flags=re.I)
+        if not whole or whole[-1][1] != base:
+            whole.append((g, base))
     intro = next((i for i, (_, n) in enumerate(chapters) if re.match(r"introduction\b", _title(n), re.I)), None)
     close = next((i for i, (_, n) in enumerate(chapters) if re.match(r"conclusions?\b", _title(n), re.I)), None)
     if intro is not None and close is not None and close < intro:
@@ -443,6 +594,20 @@ def order_issue(plan):
         if last is not None and n < last:
             return g, f'Chapter "{name}" follows chapter {last}.'
         last = n
+    if roman_numbered([n for _, n in whole]):
+        last = None
+        for g, name in whole:
+            r = roman_match(name)
+            if not r:
+                continue
+            n = roman_value(r[1])
+            if last is not None and n < last:
+                return g, f'Chapter "{name}" follows chapter {roman(last)}.'
+            last = n
+    wrong = misplaced([n for _, n in whole])
+    if wrong:
+        i, side, j = wrong
+        return whole[i][0], f'"{whole[i][1]}" comes {"after" if side == "intro" else "before"} "{whole[j][1]}".'
     return None
 
 
@@ -504,6 +669,9 @@ def scan(plan, d, analysis=None, protected=(), known=""):
                     elif g:
                         closing.append((key, s))
                     found = [("arithmetic", zero_division(s) or change_issue(s))]
+                    if analysis:
+                        wrong = spelled_units.mismatch(s, analysis, f"{request} {known}")
+                        found.append(("unsupported claim", wrong[3] if wrong else ""))
                     if numbered:
                         found.append(("cross-reference", dangling_figure(s, figures, notes)))
                     found.append(("unsupported claim", invented_student_figure(
