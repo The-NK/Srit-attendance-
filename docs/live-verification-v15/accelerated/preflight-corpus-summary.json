@@ -1,0 +1,987 @@
+{
+ "schema": 1,
+ "columns": [
+  "occurrence_id",
+  "layer",
+  "family",
+  "anchor",
+  "primary",
+  "source",
+  "locator",
+  "revision",
+  "scope",
+  "kind",
+  "outcome",
+  "category",
+  "status",
+  "elapsed",
+  "tags",
+  "dedup_group",
+  "duplicate_of",
+  "same_attempt_as",
+  "fixture_ref",
+  "replayable",
+  "replay_boundary",
+  "missing_context",
+  "component",
+  "reconstructed_integration",
+  "recorded_full_flow",
+  "fresh_live",
+  "component_check"
+ ],
+ "captures": [
+  "live9c",
+  "live9d",
+  "live9e"
+ ],
+ "definitions": {
+  "raw": "Number of indexed occurrences. Every occurrence keeps its own row, including duplicates.",
+  "deduplicated": "Number of distinct dedup_group values in the counted set. Failures and blocking findings use the builder's key: (origin, case, message) for failures and (category, message, evidence) for findings. Other rows group identical content of the same scope.",
+  "duplicate_of": "First row of the same layer with the same dedup_group. Fixture rows never mark raw rows as duplicates.",
+  "fixture_ref": "Fixture row with the same dedup_group, when one exists.",
+  "same_attempt_as": "First row recording the same run and case. The builder keys failures.json by file path, so one failed attempt can appear as two distinct corpus failures.",
+  "replayable": "The recorded inputs are enough to re-execute the named replay_boundary offline. This is often a component boundary and does not imply a full-flow replay.",
+  "missing_context": "Rows that cannot be replayed at any boundary because required context is unavailable. Equals raw minus replayable. Each row lists what is unavailable.",
+  "partial_context": "Replayable rows that still lack some wider context, such as the original provider trace.",
+  "control": "A recorded success at the row's own scope. A control inside a failed run is not a successful report.",
+  "disputed": "The run exported a report, but an independent check recorded academic defects.",
+  "response_returned": "A model returned output. Whether the pipeline accepted it is not recorded.",
+  "elapsed": "Recorded seconds, or null when not recorded.",
+  "component": "Result of running the existing test's check on this row while indexing. VIA_FIXTURE_* means the existing test exercises identical content through fixture_ref. NOT_RUN means no existing test covers it.",
+  "reconstructed_integration": "Supplied through anchor results only.",
+  "recorded_full_flow": "Supplied through anchor results only.",
+  "fresh_live": "Supplied through anchor results only. Historical outcomes stay in `outcome`.",
+  "builder_scope": "Raw failures and blocking findings from the sources the corpus builder reads. live9e is included here when captured, although the committed corpus predates it.",
+  "long_wait_721s": "Recorded elapsed time of at least 721 seconds."
+ },
+ "excluded_sources": {
+  "key-inventory*": "credential inventory",
+  "*-usage.json": "per-key usage counters",
+  "run.log": "free-text log of attempts already indexed",
+  "error.txt, summary.json, metrics.json inside run folders": "copies of the attempt outcome",
+  "execution-ledger.json": "derived from the same attempts; used only to look up revisions",
+  "custom.json, benchmark/*": "input case definitions",
+  "revision files, artifact-manifest.json, scheduled-live-pin.json, openrouter-free-catalog.json": "metadata",
+  "docs/v10-pages.csv": "layout measurements without outcomes",
+  "drafts, exports, images, runner scripts": "artifacts of indexed attempts or tooling",
+  "checkpoint outputs other than unresolved reviews": "indexed as one row per checkpoint",
+  "markdown narratives": "only the curated timing and defect records listed in the indexer are included"
+ },
+ "earlier_record": {
+  "failures": 326,
+  "findings": 550,
+  "source": "docs/live-verification-v15/accelerated/systemic-reliability.md",
+  "note": "Historical reference only. Not a target and not a passing result."
+ },
+ "total": {
+  "raw": 8964,
+  "deduplicated": 7062,
+  "replayable": 3184,
+  "missing_context": 5780,
+  "partial_context": 3125
+ },
+ "by_layer": {
+  "archive": {
+   "raw": 7178,
+   "deduplicated": 6235,
+   "replayable": 1616,
+   "missing_context": 5562,
+   "partial_context": 1616
+  },
+  "capture": {
+   "raw": 854,
+   "deduplicated": 815,
+   "replayable": 636,
+   "missing_context": 218,
+   "partial_context": 587
+  },
+  "fixture": {
+   "raw": 932,
+   "deduplicated": 932,
+   "replayable": 932,
+   "missing_context": 0,
+   "partial_context": 922
+  }
+ },
+ "by_kind": {
+  "advisory": {
+   "raw": 87,
+   "deduplicated": 64,
+   "replayable": 43,
+   "missing_context": 44,
+   "partial_context": 43
+  },
+  "artifact": {
+   "raw": 21,
+   "deduplicated": 21,
+   "replayable": 21,
+   "missing_context": 0,
+   "partial_context": 21
+  },
+  "control": {
+   "raw": 1346,
+   "deduplicated": 1167,
+   "replayable": 634,
+   "missing_context": 712,
+   "partial_context": 616
+  },
+  "disputed": {
+   "raw": 4,
+   "deduplicated": 2,
+   "replayable": 3,
+   "missing_context": 1,
+   "partial_context": 3
+  },
+  "failure": {
+   "raw": 1109,
+   "deduplicated": 590,
+   "replayable": 992,
+   "missing_context": 117,
+   "partial_context": 965
+  },
+  "finding": {
+   "raw": 2170,
+   "deduplicated": 1199,
+   "replayable": 1314,
+   "missing_context": 856,
+   "partial_context": 1300
+  },
+  "replay": {
+   "raw": 2,
+   "deduplicated": 2,
+   "replayable": 0,
+   "missing_context": 2,
+   "partial_context": 0
+  },
+  "reported": {
+   "raw": 1,
+   "deduplicated": 1,
+   "replayable": 0,
+   "missing_context": 1,
+   "partial_context": 0
+  },
+  "response": {
+   "raw": 4221,
+   "deduplicated": 4013,
+   "replayable": 175,
+   "missing_context": 4046,
+   "partial_context": 175
+  },
+  "sequence": {
+   "raw": 2,
+   "deduplicated": 2,
+   "replayable": 2,
+   "missing_context": 0,
+   "partial_context": 2
+  },
+  "skipped": {
+   "raw": 1,
+   "deduplicated": 1,
+   "replayable": 0,
+   "missing_context": 1,
+   "partial_context": 0
+  }
+ },
+ "by_family": {
+  "attempts": {
+   "raw": 306,
+   "deduplicated": 306,
+   "replayable": 306,
+   "missing_context": 0,
+   "partial_context": 306
+  },
+  "capture_analysis": {
+   "raw": 1,
+   "deduplicated": 1,
+   "replayable": 1,
+   "missing_context": 0,
+   "partial_context": 0
+  },
+  "capture_checks": {
+   "raw": 374,
+   "deduplicated": 339,
+   "replayable": 374,
+   "missing_context": 0,
+   "partial_context": 374
+  },
+  "capture_code_variants": {
+   "raw": 9,
+   "deduplicated": 9,
+   "replayable": 9,
+   "missing_context": 0,
+   "partial_context": 0
+  },
+  "capture_failure_files": {
+   "raw": 2,
+   "deduplicated": 2,
+   "replayable": 2,
+   "missing_context": 0,
+   "partial_context": 2
+  },
+  "capture_findings": {
+   "raw": 32,
+   "deduplicated": 32,
+   "replayable": 30,
+   "missing_context": 2,
+   "partial_context": 30
+  },
+  "capture_logical": {
+   "raw": 185,
+   "deduplicated": 185,
+   "replayable": 184,
+   "missing_context": 1,
+   "partial_context": 175
+  },
+  "capture_plan": {
+   "raw": 1,
+   "deduplicated": 1,
+   "replayable": 1,
+   "missing_context": 0,
+   "partial_context": 1
+  },
+  "capture_response_findings": {
+   "raw": 2,
+   "deduplicated": 2,
+   "replayable": 2,
+   "missing_context": 0,
+   "partial_context": 2
+  },
+  "capture_rounds": {
+   "raw": 30,
+   "deduplicated": 30,
+   "replayable": 30,
+   "missing_context": 0,
+   "partial_context": 0
+  },
+  "capture_run": {
+   "raw": 3,
+   "deduplicated": 3,
+   "replayable": 3,
+   "missing_context": 0,
+   "partial_context": 3
+  },
+  "capture_transport": {
+   "raw": 215,
+   "deduplicated": 215,
+   "replayable": 0,
+   "missing_context": 215,
+   "partial_context": 0
+  },
+  "checkpoint_findings": {
+   "raw": 64,
+   "deduplicated": 47,
+   "replayable": 61,
+   "missing_context": 3,
+   "partial_context": 61
+  },
+  "checkpoint_restore": {
+   "raw": 16,
+   "deduplicated": 16,
+   "replayable": 0,
+   "missing_context": 16,
+   "partial_context": 0
+  },
+  "checkpoints": {
+   "raw": 21,
+   "deduplicated": 21,
+   "replayable": 21,
+   "missing_context": 0,
+   "partial_context": 21
+  },
+  "draft_audit": {
+   "raw": 22,
+   "deduplicated": 22,
+   "replayable": 0,
+   "missing_context": 22,
+   "partial_context": 0
+  },
+  "export_reaudit": {
+   "raw": 63,
+   "deduplicated": 41,
+   "replayable": 0,
+   "missing_context": 63,
+   "partial_context": 0
+  },
+  "export_screens": {
+   "raw": 622,
+   "deduplicated": 384,
+   "replayable": 0,
+   "missing_context": 622,
+   "partial_context": 0
+  },
+  "failure_files": {
+   "raw": 146,
+   "deduplicated": 146,
+   "replayable": 146,
+   "missing_context": 0,
+   "partial_context": 146
+  },
+  "fill_matrix": {
+   "raw": 84,
+   "deduplicated": 84,
+   "replayable": 0,
+   "missing_context": 84,
+   "partial_context": 0
+  },
+  "fixture_analysis": {
+   "raw": 1,
+   "deduplicated": 1,
+   "replayable": 1,
+   "missing_context": 0,
+   "partial_context": 0
+  },
+  "fixture_code_case": {
+   "raw": 1,
+   "deduplicated": 1,
+   "replayable": 1,
+   "missing_context": 0,
+   "partial_context": 1
+  },
+  "fixture_code_variant": {
+   "raw": 9,
+   "deduplicated": 9,
+   "replayable": 9,
+   "missing_context": 0,
+   "partial_context": 0
+  },
+  "fixture_failure": {
+   "raw": 326,
+   "deduplicated": 326,
+   "replayable": 326,
+   "missing_context": 0,
+   "partial_context": 326
+  },
+  "fixture_finding": {
+   "raw": 550,
+   "deduplicated": 550,
+   "replayable": 550,
+   "missing_context": 0,
+   "partial_context": 550
+  },
+  "fixture_plan": {
+   "raw": 1,
+   "deduplicated": 1,
+   "replayable": 1,
+   "missing_context": 0,
+   "partial_context": 1
+  },
+  "fixture_review_round": {
+   "raw": 30,
+   "deduplicated": 30,
+   "replayable": 30,
+   "missing_context": 0,
+   "partial_context": 30
+  },
+  "fixture_review_sequence": {
+   "raw": 2,
+   "deduplicated": 2,
+   "replayable": 2,
+   "missing_context": 0,
+   "partial_context": 2
+  },
+  "fixture_round_finding": {
+   "raw": 12,
+   "deduplicated": 12,
+   "replayable": 12,
+   "missing_context": 0,
+   "partial_context": 12
+  },
+  "invalid_responses": {
+   "raw": 111,
+   "deduplicated": 111,
+   "replayable": 111,
+   "missing_context": 0,
+   "partial_context": 111
+  },
+  "live_metrics": {
+   "raw": 4,
+   "deduplicated": 4,
+   "replayable": 2,
+   "missing_context": 2,
+   "partial_context": 2
+  },
+  "live_review_evidence": {
+   "raw": 6,
+   "deduplicated": 6,
+   "replayable": 0,
+   "missing_context": 6,
+   "partial_context": 0
+  },
+  "live_status_counts": {
+   "raw": 349,
+   "deduplicated": 349,
+   "replayable": 0,
+   "missing_context": 349,
+   "partial_context": 0
+  },
+  "model_probes": {
+   "raw": 14,
+   "deduplicated": 14,
+   "replayable": 0,
+   "missing_context": 14,
+   "partial_context": 0
+  },
+  "model_responses": {
+   "raw": 4046,
+   "deduplicated": 3838,
+   "replayable": 0,
+   "missing_context": 4046,
+   "partial_context": 0
+  },
+  "narrative": {
+   "raw": 18,
+   "deduplicated": 18,
+   "replayable": 5,
+   "missing_context": 13,
+   "partial_context": 5
+  },
+  "offline_replays": {
+   "raw": 2,
+   "deduplicated": 2,
+   "replayable": 0,
+   "missing_context": 2,
+   "partial_context": 0
+  },
+  "pause_records": {
+   "raw": 11,
+   "deduplicated": 11,
+   "replayable": 1,
+   "missing_context": 10,
+   "partial_context": 1
+  },
+  "pre_v15": {
+   "raw": 21,
+   "deduplicated": 21,
+   "replayable": 7,
+   "missing_context": 14,
+   "partial_context": 7
+  },
+  "regression_checks": {
+   "raw": 54,
+   "deduplicated": 54,
+   "replayable": 0,
+   "missing_context": 54,
+   "partial_context": 0
+  },
+  "rerenders": {
+   "raw": 12,
+   "deduplicated": 12,
+   "replayable": 0,
+   "missing_context": 12,
+   "partial_context": 0
+  },
+  "response_findings": {
+   "raw": 637,
+   "deduplicated": 503,
+   "replayable": 598,
+   "missing_context": 39,
+   "partial_context": 598
+  },
+  "responses": {
+   "raw": 306,
+   "deduplicated": 306,
+   "replayable": 306,
+   "missing_context": 0,
+   "partial_context": 306
+  },
+  "run_audits": {
+   "raw": 39,
+   "deduplicated": 39,
+   "replayable": 9,
+   "missing_context": 30,
+   "partial_context": 9
+  },
+  "sparse_pages": {
+   "raw": 43,
+   "deduplicated": 43,
+   "replayable": 43,
+   "missing_context": 0,
+   "partial_context": 43
+  },
+  "student_tools": {
+   "raw": 10,
+   "deduplicated": 10,
+   "replayable": 0,
+   "missing_context": 10,
+   "partial_context": 0
+  },
+  "unsupported_quantities": {
+   "raw": 151,
+   "deduplicated": 145,
+   "replayable": 0,
+   "missing_context": 151,
+   "partial_context": 0
+  }
+ },
+ "by_layer_kind": {
+  "archive": {
+   "advisory": {
+    "raw": 85,
+    "deduplicated": 62,
+    "replayable": 43,
+    "missing_context": 42,
+    "partial_context": 43
+   },
+   "artifact": {
+    "raw": 21,
+    "deduplicated": 21,
+    "replayable": 21,
+    "missing_context": 0,
+    "partial_context": 21
+   },
+   "control": {
+    "raw": 781,
+    "deduplicated": 654,
+    "replayable": 254,
+    "missing_context": 527,
+    "partial_context": 254
+   },
+   "disputed": {
+    "raw": 1,
+    "deduplicated": 1,
+    "replayable": 0,
+    "missing_context": 1,
+    "partial_context": 0
+   },
+   "failure": {
+    "raw": 720,
+    "deduplicated": 540,
+    "replayable": 634,
+    "missing_context": 86,
+    "partial_context": 634
+   },
+   "finding": {
+    "raw": 1520,
+    "deduplicated": 1115,
+    "replayable": 664,
+    "missing_context": 856,
+    "partial_context": 664
+   },
+   "replay": {
+    "raw": 2,
+    "deduplicated": 2,
+    "replayable": 0,
+    "missing_context": 2,
+    "partial_context": 0
+   },
+   "reported": {
+    "raw": 1,
+    "deduplicated": 1,
+    "replayable": 0,
+    "missing_context": 1,
+    "partial_context": 0
+   },
+   "response": {
+    "raw": 4046,
+    "deduplicated": 3838,
+    "replayable": 0,
+    "missing_context": 4046,
+    "partial_context": 0
+   },
+   "skipped": {
+    "raw": 1,
+    "deduplicated": 1,
+    "replayable": 0,
+    "missing_context": 1,
+    "partial_context": 0
+   }
+  },
+  "capture": {
+   "advisory": {
+    "raw": 2,
+    "deduplicated": 2,
+    "replayable": 0,
+    "missing_context": 2,
+    "partial_context": 0
+   },
+   "control": {
+    "raw": 547,
+    "deduplicated": 513,
+    "replayable": 362,
+    "missing_context": 185,
+    "partial_context": 344
+   },
+   "disputed": {
+    "raw": 2,
+    "deduplicated": 2,
+    "replayable": 2,
+    "missing_context": 0,
+    "partial_context": 2
+   },
+   "failure": {
+    "raw": 53,
+    "deduplicated": 51,
+    "replayable": 22,
+    "missing_context": 31,
+    "partial_context": 4
+   },
+   "finding": {
+    "raw": 75,
+    "deduplicated": 72,
+    "replayable": 75,
+    "missing_context": 0,
+    "partial_context": 62
+   },
+   "response": {
+    "raw": 175,
+    "deduplicated": 175,
+    "replayable": 175,
+    "missing_context": 0,
+    "partial_context": 175
+   }
+  },
+  "fixture": {
+   "control": {
+    "raw": 18,
+    "deduplicated": 18,
+    "replayable": 18,
+    "missing_context": 0,
+    "partial_context": 18
+   },
+   "disputed": {
+    "raw": 1,
+    "deduplicated": 1,
+    "replayable": 1,
+    "missing_context": 0,
+    "partial_context": 1
+   },
+   "failure": {
+    "raw": 336,
+    "deduplicated": 336,
+    "replayable": 336,
+    "missing_context": 0,
+    "partial_context": 327
+   },
+   "finding": {
+    "raw": 575,
+    "deduplicated": 575,
+    "replayable": 575,
+    "missing_context": 0,
+    "partial_context": 574
+   },
+   "sequence": {
+    "raw": 2,
+    "deduplicated": 2,
+    "replayable": 2,
+    "missing_context": 0,
+    "partial_context": 2
+   }
+  }
+ },
+ "builder_scope": {
+  "by_kind": {
+   "failure": {
+    "raw": 506,
+    "deduplicated": 327,
+    "replayable": 506,
+    "missing_context": 0,
+    "partial_context": 506
+   },
+   "finding": {
+    "raw": 689,
+    "deduplicated": 550,
+    "replayable": 689,
+    "missing_context": 0,
+    "partial_context": 689
+   }
+  },
+  "distinct_failed_attempts": 185,
+  "fixture_entries": 876,
+  "fixture_entries_traced": 876,
+  "untraced_by_anchor": {}
+ },
+ "outcomes": {
+  "accepted": 344,
+  "advisory_raised": 87,
+  "completed_with_stand_in": 2,
+  "defect_raised": 2170,
+  "exported_with_defects": 4,
+  "failed": 971,
+  "not_run": 1,
+  "outcome_unrecorded": 1,
+  "passed": 737,
+  "recorded": 2,
+  "rejected": 138,
+  "response_returned": 4221,
+  "saved": 21,
+  "succeeded": 265
+ },
+ "replay_boundaries": {
+  "checkpoint-restore": 21,
+  "code-recovery": 18,
+  "finding-ledger": 1241,
+  "finding-ledger-sequence": 74,
+  "json-validation": 111,
+  "none": 5780,
+  "offline-fixture-render": 43,
+  "plan-integrity-checks": 1,
+  "plan-validation": 2,
+  "planning-with-stand-in": 1,
+  "recorded-call-replay": 561,
+  "recovery-classification": 851,
+  "saved-plan-checks": 5,
+  "saved-plan-provenance": 255
+ },
+ "missing_context_reasons": {
+  "acceptance-verdict": 4221,
+  "block-content": 22,
+  "cited-sources": 1267,
+  "draft-input": 1,
+  "draft-state-at-failure": 860,
+  "error-message": 1,
+  "evidence-contract": 151,
+  "finding-text": 22,
+  "full-evidence-contract": 1,
+  "full-plan": 151,
+  "full-prompt": 4046,
+  "historical-checkout": 150,
+  "historical-screen-code": 689,
+  "live-judge": 374,
+  "live-provider": 253,
+  "live-repair-model": 1,
+  "machine-readable-record": 13,
+  "minor-findings": 44,
+  "model-output": 1,
+  "no-offline-check-for-nonblocking-finding": 44,
+  "originating-run": 21,
+  "per-call-record": 349,
+  "private-capture": 2,
+  "private-review-capture": 8,
+  "provider-trace": 1114,
+  "recorded-inputs": 36,
+  "request-body": 215,
+  "request-payload": 4157,
+  "revision": 504,
+  "signing-secret": 37,
+  "surrounding-sections": 1241
+ },
+ "evidence": {
+  "component": {
+   "NOT_RUN": 6787,
+   "PASS": 928,
+   "RECOVERED": 8,
+   "UNRECOVERED": 1,
+   "VIA_FIXTURE_PASS": 1231,
+   "VIA_FIXTURE_RECOVERED": 8,
+   "VIA_FIXTURE_UNRECOVERED": 1
+  },
+  "reconstructed_integration": {
+   "NOT_RUN": 8943,
+   "PASS": 21
+  },
+  "recorded_full_flow": {
+   "BLOCKED": 11,
+   "NOT_RUN": 8953
+  },
+  "fresh_live": {
+   "NOT_RUN": 8964
+  }
+ },
+ "aggregate_checks": {
+  "test_replay_recovers_most_recorded_examples": "PASS"
+ },
+ "notable_runs": [
+  {
+   "occurrence_id": "archive:docs/live-verification-v15/attempts.json#[287]",
+   "anchor": "run126/h03-green-revolution",
+   "source": "docs/live-verification-v15/attempts.json",
+   "revision": "7db815960cf348f3749b23c07f49540ab50f11cb",
+   "scope": "report_attempt",
+   "kind": "failure",
+   "outcome": "failed",
+   "elapsed": 749.98,
+   "tags": [
+    "long_wait_721s"
+   ]
+  },
+  {
+   "occurrence_id": "archive:docs/live-verification-v15/attempts.json#[288]",
+   "anchor": "run127/h07-rc-beam",
+   "source": "docs/live-verification-v15/attempts.json",
+   "revision": "7db815960cf348f3749b23c07f49540ab50f11cb",
+   "scope": "report_attempt",
+   "kind": "failure",
+   "outcome": "failed",
+   "elapsed": 725.18,
+   "tags": [
+    "long_wait_721s"
+   ]
+  },
+  {
+   "occurrence_id": "archive:docs/live-verification-v15/attempts.json#[294]",
+   "anchor": "run133/h03-green-revolution",
+   "source": "docs/live-verification-v15/attempts.json",
+   "revision": "b7359070fa93c91b9df003e0cc48ef648216bda8",
+   "scope": "report_attempt",
+   "kind": "failure",
+   "outcome": "failed",
+   "elapsed": 775.63,
+   "tags": [
+    "long_wait_721s"
+   ]
+  },
+  {
+   "occurrence_id": "archive:docs/live-verification-v15/attempts.json#[300]",
+   "anchor": "run139/b12-narayan",
+   "source": "docs/live-verification-v15/attempts.json",
+   "revision": "6d0ce2351631896f31065dc6b5bdede5084e203b",
+   "scope": "report_attempt",
+   "kind": "failure",
+   "outcome": "failed",
+   "elapsed": 1004.04,
+   "tags": [
+    "long_wait_721s"
+   ]
+  },
+  {
+   "occurrence_id": "archive:docs/live-verification-v15/attempts.json#[301]",
+   "anchor": "run140/h01-base-isolation",
+   "source": "docs/live-verification-v15/attempts.json",
+   "revision": "6d0ce2351631896f31065dc6b5bdede5084e203b",
+   "scope": "report_attempt",
+   "kind": "control",
+   "outcome": "succeeded",
+   "elapsed": 878.9,
+   "tags": [
+    "long_wait_721s"
+   ]
+  },
+  {
+   "occurrence_id": "archive:docs/live-verification-v15/accelerated/live-9b-metrics.json#$",
+   "anchor": "live9b",
+   "source": "docs/live-verification-v15/accelerated/live-9b-metrics.json",
+   "revision": "233ec036922173172232e485d61a0c990667cbe9",
+   "scope": "report_attempt",
+   "kind": "failure",
+   "outcome": "failed",
+   "elapsed": 615.84,
+   "tags": [
+    "later_unsuccessful"
+   ]
+  },
+  {
+   "occurrence_id": "archive:docs/live-verification-v15/accelerated/live-9cd-metrics.json#live9c",
+   "anchor": "live9c",
+   "source": "docs/live-verification-v15/accelerated/live-9cd-metrics.json",
+   "revision": "4029cd06abc67adee13982623b506f2bd7fd9038",
+   "scope": "report_attempt",
+   "kind": "failure",
+   "outcome": "failed",
+   "elapsed": 365.38,
+   "tags": [
+    "later_unsuccessful"
+   ]
+  },
+  {
+   "occurrence_id": "archive:docs/live-verification-v15/accelerated/live-9cd-metrics.json#live9d",
+   "anchor": "live9d",
+   "source": "docs/live-verification-v15/accelerated/live-9cd-metrics.json",
+   "revision": "2644ddb03a4398b89e2d08c874ce588643f5668a",
+   "scope": "report_attempt",
+   "kind": "disputed",
+   "outcome": "exported_with_defects",
+   "elapsed": 420.87,
+   "tags": [
+    "later_unsuccessful"
+   ]
+  },
+  {
+   "occurrence_id": "archive:docs/live-verification-v15/accelerated/live-9e-metrics.json#live9e",
+   "anchor": "live9e",
+   "source": "docs/live-verification-v15/accelerated/live-9e-metrics.json",
+   "revision": "ef4d12bc7c6b23c47fd2ef946bb63ad7c903dc32",
+   "scope": "report_attempt",
+   "kind": "failure",
+   "outcome": "failed",
+   "elapsed": 113.96,
+   "tags": [
+    "later_unsuccessful"
+   ]
+  },
+  {
+   "occurrence_id": "archive:docs/live-verification-v15/accelerated/release-decision.md#L127:smoke-9-page",
+   "anchor": "smoke-9p-214s",
+   "source": "docs/live-verification-v15/accelerated/release-decision.md",
+   "revision": "unknown",
+   "scope": "report_attempt",
+   "kind": "reported",
+   "outcome": "outcome_unrecorded",
+   "elapsed": 214,
+   "tags": [
+    "from-prose",
+    "smoke_214s",
+    "approximate_elapsed"
+   ]
+  },
+  {
+   "occurrence_id": "archive:docs/live-verification-v15/accelerated/release-decision.md#L119:ACADEMIC_VERIFICATION_INCOMPLETE",
+   "anchor": "live-70c2d85-9p",
+   "source": "docs/live-verification-v15/accelerated/release-decision.md",
+   "revision": "70c2d85",
+   "scope": "report_attempt",
+   "kind": "failure",
+   "outcome": "failed",
+   "elapsed": 272.86,
+   "tags": [
+    "from-prose",
+    "later_unsuccessful"
+   ]
+  },
+  {
+   "occurrence_id": "archive:docs/live-verification-v15/accelerated/release-decision.md#L120:probe-call-cap",
+   "anchor": "live-70c2d85-17p",
+   "source": "docs/live-verification-v15/accelerated/release-decision.md",
+   "revision": "70c2d85",
+   "scope": "report_attempt",
+   "kind": "failure",
+   "outcome": "failed",
+   "elapsed": 1225.91,
+   "tags": [
+    "from-prose",
+    "later_unsuccessful",
+    "revision_uncertain",
+    "long_wait_721s"
+   ]
+  }
+ ],
+ "anchor_results": {
+  "file": "docs/live-verification-v15/accelerated/preflight-anchor-results.json",
+  "applied": [
+   "INC-00",
+   "fixture:tests/fixtures/live9e_code_recovery.json#answer.analysis",
+   "fixture:tests/fixtures/live9e_code_recovery.json#answer.code.source",
+   "fixture:tests/fixtures/live9e_code_recovery.json#repairs[0]",
+   "fixture:tests/fixtures/live9e_code_recovery.json#repairs[1]",
+   "fixture:tests/fixtures/live9e_code_recovery.json#repairs[2]",
+   "fixture:tests/fixtures/live9e_code_recovery.json#repairs[3]",
+   "fixture:tests/fixtures/live9e_code_recovery.json#repairs[4]",
+   "fixture:tests/fixtures/live9e_code_recovery.json#repairs[5]",
+   "fixture:tests/fixtures/live9e_code_recovery.json#repairs[6]",
+   "fixture:tests/fixtures/live9e_code_recovery.json#repairs[7]",
+   "live9b",
+   "live9c",
+   "live9d",
+   "live9e"
+  ],
+  "columns": [
+   "reconstructed_integration",
+   "recorded_full_flow",
+   "fresh_live"
+  ],
+  "values": [
+   "PASS",
+   "FAIL",
+   "BLOCKED",
+   "PARTIAL",
+   "NOT_RUN",
+   "NOT_APPLICABLE"
+  ],
+  "example": {
+   "live9c": {
+    "reconstructed_integration": "PASS",
+    "recorded_full_flow": "FAIL"
+   }
+  },
+  "apply": "python scripts/index_failure_corpus.py --apply-anchors"
+ }
+}
